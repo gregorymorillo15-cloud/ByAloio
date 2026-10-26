@@ -45,7 +45,8 @@ Gregory también construye **productos propios para generar capital**:
 - **Pixel Fund (EGOS):** fondo privado, solo para generar ingresos y **capital propio** de la empresa (no se vende a terceros).
 Este tipo de proyectos le interesa y seguirá desarrollándolo.
 - **Regla (2026-10-26): profundidad antes que cantidad.** No hay obligación de sacar proyectos propios nuevos cada año. Si uno funciona, el esfuerzo se dirige a pulirlo y hacerlo poderoso. No se fijan metas de «número de proyectos lanzados».
-- La meta de 1/3/5 clientes cubre solo los servicios. La meta de los productos propios (usuarios de pago de ADJUDICADO, etc.): FALTA, se define aparte.
+- La meta de 1/3/5 clientes cubre solo los servicios. - **Meta de ADJUDICADO (2026-10-26):** **100 usuarios en el primer trimestre (3 meses) después del lanzamiento.** Fecha de lanzamiento: **sin definir**, porque primero necesita **empresas reales que la prueben** para terminar los pendientes del plan de implementación. Aclarar con Gregory si los 100 son usuarios de pago o también de prueba: FALTA.
+- Meta de Pixel Fund: FALTA.
 
 ## 4. El equipo
 Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan.

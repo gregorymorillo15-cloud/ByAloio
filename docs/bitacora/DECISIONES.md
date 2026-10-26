@@ -21,3 +21,7 @@ Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations 
 
 ## D-0013 · 2026-10-26 · Profundidad antes que cantidad en productos propios
 Sin cuota de proyectos nuevos por año; un producto que funcione se pule. La meta de clientes (1/3/5) es solo de servicios; los productos propios tendrán meta aparte (FALTA).
+
+
+## D-0014 · 2026-10-26 · Meta de ADJUDICADO
+100 usuarios en el primer trimestre tras lanzar. Sin fecha de lanzamiento hasta que empresas reales la prueben y se cierren los pendientes del plan.

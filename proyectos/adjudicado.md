@@ -20,3 +20,8 @@
 - **Empresarial, 129 USD/mes:** todo lo del Pro + solicitud de cotizaciones a proveedores + roles avanzados y varias empresas + cierre de ciclo post-adjudicación + inteligencia de precios y de tiempo de cobro.
 - Empresa adicional bajo la misma cuenta: 50 % del plan.
 - Pendiente: crear los planes en Stripe (lo hace una persona).
+
+## Meta y lanzamiento (2026-10-26)
+- Meta: 100 usuarios en el primer trimestre tras el lanzamiento.
+- Lanzamiento: sin fecha; depende de que empresas reales la prueben y de terminar los pendientes del plan.
+- Siguiente paso que destraba el lanzamiento: conseguir empresas piloto (a definir).
