@@ -25,3 +25,5 @@ Sin cuota de proyectos nuevos por año; un producto que funcione se pule. La met
 
 ## D-0014 · 2026-10-26 · Meta de ADJUDICADO
 100 usuarios en el primer trimestre tras lanzar. Sin fecha de lanzamiento hasta que empresas reales la prueben y se cierren los pendientes del plan.
+
+(D-0014, ampliación) Los 100 usuarios son de pago y al menos la mitad en plan Empresarial.

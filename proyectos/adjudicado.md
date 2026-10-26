@@ -25,3 +25,4 @@
 - Meta: 100 usuarios en el primer trimestre tras el lanzamiento.
 - Lanzamiento: sin fecha; depende de que empresas reales la prueben y de terminar los pendientes del plan.
 - Siguiente paso que destraba el lanzamiento: conseguir empresas piloto (a definir).
+- Los 100 son de pago; al menos 50 % en Empresarial. Ingreso mensual de referencia: 8,400 a 10,400 USD.
