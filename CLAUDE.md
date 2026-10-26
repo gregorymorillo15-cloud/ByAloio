@@ -44,6 +44,8 @@ Gregory también construye **productos propios para generar capital**:
 - **ADJUDICADO APP, by Aloio:** SaaS para proveedores del Estado; automatiza el proceso de ofertas y se cobra por **suscripción**. Meta: conseguir usuarios que paguen.
 - **Pixel Fund (EGOS):** fondo privado, solo para generar ingresos y **capital propio** de la empresa (no se vende a terceros).
 Este tipo de proyectos le interesa y seguirá desarrollándolo.
+- **Regla (2026-10-26): profundidad antes que cantidad.** No hay obligación de sacar proyectos propios nuevos cada año. Si uno funciona, el esfuerzo se dirige a pulirlo y hacerlo poderoso. No se fijan metas de «número de proyectos lanzados».
+- La meta de 1/3/5 clientes cubre solo los servicios. La meta de los productos propios (usuarios de pago de ADJUDICADO, etc.): FALTA, se define aparte.
 
 ## 4. El equipo
 Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan.

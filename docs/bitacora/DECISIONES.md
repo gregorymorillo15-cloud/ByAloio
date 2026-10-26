@@ -17,3 +17,7 @@
 
 ## D-0012 · 2026-10-26 · Dos líneas de negocio
 Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital propio). Dicho por Gregory.
+
+
+## D-0013 · 2026-10-26 · Profundidad antes que cantidad en productos propios
+Sin cuota de proyectos nuevos por año; un producto que funcione se pule. La meta de clientes (1/3/5) es solo de servicios; los productos propios tendrán meta aparte (FALTA).
