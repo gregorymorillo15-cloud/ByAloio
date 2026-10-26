@@ -36,12 +36,12 @@ Versión editable con casillas. Copia del documento «Sistema ALOIO · plan comp
 - [ ] Política de cobro
 
 ## Capa 5 · Ventas
-**Meta (2026-10-26):** 1 cliente pagado antes del 25-nov-2026 · 3 antes del 24-ene-2027 · 5 antes del 26-abr-2027.
+**Meta (2026-10-26):** (cliente pagado = proyecto completo contratado) 1 cliente pagado antes del 25-nov-2026 · 3 antes del 24-ene-2027 · 5 antes del 26-abr-2027.
 
 - [ ] Perfil del cliente ideal con frases textuales
 - [ ] Lista de 30 prospectos
 - [ ] Guion de primer contacto y de llamada de descubrimiento
-- [ ] Seguimiento de oportunidades
+- [ ] Seguimiento del embudo: contacto, diagnóstico pagado, propuesta, proyecto contratado (indicadores en `tablero/README.md`)
 
 ## Capa 6 · Producción con agentes
 - [ ] Kit base aprobado (`estudio/kits-de-herramientas.md`)

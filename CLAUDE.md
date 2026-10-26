@@ -25,7 +25,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 - **Presupuesto inicial**: menos de $500 USD.
 - **Prioridad**: primer cliente en 30 días, sistema técnico y lanzamiento de marca, en paralelo.
 - **Situación:** tengo empleo y no vivo de ALOIO; hoy es un ingreso adicional. No tengo un número fijo de ingresos, pero **quiero una meta porque me motiva** a lograrla.
-- **Meta de los primeros 6 meses (elegida el 2026-10-26, contando desde esa fecha):** por número de clientes pagados: **1 cliente en 30 días** (hasta el 25 de noviembre de 2026), **3 clientes en 90 días** (hasta el 24 de enero de 2027) y **5 clientes en 6 meses** (hasta el 26 de abril de 2027). Qué cuenta como «cliente pagado»: FALTA (por ejemplo, ¿el diagnóstico de 50 USD cuenta o solo el proyecto?). La meta mensual de ingresos se define cuando haya precios de paquete.
+- **Meta de los primeros 6 meses (elegida el 2026-10-26, contando desde esa fecha):** por número de clientes pagados: **1 cliente en 30 días** (hasta el 25 de noviembre de 2026), **3 clientes en 90 días** (hasta el 24 de enero de 2027) y **5 clientes en 6 meses** (hasta el 26 de abril de 2027). **«Cliente pagado» = quien contrata el proyecto completo.** El diagnóstico de 50 USD no cuenta como cliente para la meta, pero **sí se mide como indicador de valor** (por ejemplo, quien pagó el diagnóstico y no contrató también dice algo). La meta mensual de ingresos se define cuando haya precios de paquete.
 - **Valor que defiendo:** la seguridad y la durabilidad de la solución implementada, por encima del precio más bajo. Antes de implementar, descubrir cómo funciona hoy el negocio para no crear otro problema.
 - **Nombre público y marca**: FALTA (ver `estudio/plan-sistema-aloio.md`, capa 3).
 
