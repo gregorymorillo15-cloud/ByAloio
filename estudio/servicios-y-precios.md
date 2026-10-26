@@ -21,3 +21,12 @@ Proyectos + retainers mensuales + productos digitales.
 
 ## Oferta de entrada candidata
 Filtro de leads para negocios que pagan publicidad: solo pasan a WhatsApp los interesados con intención y presupuesto. Respaldado por un caso real (`estudio/casos/bvt-filtro-de-leads.md`). Precio: FALTA. Referencia real: el primer filtro se cobró alrededor de $150 USD por 2 días de trabajo (a confirmar).
+
+## Diagnóstico (Fase 0 como producto)
+Entrevista con preguntas y solicitud de documentos e información de los procesos del cliente. **50 USD, descontables del precio final** si el cliente decide trabajar con ALOIO. Origen: respuesta de Gregory en un simulacro (2026-10-26). Pendiente de confirmar como política. Plazo del diagnóstico: FALTA
+
+## Estructura de oferta que Gregory describió
+1. Diagnóstico.
+2. Opciones estándar por tipo de negocio (ej.: clínicas dentales).
+3. Solución personalizada.
+El precio depende de la opción elegida.

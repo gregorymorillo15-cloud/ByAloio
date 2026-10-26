@@ -45,10 +45,13 @@ Roles detallados de los agentes (investigador, redactor, constructor, revisor, s
 ## 5. Mis números
 - **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (cifra a confirmar).
 - **Referencia de precio:** ese trabajo quedó por debajo del rango objetivo de $500 a $2,000; sirve como precio de una oferta de entrada pequeña y como punto de comparación.
+- **Diagnóstico inicial (dicho en un simulacro, pendiente de confirmar como política):** entrevista con preguntas y revisión de documentos y procesos del cliente por 50 USD, que se descuentan del precio final si decide trabajar con ALOIO.
 - Precios por paquete, retainers, costos de herramientas y meta mensual: FALTA.
 
 ## 6. Cómo escribo
-Voz propia en `voz/`. Hoy hay FALTA ejemplos: guardar allí cinco textos míos.
+Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy hay 1 ejemplo de 5 (`voz/ejemplo-01-respuesta-a-clienta-simulada.md`).
+
+**Rasgos:** trato respetuoso y directo, sin adornos; ordena la respuesta (qué haré, opciones, primer paso y costo); propone un primer paso concreto y de bajo riesgo; explica las condiciones con claridad; no promete lo que no puede sostener. Escribo en español dominicano natural, sin jerga técnica.
 
 ## 7. Lo prohibido
 - Instalar algo sin revisar antes sus fallos conocidos y decírmelo en llano.
