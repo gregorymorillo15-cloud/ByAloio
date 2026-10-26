@@ -18,3 +18,6 @@ Proyectos + retainers mensuales + productos digitales.
 - Retainers (qué incluyen y precio): FALTA
 - Política de cobro (anticipo, pagos por entrega, mora): FALTA
 - Contrato modelo y reglas de cambio de alcance: FALTA (revisar con un profesional legal y fiscal)
+
+## Oferta de entrada candidata
+Filtro de leads para negocios que pagan publicidad: solo pasan a WhatsApp los interesados con intención y presupuesto. Respaldado por un caso real (`estudio/casos/bvt-filtro-de-leads.md`). Precio: FALTA

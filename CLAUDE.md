@@ -28,7 +28,8 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 
 ## 3. Cliente ideal
 PYMEs locales de República Dominicana y Latinoamérica, sin nicho definido todavía.
-- Perfil exacto, dolores y frases textuales de clientes: FALTA.
+- **Dolor real ya resuelto (caso de origen):** un negocio que paga publicidad pero solo le llegan curiosos y quiere que a su WhatsApp lleguen solo clientes realmente interesados. Detalle en `estudio/casos/bvt-filtro-de-leads.md`.
+- Perfil exacto de la PyME ideal y frases textuales de los clientes: FALTA.
 
 ## 4. El equipo
 Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan. Roles de agentes: FALTA (capa 6 del plan).
@@ -52,6 +53,7 @@ Voz propia en `voz/`. Hoy hay FALTA ejemplos: guardar allí cinco textos míos.
 - `estudio/servicios-y-precios.md` → oferta (incompleta).
 - `estudio/kits-de-herramientas.md` → skills y herramientas por tipo de proyecto.
 - `estudio/plan-sistema-aloio.md` → las siete capas del sistema y sus tareas.
+- `estudio/casos/` → casos reales resueltos (hoy: filtro de leads de Best Vacations Tours).
 - `proyectos/` → una ficha por proyecto: adjudicado, egos, reels-studio, j-rod.
 - `clientes/`, `ventas/`, `marketing/`, `voz/` → aún sin contenido.
 - `tablero/` → informes semanales.
