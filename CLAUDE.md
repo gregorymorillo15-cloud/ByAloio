@@ -86,6 +86,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy
 - `estudio/servicios-y-precios.md` → oferta (incompleta).
 - `estudio/kits-de-herramientas.md` → skills y herramientas por tipo de proyecto.
 - `estudio/plan-sistema-aloio.md` → las siete capas del sistema y sus tareas.
+- `estudio/organigrama-y-panel.md` → propuesta de agentes y panel (pendiente de aprobar).
 - `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
 - `estudio/capacidades.md` → mapa de nichos y capacidades demostradas (se actualiza al cerrar cada proyecto).
 - `estudio/casos/` → casos reales resueltos (hoy: filtro de leads de Best Vacations Tours).
