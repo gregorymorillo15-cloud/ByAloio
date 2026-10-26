@@ -31,3 +31,7 @@ Sin cuota de proyectos nuevos por año; un producto que funcione se pule. La met
 
 ## D-0015 · 2026-10-26 · Meta de Pixel Fund
 Sin cifra de ingreso. Meta: funcionar con dinero real sin perder y ganar; las ganancias financian a ALOIO.
+
+
+## D-0016 · 2026-10-26 · Avisos por Telegram
+El vigía de proyectos de ALOIO avisa por Telegram, como el de ADJUDICADO. La clave del bot irá fuera del repositorio.

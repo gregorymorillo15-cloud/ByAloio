@@ -58,6 +58,8 @@ Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisa
 
 **Cómo ha evolucionado:** al inicio usaba Gemini en un chat normal, copiando y pegando código. Hoy trabajo mucho mejor con Claude (etapa cero en la nube, Claude Code en VS Code, repositorios con memoria, bitácora y reglas).
 
+**Canal de avisos (2026-10-26):** los avisos del vigía de proyectos de ALOIO llegan por **Telegram**, igual que los de ADJUDICADO.
+
 Roles detallados de los agentes (investigador, redactor, constructor, revisor, seguridad, contenido): FALTA (capa 6 del plan).
 
 ## 5. Mis números
