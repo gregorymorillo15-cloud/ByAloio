@@ -10,3 +10,8 @@
 - **Siguiente paso:** revisión independiente de la sala de Polymarket; encender el laboratorio si está la segunda cuenta de práctica; comprobar el primer resumen real de Telegram.
 - **Bloqueos:** ninguno anotado.
 - **Papel en el portafolio:** prueba del método (es la versión 2 de la misma forma de trabajo, no evidencia independiente).
+
+## Meta (2026-10-26)
+- Sin meta de ingreso fija. Debe funcionar bien con dinero real, no perder y ganar.
+- Las ganancias se usan como capital de ALOIO (operación, IA, investigación).
+- Pendiente: cuánto capital real y cuándo pasar de prueba a real.

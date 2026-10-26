@@ -27,3 +27,7 @@ Sin cuota de proyectos nuevos por año; un producto que funcione se pule. La met
 100 usuarios en el primer trimestre tras lanzar. Sin fecha de lanzamiento hasta que empresas reales la prueben y se cierren los pendientes del plan.
 
 (D-0014, ampliación) Los 100 usuarios son de pago y al menos la mitad en plan Empresarial.
+
+
+## D-0015 · 2026-10-26 · Meta de Pixel Fund
+Sin cifra de ingreso. Meta: funcionar con dinero real sin perder y ganar; las ganancias financian a ALOIO.
