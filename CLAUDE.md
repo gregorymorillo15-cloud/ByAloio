@@ -28,7 +28,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 
 ## 3. Cliente ideal
 PYMEs locales de República Dominicana y Latinoamérica, sin nicho definido todavía.
-- **Dolor real ya resuelto (caso de origen):** un negocio que paga publicidad pero solo le llegan curiosos y quiere que a su WhatsApp lleguen solo clientes realmente interesados. Detalle en `estudio/casos/bvt-filtro-de-leads.md`.
+- **Dolor real ya resuelto (caso de origen):** un negocio que paga publicidad pero solo le llegan curiosos (en su caso, gente que preguntaba por visas que él no tramita) y quiere que a su WhatsApp lleguen solo clientes que quieran comprar. Cómo lo dijo el cliente (de memoria, no textual): «solo me están llegando clientes a preguntarme por visa y yo no saco visas; yo quiero clientes que quieran comprar el tour». Detalle en `estudio/casos/bvt-filtro-de-leads.md`.
 - Perfil exacto de la PyME ideal y frases textuales de los clientes: FALTA.
 
 ## 4. El equipo

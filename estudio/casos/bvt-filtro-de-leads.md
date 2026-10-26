@@ -6,16 +6,21 @@
 ## El dolor
 El cliente (agencia de viajes) pagaba publicidad, pero le llegaban sobre todo **clientes curiosos**. Quería no perder tiempo con ellos y que a su WhatsApp solo llegaran personas **realmente interesadas**.
 
+**Con sus palabras (de memoria de Gregory, no textual):** «Necesito una solución porque solo me están llegando clientes a preguntarme por visa y yo no saco visas. Yo quiero clientes que quieran comprar el tour.»
+
 ## La solución
-Un filtro en el sitio web del cliente. Cuando alguien pregunta por un tour, responde unas preguntas; según sus respuestas, solo pasan a WhatsApp los leads que **de verdad quieren el viaje y tienen o buscan el dinero**.
+La idea fue de Gregory, por su cuenta. La explicó al cliente, le gustó, la construyó, la probaron juntos y el cliente **pagó y quedó complacido**.
+
+Un filtro en el formulario de la landing que recibía a los usuarios que veían el anuncio. Cuando alguien pregunta por un tour, responde unas preguntas; según sus respuestas, solo pasan a WhatsApp los leads que **de verdad quieren el viaje y tienen o buscan el dinero**.
 
 ## Datos que faltan para convertirlo en caso de portafolio
 - Preguntas que hace el filtro y regla de decisión: FALTA
-- Herramientas usadas y dónde vive el filtro: FALTA
+- Herramientas usadas: FALTA (vive en el formulario de la landing del cliente)
+- Monto cobrado: FALTA
 - Fecha de entrega y tiempo que tomó: FALTA
 - Resultado medible (leads antes y después, porcentaje que llega a WhatsApp, ventas): FALTA
 - Testimonio del cliente: FALTA
 - Permiso para mostrarlo: FALTA
 
 ## Encaje en el ciclo ALOIO
-Es un ejemplo de la Fase 0 a la 8 en pequeño: dolor concreto, solución mínima, resultado medible. Sirve como oferta de entrada (filtro de leads para negocios que pagan publicidad).
+Es el ciclo en pequeño: dolor concreto (Fase 0), propuesta explicada y aprobada por el cliente (fases 2 y 3), construcción y prueba conjunta (fase 6) y pago con cliente satisfecho (fase 8). Falta el resultado medible. Sirve como oferta de entrada (filtro de leads para negocios que pagan publicidad).
