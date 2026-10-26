@@ -13,8 +13,8 @@ Proyectos + retainers mensuales + productos digitales.
 
 ## Precios
 - Rango de proyecto: $500 a $2,000 USD.
-- Precio por paquete: FALTA
-- Oferta de entrada para el primer cliente: FALTA
+- Precio por paquete: **pospuesto** hasta registrar la empresa, los servicios y la marca (decisión del 2026-10-26)
+- Oferta de entrada para el primer cliente: el diagnóstico de 50 USD y soluciones personalizadas cotizadas caso por caso. El filtro de leads **no** será el primer paquete estándar por ahora
 - Retainers (qué incluyen y precio): FALTA
 - Política de cobro (anticipo, pagos por entrega, mora): FALTA
 - Contrato modelo y reglas de cambio de alcance: FALTA (revisar con un profesional legal y fiscal)

@@ -12,3 +12,4 @@
 | D-0008 | 2026-10-26 | Meta de 6 meses por clientes pagados: 1 en 30 días, 3 en 90 días, 5 en 6 meses | Gregory tiene empleo, ALOIO es ingreso adicional y necesita una meta que lo motive; la meta en dinero se define con los precios |
 | D-0009 | 2026-10-26 | «Cliente pagado» = quien contrata el proyecto completo; los diagnósticos pagados se miden aparte como indicador de valor | Medir ingresos reales y, a la vez, aprender del embudo |
 | D-0010 | 2026-10-26 | La empresa se llama ALOIO STUDIOS; «ByAloio» es la firma de sus soluciones y predomina en la publicidad, siempre aclarando que somos ALOIO STUDIOS | Que cada solución diga «lo hicimos nosotros» sin perder el nombre legal de la empresa |
+| D-0011 | 2026-10-26 | Los paquetes y sus precios se definen después de registrar la empresa, los servicios y la marca (nueva capa 0, formalización) | Gregory prefiere presentar paquetes cuando ALOIO esté formalizada |

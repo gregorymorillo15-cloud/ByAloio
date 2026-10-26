@@ -2,6 +2,16 @@
 
 Versión editable con casillas. Copia del documento «Sistema ALOIO · plan completo» (2026-10-26).
 
+## Capa 0 · Formalización (antes de definir paquetes)
+Decisión del 2026-10-26: primero se registra la empresa, los servicios y la marca; **después** se definen y presentan los paquetes.
+- [ ] Decidir la forma legal de la empresa y registrarla (consultar con un contador o abogado)
+- [ ] Obtener el RNC y definir cómo se factura (en República Dominicana la facturación electrónica es obligatoria; ver la investigación de ADJUDICADO)
+- [ ] Registrar el nombre comercial y la marca «ALOIO STUDIOS» y la firma «ByAloio» (consultar si corresponde ONAPI)
+- [ ] Abrir una cuenta para cobrar los proyectos y los diagnósticos
+- [ ] Definir el catálogo final de servicios
+- [ ] Solo entonces: definir los paquetes y sus precios (capa 4)
+- Nota: la meta de 30 días no depende de los paquetes; se puede avanzar con diagnósticos y soluciones personalizadas.
+
 ## Capa 1 · Cerebro y memoria (la araña)
 - [x] Crear el repositorio central (este)
 - [ ] Entrevista ARAÑA para completar `CLAUDE.md` (hoy hay FALTA)
@@ -29,7 +39,7 @@ Versión editable con casillas. Copia del documento «Sistema ALOIO · plan comp
 - [ ] Web de ALOIO y cuentas de Instagram y LinkedIn
 
 ## Capa 4 · Oferta comercial
-- [ ] Catálogo y paquetes ($500 a $2,000)
+- [ ] Catálogo y paquetes ($500 a $2,000), **después de la capa 0**
 - [ ] Oferta de entrada y retainers
 - [ ] Plantilla del informe de diagnóstico (hallazgos) y de la propuesta con plan de implementación y cotización con el descuento de 50 USD
 - [ ] Contrato modelo (revisar con profesional legal y fiscal)
