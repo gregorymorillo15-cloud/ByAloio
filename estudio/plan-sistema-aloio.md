@@ -74,3 +74,9 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 - [ ] Tablero: ¿documento que se actualiza solo o página propia?
 - [ ] GSD: ¿se mantiene o lo reemplaza el ciclo ALOIO?
 - [ ] ¿Qué identidad de git usar en este repositorio?
+
+## Investigaciones para diseñar los agentes (2026-10-26)
+Documento con los prompts para Gemini (Deep Research), uno por área: https://claude.ai/artifact/HYPoYdNRfPSjMmEfR116vM
+Estado de cada investigación (marcar al terminar y guardar el resultado en `estudio/investigaciones/`):
+- [ ] Finanzas  - [ ] Legal y registro  - [ ] Comercial y marca  - [ ] Clientes y entrega
+- [ ] Tecnología y seguridad  - [ ] Estudio y método (panel)  - [ ] ADJUDICADO  - [ ] Pixel Fund
