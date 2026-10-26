@@ -36,3 +36,16 @@ Plantilla del informe de diagnóstico y de la propuesta: FALTA (capa 4 del plan)
 2. Opciones estándar por tipo de negocio (ej.: clínicas dentales).
 3. Solución personalizada.
 El precio depende de la opción elegida.
+
+
+## Mantenimiento después de entregar (idea de Gregory, 2026-10-26; sin montos)
+| Dónde vive la solución | Cómo se cobra | Los arreglos |
+| --- | --- | --- |
+| En servidores de ALOIO | Mantenimiento mensual (monto: FALTA) | No se cobran, porque la responsabilidad sería de ALOIO (Gregory: «creo, no sé»; confirmar con abogado) |
+| En el servidor del cliente | Sin cuota mensual | Cada arreglo se cotiza como tal (ni mensual ni por horas) |
+
+Puntos por definir (los anoto para decidir con Gregory, no son decisiones):
+- Qué cuenta como «arreglo» (algo que falla de lo entregado) y qué cuenta como «cambio nuevo» (algo que el cliente quiere distinto): el cambio nuevo normalmente se cotiza aparte.
+- Qué incluye exactamente el mantenimiento mensual (servidor, copias de seguridad, actualizaciones de seguridad, vigilancia).
+- Las condiciones de la promesa «solucionado para siempre»: no cubre daño a propósito ni uso fuera de las indicaciones.
+- Revisión legal de la responsabilidad y de los términos del servicio (prompt de Legal y registro, en el documento de investigaciones).
