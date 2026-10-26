@@ -11,6 +11,9 @@ README, `CLAUDE.md` (borrador con FALTA), metodología, kits de herramientas, pl
 ## Proyectos activos ahora
 - **Reels Studio (Best Vacations Tours):** en trabajo diario de Gregory. Su ficha se actualiza con lo que diga su propio repositorio.
 
+## Verificación de repositorios (2026-10-26)
+Los cuatro repositorios se revisaron contra GitHub. Ver cada ficha en `proyectos/`. Resultado: ADJUDICADO, Egos y Reels Studio tienen planes; J-ROD no. Egos tiene la bitácora un día atrasada; J-ROD y ADJUDICADO sin movimiento reciente.
+
 ## Próximos pasos
 1. Entrevista ARAÑA para completar `CLAUDE.md`.
 2. Aplicar la plantilla de estado en Reels Studio y J-ROD.
