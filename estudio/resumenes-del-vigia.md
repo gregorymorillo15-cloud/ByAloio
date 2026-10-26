@@ -18,3 +18,21 @@ Nota: las metas de clientes (1/3/5) cuentan desde el 26 de octubre de 2026 (30 d
 **Avisos inmediatos: sí** (decidido el 2026-10-26), además de los seis resúmenes: algo se cae o falla. Qué cuenta como aviso inmediato y los avisos de vencimientos (renovaciones, plazos legales) quedan por detallar.
 
 Hora de todos los resúmenes: 7:00 p. m., hora de República Dominicana, del último día del ciclo.
+
+## Avisos inmediatos (decidido el 2026-10-26)
+Gregory pidió las tres primeras y «cualquier otra cosa que se considere urgente». Las demás las propuso Claude y quedan como lista inicial; se ajusta con el uso.
+
+Pedidas por Gregory:
+1. Un servidor o servicio caído.
+2. Una renovación a menos de 3 días (servidores, correo, dominios, suscripciones de IA).
+3. Un proyecto sin avance en dos semanas.
+
+Propuestas como urgentes:
+4. Seguridad: una clave o dato sensible expuesto, o un fallo grave conocido en algo que usamos.
+5. Una copia de seguridad que no se hizo o falló.
+6. Un pago o suscripción que falló (por ejemplo, una cuenta de IA o Hostinger).
+7. Pixel Fund: el motor de riesgo frenó las órdenes, o se activó el modo con dinero real.
+8. Un cliente: el plazo de 48 horas de un diagnóstico está por vencer, o hay un mensaje de cliente sin respuesta por más de 24 horas.
+9. Las metas: faltan 7 días para una fecha de meta (30, 90 días o 6 meses) y no se ha cumplido.
+
+Regla: los avisos inmediatos son pocos y llegan por Telegram con una frase clara y qué hacer; lo demás va al resumen.
