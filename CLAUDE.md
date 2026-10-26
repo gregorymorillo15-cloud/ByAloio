@@ -58,7 +58,7 @@ Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisa
 
 **Cómo ha evolucionado:** al inicio usaba Gemini en un chat normal, copiando y pegando código. Hoy trabajo mucho mejor con Claude (etapa cero en la nube, Claude Code en VS Code, repositorios con memoria, bitácora y reglas).
 
-**Canal de avisos (2026-10-26):** los avisos del vigía de proyectos de ALOIO llegan por **Telegram**, igual que los de ADJUDICADO.
+**Canal de avisos (2026-10-26):** los avisos del vigía de proyectos de ALOIO llegan por **Telegram**, igual que los de ADJUDICADO. **Resúmenes (2026-10-26):** seis, por fecha de calendario: diario, semanal, mensual, trimestral, semestral y anual. Detalle en `estudio/resumenes-del-vigia.md`.
 
 Roles detallados de los agentes (investigador, redactor, constructor, revisor, seguridad, contenido): FALTA (capa 6 del plan).
 
@@ -90,6 +90,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy
 - `estudio/kits-de-herramientas.md` → skills y herramientas por tipo de proyecto.
 - `estudio/plan-sistema-aloio.md` → las siete capas del sistema y sus tareas.
 - `estudio/organigrama-y-panel.md` → propuesta de agentes y panel (pendiente de aprobar).
+- `estudio/resumenes-del-vigia.md` → los seis resúmenes del vigía.
 - `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
 - `estudio/capacidades.md` → mapa de nichos y capacidades demostradas (se actualiza al cerrar cada proyecto).
 - `estudio/casos/` → casos reales resueltos (hoy: filtro de leads de Best Vacations Tours).

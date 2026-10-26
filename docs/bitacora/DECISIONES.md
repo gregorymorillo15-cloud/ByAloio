@@ -35,3 +35,7 @@ Sin cifra de ingreso. Meta: funcionar con dinero real sin perder y ganar; las ga
 
 ## D-0016 · 2026-10-26 · Avisos por Telegram
 El vigía de proyectos de ALOIO avisa por Telegram, como el de ADJUDICADO. La clave del bot irá fuera del repositorio.
+
+
+## D-0017 · 2026-10-26 · Seis resúmenes del vigía
+Diario, semanal, mensual, trimestral, semestral y anual, por fecha de calendario, por Telegram.
