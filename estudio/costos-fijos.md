@@ -29,13 +29,21 @@ Según lo dicho por Gregory y una captura de Hostinger. Por confirmar: el perío
 
 ## Por revisar
 - Los servidores y el correo renuevan en la primera semana de noviembre de 2026.
-- Cuál de los dos servidores (el grande o el mediano) es el de ADJUDICADO y cuál el de la IA: FALTA (Gregory dijo qué proyecto usa cada uno, pero no el tamaño).
 
-## Qué proyecto usa cada servidor (dicho por Gregory, 2026-10-26)
-- Servidor de ADJUDICADO: lo usa solo ADJUDICADO.
-- Servidor de la IA: aloja la IA y Pixel Fund.
+## Qué hay en cada servidor (dicho por Gregory y confirmado en el repositorio de ADJUDICADO, 2026-10-26)
+| Servidor | Plan | Qué aloja |
+| --- | --- | --- |
+| «Adjudicado» | grande (35,99 €) | La aplicación ADJUDICADO |
+| «Adjudicado-ia» | mediano (21,49 €) | El motor de IA de ADJUDICADO, el vigía (vigilancia con avisos), las copias de seguridad y Pixel Fund |
+
+- Plan a futuro (Gregory): el vigía, las copias de seguridad y Pixel Fund tendrán **sus propios servidores**; el repositorio también anota mudar el vigía fuera de Hostinger (~noviembre) y guardar los comprobantes fiscales de 10 años en un servidor aparte. Esto subirá los costos fijos: calcular cuando se decida.
 - J-ROD: todavía no está en un servidor; se alojará la semana próxima, cuando el cliente lo compre.
-- Best Vacations Tours (la app de videos): sin decidir dónde vive, si como instalador o en un servidor.
+- Best Vacations Tours (la app de videos): sin decidir dónde vive, si como instalador o en un servidor (Gregory prefiere servidor para usar su enlace de referido).
+
+## Costo hoy por proyecto (aproximado, al mes)
+- ADJUDICADO directo: servidor grande 35,99 € + correo 11,98 € + dominios (59,99 € y 16,99 € al año) ≈ 6,42 € = **unos 54,4 €**.
+- Servidor compartido (IA de ADJUDICADO, vigía, copias, Pixel Fund): **21,49 €**, por repartir.
+- Pixel Fund: dominio .tech del grupo (59,99 € al año) ≈ **5,00 €**.
 
 ## Ganancias por referidos de Hostinger (captura del 2026-10-26)
 - 2 referidos calificados (compras del 23 y 24 de octubre): 1,84 $ y 1,79 $, total 3,63 $.
