@@ -24,6 +24,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 - **Operación**: yo solo, con agentes de IA.
 - **Presupuesto inicial**: menos de $500 USD.
 - **Prioridad**: primer cliente en 30 días, sistema técnico y lanzamiento de marca, en paralelo.
+- **Valor que defiendo:** la seguridad y la durabilidad de la solución implementada, por encima del precio más bajo. Antes de implementar, descubrir cómo funciona hoy el negocio para no crear otro problema.
 - **Nombre público y marca**: FALTA (ver `estudio/plan-sistema-aloio.md`, capa 3).
 
 ## 3. Cliente ideal
@@ -49,7 +50,7 @@ Roles detallados de los agentes (investigador, redactor, constructor, revisor, s
 - Precios por paquete, retainers, costos de herramientas y meta mensual: FALTA.
 
 ## 6. Cómo escribo
-Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy hay 1 ejemplo de 5 (`voz/ejemplo-01-respuesta-a-clienta-simulada.md`).
+Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy hay 2 ejemplos de 5 (`voz/ejemplo-01-...` y `voz/ejemplo-02-...`); las objeciones están en `ventas/objeciones.md`.
 
 **Rasgos:** trato respetuoso y directo, sin adornos; ordena la respuesta (qué haré, opciones, primer paso y costo); propone un primer paso concreto y de bajo riesgo; explica las condiciones con claridad; no promete lo que no puede sostener. Escribo en español dominicano natural, sin jerga técnica.
 
