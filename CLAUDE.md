@@ -124,6 +124,9 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 **Lo que Gregory ha pedido hasta hoy:**
 - (2026-10-26) Siempre responder en español al terminar una tarea.
 - (2026-10-26) Adaptarse a su comportamiento de forma constante para ser más cómodo de usar.
+- (2026-10-26) Si algo se complica (por ejemplo Meta for Developers), no insistir: ofrecer un camino que avance hoy y dejar lo difícil para otro momento.
+- (2026-10-26) Las decisiones de marca las piensa con calma: no presionarlo, dejarlas como FALTA y retomarlas cuando él las traiga.
+- (2026-10-26) Prefiere cerrar la sesión y seguir más tarde antes que alargarla cuando está cansado o frustrado.
 
 ## Al iniciar y al cerrar una sesión
 1. Leer `docs/bitacora/ESTADO.md`.

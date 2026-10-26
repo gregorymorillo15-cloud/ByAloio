@@ -51,3 +51,11 @@ La IA trabaja y planifica libremente; nada sale en su nombre (mensajes, publicac
 
 ## D-0019 · 2026-10-26 · Cambio nuevo siempre se cotiza aparte
 Aunque la solución esté en servidores de ALOIO, un cambio nuevo se cotiza aparte; solo los arreglos de lo entregado los cubre el mantenimiento mensual. Mantenimiento mensual si ALOIO aloja; arreglos cotizados si el servidor es del cliente.
+
+
+## D-0020 · 2026-10-26 · Instagram: capturas por ahora, conexión en pausa
+La cuenta by.aloio es profesional. Gregory no pudo crear la cuenta de Meta for Developers, así que la conexión automática queda en pausa. Se trabaja con capturas. Si se retoma: conector de solo lectura con permisos mínimos, con revisión previa de fallos conocidos y de su código. Nada se publica sin aprobación de Gregory (D-0018).
+
+
+## D-0021 · 2026-10-26 · Identidad visual: sin decidir
+Lo visto en Instagram (logo azul marino sobre blanco; publicaciones en negro, blanco y naranja) no es la marca final. Gregory lo analizará antes de decidir.
