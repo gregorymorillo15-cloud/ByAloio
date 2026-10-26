@@ -26,4 +26,4 @@
 - Lanzamiento: sin fecha; depende de que empresas reales la prueben y de terminar los pendientes del plan.
 - Siguiente paso que destraba el lanzamiento: conseguir empresas piloto (a definir).
 - Los 100 son de pago; al menos 50 % en Empresarial. Ingreso mensual de referencia: 8,400 a 10,400 USD.
-- «Usuario» = persona suscrita (no empresa). Pendiente: definir cómo se cuentan y cobran varias personas de una misma empresa, porque hoy el plan se cobra por empresa.
+- «Usuario» = titular de cuenta que paga. Puede tener varias empresas (adicionales al 50 %) y un equipo invitado gratis; los invitados no cuentan para la meta.
