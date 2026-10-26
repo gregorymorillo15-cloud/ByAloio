@@ -39,3 +39,5 @@ El vigía de proyectos de ALOIO avisa por Telegram, como el de ADJUDICADO. La cl
 
 ## D-0017 · 2026-10-26 · Seis resúmenes del vigía
 Diario, semanal, mensual, trimestral, semestral y anual, por fecha de calendario, por Telegram.
+
+(D-0017, ampliación) Semana de lunes a domingo; todos a las 7:00 p. m. del último día del ciclo; avisos inmediatos: sí; contenido aprobado.
