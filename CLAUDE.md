@@ -30,6 +30,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 - **Nombre de la empresa:** ALOIO STUDIOS.
 - **Firma «by Aloio» (ByAloio):** es la firma que llevan nuestras soluciones y servicios para decir «lo hicimos nosotros». Se escribe «ByAloio» o «by Aloio» después del nombre de la solución. Ejemplos: «J-ROD by Aloio», «ADJUDICADO APP, by Aloio».
 - **Regla de uso:** en la publicidad y en lo que ve el público **predomina «ByAloio»**, pero siempre se aclara que somos **ALOIO STUDIOS**.
+- **Formalización:** nada registrado todavía (2026-10-26): ni empresa, ni RNC, ni nombre comercial, ni cuenta para cobrar. Guía en `estudio/formalizacion.md`.
 - Identidad visual (colores, tipografía, logo), web y redes: FALTA (capa 3 del plan).
 
 ## 3. Cliente ideal
@@ -74,6 +75,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy
 - `estudio/servicios-y-precios.md` → oferta (incompleta).
 - `estudio/kits-de-herramientas.md` → skills y herramientas por tipo de proyecto.
 - `estudio/plan-sistema-aloio.md` → las siete capas del sistema y sus tareas.
+- `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
 - `estudio/capacidades.md` → mapa de nichos y capacidades demostradas (se actualiza al cerrar cada proyecto).
 - `estudio/casos/` → casos reales resueltos (hoy: filtro de leads de Best Vacations Tours).
 - `proyectos/` → una ficha por proyecto: adjudicado, egos, reels-studio, j-rod.
