@@ -45,7 +45,7 @@ Roles detallados de los agentes (investigador, redactor, constructor, revisor, s
 ## 5. Mis números
 - **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (cifra a confirmar).
 - **Referencia de precio:** ese trabajo quedó por debajo del rango objetivo de $500 a $2,000; sirve como precio de una oferta de entrada pequeña y como punto de comparación.
-- **Diagnóstico inicial (política firme, confirmada el 2026-10-26):** entrevista con preguntas y revisión de documentos y procesos del cliente por **50 USD**, que se descuentan del precio final si el cliente decide trabajar con ALOIO. Razón: mi tiempo vale y así no lo pierdo con curiosos. Es como el electricista que cobra el levantamiento y lo descuenta si lo contratas. Plazo de entrega del diagnóstico: FALTA.
+- **Diagnóstico inicial (política firme, confirmada el 2026-10-26):** entrevista con preguntas y revisión de documentos y procesos del cliente por **50 USD**, que se descuentan del precio final si el cliente decide trabajar con ALOIO. Razón: mi tiempo vale y así no lo pierdo con curiosos. Es como el electricista que cobra el levantamiento y lo descuenta si lo contratas. **Plazo:** fecha de compromiso de **48 horas a partir del levantamiento** (la entrevista y la entrega de documentos); si termino antes, se entrega antes, pero la fecha prometida es esa. Es ajustable según el tamaño del levantamiento, y el ajuste se le avisa al cliente al empezar.
 - Precios por paquete, retainers, costos de herramientas y meta mensual: FALTA.
 
 ## 6. Cómo escribo

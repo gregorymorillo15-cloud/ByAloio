@@ -16,4 +16,4 @@
 - No promete resultados ni plazos que no puede sostener.
 
 ## Detalle por mejorar (para próximas respuestas)
-- La clienta preguntó cuánto se tarda; la respuesta no incluyó un plazo. Una frase como «el diagnóstico lo hacemos en X días» da seguridad. Plazo real: FALTA
+- La clienta preguntó cuánto se tarda; la respuesta no incluyó un plazo. Una frase como «el diagnóstico lo hacemos en X días» da seguridad. Plazo real definido el 2026-10-26: compromiso de 48 horas a partir del levantamiento.
