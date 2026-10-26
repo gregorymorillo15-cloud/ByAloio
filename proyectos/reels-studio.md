@@ -1,5 +1,6 @@
 # Reels Studio (primer cliente: Best Vacations Tours)
 
+- **Estado: ACTIVO.** Gregory lo está trabajando ahora mismo (dato del 2026-10-26). Lo que sigue refleja el último vistazo al repositorio (2026-10-24) y puede estar desactualizado; la fuente de verdad es el repositorio del proyecto.
 - **Qué es:** app de escritorio que convierte el material de agencias de viajes en reels verticales para pautar en Meta, con plantillas JSON.
 - **Repositorio:** `gregorymorillo15-cloud/bestvacationstours-videoapp` (privado)
 - **Etapa cero:** chat de hace ~3 días en Claude (instalación de Hypit, referencias, videos de prueba v1 a v5, voz y tipografía). Lo aprendido pasó al `CLAUDE.md`.

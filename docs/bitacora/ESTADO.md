@@ -8,6 +8,9 @@ Capa 1 y 2 del sistema ALOIO: esqueleto creado, contenido por completar.
 ## Qué hay
 README, `CLAUDE.md` (borrador con FALTA), metodología, kits de herramientas, plan de siete capas y fichas de los cuatro proyectos.
 
+## Proyectos activos ahora
+- **Reels Studio (Best Vacations Tours):** en trabajo diario de Gregory. Su ficha se actualiza con lo que diga su propio repositorio.
+
 ## Próximos pasos
 1. Entrevista ARAÑA para completar `CLAUDE.md`.
 2. Aplicar la plantilla de estado en Reels Studio y J-ROD.
