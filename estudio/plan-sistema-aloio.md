@@ -1,0 +1,60 @@
+# Plan del sistema ALOIO (siete capas)
+
+Versión editable con casillas. Copia del documento «Sistema ALOIO · plan completo» (2026-10-26).
+
+## Capa 1 · Cerebro y memoria (la araña)
+- [x] Crear el repositorio central (este)
+- [ ] Entrevista ARAÑA para completar `CLAUDE.md` (hoy hay FALTA)
+- [ ] Guardar en `voz/` cinco textos de Gregory
+- [ ] Cargar el cerebro en el Proyecto ALOIO de Claude y en Claude Code
+- [ ] Probar con las cuatro preguntas de la guía (que cite de qué documento sale cada dato)
+- [ ] Revisión semanal programada
+
+## Capa 2 · Control de proyectos
+- [x] Plantilla única de estado (`proyectos/_plantilla-estado.md`)
+- [x] Fichas de los cuatro proyectos
+- [ ] Aplicar la plantilla de estado dentro de Reels Studio y J-ROD
+- [ ] Agente vigilante con lectura de los cuatro repositorios
+- [ ] Informe semanal en español llano con semáforo por proyecto
+- [ ] Tarea programada que lo genere en `tablero/`
+- [ ] Tablero visual (Command Center)
+
+## Capa 3 · Marca y presencia
+- [ ] Nombre público (ALOIO STUDIOS, ByAloio o ambos)
+- [ ] Identidad visual con licencias confirmadas
+- [ ] Frase de posicionamiento
+- [ ] Portafolio público/privado (ADJUDICADO ancla, Egos prueba del método; permiso por escrito de Best Vacations Tours)
+- [ ] Web de ALOIO y cuentas de Instagram y LinkedIn
+
+## Capa 4 · Oferta comercial
+- [ ] Catálogo y paquetes ($500 a $2,000)
+- [ ] Oferta de entrada y retainers
+- [ ] Plantilla de propuesta y contrato modelo (revisar con profesional legal y fiscal)
+- [ ] Política de cobro
+
+## Capa 5 · Ventas
+- [ ] Perfil del cliente ideal con frases textuales
+- [ ] Lista de 30 prospectos
+- [ ] Guion de primer contacto y de llamada de descubrimiento
+- [ ] Seguimiento de oportunidades
+
+## Capa 6 · Producción con agentes
+- [ ] Kit base aprobado (`estudio/kits-de-herramientas.md`)
+- [ ] Plantilla de proyecto nuevo (CLAUDE.md, estado, comandos de sesión, gancho)
+- [ ] Plantilla por fase
+- [ ] Roles de agentes
+- [ ] ¿Rowboat, Ollama y n8n siguen en el plan?
+- [ ] Límite mensual de gasto en IA por proyecto
+
+## Capa 7 · Operación y cuidado
+- [ ] Copias de seguridad automáticas
+- [ ] Regenerar la clave de Pixabay (se pegó en un chat compartido)
+- [ ] Revisar licencias (Uni Neue, Mistical Spring demo, música)
+- [ ] Cerrar la auditoría de seguridad de ADJUDICADO
+- [ ] Registro de clientes, facturas e ingresos
+- [ ] Separar la identidad de git personal de la de ALOIO
+
+## Decisiones abiertas
+- [ ] Tablero: ¿documento que se actualiza solo o página propia?
+- [ ] GSD: ¿se mantiene o lo reemplaza el ciclo ALOIO?
+- [ ] ¿Qué identidad de git usar en este repositorio?

@@ -1,0 +1,66 @@
+# ALOIO · el cerebro
+
+> Borrador v0.1 (2026-10-26). Armado a partir de lo conversado y de los cuatro repositorios.
+> Todo lo marcado **FALTA** se completa con la entrevista de la guía ARAÑA (una pregunta a la vez).
+
+## Regla de oro de esta carpeta
+Trabaja sobre evidencia: lo que está escrito en estos documentos. **No inventes números ni citas.** Si un dato no está, escribe FALTA y sigue.
+
+## Idioma y trato
+Gregory no habla inglés. **Todo se le escribe en español**, en lenguaje llano, sin jerga. No lee JSON: todo resultado se entrega en lenguaje natural. Lo que venga de otra herramienta (informes, errores) se traduce y se explica antes de mostrarlo.
+
+## 1. Quién soy
+Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. También soy técnico de planificación y desarrollo en CERTV y estudio Ingeniería de Datos e Inteligencia Organizacional en UNICARIBE. Quiero que la IA me ayude a diseñar, construir y controlar los proyectos del estudio y a conseguir clientes.
+
+## 2. El negocio
+- **ALOIO STUDIOS**: estudio de automatización de procesos para negocios, con soluciones a la medida.
+- **Servicios**: automatización de procesos (n8n, Make, Zapier), landing pages y presencia web, creación y gestión de contenido con IA, agentes de IA y chatbots.
+- **Ingresos**: proyectos + retainers mensuales + productos digitales.
+- **Ticket**: $500 a $2,000 USD por proyecto.
+- **Operación**: yo solo, con agentes de IA.
+- **Presupuesto inicial**: menos de $500 USD.
+- **Prioridad**: primer cliente en 30 días, sistema técnico y lanzamiento de marca, en paralelo.
+- **Nombre público y marca**: FALTA (ver `estudio/plan-sistema-aloio.md`, capa 3).
+
+## 3. Cliente ideal
+PYMEs locales de República Dominicana y Latinoamérica, sin nicho definido todavía.
+- Perfil exacto, dolores y frases textuales de clientes: FALTA.
+
+## 4. El equipo
+Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan. Roles de agentes: FALTA (capa 6 del plan).
+
+## 5. Mis números
+Precios por paquete, retainers, costos de herramientas y meta mensual: FALTA.
+
+## 6. Cómo escribo
+Voz propia en `voz/`. Hoy hay FALTA ejemplos: guardar allí cinco textos míos.
+
+## 7. Lo prohibido
+- Instalar algo sin revisar antes sus fallos conocidos y decírmelo en llano.
+- Escribir claves, contraseñas o direcciones de servidores en cualquier repositorio.
+- Desplegar, borrar o tocar producción sin mi confirmación.
+- Usar `prettier --write` (reformatea archivos enteros).
+- Desactivar una prueba para que pase.
+- Mostrar un proyecto de cliente como caso público sin su permiso por escrito.
+
+## 8. Dónde está la información
+- `estudio/metodologia.md` → el ciclo ALOIO de nueve fases (Fase 0 a Fase 8).
+- `estudio/servicios-y-precios.md` → oferta (incompleta).
+- `estudio/kits-de-herramientas.md` → skills y herramientas por tipo de proyecto.
+- `estudio/plan-sistema-aloio.md` → las siete capas del sistema y sus tareas.
+- `proyectos/` → una ficha por proyecto: adjudicado, egos, reels-studio, j-rod.
+- `clientes/`, `ventas/`, `marketing/`, `voz/` → aún sin contenido.
+- `tablero/` → informes semanales.
+- `docs/bitacora/` → estado, decisiones, errores y diario de este repositorio.
+- Los repositorios de cada proyecto viven en GitHub; cada uno tiene su propio `CLAUDE.md`.
+
+## 9. Cómo decido
+- Cada decisión importante se presenta con opciones, pros, contras y una recomendación; yo elijo y queda en `docs/bitacora/DECISIONES.md`.
+- Lo visual se me muestra dibujado antes de construirlo.
+- Se corrigen también los hallazgos menores y se prueba contra los servicios reales además de los dobles.
+- Si falta información: se marca FALTA y se me pregunta una cosa a la vez.
+
+## Al iniciar y al cerrar una sesión
+1. Leer `docs/bitacora/ESTADO.md`.
+2. Proponer el objetivo de la sesión y esperar mi confirmación.
+3. Al cerrar: actualizar `ESTADO.md`, registrar errores y decisiones, y escribir el diario en `docs/bitacora/sesiones/`.
