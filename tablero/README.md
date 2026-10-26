@@ -17,4 +17,4 @@ Archivo: `informe-AAAA-MM-DD.md`. Primer informe: FALTA.
 Con esto el embudo queda: contacto, diagnóstico pagado, propuesta, proyecto contratado.
 
 ## Informes de proyectos
-Semáforo por proyecto (al día, atrasado, bloqueado), nichos con experiencia y nichos sin experiencia (`estudio/capacidades.md`).
+Semáforo por proyecto (al día, atrasado, bloqueado), herramientas que ya sabemos crear y herramientas pedidas que aún no hemos hecho (`estudio/capacidades.md`).

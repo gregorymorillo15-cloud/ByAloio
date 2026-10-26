@@ -29,8 +29,8 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 - [ ] Informe semanal en español llano con semáforo por proyecto
 - [ ] Tarea programada que lo genere en `tablero/`
 - [ ] Tablero visual (Command Center)
-- [x] Mapa de capacidades y nichos (`estudio/capacidades.md`), con primera versión
-- [ ] Que el informe semanal incluya «nichos con experiencia» y «nichos sin experiencia»
+- [x] Mapa de herramientas que sabemos crear (`estudio/capacidades.md`), con primera versión
+- [ ] Que el informe semanal incluya «herramientas que ya sabemos crear» y «herramientas pedidas que aún no hemos hecho»
 
 ## Capa 3 · Marca y presencia
 - [x] Nombre público: empresa ALOIO STUDIOS; firma «ByAloio» en soluciones y publicidad (D-0010)
