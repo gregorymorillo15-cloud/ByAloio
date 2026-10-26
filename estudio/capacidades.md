@@ -8,8 +8,8 @@ Regla: ALOIO atiende **cualquier PyME**, pero cada proyecto que se cierra deja u
 
 | Nicho | Capacidad demostrada | Proyecto | Evidencia | Permiso para mostrarlo |
 | --- | --- | --- | --- | --- |
-| Turismo (agencias de viaje) | Filtro de leads en la landing: solo pasan a WhatsApp los interesados con intención y presupuesto | Filtro de leads Best Vacations Tours | Con cliente real (cobrado, cliente complacido) | FALTA |
-| Turismo (agencias de viaje) | Producción de reels verticales con plantillas, voz del cliente, footage y marca; método de videos de prueba aprobado en 5 tours | Reels Studio | Con cliente real (en curso) | FALTA |
+| Captación de clientes con publicidad (cliente del sector turismo) | Filtro de leads en la landing: solo pasan a WhatsApp los interesados con intención y presupuesto | Filtro de leads Best Vacations Tours | Con cliente real (cobrado, cliente complacido) | FALTA |
+| Video para publicidad (cliente del sector turismo) | Software hecho a la medida que edita videos automáticamente con plantillas construidas a partir de videos ya catalogados como ganadores; usa la voz del cliente, footage y marca; método aprobado en 5 tours | Reels Studio | Con cliente real (en curso) | FALTA |
 | Contenido en video | Automatización del proceso de creación de videos (guion, footage sincronizado, subtítulos, mezcla de audio) | Reels Studio | Con cliente real (en curso) | FALTA |
 | Proveedores del Estado (compras públicas RD) | Radar de licitaciones, documentos y contratos automáticos, firma en la app, facturación electrónica | ADJUDICADO | Proyecto propio | No aplica (es de ALOIO) |
 | Finanzas e inversión automatizada | Sistema con agentes de IA que solo reducen riesgo, motor de riesgo, panel y bitácora | Egos Pixel Fund | Proyecto propio | No aplica |
@@ -29,8 +29,7 @@ Regla: ALOIO atiende **cualquier PyME**, pero cada proyecto que se cierra deja u
 4. Un nicho nuevo no se descarta: se atiende, y el primer caso lo convierte en capacidad.
 
 ## Nichos fuertes hoy
-Turismo (agencias de viaje): dos proyectos con el mismo cliente. Oferta estándar candidata: filtro de leads + videos para pauta. Precio: FALTA
-
+**Video y contenido para publicidad** (dos proyectos con el mismo cliente, que es una agencia de viajes). Corrección de Gregory (2026-10-26): **ALOIO no sabe de turismo**; lo que hizo es software adaptado a la necesidad del cliente. La capacidad está en automatizar el contenido y la captación para pauta, no en conocer el sector turismo. Oferta estándar candidata: filtro de leads + video automatizado para pauta. Precio: FALTA
 
 ## Productos propios (2026-10-26)
 - ADJUDICADO APP: SaaS por suscripción para proveedores del Estado.
