@@ -18,6 +18,8 @@ Versión editable con casillas. Copia del documento «Sistema ALOIO · plan comp
 - [ ] Informe semanal en español llano con semáforo por proyecto
 - [ ] Tarea programada que lo genere en `tablero/`
 - [ ] Tablero visual (Command Center)
+- [x] Mapa de capacidades y nichos (`estudio/capacidades.md`), con primera versión
+- [ ] Que el informe semanal incluya «nichos con experiencia» y «nichos sin experiencia»
 
 ## Capa 3 · Marca y presencia
 - [ ] Nombre público (ALOIO STUDIOS, ByAloio o ambos)

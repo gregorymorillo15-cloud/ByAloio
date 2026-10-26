@@ -28,7 +28,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 - **Nombre público y marca**: FALTA (ver `estudio/plan-sistema-aloio.md`, capa 3).
 
 ## 3. Cliente ideal
-PYMEs locales de República Dominicana y Latinoamérica, sin nicho definido todavía.
+PYMEs locales de República Dominicana y Latinoamérica. **Abierto a cualquier nicho, a propósito.** Cada proyecto que se cierra deja una capacidad demostrada y el sistema identifica solo en qué nichos ya hay experiencia (`estudio/capacidades.md`). Hoy el nicho más fuerte es turismo (agencias de viaje).
 - **Dolor real ya resuelto (caso de origen):** un negocio que paga publicidad pero solo le llegan curiosos (en su caso, gente que preguntaba por visas que él no tramita) y quiere que a su WhatsApp lleguen solo clientes que quieran comprar. Cómo lo dijo el cliente (de memoria, no textual): «solo me están llegando clientes a preguntarme por visa y yo no saco visas; yo quiero clientes que quieran comprar el tour». Detalle en `estudio/casos/bvt-filtro-de-leads.md`.
 - Perfil exacto de la PyME ideal y frases textuales de los clientes: FALTA.
 
@@ -68,6 +68,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy
 - `estudio/servicios-y-precios.md` → oferta (incompleta).
 - `estudio/kits-de-herramientas.md` → skills y herramientas por tipo de proyecto.
 - `estudio/plan-sistema-aloio.md` → las siete capas del sistema y sus tareas.
+- `estudio/capacidades.md` → mapa de nichos y capacidades demostradas (se actualiza al cerrar cada proyecto).
 - `estudio/casos/` → casos reales resueltos (hoy: filtro de leads de Best Vacations Tours).
 - `proyectos/` → una ficha por proyecto: adjudicado, egos, reels-studio, j-rod.
 - `clientes/`, `ventas/`, `marketing/`, `voz/` → aún sin contenido.
@@ -96,4 +97,4 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 ## Al iniciar y al cerrar una sesión
 1. Leer `docs/bitacora/ESTADO.md`.
 2. Proponer el objetivo de la sesión y esperar mi confirmación.
-3. Al cerrar: actualizar `ESTADO.md`, registrar errores y decisiones, actualizar «Cómo me adapto a Gregory» y escribir el diario en `docs/bitacora/sesiones/`.
+3. Al cerrar un proyecto o una entrega importante: actualizar `estudio/capacidades.md`. Al cerrar cada sesión: actualizar `ESTADO.md`, registrar errores y decisiones, actualizar «Cómo me adapto a Gregory» y escribir el diario en `docs/bitacora/sesiones/`.

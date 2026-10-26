@@ -15,7 +15,7 @@ Versión resumida para trabajo diario. La versión formal para clientes está en
 | 5. Plan por entregas | Entregas pequeñas con criterio de «terminado» | Plan por fases |
 | 6. Construcción con pruebas | Entrega por entrega, pruebas automáticas, prueba contra servicios reales | Avances usables |
 | 7. Revisión independiente | Revisión separada de quien construyó: calidad, seguridad, coincidencia con la especificación | Informe en español llano |
-| 8. Entrega y memoria | Despliegue confirmado y bitácora completa | Sistema, manuales y bitácora |
+| 8. Entrega y memoria | Despliegue confirmado, bitácora completa y actualización del mapa de capacidades | Sistema, manuales, bitácora y una fila nueva en `estudio/capacidades.md` |
 
 ## Reglas que no se negocian
 1. Fallos conocidos antes de instalar cualquier cosa; se le explica a Gregory en llano antes.
