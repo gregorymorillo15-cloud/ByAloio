@@ -1,6 +1,6 @@
-# ALOIO HQ (ByAloio)
+# ALOIO HQ
 
-Repositorio central y **privado** de ALOIO STUDIOS: el cerebro del estudio y el control de todos sus proyectos.
+Repositorio central y **privado** de ALOIO STUDIOS (la firma de sus soluciones es «by Aloio»): el cerebro del estudio y el control de todos sus proyectos.
 
 ## Qué hay aquí
 | Carpeta | Para qué sirve |

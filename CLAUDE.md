@@ -27,7 +27,10 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 - **Situación:** tengo empleo y no vivo de ALOIO; hoy es un ingreso adicional. No tengo un número fijo de ingresos, pero **quiero una meta porque me motiva** a lograrla.
 - **Meta de los primeros 6 meses (elegida el 2026-10-26, contando desde esa fecha):** por número de clientes pagados: **1 cliente en 30 días** (hasta el 25 de noviembre de 2026), **3 clientes en 90 días** (hasta el 24 de enero de 2027) y **5 clientes en 6 meses** (hasta el 26 de abril de 2027). **«Cliente pagado» = quien contrata el proyecto completo.** El diagnóstico de 50 USD no cuenta como cliente para la meta, pero **sí se mide como indicador de valor** (por ejemplo, quien pagó el diagnóstico y no contrató también dice algo). La meta mensual de ingresos se define cuando haya precios de paquete.
 - **Valor que defiendo:** la seguridad y la durabilidad de la solución implementada, por encima del precio más bajo. Antes de implementar, descubrir cómo funciona hoy el negocio para no crear otro problema.
-- **Nombre público y marca**: FALTA (ver `estudio/plan-sistema-aloio.md`, capa 3).
+- **Nombre de la empresa:** ALOIO STUDIOS.
+- **Firma «by Aloio» (ByAloio):** es la firma que llevan nuestras soluciones y servicios para decir «lo hicimos nosotros». Se escribe «ByAloio» o «by Aloio» después del nombre de la solución. Ejemplos: «J-ROD by Aloio», «ADJUDICADO APP, by Aloio».
+- **Regla de uso:** en la publicidad y en lo que ve el público **predomina «ByAloio»**, pero siempre se aclara que somos **ALOIO STUDIOS**.
+- Identidad visual (colores, tipografía, logo), web y redes: FALTA (capa 3 del plan).
 
 ## 3. Cliente ideal
 PYMEs locales de República Dominicana y Latinoamérica. **Abierto a cualquier nicho, a propósito.** Cada proyecto que se cierra deja una capacidad demostrada y el sistema identifica solo en qué nichos ya hay experiencia (`estudio/capacidades.md`). Hoy el nicho más fuerte es turismo (agencias de viaje).
@@ -53,7 +56,7 @@ Roles detallados de los agentes (investigador, redactor, constructor, revisor, s
 - Precios por paquete, retainers y costos de herramientas: FALTA.
 
 ## 6. Cómo escribo
-Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy hay 2 ejemplos de 5 (`voz/ejemplo-01-...` y `voz/ejemplo-02-...`); las objeciones están en `ventas/objeciones.md`.
+Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy hay 3 ejemplos de 5 (`voz/ejemplo-01-...`, `-02-...` y `-03-...`); las objeciones están en `ventas/objeciones.md`.
 
 **Rasgos:** trato respetuoso y directo, sin adornos; ordena la respuesta (qué haré, opciones, primer paso y costo); propone un primer paso concreto y de bajo riesgo; explica las condiciones con claridad; no promete lo que no puede sostener. Escribo en español dominicano natural, sin jerga técnica.
 
@@ -74,7 +77,8 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy
 - `estudio/capacidades.md` → mapa de nichos y capacidades demostradas (se actualiza al cerrar cada proyecto).
 - `estudio/casos/` → casos reales resueltos (hoy: filtro de leads de Best Vacations Tours).
 - `proyectos/` → una ficha por proyecto: adjudicado, egos, reels-studio, j-rod.
-- `clientes/`, `ventas/`, `marketing/`, `voz/` → aún sin contenido.
+- `marketing/guion-ejemplo-adjudicado.md` → guion de ejemplo de un comercial.
+- `clientes/`, `ventas/`, `marketing/`, `voz/` → poco contenido todavía.
 - `tablero/` → informes semanales.
 - `docs/bitacora/` → estado, decisiones, errores y diario de este repositorio.
 - Los repositorios de cada proyecto viven en GitHub; cada uno tiene su propio `CLAUDE.md`.

@@ -22,7 +22,7 @@ Versión editable con casillas. Copia del documento «Sistema ALOIO · plan comp
 - [ ] Que el informe semanal incluya «nichos con experiencia» y «nichos sin experiencia»
 
 ## Capa 3 · Marca y presencia
-- [ ] Nombre público (ALOIO STUDIOS, ByAloio o ambos)
+- [x] Nombre público: empresa ALOIO STUDIOS; firma «ByAloio» en soluciones y publicidad (D-0010)
 - [ ] Identidad visual con licencias confirmadas
 - [ ] Frase de posicionamiento
 - [ ] Portafolio público/privado (ADJUDICADO ancla, Egos prueba del método; permiso por escrito de Best Vacations Tours)
