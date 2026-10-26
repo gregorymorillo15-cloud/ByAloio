@@ -9,7 +9,7 @@ Gregory decide → Coordinador ALOIO (resume, avisa y propone) → tres áreas:
 - **Crecimiento:** Contenido y marca, Ventas (seguimiento de clientes), Investigador (mercado y nichos).
 
 ## Reglas propuestas para los agentes
-- Los agentes **preparan y proponen**; Gregory decide y aprueba. En dinero, impuestos y contratos, un contador o abogado revisa antes de presentar o firmar.
+- Los agentes **preparan y proponen**; Gregory decide y aprueba (regla confirmada por él el 2026-10-26: pueden trabajar y planear todo lo necesario, pero la terminación siempre requiere su aprobación). En dinero, impuestos y contratos, un contador o abogado revisa antes de presentar o firmar.
 - Ningún agente envía mensajes, paga, presenta impuestos ni toca producción sin confirmación de Gregory.
 - Cada agente cita el documento de donde saca cada dato; si no hay, escribe FALTA.
 

@@ -83,6 +83,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - Desactivar una prueba para que pase.
 - Mostrar un proyecto de cliente como caso público sin su permiso por escrito.
 - Escribirme el mensaje final de una tarea en otro idioma que no sea español.
+- **Regla de aprobación (dicha el 2026-10-26): la IA puede trabajar y hacer planes todo lo que haga falta, pero la terminación siempre queda sujeta a mi aprobación.** Nada sale en mi nombre sin que yo lo verifique: enviar mensajes a clientes, publicar en redes, dar precios o cotizaciones, aceptar o cerrar un proyecto, firmar o presentar documentos, pagar o mover dinero. La IA prepara el borrador y me lo muestra; yo lo apruebo.
 - En textos escritos en mi nombre (dicho el 2026-10-26, tras rechazar un texto de prueba): **nada de** palabras en inglés ni jerga de moda («disruptivo», «revolucionar», «cutting-edge», «pipeline», «workflow»), signos de exclamación dobles, emojis, mayúsculas para gritar, presión («solo por tiempo limitado», «no te quedes atrás») ni promesas de resultados absolutos sin respaldo («100 % seguro»). **Excepción dicha por Gregory:** «solucionado para siempre» sí se puede decir cuando lo respalda el diagnóstico, con sus condiciones (salvo daño a propósito o que se salgan de las indicaciones). Tiene que **entenderse a la primera**, con palabras sencillas.
 
 ## 8. Dónde está la información
