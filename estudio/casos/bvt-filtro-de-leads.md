@@ -16,8 +16,9 @@ Un filtro en el formulario de la landing que recibía a los usuarios que veían 
 ## Datos que faltan para convertirlo en caso de portafolio
 - Preguntas que hace el filtro y regla de decisión: FALTA
 - Herramientas usadas: FALTA (vive en el formulario de la landing del cliente)
-- Monto cobrado: FALTA
-- Fecha de entrega y tiempo que tomó: FALTA
+- Monto cobrado: aproximadamente **$150 USD** (Gregory no recuerda la cifra exacta; confirmar con el registro de pago)
+- Tiempo que tomó: **2 días**
+- Fecha de entrega: FALTA
 - Resultado medible (leads antes y después, porcentaje que llega a WhatsApp, ventas): FALTA
 - Testimonio del cliente: FALTA
 - Permiso para mostrarlo: FALTA

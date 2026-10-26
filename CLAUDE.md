@@ -35,7 +35,9 @@ PYMEs locales de República Dominicana y Latinoamérica, sin nicho definido toda
 Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan. Roles de agentes: FALTA (capa 6 del plan).
 
 ## 5. Mis números
-Precios por paquete, retainers, costos de herramientas y meta mensual: FALTA.
+- **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (cifra a confirmar).
+- **Referencia de precio:** ese trabajo quedó por debajo del rango objetivo de $500 a $2,000; sirve como precio de una oferta de entrada pequeña y como punto de comparación.
+- Precios por paquete, retainers, costos de herramientas y meta mensual: FALTA.
 
 ## 6. Cómo escribo
 Voz propia en `voz/`. Hoy hay FALTA ejemplos: guardar allí cinco textos míos.

@@ -20,4 +20,4 @@ Proyectos + retainers mensuales + productos digitales.
 - Contrato modelo y reglas de cambio de alcance: FALTA (revisar con un profesional legal y fiscal)
 
 ## Oferta de entrada candidata
-Filtro de leads para negocios que pagan publicidad: solo pasan a WhatsApp los interesados con intención y presupuesto. Respaldado por un caso real (`estudio/casos/bvt-filtro-de-leads.md`). Precio: FALTA
+Filtro de leads para negocios que pagan publicidad: solo pasan a WhatsApp los interesados con intención y presupuesto. Respaldado por un caso real (`estudio/casos/bvt-filtro-de-leads.md`). Precio: FALTA. Referencia real: el primer filtro se cobró alrededor de $150 USD por 2 días de trabajo (a confirmar).
