@@ -34,7 +34,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 - Identidad visual (colores, tipografía, logo), web y redes: FALTA (capa 3 del plan).
 
 ## 3. Cliente ideal
-PYMEs locales de República Dominicana y Latinoamérica. **Abierto a cualquier nicho, a propósito.** Cada proyecto que se cierra deja una capacidad demostrada y el sistema identifica solo en qué nichos ya hay experiencia (`estudio/capacidades.md`). Hoy la capacidad más fuerte es **automatizar video y contenido para publicidad**, demostrada con una agencia de viajes como cliente; **ALOIO no tiene conocimiento propio del sector turismo** (corregido por Gregory el 2026-10-26): lo que se hizo fue software a la medida de su necesidad.
+PYMEs locales de República Dominicana y Latinoamérica. **Abierto a cualquier nicho, a propósito.** Cada proyecto que se cierra deja una capacidad demostrada y el sistema identifica solo **qué tipos de herramientas ya sabemos crear** (`estudio/capacidades.md`; orientado a herramientas, no a sectores, por indicación de Gregory el 2026-10-26). Hoy la capacidad más fuerte es **automatizar video y contenido para publicidad**, demostrada con una agencia de viajes como cliente; **ALOIO no tiene conocimiento propio del sector turismo** (corregido por Gregory el 2026-10-26): lo que se hizo fue software a la medida de su necesidad.
 - **Dolor real ya resuelto (caso de origen):** un negocio que paga publicidad pero solo le llegan curiosos (en su caso, gente que preguntaba por visas que él no tramita) y quiere que a su WhatsApp lleguen solo clientes que quieran comprar. Cómo lo dijo el cliente (de memoria, no textual): «solo me están llegando clientes a preguntarme por visa y yo no saco visas; yo quiero clientes que quieran comprar el tour». Detalle en `estudio/casos/bvt-filtro-de-leads.md`.
 - **Quién es el cliente ideal (dicho el 2026-10-26):** empresas que quieran automatizar algunos o todos sus procesos, crear software o implementar IA. Ejemplos reales: **J-ROD** y **Best Vacations Tours** (proyectos que se trabajan hoy).
 - Frases textuales de más clientes: FALTA (solo hay la de Best Vacations, de memoria).
@@ -94,7 +94,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - `estudio/organigrama-y-panel.md` → propuesta de agentes y panel (pendiente de aprobar).
 - `estudio/resumenes-del-vigia.md` → los seis resúmenes del vigía.
 - `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
-- `estudio/capacidades.md` → mapa de nichos y capacidades demostradas (se actualiza al cerrar cada proyecto).
+- `estudio/capacidades.md` → mapa de herramientas que sabemos crear (capacidades demostradas) (se actualiza al cerrar cada proyecto).
 - `estudio/casos/` → casos reales resueltos (hoy: filtro de leads de Best Vacations Tours).
 - `proyectos/` → una ficha por proyecto: adjudicado, egos, reels-studio, j-rod.
 - `marketing/guion-ejemplo-adjudicado.md` → guion de ejemplo de un comercial.
