@@ -24,6 +24,8 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 - **Operación**: yo solo, con agentes de IA.
 - **Presupuesto inicial**: menos de $500 USD.
 - **Prioridad**: primer cliente en 30 días, sistema técnico y lanzamiento de marca, en paralelo.
+- **Situación:** tengo empleo y no vivo de ALOIO; hoy es un ingreso adicional. No tengo un número fijo de ingresos, pero **quiero una meta porque me motiva** a lograrla.
+- **Meta de los primeros 6 meses (elegida el 2026-10-26, contando desde esa fecha):** por número de clientes pagados: **1 cliente en 30 días** (hasta el 25 de noviembre de 2026), **3 clientes en 90 días** (hasta el 24 de enero de 2027) y **5 clientes en 6 meses** (hasta el 26 de abril de 2027). Qué cuenta como «cliente pagado»: FALTA (por ejemplo, ¿el diagnóstico de 50 USD cuenta o solo el proyecto?). La meta mensual de ingresos se define cuando haya precios de paquete.
 - **Valor que defiendo:** la seguridad y la durabilidad de la solución implementada, por encima del precio más bajo. Antes de implementar, descubrir cómo funciona hoy el negocio para no crear otro problema.
 - **Nombre público y marca**: FALTA (ver `estudio/plan-sistema-aloio.md`, capa 3).
 
@@ -47,7 +49,8 @@ Roles detallados de los agentes (investigador, redactor, constructor, revisor, s
 - **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (cifra a confirmar).
 - **Referencia de precio:** ese trabajo quedó por debajo del rango objetivo de $500 a $2,000; sirve como precio de una oferta de entrada pequeña y como punto de comparación.
 - **Diagnóstico inicial (política firme, confirmada el 2026-10-26):** entrevista con preguntas y revisión de documentos y procesos del cliente por **50 USD**, que se descuentan del precio final si el cliente decide trabajar con ALOIO. Razón: mi tiempo vale y así no lo pierdo con curiosos. Es como el electricista que cobra el levantamiento y lo descuenta si lo contratas. **Entregable:** el diagnóstico completo con sus hallazgos, más una propuesta con plan de implementación completo y cotización que muestra el descuento de los 50 USD. **Plazo:** fecha de compromiso de **48 horas a partir del levantamiento** (la entrevista y la entrega de documentos); si termino antes, se entrega antes, pero la fecha prometida es esa. Es ajustable según el tamaño del levantamiento, y el ajuste se le avisa al cliente al empezar.
-- Precios por paquete, retainers, costos de herramientas y meta mensual: FALTA.
+- **Meta:** ver sección 2 (por clientes). Meta mensual en dinero: se define con los precios de paquete.
+- Precios por paquete, retainers y costos de herramientas: FALTA.
 
 ## 6. Cómo escribo
 Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy hay 2 ejemplos de 5 (`voz/ejemplo-01-...` y `voz/ejemplo-02-...`); las objeciones están en `ventas/objeciones.md`.

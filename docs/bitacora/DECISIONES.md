@@ -9,3 +9,4 @@
 | D-0005 | 2026-10-26 | El diagnóstico tiene fecha de compromiso de 48 horas a partir del levantamiento (ajustable según su tamaño) | Dar seguridad al cliente sin prometer más de lo que se puede sostener |
 | D-0006 | 2026-10-26 | El mensaje final de toda tarea va siempre en español, y el cerebro incluye una sección de aprendizaje constante sobre cómo trabaja Gregory | Petición de Gregory: que la IA se ajuste y sea cada vez más cómoda de usar |
 | D-0007 | 2026-10-26 | ALOIO queda abierto a cualquier nicho; cada proyecto cerrado se convierte en una capacidad demostrada y el sistema identifica los nichos fuertes | Petición de Gregory: demostrar experiencia sin cerrarse a un solo sector |
+| D-0008 | 2026-10-26 | Meta de 6 meses por clientes pagados: 1 en 30 días, 3 en 90 días, 5 en 6 meses | Gregory tiene empleo, ALOIO es ingreso adicional y necesita una meta que lo motive; la meta en dinero se define con los precios |
