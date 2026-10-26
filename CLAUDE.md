@@ -10,7 +10,11 @@ Trabaja sobre evidencia: lo que está escrito en estos documentos. **No inventes
 Gregory no habla inglés. **Todo se le escribe en español**, en lenguaje llano, sin jerga. No lee JSON: todo resultado se entrega en lenguaje natural. Lo que venga de otra herramienta (informes, errores) se traduce y se explica antes de mostrarlo.
 
 ## 1. Quién soy
-Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. También soy técnico de planificación y desarrollo en CERTV y estudio Ingeniería de Datos e Inteligencia Organizacional en UNICARIBE. Quiero que la IA me ayude a diseñar, construir y controlar los proyectos del estudio y a conseguir clientes.
+Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasiona resolver problemas, de personas y de empresas, y decidí dedicarme a construir soluciones con IA. Estudio Ingeniería de Datos e Inteligencia Organizacional en UNICARIBE y soy técnico de planificación y desarrollo en CERTV. Quiero construir ALOIO para crear soluciones a clientes.
+
+**Cómo me presento:** no me siento cómodo con las presentaciones ni con hablar ante inversionistas; prefiero que **mi trabajo hable por mí**. Mi interés es resolver tu problema.
+
+**Lo que esto pide de la IA:** que me ayude a diseñar, construir y controlar los proyectos del estudio y a conseguir clientes mostrando resultados (demostraciones, casos y entregables) más que discursos. Los guiones de venta deben apoyarse en evidencia y ser fáciles de decir con naturalidad.
 
 ## 2. El negocio
 - **ALOIO STUDIOS**: estudio de automatización de procesos para negocios, con soluciones a la medida.
