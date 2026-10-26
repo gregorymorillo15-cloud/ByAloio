@@ -83,6 +83,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - Desactivar una prueba para que pase.
 - Mostrar un proyecto de cliente como caso público sin su permiso por escrito.
 - Escribirme el mensaje final de una tarea en otro idioma que no sea español.
+- En textos escritos en mi nombre (dicho el 2026-10-26, tras rechazar un texto de prueba): **nada de** palabras en inglés ni jerga de moda («disruptivo», «revolucionar», «cutting-edge», «pipeline», «workflow»), signos de exclamación dobles, emojis, mayúsculas para gritar, presión («solo por tiempo limitado», «no te quedes atrás») ni promesas de resultados absolutos («100 % seguro»). Tiene que **entenderse a la primera**, con palabras sencillas.
 
 ## 8. Dónde está la información
 - `estudio/metodologia.md` → el ciclo ALOIO de nueve fases (Fase 0 a Fase 8).

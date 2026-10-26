@@ -20,3 +20,11 @@
 - Plural de estudio («hacemos», «analizamos», «proponemos») y un toque personal en las preguntas («Cuéntame»).
 - Preguntas que le hablan al dueño del negocio, no términos técnicos.
 - No menciona precios ni herramientas en el primer mensaje: abre la conversación.
+
+## Otra versión del mismo mensaje (16:35, la que Gregory dijo después de ver un texto que NO le gustó)
+> Hola, has tomado una buena decisión escribiéndonos. Lo que hacemos en ALOIO es diseñar e implementar soluciones a los problemas de tu negocio. Dinos qué afecta tus flujos de trabajo, dónde te sientes atascado, etc.; nosotros lo solucionaremos de una vez y para siempre.
+
+Notas: es más corta y más segura que la primera versión; abre felicitando al cliente por escribir, dice «diseñar e implementar soluciones» en vez de «automatizar procesos» y no hace una lista de preguntas. Ojo: «de una vez y para siempre» es una promesa absoluta; chocar con la regla de no prometer lo que no se puede sostener. Pendiente que Gregory decida si la mantiene.
+
+## Lo que Gregory rechazó (texto de prueba hecho a propósito, 2026-10-26)
+Dijo «nada me gusta y no se entiende mucho». El texto tenía: palabras en inglés, signos de exclamación dobles, emojis, mayúsculas para gritar, palabras de moda («disruptivas», «revolucionar»), promesas absolutas («100 % seguros») y presión («solo por tiempo limitado», «no te quedes atrás»).
