@@ -25,6 +25,12 @@ Filtro de leads para negocios que pagan publicidad: solo pasan a WhatsApp los in
 ## Diagnóstico (Fase 0 como producto)
 Entrevista con preguntas y solicitud de documentos e información de los procesos del cliente. **50 USD, descontables del precio final** si el cliente decide trabajar con ALOIO. Origen: respuesta de Gregory en un simulacro (2026-10-26); **confirmada como política firme** el mismo día. Analogía para explicarlo: el electricista que cobra el levantamiento y lo descuenta del precio final si lo contratas. **Plazo:** fecha de compromiso de 48 horas a partir del levantamiento (si termina antes, se entrega antes). Se ajusta según el tamaño del levantamiento y se acuerda con el cliente al empezar.
 
+**Qué recibe el cliente al terminar el diagnóstico (dicho por Gregory, 2026-10-26):**
+1. El **diagnóstico completo** con sus hallazgos.
+2. Una **propuesta** con plan de implementación completo y cotización, **señalando el descuento de los 50 USD**.
+
+Plantilla del informe de diagnóstico y de la propuesta: FALTA (capa 4 del plan).
+
 ## Estructura de oferta que Gregory describió
 1. Diagnóstico.
 2. Opciones estándar por tipo de negocio (ej.: clínicas dentales).

@@ -29,7 +29,8 @@ Versión editable con casillas. Copia del documento «Sistema ALOIO · plan comp
 ## Capa 4 · Oferta comercial
 - [ ] Catálogo y paquetes ($500 a $2,000)
 - [ ] Oferta de entrada y retainers
-- [ ] Plantilla de propuesta y contrato modelo (revisar con profesional legal y fiscal)
+- [ ] Plantilla del informe de diagnóstico (hallazgos) y de la propuesta con plan de implementación y cotización con el descuento de 50 USD
+- [ ] Contrato modelo (revisar con profesional legal y fiscal)
 - [ ] Política de cobro
 
 ## Capa 5 · Ventas
