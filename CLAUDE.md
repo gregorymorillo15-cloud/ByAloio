@@ -41,7 +41,7 @@ PYMEs locales de República Dominicana y Latinoamérica. **Abierto a cualquier n
 
 ### Línea 2: productos propios (además de los servicios a clientes)
 Gregory también construye **productos propios para generar capital**:
-- **ADJUDICADO APP, by Aloio:** SaaS para proveedores del Estado; automatiza el proceso de ofertas y se cobra por **suscripción**. Meta: conseguir usuarios que paguen.
+- **ADJUDICADO APP, by Aloio:** SaaS para proveedores del Estado; automatiza el proceso de ofertas y se cobra por **suscripción**. Meta: conseguir usuarios que paguen. Precios definidos en el proyecto (pueden cambiar): **Básico 39 USD/mes, Pro 79 USD/mes, Empresarial 129 USD/mes**; empresa adicional bajo la misma cuenta al 50 %. Detalle en `proyectos/adjudicado.md`.
 - **Pixel Fund (EGOS):** fondo privado, solo para generar ingresos y **capital propio** de la empresa (no se vende a terceros).
 Este tipo de proyectos le interesa y seguirá desarrollándolo.
 - **Regla (2026-10-26): profundidad antes que cantidad.** No hay obligación de sacar proyectos propios nuevos cada año. Si uno funciona, el esfuerzo se dirige a pulirlo y hacerlo poderoso. No se fijan metas de «número de proyectos lanzados».

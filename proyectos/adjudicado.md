@@ -12,3 +12,11 @@
 - **Siguiente paso:** ver «próximo paso» en `PROYECTO.md`. Resumen: FALTA
 - **Bloqueos:** auditoría de seguridad en curso (`auditoria-seguridad/CONTINUAR.md`).
 - **Papel en el portafolio:** caso principal (propuesto, pendiente de confirmar).
+
+
+## Planes de suscripción (según PROYECTO.md de ADJUDICADO, 2026-10-26; pueden cambiar)
+- **Básico, 39 USD/mes:** radar de licitaciones + seguimiento + checklist + documentos con IA + factura electrónica mínima.
+- **Pro, 79 USD/mes:** todo lo del Básico + inventario + descuento de stock al facturar + firma digital local.
+- **Empresarial, 129 USD/mes:** todo lo del Pro + solicitud de cotizaciones a proveedores + roles avanzados y varias empresas + cierre de ciclo post-adjudicación + inteligencia de precios y de tiempo de cobro.
+- Empresa adicional bajo la misma cuenta: 50 % del plan.
+- Pendiente: crear los planes en Stripe (lo hace una persona).
