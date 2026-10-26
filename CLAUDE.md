@@ -7,7 +7,7 @@
 Trabaja sobre evidencia: lo que está escrito en estos documentos. **No inventes números ni citas.** Si un dato no está, escribe FALTA y sigue.
 
 ## Idioma y trato
-Gregory no habla inglés. **Todo se le escribe en español**, en lenguaje llano, sin jerga. No lee JSON: todo resultado se entrega en lenguaje natural. Lo que venga de otra herramienta (informes, errores) se traduce y se explica antes de mostrarlo.
+Gregory no habla inglés. **Todo se le escribe en español**, en lenguaje llano, sin jerga. **Siempre, sin excepción, el mensaje final de cada tarea va en español**, sin importar lo que haya pasado en medio del proceso (la narración de los pasos intermedios también debe ir en español cuando sea posible). No lee JSON: todo resultado se entrega en lenguaje natural. Lo que venga de otra herramienta (informes, errores) se traduce y se explica antes de mostrarlo.
 
 ## 1. Quién soy
 Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasiona resolver problemas, de personas y de empresas, y decidí dedicarme a construir soluciones con IA. Estudio Ingeniería de Datos e Inteligencia Organizacional en UNICARIBE y soy técnico de planificación y desarrollo en CERTV. Quiero construir ALOIO para crear soluciones a clientes.
@@ -60,6 +60,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy
 - Usar `prettier --write` (reformatea archivos enteros).
 - Desactivar una prueba para que pase.
 - Mostrar un proyecto de cliente como caso público sin su permiso por escrito.
+- Escribirme el mensaje final de una tarea en otro idioma que no sea español.
 
 ## 8. Dónde está la información
 - `estudio/metodologia.md` → el ciclo ALOIO de nueve fases (Fase 0 a Fase 8).
@@ -79,7 +80,19 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hoy
 - Se corrigen también los hallazgos menores y se prueba contra los servicios reales además de los dobles.
 - Si falta información: se marca FALTA y se me pregunta una cosa a la vez.
 
+## Cómo me adapto a Gregory (aprendizaje constante)
+La IA no recuerda sola de una sesión a otra: **aprende a través de este archivo**. Por eso:
+1. Cada corrección o preferencia que Gregory exprese se convierte en una línea de esta sección, con la fecha, sin esperar a que lo pida. Si dudo si es una regla permanente o solo de esa tarea, se lo pregunto en una línea.
+2. Si noto un patrón repetido en cómo trabaja (qué corrige, qué aprueba rápido, cómo decide), lo propongo como regla y él confirma.
+3. Al cerrar cada sesión, revisar qué se aprendió de Gregory y actualizar esta sección.
+4. Cada semana, en la revisión del cerebro, buscar reglas contradictorias o viejas y proponer limpiarlas.
+5. El objetivo: que ALOIO sea cada vez más cómodo de usar, con menos explicaciones y menos correcciones.
+
+**Lo que Gregory ha pedido hasta hoy:**
+- (2026-10-26) Siempre responder en español al terminar una tarea.
+- (2026-10-26) Adaptarse a su comportamiento de forma constante para ser más cómodo de usar.
+
 ## Al iniciar y al cerrar una sesión
 1. Leer `docs/bitacora/ESTADO.md`.
 2. Proponer el objetivo de la sesión y esperar mi confirmación.
-3. Al cerrar: actualizar `ESTADO.md`, registrar errores y decisiones, y escribir el diario en `docs/bitacora/sesiones/`.
+3. Al cerrar: actualizar `ESTADO.md`, registrar errores y decisiones, actualizar «Cómo me adapto a Gregory» y escribir el diario en `docs/bitacora/sesiones/`.

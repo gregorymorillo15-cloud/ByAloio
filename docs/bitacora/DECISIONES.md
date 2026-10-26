@@ -7,3 +7,4 @@
 | D-0003 | 2026-10-26 | La metodología es el ciclo de nueve fases (0 a 8); la etapa cero es la Fase 0 | Reflejar cómo trabaja Gregory en la práctica |
 | D-0004 | 2026-10-26 | El diagnóstico (Fase 0) es un servicio de pago: 50 USD, descontables del precio final si el cliente contrata | Proteger el tiempo de Gregory y filtrar curiosos; modelo conocido (levantamiento del electricista) |
 | D-0005 | 2026-10-26 | El diagnóstico tiene fecha de compromiso de 48 horas a partir del levantamiento (ajustable según su tamaño) | Dar seguridad al cliente sin prometer más de lo que se puede sostener |
+| D-0006 | 2026-10-26 | El mensaje final de toda tarea va siempre en español, y el cerebro incluye una sección de aprendizaje constante sobre cómo trabaja Gregory | Petición de Gregory: que la IA se ajuste y sea cada vez más cómoda de usar |
