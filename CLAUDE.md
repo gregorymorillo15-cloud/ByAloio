@@ -36,7 +36,14 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 ## 3. Cliente ideal
 PYMEs locales de República Dominicana y Latinoamérica. **Abierto a cualquier nicho, a propósito.** Cada proyecto que se cierra deja una capacidad demostrada y el sistema identifica solo en qué nichos ya hay experiencia (`estudio/capacidades.md`). Hoy el nicho más fuerte es turismo (agencias de viaje).
 - **Dolor real ya resuelto (caso de origen):** un negocio que paga publicidad pero solo le llegan curiosos (en su caso, gente que preguntaba por visas que él no tramita) y quiere que a su WhatsApp lleguen solo clientes que quieran comprar. Cómo lo dijo el cliente (de memoria, no textual): «solo me están llegando clientes a preguntarme por visa y yo no saco visas; yo quiero clientes que quieran comprar el tour». Detalle en `estudio/casos/bvt-filtro-de-leads.md`.
-- Perfil exacto de la PyME ideal y frases textuales de los clientes: FALTA.
+- **Quién es el cliente ideal (dicho el 2026-10-26):** empresas que quieran automatizar algunos o todos sus procesos, crear software o implementar IA. Ejemplos reales: **J-ROD** y **Best Vacations Tours** (proyectos que se trabajan hoy).
+- Frases textuales de más clientes: FALTA (solo hay la de Best Vacations, de memoria).
+
+### Línea 2: productos propios (además de los servicios a clientes)
+Gregory también construye **productos propios para generar capital**:
+- **ADJUDICADO APP, by Aloio:** SaaS para proveedores del Estado; automatiza el proceso de ofertas y se cobra por **suscripción**. Meta: conseguir usuarios que paguen.
+- **Pixel Fund (EGOS):** fondo privado, solo para generar ingresos y **capital propio** de la empresa (no se vende a terceros).
+Este tipo de proyectos le interesa y seguirá desarrollándolo.
 
 ## 4. El equipo
 Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan.

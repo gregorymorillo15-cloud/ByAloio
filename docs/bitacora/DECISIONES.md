@@ -13,3 +13,7 @@
 | D-0009 | 2026-10-26 | «Cliente pagado» = quien contrata el proyecto completo; los diagnósticos pagados se miden aparte como indicador de valor | Medir ingresos reales y, a la vez, aprender del embudo |
 | D-0010 | 2026-10-26 | La empresa se llama ALOIO STUDIOS; «ByAloio» es la firma de sus soluciones y predomina en la publicidad, siempre aclarando que somos ALOIO STUDIOS | Que cada solución diga «lo hicimos nosotros» sin perder el nombre legal de la empresa |
 | D-0011 | 2026-10-26 | Los paquetes y sus precios se definen después de registrar la empresa, los servicios y la marca (nueva capa 0, formalización) | Gregory prefiere presentar paquetes cuando ALOIO esté formalizada |
+
+
+## D-0012 · 2026-10-26 · Dos líneas de negocio
+Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital propio). Dicho por Gregory.

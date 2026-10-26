@@ -30,3 +30,9 @@ Regla: ALOIO atiende **cualquier PyME**, pero cada proyecto que se cierra deja u
 
 ## Nichos fuertes hoy
 Turismo (agencias de viaje): dos proyectos con el mismo cliente. Oferta estándar candidata: filtro de leads + videos para pauta. Precio: FALTA
+
+
+## Productos propios (2026-10-26)
+- ADJUDICADO APP: SaaS por suscripción para proveedores del Estado.
+- Pixel Fund (EGOS): fondo privado para capital propio de la empresa.
+Son una segunda línea de negocio, distinta a los servicios para clientes.
