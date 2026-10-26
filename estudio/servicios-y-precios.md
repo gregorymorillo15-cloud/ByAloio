@@ -45,7 +45,7 @@ El precio depende de la opción elegida.
 | En el servidor del cliente | Sin cuota mensual | Cada arreglo se cotiza como tal (ni mensual ni por horas) |
 
 Puntos por definir (los anoto para decidir con Gregory, no son decisiones):
-- Qué cuenta como «arreglo» (algo que falla de lo entregado) y qué cuenta como «cambio nuevo» (algo que el cliente quiere distinto): el cambio nuevo normalmente se cotiza aparte.
+- **Decidido por Gregory (2026-10-26):** un cambio nuevo (algo que el cliente quiere distinto de lo entregado) siempre se cotiza aparte, aunque la solución esté en servidores de ALOIO; un arreglo es una falla de lo entregado. Falta escribir en el diagnóstico y en la propuesta cómo se distinguen, con ejemplos.
 - Qué incluye exactamente el mantenimiento mensual (servidor, copias de seguridad, actualizaciones de seguridad, vigilancia).
 - Las condiciones de la promesa «solucionado para siempre»: no cubre daño a propósito ni uso fuera de las indicaciones.
 - Revisión legal de la responsabilidad y de los términos del servicio (prompt de Legal y registro, en el documento de investigaciones).

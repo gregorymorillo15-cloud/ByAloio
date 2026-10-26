@@ -47,3 +47,7 @@ Diario, semanal, mensual, trimestral, semestral y anual, por fecha de calendario
 
 ## D-0018 · 2026-10-26 · La terminación siempre requiere aprobación de Gregory
 La IA trabaja y planifica libremente; nada sale en su nombre (mensajes, publicaciones, precios, cierre de proyectos, documentos, dinero) sin su aprobación. Aplica a todos los agentes.
+
+
+## D-0019 · 2026-10-26 · Cambio nuevo siempre se cotiza aparte
+Aunque la solución esté en servidores de ALOIO, un cambio nuevo se cotiza aparte; solo los arreglos de lo entregado los cubre el mantenimiento mensual. Mantenimiento mensual si ALOIO aloja; arreglos cotizados si el servidor es del cliente.
