@@ -32,7 +32,15 @@ PYMEs locales de República Dominicana y Latinoamérica, sin nicho definido toda
 - Perfil exacto de la PyME ideal y frases textuales de los clientes: FALTA.
 
 ## 4. El equipo
-Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan. Roles de agentes: FALTA (capa 6 del plan).
+Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan.
+
+**Cómo se reparte el trabajo (según el primer caso):**
+- **Yo:** la idea, la dirección, la prueba con el cliente y lo que la IA no puede hacer sola (instalar o revisar plugins, buscar configuraciones a mano en plataformas del cliente, diseño de la landing).
+- **La IA:** pulir la idea, escribir el código y los documentos, revisar.
+
+**Cómo ha evolucionado:** al inicio usaba Gemini en un chat normal, copiando y pegando código. Hoy trabajo mucho mejor con Claude (etapa cero en la nube, Claude Code en VS Code, repositorios con memoria, bitácora y reglas).
+
+Roles detallados de los agentes (investigador, redactor, constructor, revisor, seguridad, contenido): FALTA (capa 6 del plan).
 
 ## 5. Mis números
 - **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (cifra a confirmar).

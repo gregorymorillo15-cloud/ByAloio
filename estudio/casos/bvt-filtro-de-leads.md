@@ -15,7 +15,8 @@ Un filtro en el formulario de la landing que recibía a los usuarios que veían 
 
 ## Datos que faltan para convertirlo en caso de portafolio
 - Preguntas que hace el filtro y regla de decisión: FALTA
-- Herramientas usadas: FALTA (vive en el formulario de la landing del cliente)
+- Herramientas usadas: landing en WordPress del cliente (con plugins) y Gemini en un chat normal, copiando y pegando el código. Preguntas del filtro y plugin concreto: FALTA
+- Reparto: la idea y la dirección fueron de Gregory; la IA ayudó a pulirla y escribió el código; Gregory hizo a mano lo que la IA no podía (revisar, instalar y borrar plugins en WordPress, buscar dónde va cada configuración, diseñar la landing) y probó con el cliente
 - Monto cobrado: aproximadamente **$150 USD** (Gregory no recuerda la cifra exacta; confirmar con el registro de pago)
 - Tiempo que tomó: **2 días**
 - Fecha de entrega: FALTA
