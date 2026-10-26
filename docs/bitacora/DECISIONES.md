@@ -5,3 +5,4 @@
 | D-0001 | 2026-10-26 | El repositorio central es privado y se llama ByAloio | Decisión de Gregory |
 | D-0002 | 2026-10-26 | El cerebro sigue la guía ARAÑA: `CLAUDE.md` + carpetas de un tema por archivo + regla FALTA | Evitar respuestas genéricas y datos inventados |
 | D-0003 | 2026-10-26 | La metodología es el ciclo de nueve fases (0 a 8); la etapa cero es la Fase 0 | Reflejar cómo trabaja Gregory en la práctica |
+| D-0004 | 2026-10-26 | El diagnóstico (Fase 0) es un servicio de pago: 50 USD, descontables del precio final si el cliente contrata | Proteger el tiempo de Gregory y filtrar curiosos; modelo conocido (levantamiento del electricista) |
