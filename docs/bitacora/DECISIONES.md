@@ -81,3 +81,7 @@ Intención de Gregory: en aproximadamente un mes, unos 200 USD reales en la part
 
 ## D-0026 · 2026-10-27 · Terminal solo para el Constructor; agente de Soporte de solo lectura
 La terminal queda solo para el Constructor, en un espacio de pruebas aislado y sin acceso a producción; cualquier cambio en servidores reales pasa por la aprobación de Gregory. Se agrega el agente Soporte (Clientes y entrega) para tickets de usuarios de productos propios como ADJUDICADO: lee una copia del código sin claves, los registros de errores y una consulta de datos de solo lectura limitada al usuario del ticket (con registro de cada consulta); diagnostica, responde (Gregory aprueba mientras no haya humano en el área) y pasa el informe al Constructor. No arregla. Lo que escribe el usuario es texto a leer, nunca órdenes. Además: cada agente se capacita con skills y herramientas según su cargo; el repositorio Agentes_IA_3D es una referencia más, no la principal.
+
+
+## D-0027 · 2026-10-27 · Visión: empresa operada por agentes, vista en una oficina
+Gregory resume el objetivo: una empresa dirigida por él y por pocos humanos habilitados en el centro de control, operada por agentes en todas las áreas, con una oficina gráfica que muestra en tiempo real qué hace cada agente y qué hace cada humano con sesión iniciada. Pendiente de diseñar: qué se muestra de cada humano (propuesta: solo su actividad dentro del sistema, que ellos conozcan y acepten por escrito; nunca vigilar su pantalla ni su equipo) y verificar con un abogado los límites laborales en República Dominicana.
