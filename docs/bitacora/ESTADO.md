@@ -23,7 +23,7 @@ _Última actualización: 2026-10-28 10:20 · por: sesión de etapa cero en la nu
 - Sesión del 2026-10-28: ver `docs/bitacora/sesiones/2026-10-28-0859.md`.
 
 ## Próximos pasos
-1. **Gregory, en su PC (urgente):** agregar `"cleanupPeriodDays": 3650` en `.claude/settings.json` de su usuario (D-0039).
+1. Hecho (2026-10-28): Gregory configuró en su PC que Claude Code guarde las conversaciones 10 años (`cleanupPeriodDays`, D-0039).
 2. **Próxima sesión (etapa cero, en la nube):** revisar las fichas de Finanzas y Legal; escribir las de Estudio y método y Construcción; especialidades propias de Ego; guion de Recepción.
 3. Después: ajustar la especificación de Ego v1 y `docs/PLAN.md` (camino 1 de D-0054 y defensa de D-0051), armar el plan por entregas y recién entonces construir en VS Code.
 4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.
