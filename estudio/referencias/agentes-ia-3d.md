@@ -21,3 +21,10 @@ Oficina 3D (Three.js) con personas y agentes de IA como muñecos, pipeline de ta
 
 ## Decisión pendiente
 Usarlo como referencia de diseño y construir lo nuestro (modelo en Blender), o tomarlo como base (la licencia lo permite) corrigiendo lo anterior.
+
+## Skills de sus agentes (revisado el 2026-10-27)
+- El repositorio **no trae skills propias para los agentes**. «Skills» es solo un permiso (la herramienta `Skill`) que casi todos los roles tienen: pueden usar las skills que haya instaladas en `motor/.claude/skills/`.
+- La única skill incluida es `/instalar`, el asistente que entrevista al dueño y deja todo configurado.
+- Recomiendan las Design Skills de typeui.sh (MIT, más de 60 estilos) para el rol de diseño web, y las skills de HyperFrames para animaciones en el editor de video. Ninguna viene dentro del repositorio.
+- Lo que define a cada agente es su **misión escrita** en `roles/catalogo.json` y su lista de herramientas: 12 roles (coordinador, copies para redes, LinkedIn y X, estrategia, lanzamientos, textos y SEO, diseño web, edición de video, imágenes, automatizaciones, investigación y uno personalizado).
+- Seguridad: una skill es una instrucción que corre con los permisos del agente. Antes de instalar skills de terceros, revisar su origen y su contenido (regla de oro).
