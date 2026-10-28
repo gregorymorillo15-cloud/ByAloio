@@ -45,8 +45,10 @@ const numeros = [...decisiones.matchAll(/D-(\d{4})/g)].map(m => Number(m[1]));
 const ultimaDecision = "D-" + String(Math.max(...numeros)).padStart(4, "0");
 
 const datos = { fecha: new Date().toISOString().slice(0, 10), docs, links, ultimaDecision };
-const plantilla = fs.readFileSync(path.join(aqui, "plantilla.html"), "utf8");
-fs.writeFileSync(path.join(aqui, "cerebro-arana.html"), plantilla.replace("/*DATOS*/null", JSON.stringify(datos)));
+const plantilla = fs.readFileSync(path.join(aqui, "plantilla.html"), "utf8").replace("/*DATOS*/null", JSON.stringify(datos));
+// dos versiones: la araña del video de referencia y la araña 3D de alambre
+fs.writeFileSync(path.join(aqui, "cerebro-arana.html"), plantilla);
+fs.writeFileSync(path.join(aqui, "cerebro-arana-alambre.html"), plantilla.replace('/*ESTILO*/"reel"', '/*ESTILO*/"alambre"'));
 
 const falta = docs.reduce((s, d) => s + d.f, 0);
 console.log(`Listo: ${docs.length} documentos, ${links.length} enlaces, ${falta} marcas FALTA, última decisión ${ultimaDecision}.`);

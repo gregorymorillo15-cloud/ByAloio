@@ -33,7 +33,7 @@ _Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC
 5. Regularizar los proyectos desde la PC: Pixel Fund ya aplica el método v1; faltan J-ROD, Reels Studio y ADJUDICADO («trae lo nuevo de GitHub y aplica el método ALOIO»). Cada uno sube sus conversaciones a `aloio-historial`.
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
 7. Personajes (cuando Gregory lo decida): Ego con diseño propio; las cinco poses de oficina de cada jefe; después, los agentes de cada equipo. Primero unir la rama `personajes-oficina` a la versión principal (trae también el cerebro con la araña).
-8. El cerebro con la araña: que se actualice solo cuando exista Ego; opcional, probar la araña de alambre en 3D.
+8. El cerebro con la araña: Gregory elige entre la araña del reel y la de alambre 3D (las dos están guardadas); que se actualice solo cuando exista Ego.
 
 ## Bloqueos
 - Ninguno para empezar la fase 0. Las fases 1, 3, 4 y 6 de Ego necesitan algo de Gregory (llave de GitHub, bot de Telegram, clave de omniroute, servidor); está anotado en cada fase.
@@ -41,6 +41,7 @@ _Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC
 ## Decisiones pendientes de Gregory
 - Nombres de los agentes de cada equipo (mismo anime que su jefe).
 - Cómo se verá Ego (sin anime, diseño propio).
+- Con qué araña se queda el cerebro: la del reel o la de alambre 3D.
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
 - Si Jan aporta capital o trabajo a la SRL.
 - Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y paquetes.

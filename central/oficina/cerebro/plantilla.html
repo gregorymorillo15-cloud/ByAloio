@@ -126,6 +126,7 @@ canvas#cielo { position: fixed; inset: 0; width: 100%; height: 100%; display: bl
 
 <script>
 const DATOS = /*DATOS*/null;
+const ESTILO = /*ESTILO*/"reel";  // "reel": la del video de referencia · "alambre": la araña 3D de malla
 
 // ---------- carpetas: nombre visible, color, región del cerebro y pregunta ----------
 const CARPETAS = {
@@ -386,6 +387,90 @@ function siguiente() {
   arana.fase = "caminar"; arana.reloj = 0;
 }
 
+// ---------- araña de alambre 3D (como la animación spider1_plex) ----------
+// Modelo en coordenadas propias: x al frente, y a su izquierda, z arriba; el suelo es z = 0.
+function nubeMalla(n, c, r) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const v = 1 - 2 * (i + 0.5) / n, rr = Math.sqrt(1 - v * v), a = i * 2.39996;
+    pts.push([c[0] + v * r[0], c[1] + Math.cos(a) * rr * r[1], c[2] + Math.sin(a) * rr * r[2]]);
+  }
+  const ar = [];
+  pts.forEach((p, i) => pts.map((q, j) => [dist3(p, q), j]).filter(([, j]) => j > i).sort((a, b) => a[0] - b[0]).slice(0, 3).forEach(([, j]) => ar.push([i, j])));
+  return { pts, ar };
+}
+const MALLA = { abdomen: nubeMalla(170, [-0.2, 0, 0.15], [0.19, 0.14, 0.13]), torax: nubeMalla(80, [0.05, 0, 0.11], [0.08, 0.065, 0.055]) };
+const TAM_ALAMBRE = 0.8;
+const sumar = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
+const puntoP = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+function pataAlambre(s, k, t, andando) {
+  const ang = [38, 78, 112, 148][k] * Math.PI / 180, d = [Math.cos(ang), s * Math.sin(ang), 0];
+  const cadera = [0.05 + d[0] * 0.06, d[1] * 0.06, 0.1];
+  const alcance = [0.52, 0.45, 0.45, 0.52][k];
+  const fase = t * 7 + ((k + (s > 0 ? 0 : 1)) % 2) * Math.PI;
+  let paso = 0, alza = 0;
+  if (andando) { paso = Math.sin(fase) * 0.08; alza = Math.max(0, Math.cos(fase)) * 0.08; }
+  else if (k === 0) { alza = Math.max(0, Math.sin(t * 4.5 + (s > 0 ? 0 : 1.6))) * 0.12; paso = 0.03; }
+  const pie = [cadera[0] + d[0] * alcance + paso, cadera[1] + d[1] * alcance, alza];
+  const rodilla = [cadera[0] + d[0] * 0.2 + paso * 0.3, cadera[1] + d[1] * 0.2, 0.3 + alza * 0.5];
+  const tobillo = [rodilla[0] * 0.45 + pie[0] * 0.55 + d[0] * 0.05, rodilla[1] * 0.45 + pie[1] * 0.55 + d[1] * 0.05, rodilla[2] * 0.45 + 0.05 + alza];
+  return [cadera, rodilla, tobillo, pie];
+}
+
+function dibujarAlambre(pos, andando) {
+  const arriba = norm(sumar(pos, [0, 0, -0.12]));
+  const objetivo = DOCS[arana.hacia].p, v = sumar(objetivo, pos, -1);
+  let frente = sumar(v, arriba, -puntoP(v, arriba));
+  if (Math.hypot(...frente) > 0.01) { const nuevo = norm(frente); arana.frente = arana.frente ? norm(sumar(arana.frente, nuevo, 0.12)) : nuevo; }
+  if (!arana.frente) arana.frente = norm(cruz(arriba, [1, 0, 0]));
+  frente = norm(sumar(arana.frente, arriba, -puntoP(arana.frente, arriba)));
+  const izq = cruz(arriba, frente);
+  const mundo = p => sumar(sumar(sumar(pos, frente, p[0] * TAM_ALAMBRE), izq, p[1] * TAM_ALAMBRE), arriba, p[2] * TAM_ALAMBRE);
+
+  const anillo = (centro, eje, r, n) => {
+    const e = norm(eje), a = norm(cruz(e, Math.abs(e[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), b = cruz(e, a);
+    g.fillStyle = "rgba(236,240,246,0.9)";
+    for (let i = 0; i < n; i++) {
+      const w = i / n * Math.PI * 2, q = proyectar(sumar(sumar(centro, a, Math.cos(w) * r), b, Math.sin(w) * r));
+      g.fillRect(q[0] - 0.9, q[1] - 0.9, 1.8, 1.8);
+    }
+  };
+  const tubo = (A, B, r0, r1) => {
+    const pa = proyectar(A), pb = proyectar(B);
+    const dx = pb[0] - pa[0], dy = pb[1] - pa[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    const w0 = r0 * escala * pa[2], w1 = r1 * escala * pb[2];
+    g.fillStyle = "rgba(196,202,214,0.20)";
+    g.beginPath(); g.moveTo(pa[0] + nx * w0, pa[1] + ny * w0); g.lineTo(pb[0] + nx * w1, pb[1] + ny * w1); g.lineTo(pb[0] - nx * w1, pb[1] - ny * w1); g.lineTo(pa[0] - nx * w0, pa[1] - ny * w0); g.closePath(); g.fill();
+    g.strokeStyle = "rgba(226,231,240,0.5)"; g.lineWidth = 0.7;
+    g.beginPath(); g.moveTo(pa[0] + nx * w0, pa[1] + ny * w0); g.lineTo(pb[0] + nx * w1, pb[1] + ny * w1); g.moveTo(pa[0] - nx * w0, pa[1] - ny * w0); g.lineTo(pb[0] - nx * w1, pb[1] - ny * w1); g.stroke();
+    const eje = sumar(B, A, -1);
+    anillo(A, eje, r0 * 1.15, 12); anillo(sumar(A, eje, 0.5), eje, (r0 + r1) * 0.5, 7);
+  };
+
+  // patas: primero las del lado lejano
+  const patas = [];
+  [1, -1].forEach(s => [0, 1, 2, 3].forEach(k => patas.push(pataAlambre(s, k, tiempo, andando).map(mundo))));
+  patas.sort((a, b) => proyectar(b[2])[3] - proyectar(a[2])[3]);
+  const T = TAM_ALAMBRE;
+  patas.forEach(([c, r, t, p]) => { tubo(c, r, 0.022 * T, 0.018 * T); tubo(r, t, 0.018 * T, 0.013 * T); tubo(t, p, 0.013 * T, 0.006 * T); anillo(p, sumar(p, t, -1), 0.008 * T, 6); });
+
+  // cuerpo: malla de puntos y líneas con un velo gris
+  [MALLA.abdomen, MALLA.torax].forEach((m, idx) => {
+    const pr = m.pts.map(q => proyectar(mundo(q)));
+    const cx2 = pr.reduce((s, q) => s + q[0], 0) / pr.length, cy2 = pr.reduce((s, q) => s + q[1], 0) / pr.length;
+    const rad = Math.max(...pr.map(q => Math.hypot(q[0] - cx2, q[1] - cy2)));
+    const velo = g.createRadialGradient(cx2 - rad * 0.3, cy2 - rad * 0.3, rad * 0.1, cx2, cy2, rad);
+    velo.addColorStop(0, `rgba(205,210,222,${idx ? 0.30 : 0.26})`); velo.addColorStop(1, "rgba(150,158,175,0.08)");
+    g.fillStyle = velo; g.beginPath(); g.arc(cx2, cy2, rad * 0.97, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(228,233,242,0.42)"; g.lineWidth = 0.6; g.beginPath();
+    m.ar.forEach(([a, b]) => { g.moveTo(pr[a][0], pr[a][1]); g.lineTo(pr[b][0], pr[b][1]); }); g.stroke();
+    g.fillStyle = "rgba(240,244,250,0.9)";
+    pr.forEach(q => { const s = (idx ? 1.9 : 1.5) * q[2]; g.fillRect(q[0] - s / 2, q[1] - s / 2, s, s); });
+  });
+}
+
 // ---------- dibujo ----------
 function etiqueta(x, y, texto, color, fondo) {
   g.font = "9px Martian Mono, Consolas, monospace";
@@ -469,6 +554,7 @@ function dibujar(dt) {
       g.setLineDash([]); etiqueta(bx + 6, by + (n % 2 ? 9 : -9), DOCS[v].nombre.split("/").pop(), hex(CARPETAS[DOCS[v].c].c, 0.8)); g.setLineDash([2, 3]);
     });
   }
+  if (ESTILO === "alambre") { g.setLineDash([]); dibujarAlambre(pos, arana.fase === "caminar"); } else {
   // patas punteadas que tocan las palabras
   g.lineWidth = 0.9;
   arana.patas.forEach((i, n) => {
@@ -489,6 +575,7 @@ function dibujar(dt) {
   g.fillStyle = "#06221f"; g.strokeStyle = "#46e0d8"; g.lineWidth = 1.6;
   g.beginPath(); g.ellipse(ax, ay, 13 * af, 11 * af, 0, 0, Math.PI * 2); g.fill(); g.stroke();
   g.fillStyle = "#ff4f8b"; g.beginPath(); g.arc(ax, ay, 4 * af, 0, Math.PI * 2); g.fill();
+  }
 
   // lo que está leyendo y las marcas FALTA
   if (arana.fase === "leer") {
