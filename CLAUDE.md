@@ -63,7 +63,7 @@ Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisa
 Roles detallados de los agentes (investigador, redactor, constructor, revisor, seguridad, contenido): FALTA (capa 6 del plan).
 
 ## 5. Mis números
-- **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (cifra a confirmar).
+- **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (Gregory, 2026-10-27: «por ahora digamos que ese fue el precio»; fue hace meses y no recuerda la cifra exacta; se deja como aproximada).
 - **Referencia de precio:** ese trabajo quedó por debajo del rango objetivo de $500 a $2,000; sirve como precio de una oferta de entrada pequeña y como punto de comparación.
 - **Diagnóstico inicial (política firme, confirmada el 2026-10-26):** entrevista con preguntas y revisión de documentos y procesos del cliente por **50 USD**, que se descuentan del precio final si el cliente decide trabajar con ALOIO. Razón: mi tiempo vale y así no lo pierdo con curiosos. Es como el electricista que cobra el levantamiento y lo descuenta si lo contratas. **Entregable:** el diagnóstico completo con sus hallazgos, más una propuesta con plan de implementación completo y cotización que muestra el descuento de los 50 USD. **Plazo:** fecha de compromiso de **48 horas a partir del levantamiento** (la entrevista y la entrega de documentos); si termino antes, se entrega antes, pero la fecha prometida es esa. Es ajustable según el tamaño del levantamiento, y el ajuste se le avisa al cliente al empezar.
 - **Meta:** ver sección 2 (por clientes). Meta mensual en dinero: se define con los precios de paquete.
