@@ -15,3 +15,6 @@
 - Sin meta de ingreso fija. Debe funcionar bien con dinero real, no perder y ganar.
 - Las ganancias se usan como capital de ALOIO (operación, IA, investigación).
 - Pendiente: cuánto capital real y cuándo pasar de prueba a real.
+
+## Plan de dinero real (2026-10-27)
+Gregory prevé, en aproximadamente un mes, poner unos 200 USD reales en la parte que opera con ETFs. Las demás partes, más adelante y sin plazo. Rige la confirmación expresa y el tope de capital (D-0025).

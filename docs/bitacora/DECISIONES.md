@@ -73,3 +73,7 @@ Gregory decidió no publicar hoy la página del grafo con la araña y dejarla en
 
 ## D-0024 · 2026-10-27 · Presencia pública y parte privada
 Pública: sitio web, Instagram, WhatsApp Business, TikTok, YouTube y LinkedIn (este último de menor prioridad). Privada: la central de ALOIO (oficina 3D por áreas) con acceso para el personal que se contrate; cada persona aprueba solo lo de su área, según los permisos que Gregory le dé. Requisitos de seguridad a diseñar antes de abrirla a otras personas: inicio de sesión con segundo factor, permisos por área y registro de quién aprobó qué.
+
+
+## D-0025 · 2026-10-27 · Plan de dinero real en Pixel Fund
+Intención de Gregory: en aproximadamente un mes, unos 200 USD reales en la parte del fondo que opera con ETFs; las demás partes siguen en prueba, sin plazo. No es una fecha firme. El paso a modo real sigue exigiendo su confirmación expresa y el tope de capital del proyecto.
