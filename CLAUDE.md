@@ -144,6 +144,7 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 - (2026-10-27) Investiga con Gemini Deep Research y trae el resultado: leerlo, filtrarlo contra lo decidido y decirle qué se usa y qué no.
 - (2026-10-27) Quiere conservar la historia de cómo construyó cada proyecto para revisarla en el futuro.
 - (2026-10-27) Cuando una recomendación no le cuadra, la cuestiona: darle el motivo real y cambiarla si el motivo es débil (pasó con el repositorio aparte para Ego).
+- (2026-10-27) Antes de programar quiere el proyecto completo definido (todas las piezas, no solo la primera entrega). No empujarlo a VS Code mientras falte definir algo.
 
 ## Al iniciar y al cerrar una sesión (método ALOIO v1)
 1. El arranque automático carga `docs/bitacora/ESTADO.md`, la última sesión y los errores abiertos. Luego `/iniciar-sesion`: proponer el objetivo y esperar mi confirmación.
@@ -152,4 +153,4 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 4. «Trae lo nuevo de GitHub»: revisar cambios sin subir (si los hay, preguntar) y traer.
 
 ## Construcción de la central (`central/`)
-Aquí se construye Ego (D-0041). Especificación: `docs/especificacion/ego-v1.md`. Plan: `docs/PLAN.md`. Reglas del código: `central/CLAUDE.md`. Mientras se construye, los documentos del cerebro no se editan: los cambios se me proponen.
+Aquí se construirá Ego (D-0041). **No se empieza a programar hasta definir la central completa: Ego, todos los agentes y el organigrama (D-0048).** Especificación: `docs/especificacion/ego-v1.md`. Plan: `docs/PLAN.md`. Reglas del código: `central/CLAUDE.md`. Mientras se construye, los documentos del cerebro no se editan: los cambios se me proponen.

@@ -2,6 +2,7 @@
 
 Método ALOIO (`estudio/metodologia.md`). Cada fase termina solo cuando se cumple su **«Terminado significa»**. No se empieza una fase sin cerrar la anterior, salvo que Gregory lo autorice. Una tarea se marca `[x]` solo cuando su prueba pasó.
 
+- **En espera (D-0048):** no se construye hasta cerrar la etapa cero de toda la central (todos los agentes y el organigrama).
 - **Qué se construye primero:** Ego v1, según `docs/especificacion/ego-v1.md` (aprobada, D-0046).
 - **Dónde:** `central/` (D-0041). Reglas del código: `central/CLAUDE.md`.
 - **Entregas siguientes (sin planificar todavía):** v2 bandeja de aprobaciones, encargos y avisos de servidores, copias, pagos y renovaciones; v3 agentes de área y jefes de departamento; v4 oficina 3D. Cada una pasa antes por su etapa cero.

@@ -165,3 +165,7 @@ Gregory aprobó `docs/especificacion/ego-v1.md`: Ego v1 solo ve y cuenta (lee lo
 
 ## D-0047 · 2026-10-27 · Ego aprende de Gregory
 Pedido de Gregory: Ego debe aprender de él, de cómo habla y cómo trabaja, e ir guardando esas memorias para mejorar cada día. Entra en Ego v1 (especificación §2.7, plan fase 5b): guarda al momento lo que Gregory dice directamente; los patrones que nota los propone y solo los guarda si Gregory confirma; copia legible en `tablero/ego/aprendizajes.md`; Gregory puede ver, corregir y borrar; limpieza semanal propuesta; nunca guarda claves ni datos de clientes; lo que sirva a todos los agentes lo propone para el `CLAUDE.md` del cerebro.
+
+
+## D-0048 · 2026-10-27 · Definir la central completa antes de programar
+Gregory quiere definir el proyecto completo antes de pasar a VS Code: Ego, todos los agentes con sus funciones y el organigrama entero. La especificación de Ego v1 (D-0046) y su plan se conservan, pero **la construcción no empieza** hasta que la etapa cero de toda la central esté cerrada. Próximas sesiones: organigrama completo (partiendo de la propuesta de 18 agentes de `estudio/agentes-por-departamento.md` y del organigrama aprobado «por ahora»), funciones y especialidades de cada agente, agentes jefe y sus nombres, lista de lo delicado, y cómo encaja todo con Ego. Después se ajusta el plan por entregas.
