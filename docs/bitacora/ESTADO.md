@@ -16,7 +16,7 @@ Ver la tabla en `estudio/ego.md`. Ningún proyecto está regularizado todavía c
 
 ## Próximos pasos
 1. **Gregory, en su PC (urgente):** subir `cleanupPeriodDays` en `.claude/settings.json` de su usuario para que Claude Code no borre las conversaciones viejas (D-0039).
-2. Con permiso de Gregory: subir a cada repositorio (j-rod, bestvacationstours-videoapp, adjudicado, egos-pixel-fund) el kit en `docs/metodo-aloio/` y su `REGULARIZAR-METODO-ALOIO.md` (desde `estudio/metodo-aloio/regularizar/`). Solo archivos nuevos.
+2. ~~Subir el kit a los cuatro proyectos~~ **Hecho el 2026-10-27** (aprobado por Gregory): cada repositorio tiene `docs/metodo-aloio/` (kit v1 y copia del método) y `REGULARIZAR-METODO-ALOIO.md`.
 3. Gregory regulariza cada proyecto desde su PC con «trae lo nuevo de GitHub» y «aplica el método ALOIO», en este orden: J-ROD, Reels Studio, ADJUDICADO, Pixel Fund.
 4. Crear el repositorio privado `aloio-historial` (D-0039).
 5. Construir Ego (después de regularizar): llave de solo lectura, lectura de los cinco repositorios, primer resumen por Telegram.

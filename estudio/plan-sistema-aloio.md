@@ -66,6 +66,7 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 ## Capa 6 · Producción con agentes
 - [ ] Kit base aprobado (`estudio/kits-de-herramientas.md`)
 - [x] Método ALOIO y su kit v1 (`estudio/metodo-aloio/`, D-0038)
+- [x] Kit e instrucciones subidos a los cuatro proyectos (2026-10-27)
 - [ ] Regularizar los proyectos con el kit, desde la PC: J-ROD, Reels Studio, ADJUDICADO y Pixel Fund
 - [ ] Archivo de construcción: repositorio privado `aloio-historial` y `historia.md` por proyecto (D-0039)
 - [ ] Plantilla por fase

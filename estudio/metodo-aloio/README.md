@@ -1,6 +1,6 @@
 # Kit del método ALOIO
 
-**Versión: v1 (2026-10-27).** El método completo está en `estudio/metodologia.md` (D-0038).
+**Versión del kit: v1 (2026-10-27)**, anotada en `KIT-VERSION`. El método completo está en `estudio/metodologia.md` del cerebro (D-0038); en cada proyecto, su copia es `docs/metodo-aloio/METODO.md`.
 
 Este kit es lo que se copia a cada repositorio para que trabaje con el método ALOIO. Lo aplica **el agente de cada proyecto, en la PC de Gregory**, cuando Gregory le dice «trae lo nuevo de GitHub». Desde la nube solo se suben archivos nuevos que no chocan con su trabajo.
 
@@ -18,7 +18,7 @@ Este kit es lo que se copia a cada repositorio para que trabaje con el método A
 ## Procedimiento al traer lo nuevo de GitHub
 1. **Revisar antes de traer.** Si hay cambios sin guardar o sin subir, parar y preguntar a Gregory (subirlos primero o apartarlos). Nunca pisarlos.
 2. **Traer** (`git pull`). Si algo choca, explicarlo en llano y esperar su decisión.
-3. **Buscar actualización del método.** Si existe `REGULARIZAR-METODO-ALOIO.md` o la versión de `docs/metodo-aloio/VERSION` es menor que la del kit, seguir. Si no, decir en una línea qué bajó y seguir con el inicio de sesión.
+3. **Buscar actualización del método.** Si existe `REGULARIZAR-METODO-ALOIO.md`, o si `docs/metodo-aloio/VERSION` (versión **aplicada** en el proyecto) no existe o es menor que `docs/metodo-aloio/KIT-VERSION` (versión del kit que llegó), seguir. Si no, decir en una línea qué bajó y seguir con el inicio de sesión.
 4. **Mostrar el plan antes de tocar nada:** archivos que crea, qué mueve y dónde queda lo viejo, qué reglas del `CLAUDE.md` ajusta, qué nombres cambian. Esperar el «sí».
 5. **Aplicar sin borrar historia:** bitácora, plan, arranque y comandos, sección del método en `CLAUDE.md`, `historia.md`. Lo viejo queda como archivo histórico con un enlace desde lo nuevo. Registrar en `DECISIONES.md` «método ALOIO vN aplicado».
 6. **Comprobar:** correr las pruebas del proyecto; simular un arranque (`bash scripts/session-start.sh`) y confirmar que carga el estado. Nunca desactivar una prueba.
