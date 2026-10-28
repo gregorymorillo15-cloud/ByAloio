@@ -157,3 +157,11 @@ Verde: al menos una tarea comprobada en los últimos 5 días. Amarillo: muchos c
 
 ## D-0045 · 2026-10-27 · GSD se quita
 GSD (Get Shit Done) estaba instalado en ADJUDICADO (versión completa: 72 comandos y ganchos, desde el 2026-09-22) y en Pixel Fund (versión reducida), pero ninguno lo usaba (no existe su carpeta `.planning/`). Hace lo mismo que el método ALOIO y gasta contexto en cada sesión. Se desinstala al regularizar cada proyecto y se deja anotado que se probó. Gregory mostrará más adelante un repositorio con su ecosistema de trabajo en Claude (skills y herramientas de desarrollo) para incorporarlo al método.
+
+
+## D-0046 · 2026-10-27 · Especificación de Ego v1 aprobada
+Gregory aprobó `docs/especificacion/ego-v1.md`: Ego v1 solo ve y cuenta (lee los cinco repositorios, calcula con código, dos resúmenes por Telegram, preguntas con fuente, cinco avisos inmediatos, sigue sin IA al llegar al tope). Aprobó también los apodos de los proyectos y que el resumen diario llegue aunque no pase nada. Se construye con el plan `docs/PLAN.md`.
+
+
+## D-0047 · 2026-10-27 · Ego aprende de Gregory
+Pedido de Gregory: Ego debe aprender de él, de cómo habla y cómo trabaja, e ir guardando esas memorias para mejorar cada día. Entra en Ego v1 (especificación §2.7, plan fase 5b): guarda al momento lo que Gregory dice directamente; los patrones que nota los propone y solo los guarda si Gregory confirma; copia legible en `tablero/ego/aprendizajes.md`; Gregory puede ver, corregir y borrar; limpieza semanal propuesta; nunca guarda claves ni datos de clientes; lo que sirva a todos los agentes lo propone para el `CLAUDE.md` del cerebro.

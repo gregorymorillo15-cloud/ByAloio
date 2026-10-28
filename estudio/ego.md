@@ -11,6 +11,7 @@ El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por 
 - **Lleva la bandeja de aprobaciones:** junta lo que dejaron listo los agentes y jefes, lo revisa y se lo presenta a Gregory con un resumen y dos botones (aprobar o corregir).
 - **Reparte encargos:** ejemplo, Gregory sube una factura y dice «regístrala»: Ego la pasa a Contabilidad, Contabilidad deja el borrador en la bandeja, Gregory aprueba y Ego confirma.
 - **Coordina entre departamentos:** el trabajo que pasa de un área a otra pasa por Ego.
+- **Aprende de Gregory (D-0047):** cómo habla y cómo trabaja; guarda lo que él dice y propone los patrones que nota para que los confirme; él puede ver, corregir y borrar esa memoria (`tablero/ego/aprendizajes.md`).
 - **Especialidades:** todas las de la empresa, más otras propias por elegir. Se cargan solo cuando hacen falta, desde una biblioteca única que comparten agentes, jefes y Ego.
 
 ## La estructura de agentes

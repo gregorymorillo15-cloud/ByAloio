@@ -143,8 +143,13 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 - (2026-10-27) Antes de montar algo grande (un método, un sistema) quiere verlo completo explicado y aprobarlo.
 - (2026-10-27) Investiga con Gemini Deep Research y trae el resultado: leerlo, filtrarlo contra lo decidido y decirle qué se usa y qué no.
 - (2026-10-27) Quiere conservar la historia de cómo construyó cada proyecto para revisarla en el futuro.
+- (2026-10-27) Cuando una recomendación no le cuadra, la cuestiona: darle el motivo real y cambiarla si el motivo es débil (pasó con el repositorio aparte para Ego).
 
-## Al iniciar y al cerrar una sesión
-1. Leer `docs/bitacora/ESTADO.md`.
-2. Proponer el objetivo de la sesión y esperar mi confirmación.
-3. Al cerrar un proyecto o una entrega importante: actualizar `estudio/capacidades.md`. Al cerrar cada sesión: actualizar `ESTADO.md`, registrar errores y decisiones, actualizar «Cómo me adapto a Gregory» y escribir el diario en `docs/bitacora/sesiones/`.
+## Al iniciar y al cerrar una sesión (método ALOIO v1)
+1. El arranque automático carga `docs/bitacora/ESTADO.md`, la última sesión y los errores abiertos. Luego `/iniciar-sesion`: proponer el objetivo y esperar mi confirmación.
+2. Durante: cada error resuelto va a `docs/bitacora/ERRORES.md` en el momento, con su causa; cada decisión, a `DECISIONES.md`.
+3. Al cerrar (`/cerrar-sesion` o «cerramos»): actualizar `ESTADO.md`, errores, decisiones, «Cómo me adapto a Gregory», el diario en `docs/bitacora/sesiones/` y, si se cerró una fase, `docs/bitacora/historia.md`; guardar y subir a GitHub. Al cerrar un proyecto o una entrega importante: actualizar `estudio/capacidades.md`.
+4. «Trae lo nuevo de GitHub»: revisar cambios sin subir (si los hay, preguntar) y traer.
+
+## Construcción de la central (`central/`)
+Aquí se construye Ego (D-0041). Especificación: `docs/especificacion/ego-v1.md`. Plan: `docs/PLAN.md`. Reglas del código: `central/CLAUDE.md`. Mientras se construye, los documentos del cerebro no se editan: los cambios se me proponen.
