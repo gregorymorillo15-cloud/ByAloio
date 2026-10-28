@@ -131,6 +131,9 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 - (2026-10-26) Si algo se complica (por ejemplo Meta for Developers), no insistir: ofrecer un camino que avance hoy y dejar lo difícil para otro momento.
 - (2026-10-26) Las decisiones de marca las piensa con calma: no presionarlo, dejarlas como FALTA y retomarlas cuando él las traiga.
 - (2026-10-26) Prefiere cerrar la sesión y seguir más tarde antes que alargarla cuando está cansado o frustrado.
+- (2026-10-27) Cuando muestra referencias (videos, repositorios, imágenes), es para que yo entienda el objetivo completo: leerlas y decirle qué se aprovecha, sin construir todavía.
+- (2026-10-27) Quiere empezar por el cerebro antes que por los agentes o el panel visual.
+- (2026-10-27) Entiende mejor con ejemplos concretos de su negocio; explicar primero qué es algo y luego proponer la regla.
 
 ## Al iniciar y al cerrar una sesión
 1. Leer `docs/bitacora/ESTADO.md`.

@@ -1,6 +1,6 @@
 # Estado del repositorio ALOIO HQ
 
-_Última actualización: 2026-10-26 (cierre de sesión, tarde)_
+_Última actualización: 2026-10-27 (cierre de sesión, noche)_
 
 ## Fase actual
 Capa 1 y 2 del sistema ALOIO: esqueleto creado, contenido por completar.
@@ -14,14 +14,16 @@ README, `CLAUDE.md` (borrador con FALTA), metodología, kits de herramientas, pl
 ## Verificación de repositorios (2026-10-26)
 Los cuatro repositorios se revisaron contra GitHub. Ver cada ficha en `proyectos/`. Resultado: ADJUDICADO, Egos y Reels Studio tienen planes; J-ROD no. Egos tiene la bitácora un día atrasada; J-ROD y ADJUDICADO sin movimiento reciente.
 
-## Entrevista ARAÑA: dónde va (2026-10-26)
-Hecho: formalización (nada registrado), cliente ideal, línea de productos propios, metas de clientes, ADJUDICADO y Pixel Fund, costos fijos, vigía y seis resúmenes, voz y estilo, regla de aprobación, capacidades por herramienta, criterios de aceptación y modelo de mantenimiento.
-Pendiente (FALTA): identidad visual (Gregory la analizará; lo visto en Instagram no es la marca final), web y redes, roles de los agentes, montos de mantenimiento y paquetes, cifra del primer trabajo cobrado (~150 USD por confirmar), permiso de Best Vacations para mostrarlo, más frases de clientes, capital de Pixel Fund para dinero real.
-Instagram: cuenta by.aloio ya es profesional. Conexión con Meta for Developers **en pausa** (Gregory no pudo crear la cuenta de desarrollador). Por ahora se trabaja con capturas. Conector evaluado: meta-instagram-mcp (MIT, de solo lectura con permisos mínimos, proyecto muy nuevo); nada instalado.
+## Entrevista ARAÑA: dónde va (2026-10-27)
+Hecho: formalización (nada registrado), cliente ideal, línea de productos propios, metas de clientes, ADJUDICADO y Pixel Fund (incluido el plan de ~200 USD reales en la parte de ETFs, sin fecha firme), costos fijos, vigía y seis resúmenes, voz y estilo, regla de aprobación, capacidades por herramienta, criterios de aceptación, modelo de mantenimiento, cifra del primer trabajo (~150 USD aprox.), presencia pública deseada y parte privada, visión completa de la empresa operada por agentes (D-0027).
+Pendiente (FALTA): identidad visual (Gregory la piensa con calma), montos de mantenimiento y paquetes, lista de agentes definitiva (hay una propuesta de 18 en `estudio/agentes-por-departamento.md`; él quiere empezar por el cerebro), qué cosas delicadas son siempre suyas, permiso de Best Vacations para mostrarlo, más frases de clientes.
+Panel visual: oficina 3D isométrica realista, bandeja «Te necesitan» y grafo con araña; se construye después con Claude Code. Referencias: Agentes_IA_3D (revisado en `estudio/referencias/agentes-ia-3d.md`, una referencia más), Pixel Fund de Ego, modelo 3D de un amigo (solo con su permiso), videos. Reglas nuevas: cada agente capacitado según su cargo; terminal solo para el Constructor; Soporte es de solo lectura (D-0026).
+Instagram: Meta for Developers sigue en pausa; se trabaja con capturas. Nada instalado.
 
 ## Próximos pasos
-1. Seguir la entrevista ARAÑA con las tres preguntas cortas (cifra de Best Vacations, web y redes, capital de Pixel Fund) y, cuando Gregory decida, la identidad visual.
-2. Aplicar la plantilla de estado en Reels Studio y J-ROD.
-3. Primer informe semanal del agente vigilante.
-4. Construir el vigía (aún no existe); mostrar su plan dibujado antes.
-5. Actualizar la dirección del repositorio (GitHub avisó que se mudó).
+1. Retomar la entrevista ARAÑA (identidad visual cuando Gregory la traiga; lista de cosas delicadas; permisos).
+2. Cargar el cerebro en el Proyecto de Claude y en Claude Code y probarlo con las cuatro preguntas ARAÑA.
+3. Construir el vigía (mostrar su plan dibujado antes) y programar la revisión semanal.
+4. Aplicar la plantilla de estado en Reels Studio y J-ROD.
+5. Actualizar la dirección del repositorio (GitHub avisó que se mudó) y regenerar la clave expuesta de Pixabay.
+6. Consultar a un abogado: límites laborales para ver la actividad de los empleados en el panel; confirmar renovaciones de Hostinger.
