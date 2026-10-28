@@ -29,6 +29,12 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 - [ ] Informe semanal en español llano con semáforo por proyecto
 - [ ] Tarea programada que lo genere en `tablero/`
 - [ ] Tablero visual (Command Center)
+- [ ] **Panel visual de ALOIO** (idea de Gregory, 2026-10-27; se construye más adelante con Claude Code en Visual Studio Code). Tres piezas:
+  - **La oficina:** plano con los seis departamentos aprobados «por ahora» (Comercial y marca, Clientes y entrega, Finanzas, Legal y registro, Tecnología, Estudio y método), un puesto por agente y la dirección arriba. Boceto en el chat del 2026-10-27; agentes propuestos en `estudio/agentes-por-departamento.md`.
+  - **La bandeja «Te necesitan»:** lo que los agentes dejan listo para aprobar. Hoy aprueba Gregory todo (D-0018); después, una persona por departamento, con cuentas y permisos por departamento. Lo delicado sigue siendo de Gregory (lista por definir).
+  - **El grafo del cerebro con la araña:** cada documento es un punto, cada cita entre documentos es un enlace, los documentos con FALTA llevan anillo naranja y la araña recorre los enlaces. Versión de prueba hecha en el chat (41 documentos, 62 enlaces, 53 marcas FALTA). Versión final: página propia con brillo, patas animadas, hilo de seda, nombre al pasar el dedo y un panel de cobertura por sección (con las marcas FALTA reales). Debe leer el repositorio y actualizarse sola.
+  - Referencias: dos videos que Gregory compartió (oficina de agentes y grafo con araña). Se toma la idea, no el diseño ni la marca. El aspecto final sigue la identidad visual que Gregory decida.
+  - Opcional: abrir la carpeta del cerebro en Obsidian para explorar el grafo; antes, revisar sus fallos conocidos y dejar apagados los complementos de terceros.
 - [x] Mapa de herramientas que sabemos crear (`estudio/capacidades.md`), con primera versión
 - [ ] Que el informe semanal incluya «herramientas que ya sabemos crear» y «herramientas pedidas que aún no hemos hecho»
 
