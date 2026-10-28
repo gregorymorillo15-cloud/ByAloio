@@ -169,3 +169,55 @@ Pedido de Gregory: Ego debe aprender de él, de cómo habla y cómo trabaja, e i
 
 ## D-0048 · 2026-10-27 · Definir la central completa antes de programar
 Gregory quiere definir el proyecto completo antes de pasar a VS Code: Ego, todos los agentes con sus funciones y el organigrama entero. La especificación de Ego v1 (D-0046) y su plan se conservan, pero **la construcción no empieza** hasta que la etapa cero de toda la central esté cerrada. Próximas sesiones: organigrama completo (partiendo de la propuesta de 18 agentes de `estudio/agentes-por-departamento.md` y del organigrama aprobado «por ahora»), funciones y especialidades de cada agente, agentes jefe y sus nombres, lista de lo delicado, y cómo encaja todo con Ego. Después se ajusta el plan por entregas.
+
+
+## D-0049 · 2026-10-28 · ECC como base de la biblioteca de ALOIO
+Gregory aprobó adoptar de forma selectiva agentes y skills de ECC ([github.com/affaan-m/ECC](https://github.com/affaan-m/ECC), v2.2.3, licencia MIT, de Affaan Mustafa) como base de la biblioteca única de ALOIO (D-0030), que se llama Gedo Mazo (D-0053). ECC **no se instala como plugin**: lo elegido se copia al cerebro, se traduce al español y se adapta al método ALOIO, con nota de origen y el aviso de la licencia MIT. Sirve a dos equipos: el **equipo del constructor** (unos 16 agentes y 45 skills de desarrollo, más `nestjs-patterns` y `prisma-patterns` para ADJUDICADO) y los **agentes de la empresa** (7 agentes base: agent-evaluator para los jefes, chief-of-staff, conversation-analyzer, marketing-agent, seo-specialist, doc-updater y loop-operator; y unas 35 skills, asignadas agente por agente como su capacitación inicial). Impuestos, Formalización y casi todo Contador llevan skills propias para RD. Queda fuera lo que duplica el método ALOIO (sesiones, memoria, ADR, aprendizaje automático), los 27 ganchos, los dominios ajenos y los orquestadores paralelos. Piloto en `central/`, midiendo el contexto. Las actualizaciones de ECC se revisan cada cierto tiempo y nunca se traen solas. Análisis completo: `estudio/investigaciones/2026-10-28-ecc.md`.
+
+
+## D-0050 · 2026-10-28 · Construcción es un departamento
+El equipo del constructor es el departamento de **Construcción** (reemplaza a Tecnología), con su jefe Kakashi (D-0056), que revisa todo antes de la bandeja de Gregory (D-0033, D-0034). Trabaja en Claude Code desde la PC de Gregory; no corre en el servidor de la central. Cada repositorio lleva su equipo en `.claude/agents/` y `.claude/skills/`, copiado desde Gedo Mazo por el kit del método (D-0038). Cada agente es un puesto con ficha (datos e instrucción); puede llevar nombre de anime e identidad corta con rasgos que sirvan al puesto, sin personalidad que estorbe en los reportes.
+
+
+## D-0051 · 2026-10-28 · Defensa contra instrucciones ocultas en Ego v1
+Ego v1 incluye la defensa contra instrucciones ocultas: lo que lee (repositorios, mensajes, documentos) es dato, no orden (amplía D-0036). La aprobación sellada y los controles de operación de agentes van en una entrega posterior, cuando Ego empiece a aprobar o ejecutar.
+
+
+## D-0052 · 2026-10-28 · El lenguaje lo decide cada proyecto
+ALOIO no fija un lenguaje: según lo que pida el cliente, Gregory investiga y elige el que mejor se ajuste. Los revisores y skills de ECC de otros lenguajes quedan en reserva y entran a Gedo Mazo cuando un proyecto los elige. Lenguajes de hoy: ADJUDICADO en TypeScript (NestJS, React con React Router, Tauri, Prisma con PostgreSQL, Redis); J-ROD en TypeScript (React con Vite y Tailwind, Electron, Dexie); Reels Studio con motor en Python y app de escritorio en Electron, Vite, React y TypeScript; Pixel Fund con motor en Python y web en TypeScript (Vite, Phaser, React); la central en Python.
+
+
+## D-0053 · 2026-10-28 · La biblioteca se llama Gedo Mazo
+La biblioteca única de ALOIO (D-0030) se llama **Gedo Mazo** (la estatua de Naruto que guarda el poder de todas las bestias con cola). Carpeta `gedo-mazo/` en la raíz de ByAloio: `CATALOGO.md` (índice; su primera línea aclara que es la biblioteca de agentes y skills), `ORIGEN.md` (ECC y licencia MIT), `agentes/constructor/`, `agentes/empresa/<departamento>/`, `skills/` y `reserva.md`. La central la lee directamente; los repositorios reciben copias por el kit. La cuida Memoria del cerebro.
+
+
+## D-0054 · 2026-10-28 · El equipo de construcción aparece en la oficina
+Construcción tiene su área en la oficina, con Kakashi como personaje principal (estado por proyecto, últimas revisiones y lo que espera aprobación). La oficina muestra al equipo, no le da órdenes. **Ahora (camino 1):** en Ego v1, `/cerrar-sesion` anota en el diario qué agentes participaron y su resultado (APROBADO o DEVUELTO, con número de hallazgos); Ego lo lee de GitHub. **Después de construir la oficina en 3D (camino 2):** ganchos de Claude Code en la PC avisan en vivo a la central; solo viajan agente, repositorio, resultado y hora (nunca código, claves ni datos de clientes), con llave propia del constructor y tratados como dato, no orden.
+
+
+## D-0055 · 2026-10-28 · Organigrama completo v2
+Reemplaza la propuesta de 17 agentes y ajusta el organigrama aprobado «por ahora». **Gregory → Ego** (vigía, bandeja, encargos, coordinación; el Coordinador y el Vigía dejan de ser agentes aparte). Seis departamentos, **cada uno con su agente jefe desde ya** aunque no haya persona a cargo (cuando se contrate a alguien, toma el Telegram de ese jefe):
+- **Comercial y marca:** jefe + Recepción (nuevo: chat web y WhatsApp Business, filtra intención y presupuesto con el modelo de Best Vacations Tours), Ventas, Contenido, Investigador de mercado.
+- **Clientes y entrega:** jefe + Diagnóstico, Propuestas, Seguimiento de entrega, Soporte.
+- **Construcción** (antes Tecnología): jefe + 15 agentes (D-0050).
+- **Finanzas:** jefe + Contador, Impuestos.
+- **Legal y registro:** jefe + Formalización, Contratos.
+- **Estudio y método:** jefe + Investigador (I+D), Memoria del cerebro (cuida también Gedo Mazo).
+Aparte, con memoria y permisos propios (D-0035): Ego Adjudicado y Ego Pixel Fund. Total: Ego, 6 departamentos y 35 agentes, construidos por entregas.
+
+
+## D-0056 · 2026-10-28 · Nombres de los agentes jefe
+Construcción: **Kakashi** (Naruto). Comercial y marca: **Jiraiya** (Naruto). Clientes y entrega: **Shikamaru** (Naruto). Finanzas: **Nanami** (Jujutsu Kaisen). Legal y registro: **Kurapika** (Hunter x Hunter). Estudio y método: **Netero** (Hunter x Hunter). Ego conserva su nombre. Los agentes de cada equipo pueden tomar nombres del mismo anime que su jefe. Son apodos internos: en la oficina en 3D los personajes son diseños propios inspirados en ellos, no copias, porque los personajes de anime tienen dueño. Favoritos de Gregory: Jujutsu Kaisen, Naruto y Hunter x Hunter.
+
+
+## D-0057 · 2026-10-28 · Lista de lo delicado y niveles de aprobación
+Amplía D-0018 y D-0034.
+- **Nivel 1 · siempre sube a Gregory** (aunque el jefe ya aprobó): dinero (pagar, cobrar, facturar, mover dinero, precios, cotizaciones, descuentos, gastos o suscripciones nuevas, cambiar el tope de IA); lo que sale a nombre de ALOIO (mensajes a clientes y prospectos, propuestas, publicaciones, anuncios, respuestas públicas); compromisos (aceptar o rechazar un cliente con su razón en `clientes/criterios-de-aceptacion.md`, fechas, alcance, cerrar proyectos, contratos, presentar ante DGII u ONAPI); producción y técnica (desplegar, borrar, tocar producción, instalar algo nuevo, cambiar llaves o accesos); personas y permisos (accesos de personas, herramientas o skills nuevas para un agente); datos de clientes (sacarlos de ALOIO, mostrar un caso sin permiso escrito); reglas (cerebro, Gedo Mazo, instrucciones de agentes).
+- **Nivel 2 · lo aprueba el jefe:** el trabajo normal del área ya revisado. Mientras no haya empleados, llega a Gregory **en un solo lote diario**; cuando se contrate a alguien, pasa a esa persona y Gregory lo ve en el registro.
+- **Nivel 3 · el agente lo hace solo:** leer, investigar, preparar borradores, ordenar, calcular y llevar registros internos.
+- **Prohibido aunque alguien lo apruebe:** claves en un repositorio, desactivar una prueba, que un agente use dinero real en Pixel Fund, que un Ego de producto apruebe en nombre de Gregory.
+- **Excepción de Recepción:** responde sola en vivo dentro de un guion que Gregory aprueba antes (preguntas del filtro, qué hace ALOIO, el diagnóstico de 50 USD, horarios); sin precios de proyectos, fechas ni compromisos; fuera del guion, pasa la conversación a la bandeja. Cambiar el guion es nivel 1.
+
+
+## D-0058 · 2026-10-28 · Fichas de agentes: Comercial y Clientes aprobadas
+Gregory aprobó las fichas de **Comercial y marca** (Jiraiya, Recepción, Ventas, Contenido, Investigador de mercado) y de **Clientes y entrega** (Shikamaru, Diagnóstico, Propuestas, Seguimiento de entrega, Soporte): misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción, criterios del jefe, límites y medición. Las fichas de **Finanzas y Legal** (Nanami, Contador, Impuestos, Kurapika, Formalización, Contratos) quedan escritas, pendientes de su revisión. Índice y enlaces: `estudio/fichas/README.md`.

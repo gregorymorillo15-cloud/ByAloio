@@ -66,7 +66,7 @@ Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisa
 
 **Ego (2026-10-27, D-0030 a D-0036):** el agente central de Gregory y su puerta única. Gregory le habla por Telegram o tocando su muñeco en la oficina; Ego reporta cómo va la empresa, hace de vigía de los proyectos, lleva la bandeja de aprobaciones (Gregory aprueba todo por Telegram) y reparte los encargos a cada área. Tiene todas las especialidades de la empresa. Cada jefe humano de departamento tendrá su propio agente jefe, que revisa el trabajo de su área antes de pasarlo a aprobación. **Nombres:** «Ego» es solo el central; los productos propios tienen el suyo: Ego Adjudicado, Ego Pixel Fund. Detalle en `estudio/ego.md`.
 
-Roles detallados de los agentes (investigador, redactor, constructor, revisor, seguridad, contenido): FALTA (capa 6 del plan).
+**Organigrama v2 (2026-10-28, D-0055 y D-0056):** Ego y seis departamentos, cada uno con su agente jefe: Construcción (Kakashi), Comercial y marca (Jiraiya), Clientes y entrega (Shikamaru), Finanzas (Nanami), Legal y registro (Kurapika) y Estudio y método (Netero); 35 agentes en total. Niveles de aprobación y lista de lo delicado: D-0057. Fichas de cada agente: `estudio/fichas/`. Lo que saben los agentes vive en la biblioteca **Gedo Mazo** (`gedo-mazo/`, D-0053), con base en ECC (D-0049).
 
 ## 5. Mis números
 - **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (Gregory, 2026-10-27: «por ahora digamos que ese fue el precio»; fue hace meses y no recuerda la cifra exacta; se deja como aproximada).
@@ -104,7 +104,9 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - `estudio/servicios-y-precios.md` → oferta (incompleta).
 - `estudio/kits-de-herramientas.md` → skills y herramientas por tipo de proyecto.
 - `estudio/plan-sistema-aloio.md` → las siete capas del sistema y sus tareas.
-- `estudio/organigrama-y-panel.md` → propuesta de agentes y panel (pendiente de aprobar).
+- `estudio/organigrama-empresa.md` → organigrama v2 aprobado (D-0055). `estudio/organigrama-y-panel.md` → propuesta anterior de agentes y panel (historia; el panel sigue vigente).
+- `estudio/fichas/` → fichas de cada agente por departamento.
+- `gedo-mazo/` → biblioteca de agentes y skills (por crear, D-0053).
 - `estudio/resumenes-del-vigia.md` → los seis resúmenes del vigía.
 - `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
 - `estudio/capacidades.md` → mapa de herramientas que sabemos crear (capacidades demostradas) (se actualiza al cerrar cada proyecto).
@@ -145,6 +147,9 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 - (2026-10-27) Quiere conservar la historia de cómo construyó cada proyecto para revisarla en el futuro.
 - (2026-10-27) Cuando una recomendación no le cuadra, la cuestiona: darle el motivo real y cambiarla si el motivo es débil (pasó con el repositorio aparte para Ego).
 - (2026-10-27) Antes de programar quiere el proyecto completo definido (todas las piezas, no solo la primera entrega). No empujarlo a VS Code mientras falte definir algo.
+- (2026-10-28) Le gusta nombrar las piezas de ALOIO con personajes de anime; sus favoritos son Jujutsu Kaisen, Naruto y Hunter x Hunter. Proponer el nombre con el porqué (qué del personaje calza con el puesto) y una alternativa.
+- (2026-10-28) La IA de la nube tiene permiso para leer todos sus repositorios mientras dure la etapa cero: leer lo necesario por cuenta propia en vez de pedirle que pegue archivos.
+- (2026-10-28) Revisa y aprueba rápido cuando el trabajo llega por departamentos, en documentos que puede leer y comentar; aprueba con «bien, continúa».
 
 ## Al iniciar y al cerrar una sesión (método ALOIO v1)
 1. El arranque automático carga `docs/bitacora/ESTADO.md`, la última sesión y los errores abiertos. Luego `/iniciar-sesion`: proponer el objetivo y esperar mi confirmación.

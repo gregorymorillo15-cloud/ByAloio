@@ -12,12 +12,12 @@ El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por 
 - **Reparte encargos:** ejemplo, Gregory sube una factura y dice «regístrala»: Ego la pasa a Contabilidad, Contabilidad deja el borrador en la bandeja, Gregory aprueba y Ego confirma.
 - **Coordina entre departamentos:** el trabajo que pasa de un área a otra pasa por Ego.
 - **Aprende de Gregory (D-0047):** cómo habla y cómo trabaja; guarda lo que él dice y propone los patrones que nota para que los confirme; él puede ver, corregir y borrar esa memoria (`tablero/ego/aprendizajes.md`).
-- **Especialidades:** todas las de la empresa, más otras propias por elegir. Se cargan solo cuando hacen falta, desde una biblioteca única que comparten agentes, jefes y Ego.
+- **Especialidades:** todas las de la empresa, más otras propias por elegir. Se cargan solo cuando hacen falta, desde la biblioteca única **Gedo Mazo** (`gedo-mazo/`, D-0053) que comparten agentes, jefes y Ego.
 
 ## La estructura de agentes
 - **Gregory y Ego:** ven toda la empresa.
-- **Cada jefe humano de departamento y su agente jefe:** personaje en la oficina y Telegram propio; ven solo su departamento. El agente jefe tiene las habilidades de sus agentes, **revisa el trabajo antes de pasarlo a aprobación**, lo devuelve con la corrección si está mal (máximo dos veces; después lo sube a la persona o a Gregory) y revisa desde cero (D-0033, D-0034). Nombre de estos agentes: FALTA.
-- Lo delicado (dinero, impuestos, precios, contratos, lo que sale a nombre de ALOIO) sube a Gregory aunque el jefe ya lo haya aprobado. La lista exacta de lo delicado: FALTA.
+- **Cada jefe humano de departamento y su agente jefe:** personaje en la oficina y Telegram propio; ven solo su departamento. El agente jefe tiene las habilidades de sus agentes, **revisa el trabajo antes de pasarlo a aprobación**, lo devuelve con la corrección si está mal (máximo dos veces; después lo sube a la persona o a Gregory) y revisa desde cero (D-0033, D-0034). Cada departamento tiene su jefe desde ya, aunque no haya persona a cargo (D-0055): Kakashi (Construcción), Jiraiya (Comercial y marca), Shikamaru (Clientes y entrega), Nanami (Finanzas), Kurapika (Legal y registro) y Netero (Estudio y método) (D-0056).
+- Lo delicado (dinero, impuestos, precios, contratos, lo que sale a nombre de ALOIO) sube a Gregory aunque el jefe ya lo haya aprobado. Lista exacta y niveles de aprobación en D-0057: nivel 1 siempre sube a Gregory; nivel 2 lo aprueba el jefe (mientras no haya empleados, llega a Gregory en un lote diario); nivel 3 lo hace el agente solo.
 
 ## Nombres (D-0035)
 - **Ego** a secas: solo el agente central de ALOIO.
@@ -53,7 +53,10 @@ El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por 
 | Pixel Fund | Fase 3: agentes de IA encendidos en práctica | 2026-10-26 | Revisar el primer ciclo real con agentes |
 | J-ROD | v2.3; etapa sin definir | 2026-10-20 | Plan, bitácora y pruebas |
 
+## Organigrama v2 (D-0055)
+Gregory → Ego → seis departamentos con su jefe: Comercial y marca (Recepción, Ventas, Contenido, Investigador de mercado), Clientes y entrega (Diagnóstico, Propuestas, Seguimiento de entrega, Soporte), Construcción (15 agentes de desarrollo, D-0050), Finanzas (Contador, Impuestos), Legal y registro (Formalización, Contratos) y Estudio y método (Investigador, Memoria del cerebro). Aparte: Ego Adjudicado y Ego Pixel Fund. Fichas en `estudio/fichas/`.
+
 ## Por definir
-- Nombre de los agentes jefe de departamento.
-- Lista de lo delicado que siempre sube a Gregory.
 - Especialidades propias de Ego.
+- Fichas de Estudio y método y de Construcción; revisión de las de Finanzas y Legal.
+- Guion de Recepción.

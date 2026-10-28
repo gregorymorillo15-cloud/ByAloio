@@ -1,4 +1,6 @@
-# Agentes por departamento (PROPUESTA, 2026-10-27)
+# Agentes por departamento (PROPUESTA, 2026-10-27) · REEMPLAZADA
+
+> **Reemplazada el 2026-10-28 por el organigrama v2 (D-0055):** ver `estudio/organigrama-empresa.md` y las fichas de `estudio/fichas/`. Se conserva como historia. Las reglas de capacitación y de herramientas de abajo siguen vigentes.
 
 Estado: propuesta para Gregory; nada construido. La oficina de seis departamentos fue aprobada «por ahora» el 2026-10-27. Los agentes **preparan y proponen**; Gregory aprueba (D-0018). Dinero, impuestos y contratos los revisa un contador o abogado antes de presentarse o firmarse.
 

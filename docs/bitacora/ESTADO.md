@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-27 23:15 · por: sesión de etapa cero en la nube (Claude)_
+_Última actualización: 2026-10-28 10:20 · por: sesión de etapa cero en la nube (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -8,34 +8,35 @@ _Última actualización: 2026-10-27 23:15 · por: sesión de etapa cero en la nu
 - **Agente del proyecto:** Ego (el central), por construir
 - **Fase del ciclo ALOIO (0 a 8):** etapa cero de la central completa (D-0048). Ego v1 ya tiene especificación y plan; **no se construye hasta definir todos los agentes y el organigrama**
 - **Fase del plan (`docs/PLAN.md`):** en espera hasta cerrar la etapa cero completa
-- **Semáforo:** verde (avance hoy: especificación de Ego aprobada; etapa cero de la central en curso)
+- **Semáforo:** verde (avance hoy: organigrama v2, jefes con nombre, lista de lo delicado y fichas de dos departamentos aprobados)
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0047, método ALOIO v1 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0058, método ALOIO v1 y su kit.
+- Organigrama v2 (D-0055), jefes con nombre (D-0056), lista de lo delicado (D-0057) y fichas en `estudio/fichas/` (D-0058).
+- Base de la biblioteca Gedo Mazo definida a partir de ECC (D-0049, D-0053); la carpeta `gedo-mazo/` está por crear.
+- `aloio-historial` creado; Pixel Fund ya sube ahí sus conversaciones.
 - Kit e instrucciones de regularización subidos a los cuatro proyectos.
 - Este repositorio ya trabaja con el método ALOIO v1 (arranque automático y comandos).
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
-- Sesión del 2026-10-27 (noche): ver `docs/bitacora/sesiones/2026-10-27-noche.md`.
+- Sesión del 2026-10-28: ver `docs/bitacora/sesiones/2026-10-28-0859.md`.
 
 ## Próximos pasos
 1. **Gregory, en su PC (urgente):** agregar `"cleanupPeriodDays": 3650` en `.claude/settings.json` de su usuario (D-0039).
-2. **Próxima sesión (etapa cero, en la nube):** organigrama completo y todos los agentes con sus funciones y especialidades, agentes jefe y sus nombres, lista de lo delicado (D-0048). Partir de `estudio/agentes-por-departamento.md` y `estudio/organigrama-y-panel.md`.
-2b. Después: ajustar `docs/PLAN.md` por entregas y recién entonces construir en VS Code.
-2c. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026 (diagnóstico, propuesta, contrato, prospectos, mensajes). Gregory decide cuándo se trabaja.
-3. Regularizar los cuatro proyectos desde la PC, en este orden: J-ROD, Reels Studio, ADJUDICADO, Pixel Fund («trae lo nuevo de GitHub y aplica el método ALOIO»).
-4. Crear el repositorio privado `aloio-historial` (D-0039).
-5. Esperar las demás partes de la investigación de Gemini y filtrarlas.
-6. Gregory mostrará su repositorio con el ecosistema de trabajo en Claude: revisarlo para el kit v2 del método.
+2. **Próxima sesión (etapa cero, en la nube):** revisar las fichas de Finanzas y Legal; escribir las de Estudio y método y Construcción; especialidades propias de Ego; guion de Recepción.
+3. Después: ajustar la especificación de Ego v1 y `docs/PLAN.md` (camino 1 de D-0054 y defensa de D-0051), armar el plan por entregas y recién entonces construir en VS Code.
+4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.
+5. Regularizar los proyectos desde la PC: Pixel Fund ya aplica el método v1; faltan J-ROD, Reels Studio y ADJUDICADO («trae lo nuevo de GitHub y aplica el método ALOIO»). Cada uno sube sus conversaciones a `aloio-historial`.
+6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
 
 ## Bloqueos
 - Ninguno para empezar la fase 0. Las fases 1, 3, 4 y 6 de Ego necesitan algo de Gregory (llave de GitHub, bot de Telegram, clave de omniroute, servidor); está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- Nombre de los agentes jefe de departamento.
+- Nombres de los agentes de cada equipo (mismo anime que su jefe).
+- Contador y abogado de confianza; dónde se lleva la contabilidad.
 - Si Jan aporta capital o trabajo a la SRL.
-- Lista de lo delicado que siempre sube a Gregory.
 - Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y paquetes.
 
 ## Riesgos y errores abiertos
@@ -51,4 +52,5 @@ _Última actualización: 2026-10-27 23:15 · por: sesión de etapa cero en la nu
 
 ## Dónde está todo
 - Plan: `docs/PLAN.md` · Especificación: `docs/especificacion/ego-v1.md` · Historia: `docs/bitacora/historia.md`
-- Diseño de Ego: `estudio/ego.md` · Método: `estudio/metodologia.md` · Kit: `estudio/metodo-aloio/`
+- Diseño de Ego: `estudio/ego.md` · Organigrama: `estudio/organigrama-empresa.md` · Fichas: `estudio/fichas/` · ECC: `estudio/investigaciones/2026-10-28-ecc.md`
+- Método: `estudio/metodologia.md` · Kit: `estudio/metodo-aloio/`
