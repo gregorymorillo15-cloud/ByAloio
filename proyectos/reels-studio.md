@@ -12,3 +12,4 @@
 - **Siguiente paso:** aprobación de Gregory (títulos por destino); empezar el código de `apps/` y `engine/` según el plan.
 - **Bloqueos y pendientes:** licencia de Uni Neue sin confirmar; Mistical Spring es versión demo; las 3 músicas del cliente son covers con derechos, no aptas para pauta.
 - **Papel en el portafolio:** caso con cliente real; **no mostrar con nombre sin permiso por escrito**.
+- **Método ALOIO:** pendiente de regularizar (`estudio/metodo-aloio/regularizar/reels-studio.md`).

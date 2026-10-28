@@ -18,7 +18,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 
 ## 2. El negocio
 - **ALOIO STUDIOS**: estudio de automatización de procesos para negocios, con soluciones a la medida.
-- **Servicios**: automatización de procesos (n8n, Make, Zapier), landing pages y presencia web, creación y gestión de contenido con IA, agentes de IA y chatbots.
+- **Servicios**: automatización de procesos (con código propio; **no se usa n8n**, D-0029), landing pages y presencia web, creación y gestión de contenido con IA, agentes de IA y chatbots.
 - **Ingresos**: proyectos + retainers mensuales + productos digitales.
 - **Ticket**: $500 a $2,000 USD por proyecto.
 - **Operación**: yo solo, con agentes de IA.
@@ -30,7 +30,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Me apasion
 - **Nombre de la empresa:** ALOIO STUDIOS.
 - **Firma «by Aloio» (ByAloio):** es la firma que llevan nuestras soluciones y servicios para decir «lo hicimos nosotros». Se escribe «ByAloio» o «by Aloio» después del nombre de la solución. Ejemplos: «J-ROD by Aloio», «ADJUDICADO APP, by Aloio».
 - **Regla de uso:** en la publicidad y en lo que ve el público **predomina «ByAloio»**, pero siempre se aclara que somos **ALOIO STUDIOS**.
-- **Formalización:** nada registrado todavía (2026-10-26): ni empresa, ni RNC, ni nombre comercial, ni cuenta para cobrar. Guía en `estudio/formalizacion.md`.
+- **Formalización:** nada registrado todavía (2026-10-26): ni empresa, ni RNC, ni nombre comercial, ni cuenta para cobrar. Guía en `estudio/formalizacion.md`. **Forma legal decidida (2026-10-27, D-0028): SRL, Gregory 90 % y Jan Hernández 10 %.**
 - Identidad visual (colores, tipografía, logo): FALTA (capa 3 del plan).
 - **Presencia pública que Gregory quiere tener (2026-10-27):** sitio web propio, Instagram, WhatsApp Business, TikTok y YouTube; también LinkedIn, pero con menor prioridad («no es muy fuerte»). Nada creado todavía salvo Instagram.
 - **La visión completa (dicha por Gregory el 2026-10-27):** una empresa entera **dirigida por él**, con unos pocos **humanos habilitados** en su centro de control (uno por área, para aprobar), y **operada por agentes** en todas partes: en el código, en la redacción, en las finanzas, en el soporte. Todo se ve **gráficamente en la oficina**: qué hace cada agente y en qué momento, y también qué hace cada humano que tenga la sesión iniciada. Los repositorios y videos de referencia (oficina, Pixel Office, agentes 3D, la araña) sirven para construir esa visión; de cada uno se aprovecha lo mejor al construir. Lo delicado siempre depende de Gregory.
@@ -64,6 +64,8 @@ Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisa
 
 **Canal de avisos (2026-10-26):** los avisos del vigía de proyectos de ALOIO llegan por **Telegram**, igual que los de ADJUDICADO. **Resúmenes (2026-10-26):** seis, por fecha de calendario: diario, semanal, mensual, trimestral, semestral y anual. Detalle en `estudio/resumenes-del-vigia.md`.
 
+**Ego (2026-10-27, D-0030 a D-0036):** el agente central de Gregory y su puerta única. Gregory le habla por Telegram o tocando su muñeco en la oficina; Ego reporta cómo va la empresa, hace de vigía de los proyectos, lleva la bandeja de aprobaciones (Gregory aprueba todo por Telegram) y reparte los encargos a cada área. Tiene todas las especialidades de la empresa. Cada jefe humano de departamento tendrá su propio agente jefe, que revisa el trabajo de su área antes de pasarlo a aprobación. **Nombres:** «Ego» es solo el central; los productos propios tienen el suyo: Ego Adjudicado, Ego Pixel Fund. Detalle en `estudio/ego.md`.
+
 Roles detallados de los agentes (investigador, redactor, constructor, revisor, seguridad, contenido): FALTA (capa 6 del plan).
 
 ## 5. Mis números
@@ -95,7 +97,10 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - En textos escritos en mi nombre (dicho el 2026-10-26, tras rechazar un texto de prueba): **nada de** palabras en inglés ni jerga de moda («disruptivo», «revolucionar», «cutting-edge», «pipeline», «workflow»), signos de exclamación dobles, emojis, mayúsculas para gritar, presión («solo por tiempo limitado», «no te quedes atrás») ni promesas de resultados absolutos sin respaldo («100 % seguro»). **Excepción dicha por Gregory:** «solucionado para siempre» sí se puede decir cuando lo respalda el diagnóstico, con sus condiciones (salvo daño a propósito o que se salgan de las indicaciones). Tiene que **entenderse a la primera**, con palabras sencillas.
 
 ## 8. Dónde está la información
-- `estudio/metodologia.md` → el ciclo ALOIO de nueve fases (Fase 0 a Fase 8).
+- `estudio/metodologia.md` → el **método ALOIO**: ciclo de nueve fases (la etapa cero cubre de la 0 a la 5), estructura de cada repositorio, sesiones y archivo de construcción.
+- `estudio/metodo-aloio/` → el kit del método (plantillas, arranque, comandos e instrucciones de regularización por proyecto).
+- `estudio/ego.md` → Ego: qué hace, cómo se conecta y sus reglas.
+- `estudio/investigaciones/` → investigaciones de Gemini, cada una con su filtro de qué se usa.
 - `estudio/servicios-y-precios.md` → oferta (incompleta).
 - `estudio/kits-de-herramientas.md` → skills y herramientas por tipo de proyecto.
 - `estudio/plan-sistema-aloio.md` → las siete capas del sistema y sus tareas.
@@ -134,6 +139,10 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 - (2026-10-27) Cuando muestra referencias (videos, repositorios, imágenes), es para que yo entienda el objetivo completo: leerlas y decirle qué se aprovecha, sin construir todavía.
 - (2026-10-27) Quiere empezar por el cerebro antes que por los agentes o el panel visual.
 - (2026-10-27) Entiende mejor con ejemplos concretos de su negocio; explicar primero qué es algo y luego proponer la regla.
+- (2026-10-27) Trabaja siempre desde su PC y sube a GitHub. Los cambios en un proyecto los aplica el agente de ese proyecto al traer lo nuevo de GitHub; desde la nube solo se dejan instrucciones y archivos nuevos que no choquen con su trabajo.
+- (2026-10-27) Antes de montar algo grande (un método, un sistema) quiere verlo completo explicado y aprobarlo.
+- (2026-10-27) Investiga con Gemini Deep Research y trae el resultado: leerlo, filtrarlo contra lo decidido y decirle qué se usa y qué no.
+- (2026-10-27) Quiere conservar la historia de cómo construyó cada proyecto para revisarla en el futuro.
 
 ## Al iniciar y al cerrar una sesión
 1. Leer `docs/bitacora/ESTADO.md`.

@@ -5,7 +5,8 @@ Versión editable con casillas. Copia del documento «Sistema ALOIO · plan comp
 ## Capa 0 · Formalización (antes de definir paquetes)
 Decisión del 2026-10-26: primero se registra la empresa, los servicios y la marca; **después** se definen y presentan los paquetes.
 - Estado: **nada formalizado todavía** (2026-10-26). Guía con pasos, costos y fuentes: `estudio/formalizacion.md`.
-- [ ] Decidir la forma legal de la empresa (persona física o sociedad) y registrarla (consultar con un contador o abogado)
+- [x] Decidir la forma legal: **SRL**, Gregory 90 % y Jan Hernández 10 % (D-0028)
+- [ ] Redactar estatutos con el abogado y registrarla
 - [ ] Obtener el RNC y definir cómo se factura (en República Dominicana la facturación electrónica es obligatoria; ver la investigación de ADJUDICADO)
 - [ ] Registrar el nombre comercial y la marca «ALOIO STUDIOS» y la firma «ByAloio» (consultar si corresponde ONAPI)
 - [ ] Abrir una cuenta para cobrar los proyectos y los diagnósticos
@@ -25,7 +26,7 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 - [x] Plantilla única de estado (`proyectos/_plantilla-estado.md`)
 - [x] Fichas de los cuatro proyectos
 - [ ] Aplicar la plantilla de estado dentro de Reels Studio y J-ROD
-- [ ] Agente vigilante con lectura de los cuatro repositorios
+- [ ] **Ego** (agente central, D-0030) con lectura de los cinco repositorios: plan de conexión aprobado (D-0036), falta construirlo
 - [ ] Informe semanal en español llano con semáforo por proyecto
 - [ ] Tarea programada que lo genere en `tablero/`
 - [ ] Tablero visual (Command Center)
@@ -64,10 +65,13 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 
 ## Capa 6 · Producción con agentes
 - [ ] Kit base aprobado (`estudio/kits-de-herramientas.md`)
-- [ ] Plantilla de proyecto nuevo (CLAUDE.md, estado, comandos de sesión, gancho)
+- [x] Método ALOIO y su kit v1 (`estudio/metodo-aloio/`, D-0038)
+- [ ] Regularizar los proyectos con el kit, desde la PC: J-ROD, Reels Studio, ADJUDICADO y Pixel Fund
+- [ ] Archivo de construcción: repositorio privado `aloio-historial` y `historia.md` por proyecto (D-0039)
 - [ ] Plantilla por fase
 - [ ] Roles de agentes
-- [ ] ¿Rowboat, Ollama y n8n siguen en el plan?
+- [x] n8n: **no** (D-0029). IA por API, no con modelos locales (Ollama fuera)
+- [ ] ¿Rowboat sigue como orquestador? FALTA
 - [ ] Límite mensual de gasto en IA por proyecto
 
 ## Capa 7 · Operación y cuidado
@@ -80,11 +84,12 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 
 ## Decisiones abiertas
 - [ ] Tablero: ¿documento que se actualiza solo o página propia?
-- [ ] GSD: ¿se mantiene o lo reemplaza el ciclo ALOIO?
+- [ ] GSD: ¿se mantiene o lo reemplaza el método ALOIO? Recomendación (2026-10-27): apagarlo y dejar solo el método ALOIO. Decide Gregory
 - [ ] ¿Qué identidad de git usar en este repositorio?
 
 ## Investigaciones para diseñar los agentes (2026-10-26)
 Documento con los prompts para Gemini (Deep Research), uno por área: https://claude.ai/artifact/HYPoYdNRfPSjMmEfR116vM
 Estado de cada investigación (marcar al terminar y guardar el resultado en `estudio/investigaciones/`):
-- [ ] Finanzas  - [ ] Legal y registro  - [ ] Comercial y marca  - [ ] Clientes y entrega
-- [ ] Tecnología y seguridad  - [ ] Estudio y método (panel)  - [ ] ADJUDICADO  - [ ] Pixel Fund
+- [x] Finanzas  - [x] Legal y registro  - [x] Comercial y marca  - [x] Clientes y entrega
+- [x] Tecnología y seguridad  - [x] Estudio y método (vigía)  - [ ] ADJUDICADO  - [ ] Pixel Fund
+- Primera parte recibida el 2026-10-27 (un solo documento para las seis áreas): `estudio/investigaciones/2026-10-27-guia-operativa-gemini.md` y su filtro. Gregory anunció más partes.

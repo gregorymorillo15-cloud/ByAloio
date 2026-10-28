@@ -10,6 +10,8 @@
 - **Siguiente paso:** revisión independiente de la sala de Polymarket; encender el laboratorio si está la segunda cuenta de práctica; comprobar el primer resumen real de Telegram.
 - **Bloqueos:** ninguno anotado.
 - **Papel en el portafolio:** prueba del método (es la versión 2 de la misma forma de trabajo, no evidencia independiente).
+- **Nombres (D-0035):** en este repositorio «Ego» significa hoy el dueño y operador (Gregory); esas menciones pasan a «Gregory». **Ego Pixel Fund** será el agente del fondo, sin poder para aprobar dinero real.
+- **Método ALOIO:** es el modelo del método; solo faltan campos en `ESTADO.md` (`estudio/metodo-aloio/regularizar/pixel-fund.md`).
 
 ## Meta (2026-10-26)
 - Sin meta de ingreso fija. Debe funcionar bien con dinero real, no perder y ganar.

@@ -1,5 +1,7 @@
 # Resúmenes del vigía de ALOIO (decidido el 2026-10-26)
 
+> Desde el 2026-10-27 la función de vigía la cumple **Ego**, el agente central (D-0030). Ver `estudio/ego.md`.
+
 Seis resúmenes por Telegram, todos por **fecha de calendario**:
 
 | Resumen | Período | Cuándo llega |

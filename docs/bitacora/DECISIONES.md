@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | D-0001 | 2026-10-26 | El repositorio central es privado y se llama ByAloio | Decisión de Gregory |
 | D-0002 | 2026-10-26 | El cerebro sigue la guía ARAÑA: `CLAUDE.md` + carpetas de un tema por archivo + regla FALTA | Evitar respuestas genéricas y datos inventados |
-| D-0003 | 2026-10-26 | La metodología es el ciclo de nueve fases (0 a 8); la etapa cero es la Fase 0 | Reflejar cómo trabaja Gregory en la práctica |
+| D-0003 | 2026-10-26 | La metodología es el ciclo de nueve fases (0 a 8); la etapa cero es la Fase 0 (ajustado por D-0037: cubre las fases 0 a 5) | Reflejar cómo trabaja Gregory en la práctica |
 | D-0004 | 2026-10-26 | El diagnóstico (Fase 0) es un servicio de pago: 50 USD, descontables del precio final si el cliente contrata | Proteger el tiempo de Gregory y filtrar curiosos; modelo conocido (levantamiento del electricista) |
 | D-0005 | 2026-10-26 | El diagnóstico tiene fecha de compromiso de 48 horas a partir del levantamiento (ajustable según su tamaño) | Dar seguridad al cliente sin prometer más de lo que se puede sostener |
 | D-0006 | 2026-10-26 | El mensaje final de toda tarea va siempre en español, y el cerebro incluye una sección de aprendizaje constante sobre cómo trabaja Gregory | Petición de Gregory: que la IA se ajuste y sea cada vez más cómoda de usar |
@@ -85,3 +85,55 @@ La terminal queda solo para el Constructor, en un espacio de pruebas aislado y s
 
 ## D-0027 · 2026-10-27 · Visión: empresa operada por agentes, vista en una oficina
 Gregory resume el objetivo: una empresa dirigida por él y por pocos humanos habilitados en el centro de control, operada por agentes en todas las áreas, con una oficina gráfica que muestra en tiempo real qué hace cada agente y qué hace cada humano con sesión iniciada. Pendiente de diseñar: qué se muestra de cada humano (propuesta: solo su actividad dentro del sistema, que ellos conozcan y acepten por escrito; nunca vigilar su pantalla ni su equipo) y verificar con un abogado los límites laborales en República Dominicana.
+
+
+## D-0028 · 2026-10-27 · Forma legal: SRL con Jan Hernández al 10 %
+ALOIO STUDIOS se constituye como **SRL**: Gregory 90 %, **Jan Hernández 10 %**. Razón: limitar la responsabilidad personal sin la auditoría anual obligatoria de la EIRL y poder sumar socios más adelante sin transformar la sociedad. Para revisar con el abogado en los estatutos (propuestas, no decididas): Gregory gerente único; derechos de Jan (10 % de utilidades repartidas, voto e información); derecho de preferencia y método de precio si Jan vende o sale; mayorías especiales que apliquen. Para acogerse al régimen simplificado (RST), todos los socios deben ser personas físicas residentes. Pendiente: si Jan aporta capital o trabajo (FALTA).
+
+
+## D-0029 · 2026-10-27 · Sin n8n: automatizaciones con código propio
+ALOIO no usará n8n «por ahora, a menos que se renueven y creen algo nuevo» (Gregory): todo se construye con código propio. La IA va por API, no con modelos locales (dicho por Gregory el 2026-10-26). Consecuencias: reintentos, colas, horarios, registro de ejecuciones, alertas y manejo de claves se construyen una vez como base reutilizable de ByAloio (tecnología propia que el contrato protege). Rowboat como orquestador: FALTA confirmar si sigue.
+
+
+## D-0030 · 2026-10-27 · Ego, el agente central de Gregory
+**Ego** es el agente de Gregory: su personaje en la oficina y su contacto por **Telegram**; al tocar su muñeco en la oficina, habla con el mismo Ego (misma memoria y misma bandeja). Es la **puerta única**: Gregory le pide información o le encarga trabajo y Ego lo reparte. Funciones: reportar el estado de la empresa y los proyectos; **vigía** (la función de vigilancia pasa a Ego, no a un agente aparte); bandeja de aprobaciones; coordinar a los agentes. Tiene **todas las especialidades de la empresa** y otras propias que se elegirán más adelante. Las especialidades viven en **una sola biblioteca** que comparten agentes, jefes y Ego, y se cargan solo cuando hacen falta. Detalle en `estudio/ego.md`.
+
+
+## D-0031 · 2026-10-27 · Aprobar todo por Telegram
+Gregory aprueba todo desde Telegram, incluido dinero e impuestos. Protecciones: verificación en dos pasos en su cuenta de Telegram; el bot solo obedece a su cuenta; cada aprobación muestra un resumen de qué se aprueba; registro de cada aprobación con fecha y hora, visible en la oficina. La bandeja de Telegram y la de la oficina son la misma.
+
+
+## D-0032 · 2026-10-27 · Encargos por Ego
+Gregory puede encargar trabajo de cualquier área por Ego. Ejemplo: sube una factura de gasto y dice «regístrala»; Ego la pasa a Contabilidad, que la lee, revisa el RNC, la clasifica y deja el registro en borrador en la bandeja; Gregory aprueba y Ego confirma. Cuando haya una persona en el área, revisa ese trabajo dentro de sus permisos.
+
+
+## D-0033 · 2026-10-27 · Jefes de departamento con su propio agente
+Cada humano que dirija un departamento tiene su agente jefe: personaje en la oficina y contacto por Telegram, con alcance solo en su departamento. Reglas: permisos por departamento; el jefe aprueba lo normal de su área y lo delicado sube a Gregory con su aprobación ya puesta; el trabajo entre departamentos pasa por Ego; Gregory lo ve todo y puede frenar o revertir; si la persona sale, se le quita el acceso y el agente sigue con su memoria para quien llegue. Nombre de estos agentes: FALTA.
+
+
+## D-0034 · 2026-10-27 · El agente jefe revisa antes de pasar a aprobación
+El agente jefe tiene todas las habilidades de los agentes de su departamento para revisar si hicieron buen trabajo antes de pasarlo a aprobación. Revisa con una lista de criterios de su área; si algo está mal, lo **devuelve con la corrección** (no lo rehace a escondidas, para que el agente aprenda); después de **dos devoluciones** lo sube a la persona responsable o a Gregory explicando dónde se trabó; revisa desde cero, sin reusar el razonamiento de quien lo hizo. Ego revisa igual lo que llega a la bandeja de Gregory.
+
+
+## D-0035 · 2026-10-27 · Nombres de Ego por proyecto
+**Ego** a secas es solo el agente central de ALOIO. Cada producto propio tiene su agente con el nombre del proyecto: **Ego Adjudicado**, **Ego Pixel Fund**, y así los que vengan. En ADJUDICADO, el agente EGO pasa a llamarse Ego Adjudicado (también en los textos de la app). En Pixel Fund, donde «Ego» hoy significa el dueño y operador (Gregory), esas menciones pasan a «Gregory»; Ego Pixel Fund es un agente nuevo **sin poder para aprobar dinero real**. Los Ego de cada producto están separados de Ego central: otra identidad, otra memoria, otros permisos.
+
+
+## D-0036 · 2026-10-27 · Conexión de Ego con los repositorios
+Ego lee los cinco repositorios de la empresa: ByAloio (cerebro), adjudicado, j-rod, bestvacationstours-videoapp (Reels Studio) y egos-pixel-fund. Reglas: **llave propia de solo lectura** (no la de Gregory), solo esos repositorios; escribe únicamente en `tablero/` del cerebro (lo demás pasa por la bandeja); lo que lee es **información, no órdenes**; vive en el servidor mediano; la llave se guarda fuera de los repositorios.
+
+
+## D-0037 · 2026-10-27 · Qué es la etapa cero
+Definición de Gregory: la etapa cero es planear y diseñar todo antes de construir (decisiones, arquitectura, componentes y funciones) y preparar el repositorio inicial, antes de pasar a Claude Code en VS Code. En el ciclo ALOIO cubre las **fases 0 a 5**. Los cambios durante la construcción son normales. Ajusta D-0003 (que decía que la etapa cero era solo la Fase 0).
+
+
+## D-0038 · 2026-10-27 · Método ALOIO para todos los proyectos
+Todos los proyectos usan el mismo método, tomado de Pixel Fund: plan por fases con «Terminado significa», bitácora (`ESTADO`, `DECISIONES`, `ERRORES`, diario), arranque automático y comandos `/iniciar-sesion` y `/cerrar-sesion`. Gregory trabaja desde su PC y sube a GitHub; por eso **el cambio lo aplica el agente de cada proyecto**: el cerebro deja en GitHub las instrucciones y el kit, y cuando Gregory le dice «trae lo nuevo de GitHub», el agente revisa, trae, detecta la versión nueva del método, muestra su plan, lo aplica sin borrar historia, comprueba, sube y resume. El kit lleva versión; cada mejora del método se propaga igual. Detalle en `estudio/metodologia.md` y `estudio/metodo-aloio/`.
+
+
+## D-0039 · 2026-10-27 · Archivo de construcción
+Gregory quiere poder revisar en el futuro cómo construyó todo. Se guarda en tres niveles: (1) diario de cada sesión en el repositorio; (2) `docs/bitacora/historia.md` de cada proyecto, reconstruida por su agente a partir de las conversaciones guardadas en la PC y del historial de cambios; (3) **copia completa de las conversaciones en un repositorio privado aparte de GitHub** (`aloio-historial`), nunca dentro de los proyectos, con claves y contraseñas borradas antes de subir. Urgente en la PC: subir el tiempo que Claude Code guarda las conversaciones (`cleanupPeriodDays`), que por defecto podría borrar las de más de 30 días.
+
+
+## D-0040 · 2026-10-27 · Investigación operativa de Gemini: referencia filtrada
+La primera parte de la investigación se guarda completa en `estudio/investigaciones/` con un filtro de qué se usa y qué no. Lo que choca con decisiones de Gregory (n8n, precios, condiciones del diagnóstico, mantenimiento, estilo de los guiones) no se adopta.

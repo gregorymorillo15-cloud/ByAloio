@@ -10,3 +10,4 @@
 - **Memoria:** `CAMBIOS-2026-09-15.md`. No tiene `CLAUDE.md`, bitácora, skills ni comandos de sesión: FALTA
 - **Siguiente paso:** FALTA
 - **Bloqueos:** FALTA
+- **Método ALOIO:** pendiente de regularizar; se parte del kit `proyectos/j-rod-kit/` (`estudio/metodo-aloio/regularizar/j-rod.md`).

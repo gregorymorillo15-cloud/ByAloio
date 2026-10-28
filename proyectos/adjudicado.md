@@ -12,6 +12,8 @@
 - **Siguiente paso:** ver «próximo paso» en `PROYECTO.md`. Resumen: FALTA
 - **Bloqueos:** auditoría de seguridad en curso (`auditoria-seguridad/CONTINUAR.md`).
 - **Papel en el portafolio:** caso principal (propuesto, pendiente de confirmar).
+- **Su agente:** el EGO de la app pasa a llamarse **Ego Adjudicado** (D-0035), también en los textos de la app. Se cambia al regularizar el proyecto.
+- **Método ALOIO:** pendiente de regularizar (`estudio/metodo-aloio/regularizar/adjudicado.md`).
 
 
 ## Planes de suscripción (según PROYECTO.md de ADJUDICADO, 2026-10-26; pueden cambiar)

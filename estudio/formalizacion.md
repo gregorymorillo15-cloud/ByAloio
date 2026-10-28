@@ -5,7 +5,7 @@
 
 ## Decisión previa (pendiente de Gregory)
 ¿Empezar como **persona física** con actividad comercial o constituir una **sociedad** (formas que menciona la DGII: SRL, EIRL, SA y SAS)? El trámite único en línea «Formalízate» (formalizate.gob.do, del Ministerio de Industria, Comercio y MiPymes) solo aplica a personas físicas, EIRL y SRL.
-Forma elegida: FALTA
+Forma elegida: **SRL**, Gregory 90 % y Jan Hernández 10 % (D-0028, 2026-10-27). Estatutos y derechos del socio: revisar con el abogado.
 
 ## Pasos según la guía de la DGII (para una sociedad)
 | Orden | Trámite | Dónde | Qué pide (resumen) | Costo y tiempo que indica la guía |
@@ -20,6 +20,8 @@ Para una persona física, los requisitos cambian: FALTA verificar con la DGII.
 - Según un artículo de Siempre al Día, las micro y pequeñas empresas y los «no clasificados» tenían como fecha límite el **15 de mayo de 2026**; ya pasó, así que un negocio nuevo debería **empezar facturando electrónicamente** (coincide con lo que investigó ADJUDICADO).
 - Pasos que indica: solicitar la habilitación como emisor electrónico ante la DGII, tener un sistema que genere los archivos exigidos con firma digital y completar las pruebas y la certificación.
 - Confirmar con la DGII o un contador qué aplica a una empresa nueva.
+- **Ojo (2026-10-27):** la investigación de Gemini (`estudio/investigaciones/2026-10-27-guia-operativa-filtro.md`) dice que la fecha límite para micro y pequeñas pasó al **15 de noviembre de 2026** y que quien se inscribe nuevo tiene 120 días desde su inscripción. Las dos fuentes no coinciden: confirmar.
+- Costos de referencia de esa investigación (por confirmar): SRL con capital de RD$100,000 ≈ RD$9,005 en tasas, nombre comercial incluido; cada marca denominativa ≈ RD$6,930 por clase (ByAloio y ADJUDICADO).
 
 ## Después de registrar
 - [ ] Abrir una cuenta para cobrar diagnósticos y proyectos.

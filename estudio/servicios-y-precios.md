@@ -3,7 +3,7 @@
 > Estado: incompleto. Lo que sigue es lo que Gregory ha definido; todo lo demás es FALTA.
 
 ## Servicios
-1. Automatización de procesos (n8n, Make, Zapier).
+1. Automatización de procesos, con código propio (no se usa n8n, D-0029).
 2. Landing pages y presencia web.
 3. Creación y gestión de contenido con IA.
 4. Agentes de IA y chatbots.
