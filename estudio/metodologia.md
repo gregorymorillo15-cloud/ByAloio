@@ -57,7 +57,7 @@ Si el proyecto ya tenía su plan o su especificación con otro nombre (por ejemp
 
 ## 5. Ego y el proyecto
 - `ESTADO.md` sigue la plantilla común (fase, qué funciona, siguiente paso, bloqueos, decisiones pendientes, pruebas, gasto en IA y semáforo). Ego lo lee junto con el plan y los últimos cambios para armar los resúmenes (D-0036).
-- **Semáforo (propuesta, por confirmar con Gregory):** verde = al menos una tarea comprobada en los últimos 5 días; amarillo = muchos cambios y ninguna tarea cerrada, o más de 72 horas esperando algo del cliente; rojo = más de 5 días quieto si es de cliente, o más de 14 si es propio.
+- **Semáforo (aprobado, D-0044):** verde = al menos una tarea comprobada en los últimos 5 días; amarillo = muchos cambios y ninguna tarea cerrada, o más de 72 horas esperando algo del cliente; rojo = más de 5 días quieto si es de cliente, o más de 14 si es propio.
 - **Productos propios:** cada uno tiene su agente «Ego + proyecto» (Ego Adjudicado, Ego Pixel Fund), separado de Ego central. Las aprobaciones siempre son de Gregory (D-0035).
 
 ## 6. Archivo de construcción (D-0039)
@@ -77,4 +77,4 @@ Si el proyecto ya tenía su plan o su especificación con otro nombre (por ejemp
 9. Marca y datos del cliente respetados.
 
 ## 8. Kit base de herramientas
-Superpowers, Context Mode, security-audit, comandos de sesión y arranque automático. Según el proyecto: kit de interfaces (Impeccable, UI UX Pro Max, taste-skill) o de video (hypit, hyperframes y las skills de Reels Studio). GSD: pendiente de decisión (recomendación: apagarlo para que haya un solo método).
+Superpowers, Context Mode, security-audit, comandos de sesión y arranque automático. Según el proyecto: kit de interfaces (Impeccable, UI UX Pro Max, taste-skill) o de video (hypit, hyperframes y las skills de Reels Studio). GSD: **se quita** (D-0045). El ecosistema de trabajo que Gregory usa en Claude se incorporará al kit cuando lo muestre.

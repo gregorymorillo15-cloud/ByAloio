@@ -1,6 +1,6 @@
 # Ego, el agente central de ALOIO
 
-Decidido por Gregory el 2026-10-27 (D-0030 a D-0036). Diseño aprobado en la etapa cero; **por construir**.
+Decidido por Gregory el 2026-10-27 (D-0030 a D-0036). Diseño aprobado en la etapa cero; **por construir** dentro de este repositorio, en `central/`, con Python (D-0041). IA: omniroute en pruebas y clave propia de Anthropic en producción; tope 50 USD al mes (D-0042). Semáforo: D-0044.
 
 ## Qué es
 El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por **Telegram**. Tocar el muñeco o escribirle por Telegram es hablar con el mismo Ego, con la misma memoria y la misma bandeja. Es la **puerta única**: Gregory le pide información o le encarga trabajo, y Ego lo reparte.
@@ -56,5 +56,3 @@ El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por 
 - Nombre de los agentes jefe de departamento.
 - Lista de lo delicado que siempre sube a Gregory.
 - Especialidades propias de Ego.
-- ¿Rowboat sigue como base del orquestador? (D-0029)
-- Umbrales del semáforo (propuesta en `estudio/metodologia.md` §5).

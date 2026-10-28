@@ -92,7 +92,7 @@ ALOIO STUDIOS se constituye como **SRL**: Gregory 90 %, **Jan Hernández 10 %**.
 
 
 ## D-0029 · 2026-10-27 · Sin n8n: automatizaciones con código propio
-ALOIO no usará n8n «por ahora, a menos que se renueven y creen algo nuevo» (Gregory): todo se construye con código propio. La IA va por API, no con modelos locales (dicho por Gregory el 2026-10-26). Consecuencias: reintentos, colas, horarios, registro de ejecuciones, alertas y manejo de claves se construyen una vez como base reutilizable de ByAloio (tecnología propia que el contrato protege). Rowboat como orquestador: FALTA confirmar si sigue.
+ALOIO no usará n8n «por ahora, a menos que se renueven y creen algo nuevo» (Gregory): todo se construye con código propio. La IA va por API, no con modelos locales (dicho por Gregory el 2026-10-26). Consecuencias: reintentos, colas, horarios, registro de ejecuciones, alertas y manejo de claves se construyen una vez como base reutilizable de ByAloio (tecnología propia que el contrato protege). Rowboat: fuera (D-0043).
 
 
 ## D-0030 · 2026-10-27 · Ego, el agente central de Gregory
@@ -137,3 +137,23 @@ Gregory quiere poder revisar en el futuro cómo construyó todo. Se guarda en tr
 
 ## D-0040 · 2026-10-27 · Investigación operativa de Gemini: referencia filtrada
 La primera parte de la investigación se guarda completa en `estudio/investigaciones/` con un filtro de qué se usa y qué no. Lo que choca con decisiones de Gregory (n8n, precios, condiciones del diagnóstico, mantenimiento, estilo de los guiones) no se adopta.
+
+
+## D-0041 · 2026-10-27 · Ego se construye dentro de ByAloio, en Python
+El código de la central vive en este repositorio, en `central/` (Ego primero; después la bandeja, los agentes y la oficina web en `central/oficina/`). El cerebro sigue en sus carpetas. Una sola bitácora (`docs/bitacora/`) y un plan de construcción (`docs/PLAN.md`) para todo el repositorio. Al construir, el agente no toca los documentos del cerebro salvo la bitácora y el plan; los cambios al cerebro se proponen a Gregory. Lenguaje: Python, como Pixel Fund (se reaprovechan sus piezas de agentes, Telegram y omniroute). Gregory preguntó para qué serviría ByAloio si el código iba aparte: ByAloio pasa a ser la central completa, el cerebro y el sistema que lo usa.
+
+
+## D-0042 · 2026-10-27 · IA de Ego y tope de gasto
+**Pruebas:** omniroute con caminos gratuitos; mientras dure, Ego lee solo el estado y los planes de los proyectos y deja fuera lo sensible del cerebro (`clientes/`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`), porque esos caminos pueden usar los datos para entrenar. **Producción:** clave propia de Anthropic, solo para Ego. **Tope: 50 USD al mes**; al llegar, Ego sigue sin IA (lee y reporta datos) y avisa.
+
+
+## D-0043 · 2026-10-27 · Rowboat queda fuera
+Ego y sus agentes se construyen con código propio en Python. Rowboat (con Ollama) se guarda como parte de la historia de ALOIO: lo que se intentó al principio y por qué no funcionó (`docs/bitacora/historia.md`).
+
+
+## D-0044 · 2026-10-27 · Semáforo de Ego aprobado
+Verde: al menos una tarea comprobada en los últimos 5 días. Amarillo: muchos cambios y ninguna tarea cerrada, o más de 72 horas esperando algo del cliente. Rojo: más de 5 días quieto (cliente) o más de 14 días (producto propio). Se ajusta con el uso.
+
+
+## D-0045 · 2026-10-27 · GSD se quita
+GSD (Get Shit Done) estaba instalado en ADJUDICADO (versión completa: 72 comandos y ganchos, desde el 2026-09-22) y en Pixel Fund (versión reducida), pero ninguno lo usaba (no existe su carpeta `.planning/`). Hace lo mismo que el método ALOIO y gasta contexto en cada sesión. Se desinstala al regularizar cada proyecto y se deja anotado que se probó. Gregory mostrará más adelante un repositorio con su ecosistema de trabajo en Claude (skills y herramientas de desarrollo) para incorporarlo al método.

@@ -20,6 +20,7 @@ Ver la tabla en `estudio/ego.md`. Ningún proyecto está regularizado todavía c
 3. Gregory regulariza cada proyecto desde su PC con «trae lo nuevo de GitHub» y «aplica el método ALOIO», en este orden: J-ROD, Reels Studio, ADJUDICADO, Pixel Fund.
 4. Crear el repositorio privado `aloio-historial` (D-0039).
 5. Construir Ego (después de regularizar): llave de solo lectura, lectura de los cinco repositorios, primer resumen por Telegram.
-6. Decisiones pendientes de Gregory: GSD (recomendación: apagarlo), umbrales del semáforo, nombre de los agentes jefe, si Jan aporta capital o trabajo, ¿Rowboat sigue?
+6. Decisiones pendientes de Gregory: nombre de los agentes jefe, si Jan aporta capital o trabajo, lista de lo delicado. (GSD, semáforo y Rowboat ya decididos: D-0043 a D-0045.)
+9. **Etapa cero de Ego (en curso):** decidido que vive en `central/` de este repositorio, en Python, con omniroute en pruebas y Anthropic en producción, tope 50 USD/mes (D-0041, D-0042). Falta: especificación de Ego v1, `docs/PLAN.md`, `central/CLAUDE.md` y lo que hace Gregory (bot de Telegram, llave de GitHub de solo lectura, espacio en el servidor mediano).
 7. Siguen de antes: identidad visual (Gregory la piensa con calma), lista de cosas delicadas, permiso de Best Vacations para mostrarlo, regenerar la clave expuesta de Pixabay, consultas al abogado (estatutos de la SRL, límites laborales del panel).
 8. Esperar las demás partes de la investigación de Gemini y filtrarlas igual.

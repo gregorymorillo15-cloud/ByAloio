@@ -72,7 +72,7 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 - [ ] Plantilla por fase
 - [ ] Roles de agentes
 - [x] n8n: **no** (D-0029). IA por API, no con modelos locales (Ollama fuera)
-- [ ] ¿Rowboat sigue como orquestador? FALTA
+- [x] Rowboat: **fuera** (D-0043); queda en la historia
 - [ ] Límite mensual de gasto en IA por proyecto
 
 ## Capa 7 · Operación y cuidado
@@ -85,7 +85,7 @@ Decisión del 2026-10-26: primero se registra la empresa, los servicios y la mar
 
 ## Decisiones abiertas
 - [ ] Tablero: ¿documento que se actualiza solo o página propia?
-- [ ] GSD: ¿se mantiene o lo reemplaza el método ALOIO? Recomendación (2026-10-27): apagarlo y dejar solo el método ALOIO. Decide Gregory
+- [x] GSD: **se quita** (D-0045)
 - [ ] ¿Qué identidad de git usar en este repositorio?
 
 ## Investigaciones para diseñar los agentes (2026-10-26)

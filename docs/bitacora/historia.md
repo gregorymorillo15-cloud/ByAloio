@@ -1,0 +1,26 @@
+# Historia de ALOIO
+
+Cómo se construyó ALOIO, incluido lo que se intentó y no funcionó. Sirve para revisar el camino y para la metodología y el portafolio (D-0039). Se completa al cerrar cada fase.
+
+## Los inicios (abril de 2026): Ego local con Rowboat y Ollama
+- **Qué se intentó:** un entorno de IA en la PC de Gregory llamado «ALOIO Intelligence & Automation»: la plataforma de agentes **Rowboat** en contenedores Docker (sobre Windows con WSL2) y el modelo **Qwen 2.5 Coder 14B** corriendo localmente con **Ollama**, para no pagar IA por uso. Se creó un «Meta-Agente ALOIO» como director de operaciones y arquitecto de sistemas. (Ya entonces Gregory firmaba como Gregory «Ego» Morillo.)
+- **Qué pasó:** los contenedores levantaron, pero Rowboat nunca logró recibir respuestas de Ollama («Something went wrong»). Se probaron cambios de configuración de red, variables de entorno y una dirección fija, sin éxito. El informe de cierre de sesión del 12 de abril de 2026 dejó el problema abierto (fuente: «Estado del Proyecto ALOIO: Reporte de Diagnóstico V1», en el Proyecto ALOIO de claude.ai).
+- **Qué se aprendió:** depender de la potencia de la PC y de una plataforma de terceros difícil de configurar frenaba todo. El trabajo real avanzó por otro camino: primero Gemini en un chat (copiando y pegando código), después Claude con la etapa cero en la nube y Claude Code en VS Code.
+- **Cómo terminó:** el 2026-10-26 Gregory decidió que la IA va por API y no con modelos locales; el 2026-10-27, que Rowboat queda fuera (D-0043) y que Ego se construye con código propio en Python dentro de este repositorio (D-0041).
+
+## Otras herramientas que se probaron y se dejaron
+- **n8n** (y la idea de automatizar con Make o Zapier): descartado el 2026-10-27; ALOIO construye sus automatizaciones con código propio (D-0029).
+- **GSD (Get Shit Done):** instalado en ADJUDICADO el 2026-09-22 y en Pixel Fund en octubre, nunca usado de verdad; se quita (D-0045).
+
+## Proyectos, en orden de inicio
+| Desde | Proyecto | Nota |
+| --- | --- | --- |
+| 2026-04-18 | J-ROD | Primer proyecto en GitHub; estadísticas de baloncesto en vivo |
+| 2026-09-17 | ADJUDICADO | Etapa cero del 17 al 19 de septiembre; código desde el 2026-09-23 |
+| 2026-10-21 | Pixel Fund | Nace con el método que luego se volvió el método ALOIO |
+| 2026-10-24 | Reels Studio | Cliente Best Vacations Tours (antes: filtro de leads, ~150 USD) |
+| 2026-10-26 | Cerebro ByAloio | La central: cerebro, método y, desde el 2026-10-27, Ego |
+
+## El cerebro y la central (octubre de 2026)
+- **2026-10-26:** nace el repositorio ByAloio con la guía ARAÑA; entrevista y primeras decisiones (D-0001 a D-0021).
+- **2026-10-27:** visión de empresa operada por agentes con oficina visual; diseño de Ego; método ALOIO v1 y su kit, subido a los cuatro proyectos; Ego se construirá aquí, en `central/` (D-0022 a D-0045).

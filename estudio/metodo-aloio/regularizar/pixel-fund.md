@@ -17,6 +17,7 @@ Para el agente de este proyecto. Gregory te pidió «trae lo nuevo de GitHub» y
 4. **El guardián de la bóveda** (`web/src/oficina/guardian.ts`) está inspirado en Gregory y sus frases juegan con la palabra «ego». **Pregúntale a Gregory** si se quedan como están.
 5. **Código:** **no** cambies nombres de usuario, cuentas, claves de configuración, tablas ni datos guardados (por ejemplo, la cuenta del panel en `api/auth.py`), porque puede romper el acceso. Si conviene cambiar alguno, muéstrale la lista y que decida.
 6. **Estado:** agrega a `docs/bitacora/ESTADO.md` los campos del kit que faltan: tipo (producto propio), agente del proyecto (Ego Pixel Fund, por construir), fase del ciclo ALOIO, semáforo y gasto en IA del mes.
+6b. **Quitar GSD** (D-0045 del cerebro): si GSD Core está instalado en este proyecto (comandos o archivos `gsd-*` en `.claude/`), quítalo sin tocar las demás skills. Anótalo en `DECISIONES.md`.
 7. **Kit:** copia `docs/metodo-aloio/` (ya viene en este cambio). Une la sección `seccion-claude.md` al final de `CLAUDE.md` solo en lo que no esté ya cubierto.
 8. **Historia:** `docs/bitacora/historia.md` desde la etapa cero, los 16 diarios de `sesiones/` (ya están en GitHub), las conversaciones guardadas de Claude Code y el historial de git. Sigue «Archivo de construcción» del README.
 9. **Comprobar:** `bash scripts/check.sh` en verde (motor y web). Simula el arranque.
