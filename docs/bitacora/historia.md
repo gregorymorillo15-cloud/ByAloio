@@ -24,3 +24,4 @@ Cómo se construyó ALOIO, incluido lo que se intentó y no funcionó. Sirve par
 ## El cerebro y la central (octubre de 2026)
 - **2026-10-26:** nace el repositorio ByAloio con la guía ARAÑA; entrevista y primeras decisiones (D-0001 a D-0021).
 - **2026-10-27:** visión de empresa operada por agentes con oficina visual; diseño de Ego; método ALOIO v1 y su kit, subido a los cuatro proyectos; Ego se construirá aquí, en `central/` (D-0022 a D-0045).
+- **2026-10-28:** organigrama v2 y jefes con apodos de anime (D-0055, D-0056). Primeros personajes de la oficina: los seis jefes, hechos en Blender sobre un kit comprado en Envato, con rostro inspirado en el anime y ropa de calle; Kakashi fue el piloto y Kurapika necesitó ocho versiones hasta reconocerse (D-0059, D-0060).

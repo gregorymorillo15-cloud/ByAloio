@@ -221,3 +221,11 @@ Amplía D-0018 y D-0034.
 
 ## D-0058 · 2026-10-28 · Fichas de agentes: Comercial y Clientes aprobadas
 Gregory aprobó las fichas de **Comercial y marca** (Jiraiya, Recepción, Ventas, Contenido, Investigador de mercado) y de **Clientes y entrega** (Shikamaru, Diagnóstico, Propuestas, Seguimiento de entrega, Soporte): misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción, criterios del jefe, límites y medición. Las fichas de **Finanzas y Legal** (Nanami, Contador, Impuestos, Kurapika, Formalización, Contratos) quedan escritas, pendientes de su revisión. Índice y enlaces: `estudio/fichas/README.md`.
+
+
+## D-0059 · 2026-10-28 · Personajes de los seis jefes aprobados
+Gregory aprobó el aspecto gráfico de los seis agentes jefe para la oficina. **Base:** el Business Character Kit de Envato Elements (licencia de su suscripción de pago; 4 cuerpos con 20 poses, estilo caricatura 3D, con esqueleto). **Herramienta:** Blender 5.2.2 en su PC, manejado con programas que arman cada personaje sobre una copia del kit. **Regla de diseño:** cuerpo del kit, rostro adaptado al personaje de anime y ropa de la vida real con sus colores; sin símbolos del anime (D-0056). Resultado: Kakashi (Daniel; Gregory eligió el copete ondulado de la primera versión), Jiraiya (Anthony), Shikamaru (Daniel), Nanami (Daniel con iPad), Kurapika (Daniel con maletín; a pedido de Gregory, más fiel y en su etapa final de traje negro, con ojos escarlata y cadenas, para que no parezca mujer) y Netero (Anthony con laptop). Detalle y fotos: `central/oficina/personajes/LEEME.md`. Ego se hace al final, con diseño propio. Pendiente: las cinco poses de oficina de cada jefe.
+
+
+## D-0060 · 2026-10-28 · Dónde se guardan los personajes
+En `central/oficina/personajes/`: los modelos finales de Blender (con Git LFS, para que el repositorio no crezca con cada cambio), las fotos y los programas que los arman, para no tener que rehacer nada. El kit original de Envato se queda en la PC de Gregory y no se sube. **Excepción a `central/CLAUDE.md`:** esos programas son herramientas de diseño y van en español; si alguno pasa a formar parte del código de la central, se traduce. Se subieron en una rama aparte (`personajes-oficina`) para que Gregory la revise y la una a la versión principal.

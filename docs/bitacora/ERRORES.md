@@ -13,7 +13,21 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0003 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0005 -->
+
+### E-0004 · 2026-10-28 · resuelto
+- **Síntoma**: Gregory vio a Kurapika y lo tomó por una mujer; también dijo que no se parecía al personaje.
+- **Contexto**: personajes de los jefes en Blender; Kurapika con melena hasta la quijada, arete largo, pose caminando y saco azul genérico.
+- **Causa raíz**: se buscó parecido solo con rasgos sueltos (pelo y arete) sin revisar cómo se leía el conjunto; los rasgos finos del personaje, sumados al estilo del kit, lo feminizaban.
+- **Arreglo**: versión de su etapa final (traje negro, corbata), ojos escarlata, cadenas en la mano derecha, flequillo en puntas y lados más cortos (D-0059).
+- **Lección**: en cada personaje, mirar la lámina completa y preguntarse si se reconoce a primera vista y si se lee como el personaje (incluido si es hombre o mujer); priorizar sus rasgos más icónicos.
+
+### E-0003 · 2026-10-28 · resuelto
+- **Síntoma**: la primera foto de Kakashi salió con la pizarra de la pose, un cuarto gris de fondo y el muñeco descentrado.
+- **Contexto**: programa que limpia la pose del kit antes de vestir al personaje.
+- **Causa raíz**: se borraron solo las piezas sin «padre», pero la pizarra colgaba de otra pieza; y el fondo venía del ambiente propio del archivo del kit.
+- **Arreglo**: se borra todo lo que no pertenezca al esqueleto del personaje y se pone un fondo propio (`scripts/comun.py`, `quitar_utileria` y `fotos`).
+- **Lección**: al limpiar un archivo del kit, decidir por pertenencia al esqueleto, no por si la pieza tiene padre; revisar siempre la primera foto antes de seguir.
 
 ### E-0002 · 2026-10-28 · resuelto
 - **Síntoma**: en la sesión se dieron dos datos sin comprobar: que Reels Studio era solo Python (su app de escritorio es Electron con React y TypeScript) y que la regla de explicar por qué se rechaza un cliente era D-0012 (D-0012 es «Dos líneas de negocio»).

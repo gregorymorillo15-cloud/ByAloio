@@ -1,6 +1,6 @@
 # Fichas de los agentes
 
-Una ficha por agente: misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción (D-0057), criterios con los que revisa su jefe, límites y qué se mide. Organigrama: `estudio/organigrama-empresa.md` (D-0055).
+Una ficha por agente: misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción (D-0057), criterios con los que revisa su jefe, límites y qué se mide. Organigrama: `estudio/organigrama-empresa.md` (D-0055). Cómo se ve cada jefe en la oficina: `central/oficina/personajes/LEEME.md` (D-0059).
 
 Los textos completos están hoy en documentos de Claude (enlaces abajo). Cuando se construya Gedo Mazo, cada ficha pasa a `gedo-mazo/agentes/empresa/<departamento>/` como archivo del repositorio, y estos enlaces quedan como historia.
 
