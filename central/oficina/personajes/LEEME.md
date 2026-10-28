@@ -12,8 +12,7 @@ Láminas del equipo: `fotos/equipo_jefes_cuerpo.png` y `fotos/equipo_jefes_caras
 | **Nanami** | Finanzas | Daniel con iPad | Pelo rubio peinado, lentes de marco grueso; traje beige, camisa azul, corbata dorada con manchas, reloj | v2 |
 | **Kurapika** | Legal y registro | Daniel con maletín | Su etapa final del anime: traje negro, camisa blanca, corbata negra, ojos escarlata, flequillo rubio en puntas, arete con piedra roja, cadenas en los dedos de la mano derecha | v8 |
 | **Netero** | Estudio y método | Anthony con laptop | Calvo con moño, barba blanca larga, bigote y cejas largas, algo más bajo; camisa blanca de lino, pantalón gris | v3 |
-
-**Ego** se hace al final, con diseño propio (sin anime).
+| **Ego** | Agente central; representa a Gregory (Dirección) | Daniel sentado en el escritorio | Sukuna en el cuerpo de Megumi: pelo negro en puntas, ojos rojos con un segundo par debajo, marca negra bajo cada ojo hacia el pómulo, sonrisa de superioridad, dos brazos; conjunto negro (saco, camisa carbón, pantalón y zapatos). Va sentado en su silla | v3, aprobada «por ahora» (D-0063) |
 
 ## Qué hay en esta carpeta
 - `modelos/` · el archivo de Blender final de cada jefe (se guardan con Git LFS; para bajarlos hace falta `git lfs pull`). Se pueden abrir y girar en Blender, cambiar de pose o retocar a mano.
@@ -32,6 +31,6 @@ Láminas del equipo: `fotos/equipo_jefes_cuerpo.png` y `fotos/equipo_jefes_caras
 - Los modelos del kit pesan cerca de un millón de triángulos cada uno: sirven para fotos (camino «imágenes renderizadas» del panel visual); para 3D en vivo en la página habría que aligerarlos.
 
 ## Pendiente
-- Ego, con diseño propio.
+- Ego: más pelo sobre las orejas y el marco de la silla del kit, que sigue azul.
 - Las cinco poses de la oficina para cada jefe (trabajando, informando, esperando aprobación, aviso y libre).
 - Nombres y aspecto de los agentes de cada equipo.
