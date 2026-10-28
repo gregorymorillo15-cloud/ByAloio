@@ -30,6 +30,8 @@ La central de ALOIO es una **maqueta 3D del edificio, vista desde arriba con par
 - Hay que rehacerla entera para añadir después los personajes y los datos en vivo.
 
 ## 3. Reparto de las salas
+
+> **Actualizado el 2026-10-28 (D-0064):** el reparto de abajo fue la primera propuesta. El plano definitivo pone Dirección al centro del fondo, el centro de control y servidores en una sola sala arriba a la izquierda (sin almacén), la espera de clientes debajo, Clientes y entrega abajo a la izquierda, Comercial y marca al fondo (donde iba la cocina), la cocina al fondo a la derecha y Recepción en el vestíbulo. Detalle: `central/oficina/edificio/LEEME.md`.
 Propuesta **[decisión del constructor]**, siguiendo la referencia y el organigrama v2 (D-0055, D-0056). La referencia tiene salas de sobra para los seis departamentos.
 
 | Zona de la referencia | Uso en ALOIO | Puestos |
@@ -83,6 +85,8 @@ Gregory quiere ver el proyecto entero antes de programar, no solo la primera ent
 4. **La oficina cobra vida:** los agentes se encienden y se mueven según lo que hacen. Primero con lo que Ego lee de la bitácora (camino 1 de D-0054); después, en vivo desde la PC de Gregory (camino 2). Esto espera a Ego v1 y a la regla D-0048.
 5. **Personas con sesión abierta** y la bandeja «Te necesitan» en la sala de control, con permisos por área (D-0057).
 6. **El cerebro con la araña** en la sala de servidores (D-0061).
+
+**Clientes en el edificio (idea de Gregory, 2026-10-28; anotada, sin hacer todavía):** cada proyecto de cliente abierto se ve como ese cliente **esperando dentro del edificio**. Sitio propuesto: el **vestíbulo acristalado** de la entrada (abajo a la izquierda, 7 × 2,5 m), convertido en **sala de espera de clientes** con unos 8 puestos de espera numerados (dos sofás enfrentados, dos sillones, mesa de centro, agua y rótulo «Clientes»). Está pegado a Clientes y entrega, con puerta directa: cuando el proyecto se entrega, Shikamaru sale a recibir al cliente. El sofá junto al mostrador de recepción queda para los **prospectos** (aún no contratan; los atiende Comercial). Entra en la entrega 4, con el sistema de estados.
 
 ## 8. Cómo se entrega la primera
 1. Una lámina con la planta vista desde arriba y el reparto de salas, para que Gregory la apruebe antes de modelar los detalles.

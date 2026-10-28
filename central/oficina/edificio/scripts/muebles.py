@@ -38,6 +38,46 @@ def material(nombre, hexa, rugosidad=0.6, metal=0.0, brillo=0.0, vidrio=False):
     return m
 
 
+def baldosa(nombre, hexa, junta, tam, rugosidad=0.7, contraste=0.0):
+    """Suelo de baldosas cuadradas de `tam` metros con juntas finas (se mide en metros reales del objeto).
+    `contraste` aclara una de cada dos piezas, para que no se vea plano."""
+    m = material(nombre, hexa, rugosidad)
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    ladrillo = nt.nodes.new("ShaderNodeTexBrick")
+    ladrillo.offset = 0.0
+    ladrillo.inputs["Scale"].default_value = 1.0 / tam
+    ladrillo.inputs["Brick Width"].default_value = 1.0
+    ladrillo.inputs["Row Height"].default_value = 1.0
+    ladrillo.inputs["Mortar Size"].default_value = 0.012
+    ladrillo.inputs["Mortar Smooth"].default_value = 0.2
+    base = lineal(hexa)
+    clara = tuple(min(1.0, c * (1 + contraste)) for c in base[:3]) + (1.0,)
+    ladrillo.inputs["Color1"].default_value = base
+    ladrillo.inputs["Color2"].default_value = clara
+    ladrillo.inputs["Mortar"].default_value = lineal(junta)
+    nt.links.new(coord.outputs["Object"], ladrillo.inputs["Vector"])
+    nt.links.new(ladrillo.outputs["Color"], p.inputs["Base Color"])
+    return m
+
+
+def moqueta(nombre, hexa):
+    """Moqueta: color liso con un grano muy suave."""
+    m = material(nombre, hexa, 0.95)
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    ruido = nt.nodes.new("ShaderNodeTexNoise")
+    ruido.inputs["Scale"].default_value = 180.0
+    mezcla = nt.nodes.new("ShaderNodeMix")
+    mezcla.data_type = "RGBA"
+    mezcla.inputs["Factor"].default_value = 0.12
+    mezcla.inputs["A"].default_value = lineal(hexa)
+    nt.links.new(ruido.outputs["Color"], mezcla.inputs["B"])
+    nt.links.new(mezcla.outputs["Result"], p.inputs["Base Color"])
+    return m
+
+
 # ---------- muebles del paquete ----------
 
 TIPOS = {"MESH", "CURVE", "SURFACE", "FONT", "META"}

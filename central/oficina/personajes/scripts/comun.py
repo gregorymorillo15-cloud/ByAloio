@@ -88,6 +88,10 @@ class Personaje:
         bm.free()
         ob.data.materials.clear()
         ob.data.materials.append(mat)
+        for s in ob.material_slots:  # en algunos cuerpos la piel va guardada en el objeto: que mande la capa
+            s.link = "DATA"
+        for mod in [m for m in ob.modifiers if m.type == "NODES"]:  # el kit le vuelve a poner la piel con nodos
+            ob.modifiers.remove(mod)
         pos = 1  # justo después del espejo, antes de los huesos
         for tipo, nom in (("SMOOTH", "Alisar"), ("DISPLACE", "Separar")):
             ob.modifiers.new(nom, tipo)

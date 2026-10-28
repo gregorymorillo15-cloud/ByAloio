@@ -2,6 +2,8 @@
 
 Maqueta 3D del edificio de la oficina, vista desde arriba con paredes bajas. Diseño y reparto de salas: `docs/especificacion/oficina-3d.md`. Aspecto **aprobado por Gregory el 2026-10-28** («ahora sí está perfecto», D-0062).
 
+**Plano definitivo (D-0064):** centro de control y servidores (arriba izquierda), espera de clientes, Clientes y entrega (abajo izquierda, fachada de vidrio), Dirección al centro del fondo (Ego), Comercial y marca, baños, pasillo y cocina con la salida de emergencia (fondo derecha), Construcción en la zona abierta (Kakashi y cuatro islas), Recepción en el vestíbulo, sala de reuniones y los tres despachos de la derecha. Fotos actuales: `fotos/central_v3*.png` (edificio) y `fotos/central_jefes*.png` (con los siete sentados). `fotos_cerca.py` saca vistas de cerca de un edificio ya armado.
+
 ## Qué hay
 - `fotos/central_v2.png` · **versión aprobada**: edificio vacío con salas y muebles, en ambiente sobrio (grises, negro, madera y vidrio), como la foto de referencia.
 - `fotos/central_v1.png` · primera versión, con alfombras de color por departamento. Gregory la descartó por tener demasiado color; se guarda como historia.

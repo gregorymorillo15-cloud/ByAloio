@@ -14,6 +14,22 @@ Láminas del equipo: `fotos/equipo_jefes_cuerpo.png` y `fotos/equipo_jefes_caras
 | **Netero** | Estudio y método | Anthony con laptop | Calvo con moño, barba blanca larga, bigote y cejas largas, algo más bajo; camisa blanca de lino, pantalón gris | v3 |
 | **Ego** | Agente central; representa a Gregory (Dirección) | Daniel sentado en el escritorio | Sukuna en el cuerpo de Megumi: pelo negro en puntas, ojos rojos con un segundo par debajo, marca negra bajo cada ojo hacia el pómulo, sonrisa de superioridad, dos brazos; conjunto negro (saco, camisa carbón, pantalón y zapatos). Va sentado en su silla | v3, aprobada «por ahora» (D-0063) |
 
+## Agentes (D-0065, D-0066)
+Van sentados (cuerpos «sitting at the desk» del kit), con ropa normal en los colores de su personaje. Ninguno se parece a otro: cada cuerpo se usa dos veces con pelo, colores y rasgos distintos. Personajes femeninos: pecho grande y blusa en V. Programa: `scripts/agentes.py` (con `peinados.py` y `uniforme.py`); modelos en `modelos/agentes/`, fotos en `fotos/agentes/` (láminas `agentes_caras.png` y `agentes_cuerpo.png`).
+
+| Agente | Puesto | Por qué ese nombre | Cuerpo | Cómo se ve |
+| --- | --- | --- | --- | --- |
+| **Hinata** (Naruto) | Recepción (Comercial y marca) | Amable y paciente, recibe a todos | Amelia | Pelo largo índigo con flequillo recto, ojos lavanda, chaqueta lila |
+| **Nobara** (JJK) | Ventas | Directa y segura | Agnes | Melena corta castaño cobrizo, blusa blanca, pantalón negro |
+| **Sai** (Naruto) | Contenido | Es artista: dibuja y crea | Daniel | Pelo negro corto, piel pálida, chaqueta gris, camisa roja |
+| **Neji** (Naruto) | Investigador de mercado | Su mirada lo ve todo | Anthony | Pelo largo castaño con raya al medio, ojos lavanda, camisa crema |
+| **Sakura** (Naruto) | Diagnóstico (Clientes y entrega) | Médica: encuentra el problema | Amelia | Pelo rosa a los hombros, ojos verdes, chaqueta roja |
+| **Killua** (HxH) | Propuestas | Estratega rápido | Daniel | Pelo blanco esponjoso, ojos azules, chaqueta morada |
+| **Gon** (HxH) | Seguimiento de entrega | No suelta algo hasta terminarlo | Anthony | Pelo negro verdoso en puntas altas, ropa verde |
+| **Shoko** (JJK) | Soporte | La que cura lo que se rompe | Agnes | Melena castaño claro con flequillo de lado, ojos cansados, lunar, ropa gris |
+
+Rehacer uno: copiar el cuerpo sentado del kit y correr `blender -b --factory-startup --disable-autoexec <copia.blend> --python scripts/agentes.py -- <salida.blend> <carpeta_fotos> <agente>`.
+
 ## Qué hay en esta carpeta
 - `modelos/` · el archivo de Blender final de cada jefe (se guardan con Git LFS; para bajarlos hace falta `git lfs pull`). Se pueden abrir y girar en Blender, cambiar de pose o retocar a mano.
 - `fotos/` · frente, tres cuartos y cara de cada jefe (fondo transparente, listas para ponerlas sobre la oficina).

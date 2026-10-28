@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC (Claude)_
+_Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y personajes en la PC (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -8,12 +8,15 @@ _Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC
 - **Agente del proyecto:** Ego (el central), por construir
 - **Fase del ciclo ALOIO (0 a 8):** etapa cero de la central completa (D-0048). Ego v1 ya tiene especificación y plan; **no se construye hasta definir todos los agentes y el organigrama**
 - **Fase del plan (`docs/PLAN.md`):** en espera hasta cerrar la etapa cero completa
-- **Semáforo:** verde (avance hoy: organigrama v2, jefes con nombre, lista de lo delicado, fichas de dos departamentos, personajes de los seis jefes y el cerebro con la araña aprobados)
+- **Semáforo:** verde (avance hoy: organigrama v2, jefes con nombre, lista de lo delicado, fichas de dos departamentos, personajes de los seis jefes, el cerebro con la araña, el edificio de la central, Ego y ocho agentes)
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0061, método ALOIO v1 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0066, método ALOIO v1 y su kit.
+- **La central en 3D (foto fija):** el edificio con su plano definitivo (D-0062, D-0064) en `central/oficina/edificio/`, con Ego y los seis jefes sentados en sus escritorios. Se rehace con los programas de esa carpeta (Blender 5.2.2). Diseño de la versión en vivo: `docs/especificacion/oficina-3d.md`.
+- **Ego:** Sukuna en el cuerpo de Megumi, aprobado por ahora (D-0063).
+- **Agentes con personaje:** Hinata, Nobara, Sai y Neji (Comercial y marca); Sakura, Killua, Gon y Shoko (Clientes y entrega) (D-0065). Ropa normal; personajes femeninos con pecho grande y blusa en V (D-0066).
 - **El cerebro con la araña:** página animada aprobada (D-0061) en `central/oficina/cerebro/`; se abre con doble clic y se pone al día con `node central/oficina/cerebro/construir.js`.
-- **Personajes de la oficina:** los seis jefes (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika y Netero) aprobados por Gregory, con modelo de Blender, fotos y programa cada uno, en `central/oficina/personajes/` (D-0059, D-0060). Falta Ego.
+- **Personajes de la oficina:** los seis jefes (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika y Netero) aprobados por Gregory, con modelo de Blender, fotos y programa cada uno, en `central/oficina/personajes/` (D-0059, D-0060), más Ego y los ocho agentes de arriba.
 - Organigrama v2 (D-0055), jefes con nombre (D-0056), lista de lo delicado (D-0057) y fichas en `estudio/fichas/` (D-0058).
 - Base de la biblioteca Gedo Mazo definida a partir de ECC (D-0049, D-0053); la carpeta `gedo-mazo/` está por crear.
 - `aloio-historial` creado; Pixel Fund ya sube ahí sus conversaciones.
@@ -24,6 +27,7 @@ _Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC
 ## Qué se hizo desde la última revisión
 - Sesión del 2026-10-28: ver `docs/bitacora/sesiones/2026-10-28-0859.md`.
 - Sesión del 2026-10-28 (personajes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1130.md`.
+- Sesión del 2026-10-28 (la oficina, Ego y los primeros agentes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1330.md`.
 
 ## Próximos pasos
 1. Hecho (2026-10-28): Gregory configuró en su PC que Claude Code guarde las conversaciones 10 años (`cleanupPeriodDays`, D-0039).
@@ -32,15 +36,15 @@ _Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC
 4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.
 5. Regularizar los proyectos desde la PC: Pixel Fund ya aplica el método v1; faltan J-ROD, Reels Studio y ADJUDICADO («trae lo nuevo de GitHub y aplica el método ALOIO»). Cada uno sube sus conversaciones a `aloio-historial`.
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
-7. Personajes (cuando Gregory lo decida): Ego con diseño propio; las cinco poses de oficina de cada jefe; después, los agentes de cada equipo. Primero unir la rama `personajes-oficina` a la versión principal (trae también el cerebro con la araña).
+7. Oficina y personajes: sentar a los ocho agentes en sus puestos; nombres y personajes de los agentes de Finanzas, Legal, Estudio y método y Construcción; las poses de oficina de cada uno. Todo está en la rama `personajes-oficina`; Gregory pidió **no unirla todavía** a la principal.
 8. El cerebro con la araña: Gregory elige entre la araña del reel y la de alambre 3D (las dos están guardadas); que se actualice solo cuando exista Ego.
 
 ## Bloqueos
 - Ninguno para empezar la fase 0. Las fases 1, 3, 4 y 6 de Ego necesitan algo de Gregory (llave de GitHub, bot de Telegram, clave de omniroute, servidor); está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- Nombres de los agentes de cada equipo (mismo anime que su jefe).
-- Cómo se verá Ego (sin anime, diseño propio).
+- Nombres de los agentes de Finanzas, Legal, Estudio y método y Construcción (los de Comercial y Clientes ya están, D-0065).
+- Propuesta al cerebro (no se editó, regla de `central/CLAUDE.md`): anotar en `estudio/fichas/README.md` y en el organigrama los nombres de los ocho agentes (D-0065) y que Ego es Sukuna (D-0063).
 - Con qué araña se queda el cerebro: la del reel o la de alambre 3D.
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
 - Si Jan aporta capital o trabajo a la SRL.
