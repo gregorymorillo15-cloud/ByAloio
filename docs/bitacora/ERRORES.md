@@ -13,7 +13,14 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0005 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0006 -->
+
+### E-0005 · 2026-10-28 · resuelto
+- **Síntoma**: en la primera prueba de la página del cerebro, la araña no encontraba `CLAUDE.md` para empezar y el programa se detenía.
+- **Contexto**: al dar a cada documento su lugar en el cerebro.
+- **Causa raíz**: el campo con la ruta del documento se reemplazó por sus coordenadas, y la búsqueda seguía usando ese campo.
+- **Arreglo**: se busca por el nombre del documento (`plantilla.html`, función `recorrido`). Se detectó antes de publicar porque se corrió la lógica de la página por separado.
+- **Lección**: no reutilizar un mismo nombre de campo para dos cosas distintas; probar la lógica sin la parte gráfica antes de mirarla.
 
 ### E-0004 · 2026-10-28 · resuelto
 - **Síntoma**: Gregory vio a Kurapika y lo tomó por una mujer; también dijo que no se parecía al personaje.

@@ -8,10 +8,11 @@ _Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC
 - **Agente del proyecto:** Ego (el central), por construir
 - **Fase del ciclo ALOIO (0 a 8):** etapa cero de la central completa (D-0048). Ego v1 ya tiene especificación y plan; **no se construye hasta definir todos los agentes y el organigrama**
 - **Fase del plan (`docs/PLAN.md`):** en espera hasta cerrar la etapa cero completa
-- **Semáforo:** verde (avance hoy: organigrama v2, jefes con nombre, lista de lo delicado, fichas de dos departamentos y personajes de los seis jefes aprobados)
+- **Semáforo:** verde (avance hoy: organigrama v2, jefes con nombre, lista de lo delicado, fichas de dos departamentos, personajes de los seis jefes y el cerebro con la araña aprobados)
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0060, método ALOIO v1 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0061, método ALOIO v1 y su kit.
+- **El cerebro con la araña:** página animada aprobada (D-0061) en `central/oficina/cerebro/`; se abre con doble clic y se pone al día con `node central/oficina/cerebro/construir.js`.
 - **Personajes de la oficina:** los seis jefes (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika y Netero) aprobados por Gregory, con modelo de Blender, fotos y programa cada uno, en `central/oficina/personajes/` (D-0059, D-0060). Falta Ego.
 - Organigrama v2 (D-0055), jefes con nombre (D-0056), lista de lo delicado (D-0057) y fichas en `estudio/fichas/` (D-0058).
 - Base de la biblioteca Gedo Mazo definida a partir de ECC (D-0049, D-0053); la carpeta `gedo-mazo/` está por crear.
@@ -31,7 +32,8 @@ _Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC
 4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.
 5. Regularizar los proyectos desde la PC: Pixel Fund ya aplica el método v1; faltan J-ROD, Reels Studio y ADJUDICADO («trae lo nuevo de GitHub y aplica el método ALOIO»). Cada uno sube sus conversaciones a `aloio-historial`.
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
-7. Personajes (cuando Gregory lo decida): Ego con diseño propio; las cinco poses de oficina de cada jefe; después, los agentes de cada equipo. Primero unir la rama `personajes-oficina` a la versión principal.
+7. Personajes (cuando Gregory lo decida): Ego con diseño propio; las cinco poses de oficina de cada jefe; después, los agentes de cada equipo. Primero unir la rama `personajes-oficina` a la versión principal (trae también el cerebro con la araña).
+8. El cerebro con la araña: que se actualice solo cuando exista Ego; opcional, probar la araña de alambre en 3D.
 
 ## Bloqueos
 - Ninguno para empezar la fase 0. Las fases 1, 3, 4 y 6 de Ego necesitan algo de Gregory (llave de GitHub, bot de Telegram, clave de omniroute, servidor); está anotado en cada fase.
@@ -58,4 +60,4 @@ _Última actualización: 2026-10-28 12:40 · por: sesión de personajes en la PC
 - Plan: `docs/PLAN.md` · Especificación: `docs/especificacion/ego-v1.md` · Historia: `docs/bitacora/historia.md`
 - Diseño de Ego: `estudio/ego.md` · Organigrama: `estudio/organigrama-empresa.md` · Fichas: `estudio/fichas/` · ECC: `estudio/investigaciones/2026-10-28-ecc.md`
 - Método: `estudio/metodologia.md` · Kit: `estudio/metodo-aloio/`
-- Personajes de la oficina: `central/oficina/personajes/LEEME.md`
+- Personajes de la oficina: `central/oficina/personajes/LEEME.md` · Cerebro con la araña: `central/oficina/cerebro/LEEME.md`

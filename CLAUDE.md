@@ -107,6 +107,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - `estudio/organigrama-empresa.md` → organigrama v2 aprobado (D-0055). `estudio/organigrama-y-panel.md` → propuesta anterior de agentes y panel (historia; el panel sigue vigente).
 - `estudio/fichas/` → fichas de cada agente por departamento.
 - `central/oficina/personajes/` → personajes de los jefes para la oficina: modelos de Blender, fotos y los programas que los arman (D-0059, D-0060).
+- `central/oficina/cerebro/` → el cerebro con la araña: página animada donde los documentos forman un cerebro y la araña lo recorre (D-0061). Referencia del video: `estudio/referencias/arana-cerebro.md`.
 - `gedo-mazo/` → biblioteca de agentes y skills (por crear, D-0053).
 - `estudio/resumenes-del-vigia.md` → los seis resúmenes del vigía.
 - `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
