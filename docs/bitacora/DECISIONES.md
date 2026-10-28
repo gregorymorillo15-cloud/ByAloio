@@ -69,3 +69,7 @@ Gregory quiere ver el sistema también de forma visual: una oficina (un puesto p
 
 ## D-0023 · 2026-10-27 · Panel visual: se construye después con Claude Code
 Gregory decidió no publicar hoy la página del grafo con la araña y dejarla en el plan de implementación para hacerla con Claude Code en Visual Studio Code. Anotado en la capa 2 de `estudio/plan-sistema-aloio.md`.
+
+
+## D-0024 · 2026-10-27 · Presencia pública y parte privada
+Pública: sitio web, Instagram, WhatsApp Business, TikTok, YouTube y LinkedIn (este último de menor prioridad). Privada: la central de ALOIO (oficina 3D por áreas) con acceso para el personal que se contrate; cada persona aprueba solo lo de su área, según los permisos que Gregory le dé. Requisitos de seguridad a diseñar antes de abrirla a otras personas: inicio de sesión con segundo factor, permisos por área y registro de quién aprobó qué.
