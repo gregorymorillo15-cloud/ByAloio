@@ -23,3 +23,8 @@ Estado: propuesta para Gregory; nada construido. La oficina de seis departamento
 | Estudio y método | Memoria del cerebro | Mantiene `CLAUDE.md`, bitácora y capacidades; revisión semanal. |
 
 Total propuesto: 17. Arrancar con pocos: Coordinador, Vigía de proyectos y Memoria del cerebro.
+
+## Regla de capacitación (Gregory, 2026-10-27)
+- **Cada agente debe estar bien capacitado para su cargo.** Según su función se le instalan skills y se le dan acceso a herramientas; ningún agente recibe más de lo que su cargo necesita.
+- Antes de instalar cualquier skill o herramienta de terceros se aplica la regla de oro (fallos conocidos, protección, decírselo a Gregory en llano).
+- Pendiente: definir por agente su lista de skills y herramientas (capa 6 del plan).

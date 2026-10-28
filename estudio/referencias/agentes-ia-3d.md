@@ -28,3 +28,6 @@ Usarlo como referencia de diseño y construir lo nuestro (modelo en Blender), o 
 - Recomiendan las Design Skills de typeui.sh (MIT, más de 60 estilos) para el rol de diseño web, y las skills de HyperFrames para animaciones en el editor de video. Ninguna viene dentro del repositorio.
 - Lo que define a cada agente es su **misión escrita** en `roles/catalogo.json` y su lista de herramientas: 12 roles (coordinador, copies para redes, LinkedIn y X, estrategia, lanzamientos, textos y SEO, diseño web, edición de video, imágenes, automatizaciones, investigación y uno personalizado).
 - Seguridad: una skill es una instrucción que corre con los permisos del agente. Antes de instalar skills de terceros, revisar su origen y su contenido (regla de oro).
+
+## Decisión de Gregory (2026-10-27)
+- Este repositorio **no es la referencia principal**: es **una referencia más**. En el momento de la construcción se evalúa qué se aprovecha de cada referencia (este repositorio, el modelo 3D del amigo, los videos, Pixel Fund de Ego).
