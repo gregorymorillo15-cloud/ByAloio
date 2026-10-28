@@ -63,3 +63,5 @@ Lo visto en Instagram (logo azul marino sobre blanco; publicaciones en negro, bl
 
 ## D-0022 · 2026-10-27 · Panel visual con oficina y aprobación por departamento
 Gregory quiere ver el sistema también de forma visual: una oficina (un puesto por agente, agrupados por departamento) y una bandeja «Te necesitan» para aprobar. Hoy aprueba él todo; más adelante cada departamento tendrá una persona que apruebe lo de su área (serían los únicos empleados). Siempre habrá cosas delicadas que dependan de Gregory; **cuáles** queda por definir (propuestas: precios y cotizaciones, mover dinero, cerrar proyectos, hablar con clientes). Hasta entonces rige D-0018. El panel se diseña con cuentas y permisos por departamento. Idea tomada de un video de referencia; no se copia su diseño ni su marca. Boceto mostrado el 2026-10-27; pendiente de su aprobación.
+
+(D-0022, ampliación, 2026-10-27) Los productos propios (ADJUDICADO, Pixel Fund) no llevan departamento aparte: salen de la misma mano de obra de ALOIO. Se ven como proyectos en el panel y las mismas áreas los atienden. Solo las cuentas (ingresos y costos) se separan por línea para poder medir cada una.
