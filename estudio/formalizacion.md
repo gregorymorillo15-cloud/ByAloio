@@ -21,9 +21,19 @@ Para una persona física, los requisitos cambian: FALTA verificar con la DGII.
 - Pasos que indica: solicitar la habilitación como emisor electrónico ante la DGII, tener un sistema que genere los archivos exigidos con firma digital y completar las pruebas y la certificación.
 - Confirmar con la DGII o un contador qué aplica a una empresa nueva.
 - **Ojo (2026-10-27):** la investigación de Gemini (`estudio/investigaciones/2026-10-27-guia-operativa-filtro.md`) dice que la fecha límite para micro y pequeñas pasó al **15 de noviembre de 2026** y que quien se inscribe nuevo tiene 120 días desde su inscripción. Las dos fuentes no coinciden: confirmar.
+- **Resuelto (2026-10-29):** la fecha vigente es el **15 de noviembre de 2026** (Aviso 06-26 de la DGII, prórroga de seis meses; reiterada el 17 de agosto de 2026). Fuentes: Edicom, Alegra y Siempre al Día (ver el documento «El espectro completo de ALOIO»).
 - Costos de referencia de esa investigación (por confirmar): SRL con capital de RD$100,000 ≈ RD$9,005 en tasas, nombre comercial incluido; cada marca denominativa ≈ RD$6,930 por clase (ByAloio y ADJUDICADO).
 
-## Después de registrar
+## Proveedor de facturación electrónica (Sterling García y la meta de ser PSFE)
+- **Hoy (dicho por Gregory el 2026-10-29):** su amigo **Sterling García**, proveedor de facturación electrónica, le ofreció ser el proveedor de ALOIO. Todavía no se conecta su API porque no hay clientes.
+- **Meta a futuro (D-0078):** que ALOIO sea **Proveedor de Servicios de Facturación Electrónica (PSFE)** autorizado por la DGII. Dos razones de Gregory: quedarse con el margen que hoy sería del proveedor y vender ese servicio a clientes. No está en planes inmediatos.
+- **Lo que pide la DGII** (Guía básica del PSFE, DGII): RNC inscrito y activo; clave de la Oficina Virtual; **ser antes emisor electrónico autorizado y certificado**; certificado digital de persona física para procedimientos tributarios; **actividad económica de venta o desarrollo de aplicaciones informáticas**; estar al día con las obligaciones formales y sustantivas; cumplir las exigencias técnicas y presentar la documentación de soporte. La guía **no pide antigüedad ni un mínimo de clientes**.
+- **Documentos de soporte** (DGII, junio de 2025): política de seguridad, política de contingencia, política pública de protección de datos (Ley 172-13) en la web, vías de asistencia con tiempos de respuesta, contacto para la DGII, bitácora de eventos, respaldo y recuperación, página web activa y, si se tiene, una certificación de seguridad como ISO 27001.
+- **El software** (Norma General 10-21): emitir, consultar y usar e-CF; intercambio en XML por API REST sobre HTTPS; pasar las pruebas de certificación de la DGII. Servicios mínimos: almacenamiento seguro de datos, comprobantes y certificados; disponibilidad comprometida; mesa de ayuda; firma de cada e-CF con el certificado del cliente.
+- **Responsabilidad:** el PSFE responde según la Ley 32-23 por el uso indebido de la información a la que accede.
+- **Para no cerrarse la puerta (importante al registrar):** al pedir el RNC de la SRL, incluir entre las actividades económicas el **desarrollo y venta de aplicaciones informáticas**.
+- Ruta propuesta: 1) SRL y RNC con esa actividad; 2) ALOIO factura como emisor electrónico con Sterling García como proveedor; 3) construir la plataforma propia, reutilizando lo que ADJUDICADO ya hace con e-CF; 4) documentos de soporte y pruebas de la DGII; 5) pasar clientes a la plataforma propia. Sterling es amigo y sería competencia: conviene hablarlo con él a tiempo (por ejemplo, una alianza mientras tanto).
+
 - [ ] Abrir una cuenta para cobrar diagnósticos y proyectos.
 - [ ] Habilitarse como emisor electrónico.
 - [ ] Registrar la marca y la firma «ByAloio» (confirmar con ONAPI si corresponde un registro distinto al nombre comercial).
