@@ -66,7 +66,14 @@ Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisa
 
 **Ego (2026-10-27, D-0030 a D-0036):** el agente central de Gregory y su puerta única. Gregory le habla por Telegram o tocando su muñeco en la oficina; Ego reporta cómo va la empresa, hace de vigía de los proyectos, lleva la bandeja de aprobaciones (Gregory aprueba todo por Telegram) y reparte los encargos a cada área. Tiene todas las especialidades de la empresa. Cada jefe humano de departamento tendrá su propio agente jefe, que revisa el trabajo de su área antes de pasarlo a aprobación. **Nombres:** «Ego» es solo el central; los productos propios tienen el suyo: Ego Adjudicado, Ego Pixel Fund. Detalle en `estudio/ego.md`.
 
-**Organigrama v2 (2026-10-28, D-0055 y D-0056):** Ego y seis departamentos, cada uno con su agente jefe: Construcción (Kakashi), Comercial y marca (Jiraiya), Clientes y entrega (Shikamaru), Finanzas (Nanami), Legal y registro (Kurapika) y Estudio y método (Netero); 35 agentes en total. Niveles de aprobación y lista de lo delicado: D-0057. Fichas de cada agente: `estudio/fichas/`. Lo que saben los agentes vive en la biblioteca **Gedo Mazo** (`gedo-mazo/`, D-0053), con base en ECC (D-0049). **Personajes de los seis jefes para la oficina: aprobados el 2026-10-28** (D-0059), hechos en Blender sobre un kit de Envato; Ego, por hacer. Detalle: `central/oficina/personajes/LEEME.md`.
+**Organigrama v2 (2026-10-28, D-0055 y D-0056):** Ego y seis departamentos, cada uno con su agente jefe: Construcción (Kakashi), Comercial y marca (Jiraiya), Clientes y entrega (Shikamaru), Finanzas (Nanami), Legal y registro (Kurapika) y Estudio y método (Netero); 35 agentes en total. Niveles de aprobación y lista de lo delicado: D-0057. Fichas de cada agente: `estudio/fichas/`. Lo que saben los agentes vive en la biblioteca **Gedo Mazo** (`gedo-mazo/`, D-0053), con base en ECC (D-0049). **Personajes de los seis jefes para la oficina: aprobados el 2026-10-28** (D-0059), hechos en Blender sobre un kit de Envato. **Ego es Sukuna** en el cuerpo de Megumi (D-0063). Agentes con nombre: Hinata, Nobara, Sai, Neji, Sakura, Killua, Gon, Shoko (D-0065), Kite y Komugi (D-0074). Detalle: `central/oficina/personajes/LEEME.md`.
+
+**Temas abiertos el 2026-10-29 (por decidir, sin prisa):**
+- **Agentes con voz** (recepcionista que atiende llamadas, audios de WhatsApp y pasa a Ventas o a Gregory): el plan le gusta, las herramientas y costos también; las decisiones, más adelante (D-0077). Documento: «Agentes que hablan con personas».
+- **Instagram** (comenta y recibe, comunidad): alternativa a ManyChat; se evaluó OpenReply. Por decidir.
+- **Facturación electrónica:** Sterling García será el proveedor (su API aún no se instala); meta a futuro: que ALOIO sea PSFE; al registrar la SRL, incluir desarrollo de software como actividad (D-0078). Detalle en `estudio/formalizacion.md`.
+- **Análisis de espectro completo** (qué más podría tener ALOIO): recomendaciones por revisar.
+- Todo lo aprobado «por ahora» se revisa después con el socio **Yan Hernández** (D-0076).
 
 ## 5. Mis números
 - **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (Gregory, 2026-10-27: «por ahora digamos que ese fue el precio»; fue hace meses y no recuerda la cifra exacta; se deja como aproximada).
@@ -107,7 +114,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - `estudio/organigrama-empresa.md` → organigrama v2 aprobado (D-0055). `estudio/organigrama-y-panel.md` → propuesta anterior de agentes y panel (historia; el panel sigue vigente).
 - `estudio/fichas/` → fichas de cada agente por departamento.
 - `central/oficina/personajes/` → personajes de los jefes para la oficina: modelos de Blender, fotos y los programas que los arman (D-0059, D-0060).
-- `central/oficina/cerebro/` → el cerebro con la araña: página animada donde los documentos forman un cerebro y la araña lo recorre (D-0061). Referencia del video: `estudio/referencias/arana-cerebro.md`.
+- `central/oficina/cerebro/` → el cerebro con la araña: página animada donde los documentos forman un cerebro y la araña lo recorre (D-0061). Referencia del video: `estudio/referencias/arana-cerebro.md`. `cerebro-operable.html` es la versión que solo opera Gregory; a los clientes se les muestra una muestra que no se opera (D-0068).
 - `gedo-mazo/` → biblioteca de agentes y skills (por crear, D-0053).
 - `estudio/resumenes-del-vigia.md` → los seis resúmenes del vigía.
 - `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
@@ -153,6 +160,9 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 - (2026-10-28) La IA de la nube tiene permiso para leer todos sus repositorios mientras dure la etapa cero: leer lo necesario por cuenta propia en vez de pedirle que pegue archivos.
 - (2026-10-28) Revisa y aprueba rápido cuando el trabajo llega por departamentos, en documentos que puede leer y comentar; aprueba con «bien, continúa».
 - (2026-10-28) En lo visual decide al ver un resultado terminado (un piloto) y elige por partes entre versiones. En los personajes quiere fidelidad al anime: que se reconozcan a primera vista, aunque la ropa sea de calle.
+- (2026-10-29) Aprueba «por ahora» y revisa después con su socio Yan: marcar esas aprobaciones como provisionales.
+- (2026-10-29) Cuando le gusta un plan pero no quiere decidir todavía, lo dice: se guarda como pendiente y no se le insiste.
+- (2026-10-29) Quiere un plan de implementación que, al desarrollar, le diga dónde va y qué falta; y saber que todo (cerebro, sesiones, proyectos y plan) está conectado.
 
 ## Al iniciar y al cerrar una sesión (método ALOIO v1)
 1. El arranque automático carga `docs/bitacora/ESTADO.md`, la última sesión y los errores abiertos. Luego `/iniciar-sesion`: proponer el objetivo y esperar mi confirmación.

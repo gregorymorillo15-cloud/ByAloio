@@ -7,6 +7,30 @@ Método ALOIO (`estudio/metodologia.md`). Cada fase termina solo cuando se cumpl
 - **Dónde:** `central/` (D-0041). Reglas del código: `central/CLAUDE.md`.
 - **Entregas siguientes (sin planificar todavía):** v2 bandeja de aprobaciones, encargos y avisos de servidores, copias, pagos y renovaciones; v3 agentes de área y jefes de departamento; v4 oficina 3D. Cada una pasa antes por su etapa cero.
 
+## Hoja de ruta de construcción (todo lo que se va a programar, en orden)
+
+Añadida el 2026-10-29. Esta tabla es la guía al desarrollar: dice **por dónde vamos** y **qué falta**. Cada pieza pasa por su etapa cero (fases 0 a 5 del método) antes de programarse, y al llegar a la fase 5 tiene su propio plan por fases con «Terminado significa» (en este archivo o en `docs/planes/`). El avance de todo lo que no es código está en `estudio/plan-sistema-aloio.md` (plan maestro).
+
+| Orden | Pieza | Para qué | Etapa cero | Plan por fases |
+| --- | --- | --- | --- | --- |
+| 1 | Ego v1 (vigía, resúmenes, preguntas por Telegram) | Saber cómo va todo sin abrir nada | Especificación aprobada (D-0046) | Abajo, fases 0 a 6 |
+| 2 | Ego v2 (bandeja de aprobaciones, encargos, avisos de servidores, pagos y renovaciones) | Aprobar todo por Telegram | Falta | Falta |
+| 3 | Recepción con texto (Hinata: chat de la web y WhatsApp) | Filtrar curiosos y pasar calificados a Ventas | Ficha aprobada; falta el guion, el sitio web y el número | Falta |
+| 4 | Comenta y recibe de Instagram (OpenReply u otra opción) | Atraer prospectos y crear comunidad | Investigado; decisión pendiente | Falta |
+| 5 | Ego v3 (agentes de área y jefes de departamento) | Que los 35 agentes trabajen y sus jefes revisen | Fichas listas salvo Construcción | Falta |
+| 6 | Voz (llamadas, audios de WhatsApp, traspasos) | Que Hinata atienda por teléfono | Plan propuesto; decisiones pendientes (D-0077) | Falta |
+| 7 | Conexión con la API de Sterling García (e-CF) | Facturar a los clientes | Falta (cuando haya clientes, D-0078) | Falta |
+| 8 | Ego v4 (oficina 3D y cerebro con la araña conectados a datos reales) | Ver la empresa trabajando | Edificio, personajes y cerebro aprobados (D-0059 a D-0073) | Falta |
+| Futuro | ALOIO como PSFE | Margen propio en facturación electrónica | Meta, sin plan (D-0078) | — |
+
+El orden puede cambiar si Gregory lo decide (por ejemplo, adelantar la Recepción por la meta del primer cliente). Los proyectos de cliente y los productos propios (ADJUDICADO, Pixel Fund, J-ROD, Reels Studio) llevan su propio `docs/PLAN.md` en su repositorio.
+
+### Cómo funciona la guía al desarrollar
+1. Al abrir la sesión (`/iniciar-sesion`), el arranque lee `docs/bitacora/ESTADO.md` y este plan, y propone: «vamos por la pieza X, fase Y; la siguiente tarea es Z».
+2. Una tarea se marca `[x]` solo cuando su prueba pasó; una fase se cierra solo cuando se cumple su «Terminado significa».
+3. Al cerrar la sesión (`/cerrar-sesion`) se actualizan las casillas, `ESTADO.md` («qué falta») y el plan maestro.
+4. Si aparece algo nuevo, se agrega como tarea en su fase o como fila en esta tabla; nunca queda solo en la conversación.
+
 ## Ego v1
 
 ### Fase 0 · Base del código

@@ -3,7 +3,8 @@
 Actualizado el 2026-10-29 con todo lo decidido hasta D-0078. Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
 
 - Este archivo es **la fuente de verdad del avance**: una casilla `[x]` es algo hecho o decidido; `[ ]`, algo pendiente.
-- La construcción de Ego tiene su propio plan por fases: `docs/PLAN.md` (en espera hasta cerrar la etapa cero, D-0048).
+- Lo que se va a programar tiene su **hoja de ruta** en `docs/PLAN.md` (ocho piezas en orden, de Ego v1 a la oficina 3D) y cada pieza su plan por fases; hoy todo en espera hasta cerrar la etapa cero (D-0048).
+- `/iniciar-sesion` lee este plan y la hoja de ruta para proponer «vamos por aquí; falta esto»; `/cerrar-sesion` los deja al día.
 - Lo aprobado «por ahora» se revisará con el socio, Yan Hernández (D-0076).
 - Vista para leer en el celular: [Plan maestro de ALOIO: cómo vamos](https://claude.ai/artifact/THW3PpR8CKg5N7Be5fATwX) (se rehace cuando cambia este archivo).
 - Quien lo mantiene al día: Komugi (Memoria del cerebro), con la revisión de Netero (D-0074). Mientras no existan, se actualiza al cerrar cada sesión.

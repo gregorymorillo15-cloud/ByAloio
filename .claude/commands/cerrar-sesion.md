@@ -6,7 +6,7 @@ Sigue el cierre de sesión del método ALOIO. No digas que la sesión está cerr
 1. **Verificar:** corre las pruebas y la revisión de código del proyecto. Anota el resultado real, aunque falle.
 2. **Errores:** cada error de la sesión está en `docs/bitacora/ERRORES.md` (resueltos con causa raíz; los no resueltos como `abierto`). Si una causa ya se repitió 2 veces, súbela a «Lecciones activas».
 3. **Decisiones:** añade a `docs/bitacora/DECISIONES.md` las tomadas en la sesión.
-4. **Plan:** marca `[x]` solo las tareas cuya prueba pasó. Si se cerró una fase, comprueba su «Terminado significa» y dilo explícitamente.
+4. **Plan:** marca `[x]` solo las tareas cuya prueba pasó. Si se cerró una fase, comprueba su «Terminado significa» y dilo explícitamente. Actualiza también el plan maestro (`estudio/plan-sistema-aloio.md`: casillas y «Lo próximo») y la hoja de ruta de `docs/PLAN.md` si cambió algo; si cambiaron las cuentas, rehaz su vista para el celular.
 5. **Diario:** crea `docs/bitacora/sesiones/AAAA-MM-DD-HHMM.md` desde `_PLANTILLA.md`.
 6. **Historia:** si se cerró una fase, agrega su resumen a `docs/bitacora/historia.md`.
 7. **Estado:** reescribe `docs/bitacora/ESTADO.md` (fase, semáforo, próximos pasos concretos, bloqueos, decisiones pendientes).
