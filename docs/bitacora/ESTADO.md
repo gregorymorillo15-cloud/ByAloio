@@ -11,7 +11,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 - **Semáforo:** verde (avance hoy: organigrama v2, jefes con nombre, lista de lo delicado, fichas de dos departamentos, personajes de los seis jefes, el cerebro con la araña, el edificio de la central, Ego y ocho agentes)
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0071, método ALOIO v1 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0072, método ALOIO v1 y su kit.
 - **La central en 3D (foto fija):** el edificio con su plano definitivo (D-0062, D-0064) en `central/oficina/edificio/`, con Ego y los seis jefes sentados en sus escritorios. Se rehace con los programas de esa carpeta (Blender 5.2.2). Diseño de la versión en vivo: `docs/especificacion/oficina-3d.md`.
 - **Ego:** Sukuna en el cuerpo de Megumi, aprobado por ahora (D-0063).
 - **Agentes con personaje:** Hinata, Nobara, Sai y Neji (Comercial y marca); Sakura, Killua, Gon y Shoko (Clientes y entrega) (D-0065). Ropa normal; personajes femeninos con pecho grande y blusa en V (D-0066).
@@ -47,7 +47,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 - Propuesta al cerebro (no se editó, regla de `central/CLAUDE.md`): anotar en `estudio/fichas/README.md` y en el organigrama los nombres de los ocho agentes (D-0065) y que Ego es Sukuna (D-0063).
 - Con qué araña se queda el cerebro: la del reel o la de alambre 3D.
 - Cómo se mide el porcentaje de automatización que se le dice a un cliente, y qué lleva la muestra no operable para clientes (D-0068).
-- Modo visita (D-0069 a D-0071): cómo se ve el muñeco del visitante (el nombre ya está decidido: el que él elija).
+- Muñeco del visitante (D-0072): confirmar las tres propuestas (azar si el registro no lo deja claro, que no se parezca a un agente, mismo muñeco si el cliente vuelve).
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
 - Si Jan aporta capital o trabajo a la SRL.
 - Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y paquetes.

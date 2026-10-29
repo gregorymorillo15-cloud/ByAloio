@@ -267,3 +267,6 @@ Completa D-0069. **El modo visita esconde todo dato sensible** que el cliente no
 ## D-0071 · 2026-10-29 · El nombre del visitante en el lobby lo elige él
 Resuelve lo pendiente de D-0070 sobre qué datos del visitante salen en pantalla. Como en los restaurantes de comida rápida (Burger King pregunta el nombre al pedir y luego llama «Juan, tu pedido está listo»), en recepción se le pregunta al visitante **«¿Cómo prefieres que te llamemos?»**. Ese nombre, el que él decida, es **el único que aparece en el modo visita**, junto a su muñeco. Sus **datos reales, personales y privados** sí se guardan en el sistema, pero **solo se ven en las pantallas del despacho de Gregory**, nunca en el lobby. Sigue pendiente: cómo se ve el muñeco del visitante.
 
+## D-0072 · 2026-10-29 · Cómo se ve el muñeco del visitante
+Resuelve lo último pendiente del modo visita (D-0070, D-0071). El muñeco del visitante es **hombre o mujer según lo que registre quien lo recibe** en recepción. Todo lo demás es **al azar**: el modelo, la ropa y el resto del aspecto. **Propuestas, por confirmar con Gregory:** si el registro no deja claro si es hombre o mujer, se elige al azar; el azar no debe dar un muñeco que se parezca a un agente de la oficina, para que no se confundan; y un cliente que vuelve podría conservar el mismo muñeco de su primera visita.
+
