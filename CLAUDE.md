@@ -6,6 +6,8 @@
 ## Regla de oro de esta carpeta
 Trabaja sobre evidencia: lo que está escrito en estos documentos. **No inventes números ni citas.** Si un dato no está, escribe FALTA y sigue.
 
+**Cómo se responde (D-0083):** toda pregunta se contesta desde el cerebro. Primero `INDICE.md` (el mapa), después solo los documentos que la pregunta necesita, siguiendo sus enlaces si hace falta; el estado de los proyectos, desde la rama `estado-vivo`. No se lee el cerebro entero ni se va a los repositorios de los proyectos salvo para un detalle que el cerebro no tenga; si eso pasa, el cerebro estaba incompleto y se corrige.
+
 ## Idioma y trato
 Gregory no habla inglés. **Todo se le escribe en español**, en lenguaje llano, sin jerga. **Siempre, sin excepción, el mensaje final de cada tarea va en español**, sin importar lo que haya pasado en medio del proceso (la narración de los pasos intermedios también debe ir en español cuando sea posible). No lee JSON: todo resultado se entrega en lenguaje natural. Lo que venga de otra herramienta (informes, errores) se traduce y se explica antes de mostrarlo.
 
@@ -114,7 +116,7 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - `estudio/organigrama-empresa.md` → organigrama v2 aprobado (D-0055). `estudio/organigrama-y-panel.md` → propuesta anterior de agentes y panel (historia; el panel sigue vigente).
 - `estudio/fichas/` → fichas de cada agente por departamento.
 - `central/oficina/personajes/` → personajes de los jefes para la oficina: modelos de Blender, fotos y los programas que los arman (D-0059, D-0060).
-- `central/oficina/cerebro/` → el cerebro con la araña: página animada donde los documentos forman un cerebro y la araña lo recorre (D-0061). Referencia del video: `estudio/referencias/arana-cerebro.md`. `cerebro-operable.html` es la versión que solo opera Gregory; a los clientes se les muestra una muestra que no se opera (D-0068).
+- `central/oficina/cerebro/` → el cerebro con la araña: página animada donde los documentos forman un cerebro y la araña lo recorre (D-0061). Referencia del video: `estudio/referencias/arana-cerebro.md`. Araña elegida: la de alambre 3D (D-0073). `cerebro-operable.html` es la versión que solo opera Gregory; a los clientes se les muestra una muestra que no se opera (D-0068).
 - `gedo-mazo/` → biblioteca de agentes y skills (por crear, D-0053).
 - `estudio/resumenes-del-vigia.md` → los seis resúmenes del vigía.
 - `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
@@ -171,7 +173,7 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 0. **El cerebro está conectado en vivo con los proyectos (D-0079):** ellos le avisan en cada subida y lo leen al iniciar cada sesión. El arranque del cerebro muestra la tabla de proyectos en vivo, sus avisos y lo que cada uno dejó «Para el cerebro»; eso se incorpora en la sesión.
 1. El arranque automático carga `docs/bitacora/ESTADO.md`, la última sesión y los errores abiertos. Luego `/iniciar-sesion`: proponer el objetivo y esperar mi confirmación.
 2. Durante: cada error resuelto va a `docs/bitacora/ERRORES.md` en el momento, con su causa; cada decisión, a `DECISIONES.md`.
-3. Al cerrar (`/cerrar-sesion` o «cerramos»): actualizar `ESTADO.md`, errores, decisiones, «Cómo me adapto a Gregory», el diario en `docs/bitacora/sesiones/` y, si se cerró una fase, `docs/bitacora/historia.md`; guardar y subir a GitHub. Al cerrar un proyecto o una entrega importante: actualizar `estudio/capacidades.md`.
+3. Al cerrar (`/cerrar-sesion` o «cerramos»): rehacer el índice (`node scripts/indice-cerebro.js`) y las páginas del cerebro; actualizar `ESTADO.md`, errores, decisiones, «Cómo me adapto a Gregory», el diario en `docs/bitacora/sesiones/` y, si se cerró una fase, `docs/bitacora/historia.md`; guardar y subir a GitHub. Al cerrar un proyecto o una entrega importante: actualizar `estudio/capacidades.md`.
 4. «Trae lo nuevo de GitHub»: revisar cambios sin subir (si los hay, preguntar) y traer.
 
 ## Construcción de la central (`central/`)

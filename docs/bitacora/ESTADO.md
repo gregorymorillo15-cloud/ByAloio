@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-29 15:45 · por: sesión del cerebro y las pantallas, en la nube (Claude)_
+_Última actualización: 2026-10-29 19:40 · por: sesión del organigrama, el cerebro en vivo y Hermes, en la nube (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -8,7 +8,7 @@ _Última actualización: 2026-10-29 15:45 · por: sesión del cerebro y las pant
 - **Agente del proyecto:** Ego (el central), por construir
 - **Fase del ciclo ALOIO (0 a 8):** etapa cero de la central completa (D-0048). Ego v1 ya tiene especificación y plan; **no se construye hasta definir todos los agentes y el organigrama**
 - **Fase del plan (`docs/PLAN.md`):** en espera hasta cerrar la etapa cero completa
-- **Semáforo:** verde (avance hoy: para qué sirve la araña, cerebro operable, pantallas de la central y modo visita, araña de alambre elegida)
+- **Semáforo:** verde (avance hoy: fichas de Estudio y método, Finanzas y Legal; plan maestro y hoja de ruta; cerebro conectado en vivo con los proyectos e índice del cerebro; Ego toma lo mejor de Hermes y ve todo el cerebro)
 
 ## Qué funciona hoy
 - Cerebro con reglas, metas, decisiones D-0001 a D-0073, método ALOIO v1 y su kit.
@@ -36,9 +36,10 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1. **Cerebro en vivo (D-0079, 2026-10-29):** los proyectos avisan al cerebro en cada subida y lo leen al iniciar. Pendiente en la PC de Gregory: en cada proyecto, «trae lo nuevo de GitHub» e iniciar sesión (se activa el aviso); comprobar que la primera subida diga «Cerebro avisado». La rama del método de ADJUDICADO ya está unida a `main` (2026-10-29) y el aviso se probó con una subida real.
 1b. **Historial del cerebro (D-0080):** Gregory pide la exportación de datos de claude.ai y la adjunta; se limpia con `scripts/historial-cerebro.py` y se sube a `aloio-historial/byaloio/`.
 1c. **Seguridad:** Pixel Fund tiene escrita la dirección de su servidor en `docs/bitacora/DECISIONES.md`: pedirle a su agente que la quite (y del historial de cambios si se decide).
-2. **Próxima sesión (etapa cero, en la nube):** revisar las fichas de Finanzas y Legal; escribir las de Estudio y método y Construcción; especialidades propias de Ego; guion de Recepción.
-3. Después: ajustar la especificación de Ego v1 y `docs/PLAN.md` (camino 1 de D-0054 y defensa de D-0051), armar el plan por entregas y recién entonces construir en VS Code.
-4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.
+1d. **Índice del cerebro y verificación (D-0083):** `INDICE.md` (se rehace con `node scripts/indice-cerebro.js`) y `scripts/verificar-cerebro.sh` al iniciar cada sesión. Mantener: al cerrar sesión, rehacer el índice.
+2. **Etapa cero de la central (sigue):** fichas de Construcción; tabla de tareas en las fichas ya aprobadas; especialidades de Ego; guion de Recepción; nombres de los agentes de Finanzas, Legal y Construcción.
+3. **Especificación de Ego v1:** incorporar lo de D-0081 (voz, búsqueda en conversaciones, compresión, bóveda de llaves, personalidad), D-0082 (ve todo el cerebro) y D-0083 (navega con el índice); además, el camino 1 de D-0054 y la defensa de D-0051. Después, el plan por entregas y recién entonces construir en VS Code.
+4. **Urgente de negocio:** meta del primer cliente antes del 25-nov-2026. Lo que más urge: plantillas del informe de diagnóstico y de la propuesta. Gregory decide cuándo se trabaja.
 5. Los cuatro proyectos tienen el método v1, suben sus conversaciones a `aloio-historial` y están conectados en vivo con el cerebro (D-0079).
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
 7. Oficina y personajes: sentar a los ocho agentes en sus puestos; nombres y personajes de los agentes de Finanzas, Legal, Estudio y método y Construcción; las poses de oficina de cada uno. Todo está en la rama `personajes-oficina`; Gregory pidió **no unirla todavía** a la principal.
@@ -53,9 +54,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - **Análisis del espectro completo** (2026-10-29): [El espectro completo de ALOIO](https://claude.ai/artifact/EE78V3yAiUF4TsgDccemTi). Huecos en atraer, vender y retener; oportunidad del e-CF (vence el 15-nov-2026 para pequeños, micros y no clasificados; ADJUDICADO ya emite por PSFE); seis paquetes; seis piezas nuevas para la central (registro único de contactos, agenda y cobro, informe mensual, portal del cliente, base de conocimiento por cliente, costo por cliente). Propuesta, nada decidido.
 - **Instagram, comenta y recibe** (2026-10-29): propuesta en [Instagram: comenta la palabra y te llega la guía](https://claude.ai/artifact/4rgbc3cTZ9Fix5TzaAGzCn). Recomendación actualizada tras revisar OpenReply (github.com/diwenne/openreply, MIT): montarlo en el servidor mediano (copia en nuestro GitHub, piezas con fallos actualizadas, panel en español), con Inrō gratis solo como respaldo; Hinata atiende los mensajes después de Ego v1. Cinco decisiones al final.
 - **Voz y llamadas de los agentes que hablan con personas** (2026-10-29): propuesta en [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2). Voicebox (ya instalado en ADJUDICADO) para diseñar las voces; Pipecat para conversar en vivo; WhatsApp por la API y línea de Twilio en RD. Seis decisiones al final del documento; el plan en general le gusta (D-0077).
-- Nombres de los agentes de Finanzas, Legal, Estudio y método y Construcción (los de Comercial y Clientes ya están, D-0065).
-- Propuesta al cerebro (no se editó, regla de `central/CLAUDE.md`): anotar en `estudio/fichas/README.md` y en el organigrama los nombres de los ocho agentes (D-0065) y que Ego es Sukuna (D-0063).
-- Propuesta al cerebro (no se editó, misma regla): en el `CLAUDE.md` de la raíz, sección 8, añadir `cerebro-operable.html` y que la araña elegida es la de alambre (D-0073); en «Cómo me adapto a Gregory», añadir lo aprendido el 2026-10-29 (ver el diario de esa sesión); en `estudio/plan-sistema-aloio.md`, capa 2, añadir que la araña repite el camino real de Ego (D-0067) y las pantallas de la central (D-0069 a D-0072).
+- Nombres de los agentes de Finanzas, Legal y Construcción (Comercial y Clientes: D-0065; Estudio y método: Kite y Komugi, D-0074).
 - Probar el cerebro operable en su PC y decir qué cambiar (D-0068).
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
 - Si Yan aporta capital o trabajo a la SRL.

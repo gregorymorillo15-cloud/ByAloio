@@ -59,5 +59,8 @@ else
   echo "AVISO: no se pudo leer el estado en vivo de los proyectos (rama estado-vivo)."
 fi
 
+echo "--- Verificación del cerebro (D-0083) ---"
+bash "$ROOT/scripts/verificar-cerebro.sh"
+
 echo "=== Sigue /iniciar-sesion antes de escribir código. Todo a Gregory, en español. ==="
 exit 0

@@ -12,7 +12,7 @@ Aquí se construye Ego (y después la bandeja, los agentes y la oficina). Las re
 3. **Escritura solo en `tablero/`** de ByAloio, impedida por código y comprobada por una prueba.
 4. **Telegram solo responde a la cuenta de Gregory.**
 5. **Sin IA también funciona:** si la IA falla o se llega al tope de 50 USD al mes, los resúmenes salen con plantilla.
-6. **Modo pruebas:** no leer los archivos excluidos (D-0042). En pruebas, nada de datos sensibles por caminos gratuitos.
+6. **Ego lee todo el cerebro (D-0082)**, navegando con `INDICE.md` y la búsqueda (D-0083). Los datos sensibles (clientes, costos, formalización) solo viajan a una IA que no entrene con ellos (clave propia de Anthropic); nunca por caminos gratuitos.
 7. **Cero claves** en código, pruebas, registros o mensajes. Solo variables de entorno; `.env.example` sin valores.
 8. **Fallos conocidos antes de instalar** cualquier biblioteca, explicados a Gregory en llano. Versiones fijas.
 9. **Nunca** desactivar, saltar ni borrar una prueba para que pase.

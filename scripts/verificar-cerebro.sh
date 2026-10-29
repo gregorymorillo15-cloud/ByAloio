@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Comprueba que el cerebro está al día con todo (D-0083). Lo llama el arranque de cada sesión del cerebro.
+#  1. Cada proyecto: lo último que el cerebro sabe (rama estado-vivo) es lo último que hay en GitHub.
+#  2. El índice del cerebro (INDICE.md) refleja todos los documentos.
+#  3. No hay cambios del cerebro sin guardar o sin subir.
+# Solo avisa; no cambia nada.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+DUENO="https://github.com/gregorymorillo15-cloud"
+avisos=0
+
+git -C "$ROOT" fetch -q origin estado-vivo 2>/dev/null || { echo "AVISO: no se pudo leer el estado en vivo."; avisos=1; }
+for d in $(git -C "$ROOT" ls-tree --name-only origin/estado-vivo proyectos/ 2>/dev/null); do
+  [ "$d" = "proyectos/README.md" ] && continue
+  p="${d#proyectos/}"
+  vivo="$(git -C "$ROOT" show "origin/estado-vivo:$d/vivo.md" 2>/dev/null)"
+  rama="$(printf '%s\n' "$vivo" | sed -n 's/^- \*\*Rama de trabajo:\*\* //p')"
+  hash="$(printf '%s\n' "$vivo" | sed -n 's/^- \*\*Último cambio:\*\* \([0-9a-f]*\).*/\1/p')"
+  remoto="$(git ls-remote "$DUENO/$p.git" "refs/heads/${rama:-main}" 2>/dev/null | cut -f1)"
+  if [ -z "$remoto" ]; then echo "AVISO: no se pudo consultar $p en GitHub."; avisos=1
+  elif [ -n "$hash" ] && [ "${remoto#"$hash"}" = "$remoto" ]; then
+    echo "AVISO: $p tiene en GitHub cambios que el cerebro no tiene (se subieron sin pasar por el aviso). Pedir al proyecto: bash scripts/cerebro.sh avisar"; avisos=1
+  fi
+done
+
+if command -v node >/dev/null 2>&1; then node "$ROOT/scripts/indice-cerebro.js" --revisar >/dev/null || { echo "AVISO: el índice del cerebro no está al día: node scripts/indice-cerebro.js"; avisos=1; }; fi
+
+[ -n "$(git -C "$ROOT" status --porcelain 2>/dev/null)" ] && { echo "AVISO: el cerebro tiene cambios sin guardar."; avisos=1; }
+sin_subir="$(git -C "$ROOT" rev-list --count @{u}..HEAD 2>/dev/null || echo 0)"
+[ "${sin_subir:-0}" != "0" ] && { echo "AVISO: el cerebro tiene $sin_subir cambios sin subir a GitHub."; avisos=1; }
+
+[ "$avisos" = 0 ] && echo "Cerebro verificado: los proyectos, el índice y GitHub están al día."
+exit 0

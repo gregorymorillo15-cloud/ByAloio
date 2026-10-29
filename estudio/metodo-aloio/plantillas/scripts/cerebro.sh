@@ -52,7 +52,7 @@ leer() {
   echo "=== CEREBRO DE ALOIO (al día con GitHub; último cambio: $fecha) ==="
   echo "Copia completa del cerebro: $CEREBRO"
   echo "Regla: para todo lo que toque a la empresa (clientes, precios, marca, metas, prioridades, reglas, otros proyectos),"
-  echo "consulta el cerebro antes de decidir: $CEREBRO/CLAUDE.md y sus carpetas. Si algo de aquí afecta a la empresa,"
+  echo "consulta el cerebro antes de decidir: lee su mapa $CEREBRO/INDICE.md y abre solo lo que necesites. Si algo de aquí afecta a la empresa,"
   echo "anótalo en la sección «## Para el cerebro» de docs/bitacora/ESTADO.md; llega solo al cerebro al subir."
   echo "Al terminar cada tarea: guardar y subir a GitHub (así el cerebro se entera al momento)."
   echo "--- Próximos pasos de la empresa ---"

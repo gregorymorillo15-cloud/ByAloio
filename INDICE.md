@@ -1,0 +1,202 @@
+# Índice del cerebro de ALOIO
+
+Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a mano; D-0083).
+**Cómo se usa (agentes y personas):** lee este índice, elige los documentos que tu pregunta necesita, ábrelos y sigue sus enlaces solo si hace falta. No leas el cerebro entero. El estado de cada proyecto, al momento, está en la rama `estado-vivo` (`proyectos/<proyecto>/ESTADO.md`, D-0079).
+
+82 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
+
+## (raíz)
+- `CLAUDE.md` (22) · FALTA 7 · **ALOIO · el cerebro** · Borrador v0.1 (2026-10-26). Armado a partir de lo conversado y de los cuatro repositorios.
+  → `estudio/formalizacion.md`, `estudio/plan-sistema-aloio.md`, `clientes/criterios-de-aceptacion.md`, `estudio/capacidades.md`, `estudio/casos/bvt-filtro-de-leads.md`, `proyectos/adjudicado.md`, `estudio/resumenes-del-vigia.md`, `estudio/ego.md`, `central/oficina/personajes/LEEME.md`, `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`, `ventas/objeciones.md`, `estudio/metodologia.md`, `estudio/kits-de-herramientas.md`, `estudio/organigrama-empresa.md`, `estudio/organigrama-y-panel.md`, `estudio/referencias/arana-cerebro.md`, `marketing/guion-ejemplo-adjudicado.md`, `docs/bitacora/DECISIONES.md`, `docs/bitacora/ESTADO.md`, `docs/bitacora/ERRORES.md`, `docs/bitacora/historia.md`, `docs/especificacion/ego-v1.md`, `docs/PLAN.md`, `central/CLAUDE.md`
+- `README.md` (0) · FALTA 1 · **ALOIO HQ** · Repositorio central y privado de ALOIO STUDIOS (la firma de sus soluciones es «by Aloio»): el cerebro del estudio y el control de todos sus proyectos.
+  → `CLAUDE.md`
+
+## .claude
+- `.claude/commands/cerrar-sesion.md` (0) · **cerrar-sesion** · description: Cierra la sesión guardando memoria, errores, decisiones y estado (método ALOIO)
+  → `docs/bitacora/ERRORES.md`, `docs/bitacora/DECISIONES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`, `docs/bitacora/historia.md`, `docs/bitacora/ESTADO.md`
+- `.claude/commands/iniciar-sesion.md` (0) · **iniciar-sesion** · description: Inicia una sesión de trabajo con el método ALOIO
+  → `docs/metodo-aloio/README.md`, `docs/bitacora/ERRORES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`
+
+## central
+- `central/CLAUDE.md` (5) · **central/ · el código de la central de ALOIO** · Aquí se construye Ego (y después la bandeja, los agentes y la oficina). Las reglas del CLAUDE.md de la raíz siguen valiendo; estas se suman cuando se trabaja e…
+  → `CLAUDE.md`, `docs/especificacion/ego-v1.md`, `docs/PLAN.md`, `docs/bitacora/DECISIONES.md`
+- `central/oficina/cerebro/LEEME.md` (3) · FALTA 7 · **El cerebro con la araña** · Página animada donde los documentos de este repositorio forman un cerebro de puntos y la araña lo recorre leyendo, uniendo enlaces y marcando los FALTA. Aspect…
+  → `estudio/referencias/arana-cerebro.md`, `CLAUDE.md`
+- `central/oficina/edificio/LEEME.md` (2) · **La central de ALOIO · el edificio** · Maqueta 3D del edificio de la oficina, vista desde arriba con paredes bajas. Diseño y reparto de salas: docs/especificacion/oficina-3d.md. Aspecto aprobado por…
+  → `docs/especificacion/oficina-3d.md`
+- `central/oficina/personajes/LEEME.md` (4) · **Personajes de la oficina · los seis jefes** · Aspecto gráfico de los agentes jefe de la oficina 3D de ALOIO, aprobado por Gregory el 2026-10-28 (D-0059). Los apodos son de anime (D-0056); cada personaje es…
+
+## clientes
+- `clientes/README.md` (0) · **Clientes** · Una ficha por cliente: qué se acordó, qué se entregó y qué sigue. Archivo: cliente-nombre.md.
+- `clientes/criterios-de-aceptacion.md` (2) · **Criterios para aceptar o rechazar un cliente** · Regla de Gregory (2026-10-26): no hay tipo de negocio que no se atienda de antemano. Todos se evalúan. Si decide no tomar un cliente, explica por qué, y la raz…
+
+## docs/PLAN.md
+- `docs/PLAN.md` (22) · FALTA 1 · **Plan de construcción de la central de ALOIO** · Método ALOIO (estudio/metodologia.md). Cada fase termina solo cuando se cumple su «Terminado significa». No se empieza una fase sin cerrar la anterior, salvo q…
+  → `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/ESTADO.md`
+
+## docs/bitacora
+- `docs/bitacora/DECISIONES.md` (10) · FALTA 7 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
+  → `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `estudio/plan-sistema-aloio.md`, `estudio/ego.md`, `estudio/metodologia.md`, `docs/bitacora/historia.md`, `docs/PLAN.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `docs/especificacion/ego-v1.md`, `estudio/agentes-por-departamento.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `clientes/criterios-de-aceptacion.md`, `estudio/fichas/README.md`, `central/oficina/personajes/LEEME.md`, `central/CLAUDE.md`, `estudio/referencias/arana-cerebro.md`, `central/oficina/cerebro/LEEME.md`, `docs/especificacion/oficina-3d.md`, `central/oficina/edificio/LEEME.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`
+- `docs/bitacora/ERRORES.md` (6) · **Bitácora de errores** · Cada error resuelto se anota en el momento, con su causa raíz. Leer las lecciones activas al iniciar cada sesión.
+  → `CLAUDE.md`, `estudio/formalizacion.md`
+- `docs/bitacora/ESTADO.md` (13) · FALTA 1 · **Estado del proyecto** · Última actualización: 2026-10-29 19:40 · por: sesión del organigrama, el cerebro en vivo y Hermes, en la nube (Claude)
+  → `docs/PLAN.md`, `docs/especificacion/oficina-3d.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/sesiones/2026-10-28-0859.md`, `docs/bitacora/sesiones/2026-10-28-1130.md`, `docs/bitacora/sesiones/2026-10-28-1330.md`, `docs/bitacora/sesiones/2026-10-29-1340.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/DECISIONES.md`, `estudio/formalizacion.md`, `docs/bitacora/historia.md`, `estudio/ego.md`, `estudio/organigrama-empresa.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `estudio/metodologia.md`, `central/oficina/personajes/LEEME.md`, `central/oficina/cerebro/LEEME.md`
+- `docs/bitacora/historia.md` (11) · **Historia de ALOIO** · Cómo se construyó ALOIO, incluido lo que se intentó y no funcionó. Sirve para revisar el camino y para la metodología y el portafolio (D-0039). Se completa al…
+- `docs/bitacora/sesiones/2026-10-26.md` (0) · **Sesión 2026-10-26** · Entrevista ARAÑA (una pregunta a la vez) y construcción del cerebro: formalización, cliente ideal, productos propios y sus metas, organigramas y panel, prompts…
+  → `CLAUDE.md`
+- `docs/bitacora/sesiones/2026-10-27-noche.md` (0) · **Sesión 2026-10-27 (segunda, noche)** · - Se leyó y filtró la primera parte de la investigación operativa de Gemini (seis áreas). Se guardó completa con su filtro (D-0040).
+  → `estudio/ego.md`, `estudio/formalizacion.md`
+- `docs/bitacora/sesiones/2026-10-27.md` (0) · **Sesión 2026-10-27** · - Se explicó qué obtendremos al terminar el sistema y Gregory aclaró su visión: empresa operada por agentes, con humanos que aprueban y una oficina gráfica (D-…
+  → `estudio/agentes-por-departamento.md`, `estudio/referencias/agentes-ia-3d.md`
+- `docs/bitacora/sesiones/2026-10-28-0859.md` (1) · **Sesión 2026-10-28 08:59** · - Objetivo acordado con Gregory: seguir la etapa cero de la central (D-0048). Primero revisar el repositorio ECC que Gregory quería mostrar; después organigram…
+  → `estudio/investigaciones/2026-10-28-ecc.md`, `estudio/fichas/README.md`, `estudio/ego.md`, `estudio/organigrama-empresa.md`, `estudio/agentes-por-departamento.md`, `CLAUDE.md`, `docs/PLAN.md`
+- `docs/bitacora/sesiones/2026-10-28-1130.md` (1) · **Sesión 2026-10-28 11:30** · - Objetivo acordado con Gregory: trabajar solo en los personajes de la oficina: los agentes ya nombrados (los seis jefes), a nivel gráfico, con Blender y el ki…
+- `docs/bitacora/sesiones/2026-10-28-1330.md` (1) · **Sesión 2026-10-28 13:30** · - Objetivo acordado con Gregory: la oficina de ALOIO en 3D (estructura de la foto de referencia) y sus personajes: Ego y los primeros agentes.
+  → `docs/especificacion/oficina-3d.md`
+- `docs/bitacora/sesiones/2026-10-29-1340.md` (1) · FALTA 1 · **Sesión 2026-10-29 13:40** · - Objetivo acordado con Gregory: revisar lo nuevo de los repositorios (cerebro, oficina y personajes) y responder sus preguntas sobre para qué sirve el cerebro…
+- `docs/bitacora/sesiones/_PLANTILLA.md` (0) · **Sesión AAAA-MM-DD HH:MM** · - Objetivo acordado con Gregory:
+
+## docs/especificacion
+- `docs/especificacion/ego-v1.md` (7) · FALTA 1 · **Especificación de Ego v1** · Etapa cero, fase 2 del ciclo ALOIO. Aprobada por Gregory el 2026-10-27 (D-0046).
+  → `docs/bitacora/DECISIONES.md`, `estudio/ego.md`, `docs/bitacora/ESTADO.md`, `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `docs/PLAN.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`
+- `docs/especificacion/oficina-3d.md` (5) · FALTA 1 · **La central de ALOIO · oficina 3D en vivo · diseño** · Reparto de salas aprobado por Gregory el 2026-10-28 («está bien, iniciemos con él»); versión estática sobria aprobada el mismo día (D-0062). Resultado: central…
+  → `CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `central/oficina/edificio/LEEME.md`, `central/CLAUDE.md`
+
+## docs/metodo-aloio
+- `docs/metodo-aloio/README.md` (7) · **Método ALOIO en este repositorio** · El kit vive en estudio/metodo-aloio/ (este es el repositorio que lo distribuye). Versión aplicada aquí: VERSION.
+
+## estudio/agentes-por-departamento.md
+- `estudio/agentes-por-departamento.md` (4) · **Agentes por departamento (PROPUESTA, 2026-10-27) · REEMPLAZADA** · Reemplazada el 2026-10-28 por el organigrama v2 (D-0055): ver estudio/organigrama-empresa.md y las fichas de estudio/fichas/. Se conserva como historia. Las re…
+  → `estudio/organigrama-empresa.md`, `CLAUDE.md`
+
+## estudio/capacidades.md
+- `estudio/capacidades.md` (3) · FALTA 5 · **Mapa de capacidades de ALOIO: qué herramientas sabemos crear** · Corrección de Gregory (2026-10-26): el mapa se orienta al tipo de herramientas que ALOIO puede crear, no al sector del cliente. ALOIO atiende cualquier PyME; c…
+  → `estudio/servicios-y-precios.md`
+
+## estudio/casos
+- `estudio/casos/bvt-filtro-de-leads.md` (2) · FALTA 7 · **Caso: filtro de leads para Best Vacations Tours** · Fuente: relato de Gregory (2026-10-26). Es su primer problema resuelto para un cliente. Todo lo que no dijo está en FALTA.
+
+## estudio/costos-fijos.md
+- `estudio/costos-fijos.md` (2) · **Costos fijos de ALOIO (2026-10-26)** · Según lo dicho por Gregory y una captura de Hostinger. Por confirmar: el período de cada renovación (la captura no lo muestra). No se anotan direcciones de ser…
+
+## estudio/ego.md
+- `estudio/ego.md` (7) · **Ego, el agente central de ALOIO** · Decidido por Gregory el 2026-10-27 (D-0030 a D-0036). Diseño aprobado en la etapa cero; por construir dentro de este repositorio, en central/, con Python (D-00…
+  → `estudio/resumenes-del-vigia.md`, `docs/bitacora/ESTADO.md`, `docs/PLAN.md`
+
+## estudio/fichas
+- `estudio/fichas/README.md` (2) · FALTA 2 · **Fichas de los agentes** · Una ficha por agente: misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción (D-005…
+  → `estudio/organigrama-empresa.md`, `central/oficina/personajes/LEEME.md`, `estudio/investigaciones/2026-10-28-ecc.md`
+
+## estudio/formalizacion.md
+- `estudio/formalizacion.md` (7) · FALTA 2 · **Formalización de ALOIO STUDIOS (República Dominicana)** · Estado al 2026-10-26: nada formalizado todavía (dicho por Gregory).
+  → `estudio/investigaciones/2026-10-27-guia-operativa-filtro.md`
+
+## estudio/investigaciones
+- `estudio/investigaciones/2026-10-27-guia-operativa-filtro.md` (1) · **Guía operativa (Gemini, 2026-10-27): qué se usa y qué no** · Texto completo: 2026-10-27-guia-operativa-gemini.md. Es la primera parte de la investigación que Gregory hizo con Gemini Deep Research (seis áreas: finanzas, l…
+  → `docs/bitacora/DECISIONES.md`, `CLAUDE.md`, `estudio/formalizacion.md`
+- `estudio/investigaciones/2026-10-27-guia-operativa-gemini.md` (0) · **Manual Operativo, Legal, Financiero y Tecnológico para ALOIO STUDIOS (2026–2027)** · Este informe entrega el plan operativo y la arquitectura de agentes de inteligencia artificial para ALOIO STUDIOS (ByAloio), diseñado para un fundador único qu…
+- `estudio/investigaciones/2026-10-28-ecc.md` (4) · **ECC: qué aprovecha ALOIO (2026-10-28, D-0049)** · Fuente: github.com/affaan-m/ECC, versión 2.2.3, licencia MIT («Copyright (c) 2026 Affaan Mustafa»). Revisado en la etapa cero del 2026-10-28. Documento complet…
+- `estudio/investigaciones/2026-10-29-hermes-agent.md` (3) · **Hermes Agent → Ego: qué se toma, qué hay que construir y cómo se vigila** · Revisión del 2026-10-29 sobre el código de github.com/NousResearch/hermes-agent (licencia MIT, último cambio revisado: 088f657e, 29-oct-2026). Se clonó solo pa…
+  → `docs/especificacion/ego-v1.md`, `docs/PLAN.md`
+- `estudio/investigaciones/README.md` (0) · **Investigaciones** · Aquí se guarda el resultado de cada investigación (Gemini) antes de diseñar los agentes del área. Un archivo por área.
+
+## estudio/kits-de-herramientas.md
+- `estudio/kits-de-herramientas.md` (1) · FALTA 1 · **Kits de herramientas** · Inventario sacado de la configuración de los cuatro repositorios (2026-10-26).
+
+## estudio/metodo-aloio
+- `estudio/metodo-aloio/README.md` (1) · **Kit del método ALOIO** · Versión del kit: v1 (2026-10-27), anotada en KIT-VERSION. El método completo está en estudio/metodologia.md del cerebro (D-0038); en cada proyecto, su copia es…
+  → `estudio/metodologia.md`, `docs/PLAN.md`, `CLAUDE.md`, `docs/bitacora/DECISIONES.md`
+- `estudio/metodo-aloio/plantillas/PLAN.md` (0) · **Plan del proyecto** · Cada fase termina solo cuando se cumple su «Terminado significa». No se empieza una fase sin cerrar la anterior, salvo que Gregory lo autorice. Una tarea se ma…
+- `estudio/metodo-aloio/plantillas/bitacora/DECISIONES.md` (0) · **Decisiones del proyecto** · Las toma Gregory (o el cliente, en lo suyo). Añadir las nuevas al final.
+- `estudio/metodo-aloio/plantillas/bitacora/ERRORES.md` (0) · **Bitácora de errores** · Cada error resuelto se anota en el momento, con su causa raíz. Leer las lecciones activas al iniciar cada sesión.
+- `estudio/metodo-aloio/plantillas/bitacora/ESTADO.md` (0) · FALTA 1 · **Estado del proyecto** · Última actualización: AAAA-MM-DD HH:MM · por: (sesión, agente o persona)
+  → `docs/PLAN.md`, `docs/bitacora/historia.md`
+- `estudio/metodo-aloio/plantillas/bitacora/historia.md` (0) · **Historia de construcción** · Cómo se construyó este proyecto, fase por fase. Sirve para que Gregory revise en el futuro cómo lo hizo y para la metodología y el portafolio. Se reconstruye u…
+- `estudio/metodo-aloio/plantillas/bitacora/sesiones/_PLANTILLA.md` (0) · **Sesión AAAA-MM-DD HH:MM** · - Objetivo acordado con Gregory:
+- `estudio/metodo-aloio/plantillas/claude/commands/cerrar-sesion.md` (0) · **cerrar-sesion** · description: Cierra la sesión guardando memoria, errores, decisiones y estado (método ALOIO)
+  → `docs/bitacora/ERRORES.md`, `docs/bitacora/DECISIONES.md`, `docs/bitacora/historia.md`, `docs/bitacora/ESTADO.md`
+- `estudio/metodo-aloio/plantillas/claude/commands/iniciar-sesion.md` (0) · **iniciar-sesion** · description: Inicia una sesión de trabajo con el método ALOIO
+  → `docs/metodo-aloio/README.md`, `docs/bitacora/ERRORES.md`
+- `estudio/metodo-aloio/plantillas/seccion-claude.md` (0) · **seccion-claude** · Este proyecto trabaja con el método ALOIO de ALOIO STUDIOS. Si algo de este archivo lo contradice, manda esta sección; si una skill lo contradice, mandan esta…
+  → `docs/PLAN.md`, `docs/metodo-aloio/README.md`
+- `estudio/metodo-aloio/regularizar/adjudicado.md` (0) · **Regularizar ADJUDICADO con el método ALOIO v1** · Para el agente de este proyecto. Gregory te pidió «trae lo nuevo de GitHub» y llegó este archivo. Antes de tocar nada, lee el procedimiento general en docs/met…
+  → `docs/metodo-aloio/README.md`, `CLAUDE.md`, `docs/PLAN.md`, `docs/bitacora/ESTADO.md`, `docs/bitacora/ERRORES.md`, `docs/bitacora/DECISIONES.md`, `docs/bitacora/historia.md`
+- `estudio/metodo-aloio/regularizar/j-rod.md` (0) · FALTA 2 · **Regularizar J-ROD con el método ALOIO v1** · Para el agente de este proyecto. Gregory te pidió «trae lo nuevo de GitHub» y llegó este archivo. Antes de tocar nada, lee el procedimiento general en docs/met…
+  → `docs/metodo-aloio/README.md`, `CLAUDE.md`, `docs/PLAN.md`, `docs/bitacora/historia.md`
+- `estudio/metodo-aloio/regularizar/pixel-fund.md` (0) · **Regularizar Pixel Fund con el método ALOIO v1** · Para el agente de este proyecto. Gregory te pidió «trae lo nuevo de GitHub» y llegó este archivo. Antes de tocar nada, lee el procedimiento general en docs/met…
+  → `docs/metodo-aloio/README.md`, `CLAUDE.md`, `docs/bitacora/ESTADO.md`, `docs/bitacora/historia.md`
+- `estudio/metodo-aloio/regularizar/reels-studio.md` (0) · **Regularizar Reels Studio (Best Vacations Tours) con el método ALOIO v1** · Para el agente de este proyecto. Gregory te pidió «trae lo nuevo de GitHub» y llegó este archivo. Antes de tocar nada, lee el procedimiento general en docs/met…
+  → `docs/metodo-aloio/README.md`, `CLAUDE.md`, `docs/bitacora/ESTADO.md`, `docs/PLAN.md`, `docs/bitacora/historia.md`
+
+## estudio/metodologia.md
+- `estudio/metodologia.md` (5) · **Método ALOIO** · Versión de trabajo diario (v1, 2026-10-27, D-0038). La versión formal para clientes está en el documento «Metodología ALOIO» (Claude Docs). El kit para aplicar…
+  → `CLAUDE.md`, `docs/PLAN.md`, `estudio/capacidades.md`, `estudio/metodo-aloio/README.md`, `docs/bitacora/historia.md`
+
+## estudio/organigrama-empresa.md
+- `estudio/organigrama-empresa.md` (6) · **Organigrama de la empresa (v2, aprobado el 2026-10-28, D-0055)** · Reemplaza la propuesta del 2026-10-26 y la de 17 agentes (estudio/agentes-por-departamento.md, que queda como historia).
+  → `estudio/agentes-por-departamento.md`
+
+## estudio/organigrama-y-panel.md
+- `estudio/organigrama-y-panel.md` (1) · FALTA 1 · **Organigrama de agentes y panel de control (PROPUESTA, 2026-10-26)** · Estado: propuesta dibujada, pendiente de aprobación de Gregory. Nada construido todavía.
+
+## estudio/plan-sistema-aloio.md
+- `estudio/plan-sistema-aloio.md` (7) · FALTA 4 · **Plan maestro de ALOIO** · Actualizado el 2026-10-29 con todo lo decidido hasta D-0078. Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
+  → `docs/PLAN.md`, `estudio/formalizacion.md`, `docs/bitacora/ESTADO.md`, `CLAUDE.md`, `estudio/organigrama-empresa.md`, `docs/especificacion/ego-v1.md`, `docs/especificacion/oficina-3d.md`, `tablero/README.md`, `docs/bitacora/DECISIONES.md`
+
+## estudio/referencias
+- `estudio/referencias/agentes-ia-3d.md` (1) · **Referencia: Agentes IA 3D (revisado el 2026-10-27)** · Repositorio público de Ederland Studio: https://github.com/ederland/AgentesIA3D (licencia MIT, último cambio 2026-10-14, 66 archivos, unas 8.000 líneas). Grego…
+- `estudio/referencias/arana-cerebro.md` (3) · FALTA 2 · **Referencia: la araña del cerebro (revisado el 2026-10-28)** · Video que inspiró la araña de ALOIO: «Comenta ARAÑA y te envío la guía por DM» (reel vertical de 51 segundos de un creador de contenido; Gregory lo guarda en s…
+  → `CLAUDE.md`, `central/oficina/cerebro/LEEME.md`
+
+## estudio/resumenes-del-vigia.md
+- `estudio/resumenes-del-vigia.md` (4) · **Resúmenes del vigía de ALOIO (decidido el 2026-10-26)** · Desde el 2026-10-27 la función de vigía la cumple Ego, el agente central (D-0030). Ver estudio/ego.md.
+  → `estudio/ego.md`
+
+## estudio/servicios-y-precios.md
+- `estudio/servicios-y-precios.md` (3) · FALTA 7 · **Servicios y precios** · Estado: incompleto. Lo que sigue es lo que Gregory ha definido; todo lo demás es FALTA.
+  → `estudio/casos/bvt-filtro-de-leads.md`
+
+## estudio/vigilancia
+- `estudio/vigilancia/hermes/LEEME.md` (0) · **Vigilancia de Hermes Agent (D-0081)** · Cada lunes una tarea programada revisa github.com/NousResearch/hermes-agent desde el cambio anotado en ULTIMA-REVISION, y deja aquí una nota AAAA-MM-DD.md en e…
+  → `estudio/investigaciones/2026-10-29-hermes-agent.md`
+
+## marketing
+- `marketing/README.md` (0) · FALTA 1 · **Marketing** · Guiones aprobados, publicaciones que funcionaron y calendario de contenido.
+- `marketing/guion-ejemplo-adjudicado.md` (2) · FALTA 3 · **Guion de ejemplo · ADJUDICADO APP, by Aloio (comercial)** · Origen: idea de Gregory dicha en la entrevista del cerebro (2026-10-26), sin pulir. Es un ejemplo de estilo, no un guion final.
+  → `proyectos/adjudicado.md`
+
+## proyectos
+- `proyectos/_plantilla-estado.md` (0) · FALTA 1 · **Plantilla de ficha / estado de proyecto** · Copiar en cada repositorio como docs/bitacora/ESTADO.md y resumir aquí en proyectos/<nombre.md.
+  → `docs/bitacora/ESTADO.md`
+- `proyectos/adjudicado.md` (2) · FALTA 1 · **ADJUDICADO** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
+  → `docs/PLAN.md`
+- `proyectos/egos.md` (0) · **Egos Pixel Fund** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
+- `proyectos/j-rod-kit/CLAUDE.md` (0) · **J-ROD · reglas del proyecto** · App de estadísticas de baloncesto en vivo con overlays para transmisión (OBS). Hecha por ALOIO.
+  → `docs/bitacora/ESTADO.md`
+- `proyectos/j-rod-kit/ESTADO.md` (0) · FALTA 4 · **Estado del proyecto J-ROD** · Última actualización: 2026-10-26 · reconstruido a partir del historial de git y del código; pendiente de confirmar por Gregory.
+- `proyectos/j-rod-kit/LEEME.md` (0) · FALTA 1 · **Kit para J-ROD** · Tres borradores para copiar dentro del repositorio de J-ROD cuando Gregory lo apruebe:
+  → `docs/bitacora/ESTADO.md`, `CLAUDE.md`, `docs/PLAN.md`
+- `proyectos/j-rod-kit/PLAN.md` (0) · FALTA 1 · **Plan de J-ROD (reconstruido del historial)** · FALTA. Propuesta: definir con Gregory el objetivo de la versión 2.4 y escribir su plan por entregas con criterio de «terminado».
+- `proyectos/j-rod.md` (0) · FALTA 4 · **J-ROD** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
+  → `CLAUDE.md`, `docs/PLAN.md`
+- `proyectos/reels-studio.md` (0) · FALTA 1 · **Reels Studio (primer cliente: Best Vacations Tours)** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
+  → `CLAUDE.md`, `docs/PLAN.md`
+
+## tablero
+- `tablero/README.md` (1) · FALTA 2 · **Tablero** · Informes semanales de todos los proyectos: semáforo, qué se movió, qué está estancado, qué FALTA y las decisiones que solo Gregory puede tomar.
+  → `estudio/capacidades.md`
+
+## ventas
+- `ventas/README.md` (0) · FALTA 1 · **Ventas** · Llamadas transcritas, propuestas, objeciones que se repiten y guiones de primer contacto.
+- `ventas/objeciones.md` (1) · FALTA 1 · **Objeciones frecuentes y cómo responde Gregory** · Todas las objeciones de aquí son de simulacros hasta que haya llamadas reales. Objeciones reales: FALTA
+  → `voz/ejemplo-02-objecion-precio-del-diagnostico.md`
+
+## voz
+- `voz/README.md` (0) · **Voz** · Textos de Gregory que suenan a él (publicaciones, correos, audios pasados a texto). La IA los lee antes de escribir cualquier texto.
+- `voz/ejemplo-01-respuesta-a-clienta-simulada.md` (0) · **Ejemplo de voz 01 · respuesta a una clienta (simulacro)** · Origen: juego de rol del 2026-10-26. Claude hizo de dueña de una clínica dental en Santiago que paga publicidad y recibe curiosos por WhatsApp; Gregory respond…
+- `voz/ejemplo-02-objecion-precio-del-diagnostico.md` (1) · **Ejemplo de voz 02 · objeción: «50 dólares para que me hagan preguntas es caro»…** · Origen: juego de rol del 2026-10-26. Claude hizo de dueño de negocio que compara con otro que cotiza gratis. Texto corregido solo de erratas de tecleo.
+  → `estudio/servicios-y-precios.md`
+- `voz/ejemplo-03-guion-de-anuncio.md` (0) · **Ejemplo de voz 03 · guion de anuncio** · Origen: Gregory explicando cómo anunciaría ADJUDICADO (2026-10-26). Texto completo en marketing/guion-ejemplo-adjudicado.md.
+  → `marketing/guion-ejemplo-adjudicado.md`
+- `voz/ejemplo-04-cliente-con-urgencia.md` (0) · **Ejemplo de voz 04 · cliente que ya dijo que sí y pide «que sea para ayer» (simu…** · Origen: juego de rol del 2026-10-26. Claude propuso dos borradores y Gregory dijo cómo respondería él. Texto de Gregory, sin cambios.
+- `voz/ejemplo-05-primer-contacto-por-whatsapp.md` (0) · **Ejemplo de voz 05 · primer contacto: «Hola, vi tu página, ¿qué hacen exactament…** · Origen: juego de rol del 2026-10-26. Texto de Gregory, sin cambios (solo erratas de tecleo corregidas).

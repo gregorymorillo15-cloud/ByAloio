@@ -153,6 +153,7 @@ Análisis: [El espectro completo de ALOIO](https://claude.ai/artifact/EE78V3yAiU
 - [x] Hermes Agent revisado: qué toma Ego en cada entrega (D-0081)
 - [x] Vigilancia semanal de Hermes Agent (tarea programada de los lunes)
 - [ ] Incorporar a la especificación de Ego v1 lo nuevo de D-0081 (voz, búsqueda, compresión, bóveda, personalidad)
+- [x] Índice del cerebro (`INDICE.md`) y verificación al iniciar sesión (D-0083)
 - [x] Cerebro conectado en vivo: cada proyecto le avisa en cada subida y lo lee al iniciar (D-0079)
 - [x] Aviso al cerebro probado con una subida real de ADJUDICADO (2026-10-29)
 - [ ] Activarlo en la PC de Gregory: en cada proyecto, traer lo nuevo de GitHub y abrir sesión
