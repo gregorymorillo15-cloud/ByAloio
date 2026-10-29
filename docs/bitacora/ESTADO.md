@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y personajes en la PC (Claude)_
+_Última actualización: 2026-10-29 15:45 · por: sesión del cerebro y las pantallas, en la nube (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -8,7 +8,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 - **Agente del proyecto:** Ego (el central), por construir
 - **Fase del ciclo ALOIO (0 a 8):** etapa cero de la central completa (D-0048). Ego v1 ya tiene especificación y plan; **no se construye hasta definir todos los agentes y el organigrama**
 - **Fase del plan (`docs/PLAN.md`):** en espera hasta cerrar la etapa cero completa
-- **Semáforo:** verde (avance hoy: organigrama v2, jefes con nombre, lista de lo delicado, fichas de dos departamentos, personajes de los seis jefes, el cerebro con la araña, el edificio de la central, Ego y ocho agentes)
+- **Semáforo:** verde (avance hoy: para qué sirve la araña, cerebro operable, pantallas de la central y modo visita, araña de alambre elegida)
 
 ## Qué funciona hoy
 - Cerebro con reglas, metas, decisiones D-0001 a D-0073, método ALOIO v1 y su kit.
@@ -16,6 +16,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 - **Ego:** Sukuna en el cuerpo de Megumi, aprobado por ahora (D-0063).
 - **Agentes con personaje:** Hinata, Nobara, Sai y Neji (Comercial y marca); Sakura, Killua, Gon y Shoko (Clientes y entrega) (D-0065). Ropa normal; personajes femeninos con pecho grande y blusa en V (D-0066).
 - **El cerebro con la araña:** página animada aprobada (D-0061) en `central/oficina/cerebro/`; se abre con doble clic y se pone al día con `node central/oficina/cerebro/construir.js`.
+- **Cerebro operable (piloto, D-0068):** `central/oficina/cerebro/cerebro-operable.html`, con la araña de alambre elegida (D-0073): se gira, se acerca, se busca y cada punto se abre con su documento. Se pone al día con `node central/oficina/cerebro/construir-operable.js`. Falta que Gregory lo pruebe.
 - **Personajes de la oficina:** los seis jefes (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika y Netero) aprobados por Gregory, con modelo de Blender, fotos y programa cada uno, en `central/oficina/personajes/` (D-0059, D-0060), más Ego y los ocho agentes de arriba.
 - Organigrama v2 (D-0055), jefes con nombre (D-0056), lista de lo delicado (D-0057) y fichas en `estudio/fichas/` (D-0058).
 - Base de la biblioteca Gedo Mazo definida a partir de ECC (D-0049, D-0053); la carpeta `gedo-mazo/` está por crear.
@@ -28,6 +29,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 - Sesión del 2026-10-28: ver `docs/bitacora/sesiones/2026-10-28-0859.md`.
 - Sesión del 2026-10-28 (personajes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1130.md`.
 - Sesión del 2026-10-28 (la oficina, Ego y los primeros agentes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1330.md`.
+- Sesión del 2026-10-29 (el cerebro, las pantallas y el modo visita, en la nube): ver `docs/bitacora/sesiones/2026-10-29-1340.md`.
 
 ## Próximos pasos
 1. Hecho (2026-10-28): Gregory configuró en su PC que Claude Code guarde las conversaciones 10 años (`cleanupPeriodDays`, D-0039).
@@ -46,6 +48,8 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 ## Decisiones pendientes de Gregory
 - Nombres de los agentes de Finanzas, Legal, Estudio y método y Construcción (los de Comercial y Clientes ya están, D-0065).
 - Propuesta al cerebro (no se editó, regla de `central/CLAUDE.md`): anotar en `estudio/fichas/README.md` y en el organigrama los nombres de los ocho agentes (D-0065) y que Ego es Sukuna (D-0063).
+- Propuesta al cerebro (no se editó, misma regla): en el `CLAUDE.md` de la raíz, sección 8, añadir `cerebro-operable.html` y que la araña elegida es la de alambre (D-0073); en «Cómo me adapto a Gregory», añadir lo aprendido el 2026-10-29 (ver el diario de esa sesión); en `estudio/plan-sistema-aloio.md`, capa 2, añadir que la araña repite el camino real de Ego (D-0067) y las pantallas de la central (D-0069 a D-0072).
+- Probar el cerebro operable en su PC y decir qué cambiar (D-0068).
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
 - Si Jan aporta capital o trabajo a la SRL.
 - Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y paquetes.

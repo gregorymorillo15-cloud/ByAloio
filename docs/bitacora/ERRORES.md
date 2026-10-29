@@ -5,7 +5,7 @@ Cada error resuelto se anota en el momento, con su causa raíz. Leer las leccion
 ## Lecciones activas
 _Causas que se han repetido 2 o más veces._
 
-- (ninguna todavía)
+- **No reutilizar un campo para dos cosas distintas** (E-0005, E-0006). En la página del cerebro, `p` es la posición en 3D y `ruta` es la ruta del documento. Antes de usar un campo, comprobar qué guarda de verdad.
 
 ## Errores abiertos
 
@@ -13,7 +13,21 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0006 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0008 -->
+
+### E-0007 · 2026-10-29 · resuelto
+- **Síntoma**: el aviso de cierre decía que había un cambio sin subir, aunque ya estaba en GitHub.
+- **Contexto**: copia del repositorio en la nube, clonada con la dirección vieja (`byaloio` en minúsculas) y solo con la rama principal.
+- **Causa raíz**: GitHub movió el repositorio a `ByAloio`; la copia solo seguía la rama principal, así que no veía la rama `personajes-oficina` de GitHub.
+- **Arreglo**: dirección nueva del repositorio y seguimiento de todas las ramas (`git remote set-url` y `remote.origin.fetch`).
+- **Lección**: si un aviso dice que falta subir algo, comprobar primero en GitHub (`git ls-remote`) antes de volver a subir.
+
+### E-0006 · 2026-10-29 · resuelto
+- **Síntoma**: en el piloto del cerebro operable, al buscar un documento por su ruta no aparecía ninguno, y el panel no podía mostrar la ruta.
+- **Contexto**: piloto `cerebro-operable.html`, nuevo, hecho a partir de la plantilla del cerebro.
+- **Causa raíz**: la plantilla reemplaza el campo `p` (la ruta del documento) por su posición en 3D. Es la **misma causa de E-0005**.
+- **Arreglo**: la ruta se guarda en un campo propio, `ruta`, y se usa ese en la búsqueda, el panel y los enlaces. Se detectó en la prueba del navegador, antes de entregarlo.
+- **Lección**: la causa se repitió dos veces; queda en «Lecciones activas».
 
 ### E-0005 · 2026-10-28 · resuelto
 - **Síntoma**: en la primera prueba de la página del cerebro, la araña no encontraba `CLAUDE.md` para empezar y el programa se detenía.
