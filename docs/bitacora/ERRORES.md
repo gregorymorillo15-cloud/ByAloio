@@ -13,6 +13,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0004 · 2026-10-29 · resuelto
+- **Síntoma**: se le dijo a Gregory que ADJUDICADO tenía la rama `portal-proveedor` sin unir y que J-ROD tenía `fix/rebotes-y-tarjetas-claras` sin unir. Las dos ya estaban unidas a `main`.
+- **Contexto**: primeras pruebas del estado en vivo (D-0079), desde copias de los repositorios bajadas a medias (sin historia completa).
+- **Causa raíz**: con la historia recortada, Git no puede saber si una rama ya se unió; la de J-ROD se miró directo en GitHub en vez de en el cerebro, que decía bien «ninguna».
+- **Arreglo**: `cerebro.sh` trae todas las ramas antes de contarlas; se comprobó con historia completa que las dos están unidas.
+- **Lección**: responder desde el cerebro; antes de afirmar que una rama está sin unir, comprobarlo con la historia completa.
+
 ### E-0003 · 2026-10-29 · resuelto
 - **Síntoma**: se le dijo a Gregory que faltaba aplicar el método en J-ROD, Reels Studio y ADJUDICADO, cuando él ya lo había hecho el 2026-10-28.
 - **Contexto**: revisión de «todo está conectado».

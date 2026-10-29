@@ -95,6 +95,7 @@ copiar() {
 
   rama="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD 2>/dev/null)"
   principal="$(git -C "$ROOT" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null || echo origin/main)"
+  git -C "$ROOT" fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*' 2>/dev/null  # ramas de GitHub al día antes de contarlas
   sin_unir="$(git -C "$ROOT" branch -r --no-merged "$principal" 2>/dev/null | grep -v -e dependabot -e HEAD | sed 's/^ *origin\///' | tr '\n' ' ')"
   sin_subir="$(git -C "$ROOT" rev-list --count @{u}..HEAD 2>/dev/null || echo "?")"
   {
