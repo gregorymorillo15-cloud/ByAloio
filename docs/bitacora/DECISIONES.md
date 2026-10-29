@@ -87,8 +87,9 @@ La terminal queda solo para el Constructor, en un espacio de pruebas aislado y s
 Gregory resume el objetivo: una empresa dirigida por él y por pocos humanos habilitados en el centro de control, operada por agentes en todas las áreas, con una oficina gráfica que muestra en tiempo real qué hace cada agente y qué hace cada humano con sesión iniciada. Pendiente de diseñar: qué se muestra de cada humano (propuesta: solo su actividad dentro del sistema, que ellos conozcan y acepten por escrito; nunca vigilar su pantalla ni su equipo) y verificar con un abogado los límites laborales en República Dominicana.
 
 
-## D-0028 · 2026-10-27 · Forma legal: SRL con Jan Hernández al 10 %
-ALOIO STUDIOS se constituye como **SRL**: Gregory 90 %, **Jan Hernández 10 %**. Razón: limitar la responsabilidad personal sin la auditoría anual obligatoria de la EIRL y poder sumar socios más adelante sin transformar la sociedad. Para revisar con el abogado en los estatutos (propuestas, no decididas): Gregory gerente único; derechos de Jan (10 % de utilidades repartidas, voto e información); derecho de preferencia y método de precio si Jan vende o sale; mayorías especiales que apliquen. Para acogerse al régimen simplificado (RST), todos los socios deben ser personas físicas residentes. Pendiente: si Jan aporta capital o trabajo (FALTA).
+## D-0028 · 2026-10-27 · Forma legal: SRL con Yan Hernández al 10 %
+_Nombre corregido por Gregory el 2026-10-29: el socio se llama **Yan** Hernández (antes se escribió «Jan»)._
+ALOIO STUDIOS se constituye como **SRL**: Gregory 90 %, **Yan Hernández 10 %**. Razón: limitar la responsabilidad personal sin la auditoría anual obligatoria de la EIRL y poder sumar socios más adelante sin transformar la sociedad. Para revisar con el abogado en los estatutos (propuestas, no decididas): Gregory gerente único; derechos de Yan (10 % de utilidades repartidas, voto e información); derecho de preferencia y método de precio si Yan vende o sale; mayorías especiales que apliquen. Para acogerse al régimen simplificado (RST), todos los socios deben ser personas físicas residentes. Pendiente: si Yan aporta capital o trabajo (FALTA).
 
 
 ## D-0029 · 2026-10-27 · Sin n8n: automatizaciones con código propio
@@ -273,3 +274,17 @@ Resuelve lo último pendiente del modo visita (D-0070, D-0071). El muñeco del v
 ## D-0073 · 2026-10-29 · Se elige la araña de alambre y el porcentaje lo mide el sistema
 **La araña:** Gregory eligió la **araña de alambre 3D** (`central/oficina/cerebro/cerebro-arana-alambre.html`, la segunda que se hizo): la que se ve como una araña completa, con patas largas y cuerpo de malla. Descartó la del reel (cuerpo redondo con patas de líneas finas). Cierra lo pendiente de D-0061. **Siguiente paso con ella:** darle más detalle para que la animación y los movimientos se vean más reales y más fluidos. **El porcentaje de automatización:** lo decide el sistema con datos reales (cada tarea según quién la hizo: el agente solo, el jefe o Gregory), nunca una cifra estimada (confirma la propuesta de D-0068).
 
+## D-0074 · 2026-10-29 · Fichas de Estudio y método aprobadas, con tabla de tareas
+Gregory aprobó «por ahora» las fichas de Netero, Investigador y Memoria del cerebro ([documento](https://claude.ai/artifact/1bsLLPpgb5fFiUGw6AN3bP)). Quedan aprobados también:
+- **Nombres:** Investigador = **Kite**; Memoria del cerebro = **Komugi** (Hunter x Hunter, como Netero).
+- **Tabla de tareas** en cada ficha: tarea, cuándo (calendario, evento o encargo), entrega y nivel. Se agrega a las fichas de los demás departamentos.
+- Los cambios al cerebro de este departamento llegan a Gregory en **un paquete semanal** (domingo, con la revisión del cerebro), salvo lo urgente.
+- Las novedades de ECC se revisan **una vez al mes** (ajusta «cada cierto tiempo» de D-0049).
+- Netero mide la calidad de los agentes de toda la empresa (informe mensual) y es la puerta de Gedo Mazo.
+Pendiente: la hora del lote diario de los jefes.
+
+## D-0075 · 2026-10-29 · Fichas de Finanzas y Legal aprobadas por ahora
+Gregory aprobó «por ahora» las fichas de Nanami, Contador, Impuestos, Kurapika, Formalización y Contratos ([documento](https://claude.ai/artifact/LGuQB3eK6ANbmnG6WndrQf)). Siguen abiertos: nombres de esos cuatro agentes, contador y abogado de confianza, dónde se lleva la contabilidad y si Yan aporta capital o trabajo.
+
+## D-0076 · 2026-10-29 · Revisión posterior con el socio
+Gregory revisará más adelante con su socio, **Yan Hernández**, lo aprobado «por ahora» en la etapa cero, y habrá que volver a confirmarlo. Las aprobaciones de fichas y organigrama quedan válidas para seguir trabajando, marcadas como pendientes de esa revisión.

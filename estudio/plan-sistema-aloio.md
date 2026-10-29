@@ -5,7 +5,7 @@ Versión editable con casillas. Copia del documento «Sistema ALOIO · plan comp
 ## Capa 0 · Formalización (antes de definir paquetes)
 Decisión del 2026-10-26: primero se registra la empresa, los servicios y la marca; **después** se definen y presentan los paquetes.
 - Estado: **nada formalizado todavía** (2026-10-26). Guía con pasos, costos y fuentes: `estudio/formalizacion.md`.
-- [x] Decidir la forma legal: **SRL**, Gregory 90 % y Jan Hernández 10 % (D-0028)
+- [x] Decidir la forma legal: **SRL**, Gregory 90 % y Yan Hernández 10 % (D-0028)
 - [ ] Redactar estatutos con el abogado y registrarla
 - [ ] Obtener el RNC y definir cómo se factura (en República Dominicana la facturación electrónica es obligatoria; ver la investigación de ADJUDICADO)
 - [ ] Registrar el nombre comercial y la marca «ALOIO STUDIOS» y la firma «ByAloio» (consultar si corresponde ONAPI)

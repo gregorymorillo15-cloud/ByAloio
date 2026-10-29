@@ -51,7 +51,7 @@ _Última actualización: 2026-10-29 15:45 · por: sesión del cerebro y las pant
 - Propuesta al cerebro (no se editó, misma regla): en el `CLAUDE.md` de la raíz, sección 8, añadir `cerebro-operable.html` y que la araña elegida es la de alambre (D-0073); en «Cómo me adapto a Gregory», añadir lo aprendido el 2026-10-29 (ver el diario de esa sesión); en `estudio/plan-sistema-aloio.md`, capa 2, añadir que la araña repite el camino real de Ego (D-0067) y las pantallas de la central (D-0069 a D-0072).
 - Probar el cerebro operable en su PC y decir qué cambiar (D-0068).
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
-- Si Jan aporta capital o trabajo a la SRL.
+- Si Yan aporta capital o trabajo a la SRL.
 - Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y paquetes.
 
 ## Riesgos y errores abiertos

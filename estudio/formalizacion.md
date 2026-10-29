@@ -5,7 +5,7 @@
 
 ## Decisión previa (pendiente de Gregory)
 ¿Empezar como **persona física** con actividad comercial o constituir una **sociedad** (formas que menciona la DGII: SRL, EIRL, SA y SAS)? El trámite único en línea «Formalízate» (formalizate.gob.do, del Ministerio de Industria, Comercio y MiPymes) solo aplica a personas físicas, EIRL y SRL.
-Forma elegida: **SRL**, Gregory 90 % y Jan Hernández 10 % (D-0028, 2026-10-27). Estatutos y derechos del socio: revisar con el abogado.
+Forma elegida: **SRL**, Gregory 90 % y Yan Hernández 10 % (D-0028, 2026-10-27). Estatutos y derechos del socio: revisar con el abogado.
 
 ## Pasos según la guía de la DGII (para una sociedad)
 | Orden | Trámite | Dónde | Qué pide (resumen) | Costo y tiempo que indica la guía |
