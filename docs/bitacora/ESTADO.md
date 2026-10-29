@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-29 19:40 · por: sesión del organigrama, el cerebro en vivo y Hermes, en la nube (Claude)_
+_Última actualización: 2026-10-29 19:50 · por: cierre de la sesión del organigrama, el cerebro en vivo y Hermes, en la nube (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -30,6 +30,7 @@ _Última actualización: 2026-10-29 19:40 · por: sesión del organigrama, el ce
 - Sesión del 2026-10-28 (personajes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1130.md`.
 - Sesión del 2026-10-28 (la oficina, Ego y los primeros agentes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1330.md`.
 - Sesión del 2026-10-29 (el cerebro, las pantallas y el modo visita, en la nube): ver `docs/bitacora/sesiones/2026-10-29-1340.md`.
+- Sesión del 2026-10-29 (organigrama, plan maestro, cerebro en vivo, Hermes, índice y archivo principal corto, en la nube): ver `docs/bitacora/sesiones/2026-10-29-1630.md`.
 
 ## Próximos pasos
 _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md` · vista: [Plan maestro de ALOIO: cómo vamos](https://claude.ai/artifact/THW3PpR8CKg5N7Be5fATwX)._

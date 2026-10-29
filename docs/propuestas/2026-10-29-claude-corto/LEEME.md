@@ -24,3 +24,5 @@ Regla de oro y cómo responder con el índice · idioma y trato · quién es Gre
 
 ## Si se aprueba
 Se reemplaza el `CLAUDE.md` de la raíz, se crea `estudio/empresa.md`, se rehace el índice y se verifica; queda como decisión en `DECISIONES.md`.
+
+**Aprobada y aplicada por Gregory el 2026-10-29 (D-0084).**
