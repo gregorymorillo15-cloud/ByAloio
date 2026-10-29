@@ -7,7 +7,16 @@
 ¿Empezar como **persona física** con actividad comercial o constituir una **sociedad** (formas que menciona la DGII: SRL, EIRL, SA y SAS)? El trámite único en línea «Formalízate» (formalizate.gob.do, del Ministerio de Industria, Comercio y MiPymes) solo aplica a personas físicas, EIRL y SRL.
 Forma elegida: **SRL**, Gregory 90 % y Yan Hernández 10 % (D-0028, 2026-10-27). Estatutos y derechos del socio: revisar con el abogado.
 
-## Pasos según la guía de la DGII (para una sociedad)
+## Lista de lo que no se puede olvidar (2026-10-29)
+Documento completo: [Formalizar ALOIO STUDIOS, S.R.L.: lo que no se puede olvidar](https://claude.ai/artifact/3mc4yFGNmFspkrVsnPvUUh). Lo más importante:
+- **Socios:** la SRL necesita al menos 2 (Gregory y Yan cumplen).
+- **Capital:** mínimo RD$100.000, suscrito y pagado completo y depositado en un banco antes del Registro Mercantil; impuesto de constitución del 1 %.
+- **Aporte de Yan:** la ley no permite aportar trabajo como capital (solo como prestaciones accesorias). Resolver el FALTA de D-0028 antes de firmar.
+- **Objeto social amplio:** software y suscripciones, automatización e IA, proveedor de facturación electrónica, web y contenido, alojamiento y datos, capacitación. Pixel Fund: preguntar si va en esta SRL.
+- **RNC:** una actividad principal y hasta cinco secundarias (CIIU); principal propuesta: desarrollo de software (requisito para ser PSFE, D-0078). Las obligaciones corren desde la fecha de inicio declarada.
+- **Programas:** decidir con el abogado cómo pasan a la empresa (aporte, licencia o cesión): ByAloio, ADJUDICADO, Pixel Fund, Reels Studio y J-ROD.
+- **Domicilio:** se usará en Twilio, Meta, la web del proveedor y las facturas.
+
 | Orden | Trámite | Dónde | Qué pide (resumen) | Costo y tiempo que indica la guía |
 | --- | --- | --- | --- | --- |
 | 1 | Nombre comercial | ONAPI, portal E-SERPI | Nombre y actividades a proteger, datos y cédula del titular, pago con tarjeta | RD$4,775 · 1 día laborable (2 si hay objeción) |
