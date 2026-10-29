@@ -124,3 +124,6 @@ Ego aprende cómo habla y cómo trabaja Gregory, y lo guarda para mejorar cada d
 ## 8. Detalles aprobados
 - **Apodos** para las preguntas: «el fondo» = Pixel Fund; «la app» = ADJUDICADO; «los videos» o «BVT» = Reels Studio; «el basket» = J-ROD; «el cerebro» o «la central» = ByAloio. Se pueden sumar más en la configuración.
 - El resumen diario **llega aunque no haya pasado nada**, en una línea.
+
+## 9. Por agregar en la etapa cero (D-0081, tomado de Hermes Agent)
+Antes de programar se incorporan a esta especificación: notas de voz por Telegram (transcritas), búsqueda en las conversaciones pasadas de Ego y en `aloio-historial`, compresión de conversaciones largas, llaves en un gestor de secretos y archivo de personalidad de Ego. De dónde sale cada una y qué llega en v2 a v4: `estudio/investigaciones/2026-10-29-hermes-agent.md`.

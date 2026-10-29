@@ -1,18 +1,50 @@
-# Hermes Agent (Nous Research) · revisión rápida del 2026-10-29
+# Hermes Agent → Ego: qué se toma, qué hay que construir y cómo se vigila
 
-Pedido por Gregory. Solo lectura de fuentes públicas; no se clonó ni se instaló.
+Revisión del 2026-10-29 sobre el código de `github.com/NousResearch/hermes-agent` (licencia MIT, último cambio revisado: `088f657e`, 29-oct-2026). Se clonó solo para leer; no se instaló ni se ejecutó. Decisión: D-0081.
 
-**Qué es:** agente de IA de código abierto (licencia MIT, Python) de Nous Research, en `github.com/NousResearch/hermes-agent`. Funciona con más de 200 modelos (también Claude), habla por Telegram, WhatsApp y otras 18 vías, guarda memoria entre sesiones y crea y mejora sus propias skills con la experiencia. Versión vigente según su sitio: 0.18.2 (julio de 2026); saca versiones cada 2 semanas aproximadamente.
+## La regla (Gregory, 2026-10-29)
+Ego se construye; no se reemplaza por Hermes. Ego no debe tener **nada que envidiarle** a Hermes, pero sigue siendo **privado y controlado**. Toda capacidad de Hermes que Ego necesite y no esté prevista se agrega al plan, y se toma su código **lo más posible** (la licencia MIT lo permite: se copia con su aviso de licencia en `central/THIRD_PARTY_NOTICES.md`). Cada versión nueva de Hermes se estudia para traer lo nuevo, igual o mejorado.
 
-**Seguridad (regla de oro):** 16 vulnerabilidades publicadas en 2026 hasta junio (media 6,5 de 10) y más después (por ejemplo, en la memoria hasta la 0.16.0 y una caída del servicio hasta la 0.18.2). En varias, el fabricante no respondió al aviso. Inyección de instrucciones en la memoria y en las skills, salto de permisos en sesiones. Es una pieza grande y que cambia muy rápido.
+## Cómo se copia sin traer sus fallos
+- Hermes es enorme (más de un millón de líneas de Python). No se copia entero: se trae **pieza por pieza**, solo lo que Ego usa, adaptado a sus reglas (código propio en `central/`, Telegram, IA por API con tope de gasto, lo delicado siempre a Gregory).
+- Cada pieza copiada se compara con la lista de fallos publicados de Hermes (16 en 2026 hasta junio, más los posteriores) y se trae **la versión corregida** o se corrige al copiarla. Los fallos conocidos tocan justo piezas que nos interesan: memoria, skills, sesiones, webhooks y credenciales.
+- Se anota de qué archivo y de qué versión de Hermes salió cada pieza, para poder traer sus arreglos después.
 
-**Qué se aprovecha para ALOIO (ideas, sin instalar):**
-- Ciclo de aprendizaje: convertir lo que funciona en skills reutilizables (encaja con Ego que aprende de Gregory, D-0047, y con Gedo Mazo, D-0053).
-- Búsqueda rápida en conversaciones pasadas (encaja con el historial, D-0039 y D-0080).
-- «Terminado» solo con evidencia (encaja con «Terminado significa» del método).
-- Tablero Kanban con varios agentes y un orquestador (encaja con Ego repartiendo encargos y los jefes de departamento).
-- Llaves fuera de archivos de texto (gestor de secretos) y avisos al teléfono cuando termina un trabajo.
+## Lo que Hermes tiene y dónde entra en Ego
 
-**Qué no:** reemplazar a Ego por Hermes. Ego está diseñado como código propio, pequeño y con lo justo (D-0041, D-0046), por la misma razón que se descartó Rowboat (D-0043): menos superficie de ataque y control total. Hermes tiene acceso a la terminal y más de 70 herramientas.
+| Capacidad de Hermes | En el plan de Ego hoy | Qué se hace |
+| --- | --- | --- |
+| Hablar por Telegram | v1 | Se toma su manejo de Telegram (reconexión, mensajes largos, archivos). |
+| **Notas de voz transcritas** | No estaba | **Nuevo en v1:** Gregory le manda audios a Ego por Telegram. |
+| WhatsApp (API oficial), correo, otras vías | No estaba | v2: WhatsApp y correo; encaja con el plan de voz (D-0077). |
+| Memoria curada por el agente, con repaso periódico, y modelo del usuario | v1 aprende de Gregory (D-0047) | Se toma su forma de guardar, repasar y limpiar lo aprendido, y el perfil de Gregory. |
+| **Búsqueda en conversaciones pasadas** (rápida, con resumen) | No estaba | **Nuevo en v1:** Ego busca en sus conversaciones y en `aloio-historial`. |
+| **Crea y mejora skills solo** tras tareas complejas (`/learn`, curador) | Gedo Mazo y Komugi, a mano | v2: Ego propone skills nuevas o mejoras; Netero las revisa; Gregory aprueba. |
+| Tareas programadas en lenguaje natural, con entrega en Telegram | v1: resúmenes fijos | v2: Gregory crea recordatorios y tareas hablando («cada lunes revísame…»). |
+| Subagentes en paralelo y tablero Kanban con orquestador, latidos y carriles | v2 y v3 (encargos y agentes de área) | Se toma el diseño del tablero para repartir encargos a los jefes y ver quién trabaja (alimenta la oficina 3D). |
+| Aprobaciones con niveles y espera de la persona | v2 bandeja | Se toman sus aprobaciones y se ajustan a los niveles de D-0057. |
+| Metas, bucles y «terminado con evidencia» | Método («Terminado significa») | v2: Ego no da algo por hecho sin prueba. |
+| Varios modelos a la vez para respuestas importantes (Mixture-of-Agents) | No estaba | v3, opcional, con tope de gasto. |
+| Proveedor de respaldo, rutas entre proveedores, varias llaves y presupuesto | v1: IA caída y tope de gasto | Se toma su respaldo automático y control de gasto. |
+| Bóveda de llaves (no en archivos de texto) | Regla de seguridad | v1: las llaves de Ego viven en un gestor de secretos. |
+| Defensa contra instrucciones escondidas (en memoria, skills y textos de afuera) | v1 (D-0051) | Se toma, con los arreglos de sus fallos. |
+| Búsqueda web, lectura de páginas, de PDF y documentos, visión | v3 (Kite) | v2 para Ego: leer lo que Gregory le mande (PDF, fotos). |
+| Voz de respuesta, modo voz y palabra de activación | Plan de voz (D-0077) | v3, junto con Hinata. |
+| Panel web y aplicación de escritorio | v4 oficina y panel | Ideas para el panel; la oficina sigue siendo nuestra. |
+| Perfiles (varios agentes con su propia memoria) | Ego Adjudicado y Ego Pixel Fund (D-0035) | v2: se toma su sistema de perfiles para tener los tres Ego con memorias separadas. |
+| Servidor tipo API para que otras apps hablen con el agente | No estaba | v4: la oficina y el panel hablan con Ego por ahí. |
+| Ganchos, plugins y conexiones MCP | No estaba | v2: Ego se conecta a herramientas por MCP con permiso por herramienta. |
+| Puntos de restauración y deshacer | No estaba | v3, para agentes que cambian archivos. |
+| Archivo de personalidad (`SOUL.md`) y archivos de contexto | Especialidades de Ego (pendiente) | v1: la personalidad de Ego (Sukuna) y sus reglas en un archivo propio. |
+| Compresión de conversaciones largas | No estaba | v1: para que las charlas largas por Telegram no se vuelvan caras. |
 
-**Pendiente:** decisión de Gregory. Si quiere, revisión a fondo del código (como se hizo con OpenReply) o prueba aislada después de la etapa cero.
+**Lo que no se trae, por la regla de «privado y controlado»:** terminal libre, manejar la computadora, navegador con tus sesiones y ejecutar código para Ego (lo hacen los agentes de Construcción con Claude Code, con sus propias reglas); las plataformas de mensajería que no usamos (chinas, Discord, Slack); y los extras de juego (mascotas, temas, Spotify).
+
+## Cómo se vigila Hermes
+- **Cada lunes, una tarea programada** revisa los cambios de Hermes desde la última vez, sus versiones y sus fallos de seguridad nuevos, y deja una nota en `estudio/vigilancia/hermes/` con qué hay de nuevo y qué le conviene a Ego. Solo lee: no instala ni ejecuta nada.
+- **Cada mes, Kite** (Investigador, Estudio y método) revisa esas notas, igual que con ECC (D-0074), y propone qué se suma al plan de Ego. Gregory aprueba.
+- Última revisión: `088f657e` (29-oct-2026).
+
+## Qué cambia en el plan
+- `docs/especificacion/ego-v1.md` gana: notas de voz, búsqueda en conversaciones pasadas, compresión de conversaciones, bóveda de llaves y archivo de personalidad. Se ajusta en la etapa cero, antes de programar (D-0048).
+- `docs/PLAN.md`, hoja de ruta: las entregas v2 a v4 suman lo marcado arriba.

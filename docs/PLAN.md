@@ -14,7 +14,7 @@ Añadida el 2026-10-29. Esta tabla es la guía al desarrollar: dice **por dónde
 | Orden | Pieza | Para qué | Etapa cero | Plan por fases |
 | --- | --- | --- | --- | --- |
 | 1 | Ego v1 (vigía, resúmenes, preguntas por Telegram) | Saber cómo va todo sin abrir nada | Especificación aprobada (D-0046) | Abajo, fases 0 a 6 |
-| 2 | Ego v2 (bandeja de aprobaciones, encargos, avisos de servidores, pagos y renovaciones) | Aprobar todo por Telegram | Falta | Falta |
+| 2 | Ego v2 (bandeja de aprobaciones, encargos, avisos de servidores, pagos y renovaciones; además, lo tomado de Hermes: tareas programadas por voz o texto, skills que Ego propone, perfiles para Ego Adjudicado y Ego Pixel Fund, WhatsApp y correo, MCP; D-0081) | Aprobar todo por Telegram | Falta | Falta |
 | 3 | Recepción con texto (Hinata: chat de la web y WhatsApp) | Filtrar curiosos y pasar calificados a Ventas | Ficha aprobada; falta el guion, el sitio web y el número | Falta |
 | 4 | Comenta y recibe de Instagram (OpenReply u otra opción) | Atraer prospectos y crear comunidad | Investigado; decisión pendiente | Falta |
 | 5 | Ego v3 (agentes de área y jefes de departamento) | Que los 35 agentes trabajen y sus jefes revisen | Fichas listas salvo Construcción | Falta |
