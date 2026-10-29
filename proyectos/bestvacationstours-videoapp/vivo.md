@@ -1,7 +1,7 @@
 # bestvacationstours-videoapp · estado en vivo
 
-- **Último aviso:** 2026-10-29 19:32 -0400
+- **Último aviso:** 2026-10-29 19:38 -0400
 - **Rama de trabajo:** main
-- **Último cambio:** da7f3dc · Método ALOIO: el aviso al cerebro trae todas las ramas de GitHub antes de contarlas · 2026-10-29 19:32
+- **Último cambio:** 12e77bf · Método ALOIO: al iniciar, el agente lee el mapa del cerebro (INDICE.md) y abre solo lo necesario (D-0083) · 2026-10-29 19:38
 - **Cambios guardados que se estaban subiendo:** 0
 - **Ramas en GitHub sin unir a main:** ninguna
