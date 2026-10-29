@@ -127,3 +127,7 @@ Ego aprende cómo habla y cómo trabaja Gregory, y lo guarda para mejorar cada d
 
 ## 9. Por agregar en la etapa cero (D-0081, tomado de Hermes Agent)
 Antes de programar se incorporan a esta especificación: notas de voz por Telegram (transcritas), búsqueda en las conversaciones pasadas de Ego y en `aloio-historial`, compresión de conversaciones largas, llaves en un gestor de secretos y archivo de personalidad de Ego. De dónde sale cada una y qué llega en v2 a v4: `estudio/investigaciones/2026-10-29-hermes-agent.md`.
+
+**También por agregar (2026-10-29, pregunta de Gregory):**
+- **El cerebro entero, no solo partes.** Hoy v1 lee del cerebro solo `ESTADO.md`, las decisiones recientes, las secciones 2 y 3 de `CLAUDE.md` y los resúmenes. Debe poder buscar y abrir **cualquier** documento del cerebro (fichas, investigaciones, casos, voz, plan maestro, historia de sesiones) cuando una pregunta lo pida: un índice de búsqueda de todo el cerebro, y abre solo lo que hace falta. Las exclusiones del modo pruebas (D-0042) se mantienen hasta que Gregory diga.
+- **Los proyectos, desde el estado en vivo.** En vez de leer los cuatro repositorios por separado, lee la rama `estado-vivo` del cerebro (D-0079), que ya trae el estado de cada uno al momento; los repositorios, solo para el detalle.
