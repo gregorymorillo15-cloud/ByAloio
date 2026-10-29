@@ -1,0 +1,75 @@
+# La empresa en detalle
+
+Texto que antes estaba en el `CLAUDE.md` principal y se movió aquí sin cambios (propuesta del 2026-10-29). El resumen y las reglas siguen en `CLAUDE.md`.
+
+## El negocio
+- **ALOIO STUDIOS**: estudio de automatización de procesos para negocios, con soluciones a la medida.
+- **Servicios**: automatización de procesos (con código propio; **no se usa n8n**, D-0029), landing pages y presencia web, creación y gestión de contenido con IA, agentes de IA y chatbots.
+- **Ingresos**: proyectos + retainers mensuales + productos digitales.
+- **Ticket**: $500 a $2,000 USD por proyecto.
+- **Operación**: yo solo, con agentes de IA.
+- **Presupuesto inicial**: menos de $500 USD.
+- **Prioridad**: primer cliente en 30 días, sistema técnico y lanzamiento de marca, en paralelo.
+- **Situación:** tengo empleo y no vivo de ALOIO; hoy es un ingreso adicional. No tengo un número fijo de ingresos, pero **quiero una meta porque me motiva** a lograrla.
+- **Meta de los primeros 6 meses (elegida el 2026-10-26, contando desde esa fecha):** por número de clientes pagados: **1 cliente en 30 días** (hasta el 25 de noviembre de 2026), **3 clientes en 90 días** (hasta el 24 de enero de 2027) y **5 clientes en 6 meses** (hasta el 26 de abril de 2027). **«Cliente pagado» = quien contrata el proyecto completo.** El diagnóstico de 50 USD no cuenta como cliente para la meta, pero **sí se mide como indicador de valor** (por ejemplo, quien pagó el diagnóstico y no contrató también dice algo). La meta mensual de ingresos se define cuando haya precios de paquete.
+- **Valor que defiendo:** la seguridad y la durabilidad de la solución implementada, por encima del precio más bajo. Antes de implementar, descubrir cómo funciona hoy el negocio para no crear otro problema.
+- **Nombre de la empresa:** ALOIO STUDIOS.
+- **Firma «by Aloio» (ByAloio):** es la firma que llevan nuestras soluciones y servicios para decir «lo hicimos nosotros». Se escribe «ByAloio» o «by Aloio» después del nombre de la solución. Ejemplos: «J-ROD by Aloio», «ADJUDICADO APP, by Aloio».
+- **Regla de uso:** en la publicidad y en lo que ve el público **predomina «ByAloio»**, pero siempre se aclara que somos **ALOIO STUDIOS**.
+- **Formalización:** nada registrado todavía (2026-10-26): ni empresa, ni RNC, ni nombre comercial, ni cuenta para cobrar. Guía en `estudio/formalizacion.md`. **Forma legal decidida (2026-10-27, D-0028): SRL, Gregory 90 % y Yan Hernández 10 %.**
+- Identidad visual (colores, tipografía, logo): FALTA (capa 3 del plan).
+- **Presencia pública que Gregory quiere tener (2026-10-27):** sitio web propio, Instagram, WhatsApp Business, TikTok y YouTube; también LinkedIn, pero con menor prioridad («no es muy fuerte»). Nada creado todavía salvo Instagram.
+- **La visión completa (dicha por Gregory el 2026-10-27):** una empresa entera **dirigida por él**, con unos pocos **humanos habilitados** en su centro de control (uno por área, para aprobar), y **operada por agentes** en todas partes: en el código, en la redacción, en las finanzas, en el soporte. Todo se ve **gráficamente en la oficina**: qué hace cada agente y en qué momento, y también qué hace cada humano que tenga la sesión iniciada. Los repositorios y videos de referencia (oficina, Pixel Office, agentes 3D, la araña) sirven para construir esa visión; de cada uno se aprovecha lo mejor al construir. Lo delicado siempre depende de Gregory.
+- **Parte privada (2026-10-27):** la central de ALOIO, donde se maneja lo interno: una oficina en 3D dividida por áreas, con los agentes como personajes. Cada persona que se contrate vería su área desde su computadora y aprobaría el trabajo de los agentes dentro de los permisos que Gregory le dé (ejemplo: quien lleve la contabilidad aprueba lo contable). Detalle en `estudio/plan-sistema-aloio.md` (panel visual).
+- Lo visto el 2026-10-26 en Instagram **by.aloio** (cuenta profesional, 2 publicaciones, 20 seguidores): logo ALOIO azul marino sobre blanco en el perfil; publicaciones con fondo negro, letras blancas condensadas y acento naranja. Gregory no está conforme con ellas y lo analizará antes de decidir: **nada de eso es la marca final**.
+
+## Cliente ideal
+PYMEs locales de República Dominicana y Latinoamérica. **Abierto a cualquier nicho, a propósito.** No hay tipo de negocio vetado de antemano: **cada cliente potencial se evalúa**, y si Gregory decide no tomarlo, **dice por qué** (2026-10-26) y esa razón se guarda en `clientes/criterios-de-aceptacion.md` para que los agentes aprendan. Cada proyecto que se cierra deja una capacidad demostrada y el sistema identifica solo **qué tipos de herramientas ya sabemos crear** (`estudio/capacidades.md`; orientado a herramientas, no a sectores, por indicación de Gregory el 2026-10-26). Hoy la capacidad más fuerte es **automatizar video y contenido para publicidad**, demostrada con una agencia de viajes como cliente; **ALOIO no tiene conocimiento propio del sector turismo** (corregido por Gregory el 2026-10-26): lo que se hizo fue software a la medida de su necesidad.
+- **Dolor real ya resuelto (caso de origen):** un negocio que paga publicidad pero solo le llegan curiosos (en su caso, gente que preguntaba por visas que él no tramita) y quiere que a su WhatsApp lleguen solo clientes que quieran comprar. Cómo lo dijo el cliente (de memoria, no textual): «solo me están llegando clientes a preguntarme por visa y yo no saco visas; yo quiero clientes que quieran comprar el tour». Detalle en `estudio/casos/bvt-filtro-de-leads.md`.
+- **Quién es el cliente ideal (dicho el 2026-10-26):** empresas que quieran automatizar algunos o todos sus procesos, crear software o implementar IA. Ejemplos reales: **J-ROD** y **Best Vacations Tours** (proyectos que se trabajan hoy).
+- Frases textuales de más clientes: FALTA (solo hay la de Best Vacations, de memoria).
+
+### Línea 2: productos propios (además de los servicios a clientes)
+Gregory también construye **productos propios para generar capital**:
+- **ADJUDICADO APP, by Aloio:** SaaS para proveedores del Estado; automatiza el proceso de ofertas y se cobra por **suscripción**. Meta: conseguir usuarios que paguen. Precios definidos en el proyecto (pueden cambiar): **Básico 39 USD/mes, Pro 79 USD/mes, Empresarial 129 USD/mes**; empresa adicional bajo la misma cuenta al 50 %. Detalle en `proyectos/adjudicado.md`.
+- **Pixel Fund (EGOS):** fondo privado, solo para generar ingresos y **capital propio** de la empresa (no se vende a terceros).
+Este tipo de proyectos le interesa y seguirá desarrollándolo.
+- **Regla (2026-10-26): profundidad antes que cantidad.** No hay obligación de sacar proyectos propios nuevos cada año. Si uno funciona, el esfuerzo se dirige a pulirlo y hacerlo poderoso. No se fijan metas de «número de proyectos lanzados».
+- La meta de 1/3/5 clientes cubre solo los servicios.
+- **Meta de ADJUDICADO (2026-10-26):** **100 usuarios en el primer trimestre (3 meses) después del lanzamiento.** Fecha de lanzamiento: **sin definir**, porque primero necesita **empresas reales que la prueben** para terminar los pendientes del plan de implementación. Los 100 son **de pago** y **al menos la mitad (50) en el plan más alto, Empresarial**. Con esa mezcla, el ingreso mensual estaría entre unos **8,400 y 10,400 USD** (50 × 129 + 50 restantes entre 39 y 79); es un cálculo de referencia, no una promesa. **«Usuario» = titular de la cuenta que paga** (aclarado el 2026-10-26). Un titular registra varias empresas bajo su cuenta (la primera paga el plan completo y cada empresa adicional el 50 %) e invita a su equipo sin costo. Los invitados **no cuentan** como usuarios de la meta. Entonces los 8,400 a 10,400 USD son el **mínimo** de referencia: las empresas adicionales suman más.
+- **Meta de Pixel Fund (2026-10-26):** sin meta de ingreso fija («mientras más, mejor»). La meta es que **funcione bien con dinero real, que no pierda dinero sino que gane**, y usar esas ganancias como **capital para ALOIO**: operaciones, pago de IA, investigaciones, etc. **Plan de dinero real (dicho el 2026-10-27, con apenas 3 días de prueba):** en aproximadamente un mes, poner unos **200 USD** en la parte que opera con ETFs, que es la que ve más estable y ganando. Las demás partes quedan en modo de prueba más tiempo, sin plazo definido, para ver cómo se desenvuelven. Es una intención de Gregory, no una fecha firme. En el proyecto el modo real exige confirmación expresa y un tope de capital (`LIVE_TRADING_CONFIRMED` y `LIVE_MAX_CAPITAL_USD`).
+
+## El equipo
+Yo (Gregory) decido. Los agentes de IA investigan, redactan, construyen y revisan.
+
+**Cómo se reparte el trabajo (según el primer caso):**
+- **Yo:** la idea, la dirección, la prueba con el cliente y lo que la IA no puede hacer sola (instalar o revisar plugins, buscar configuraciones a mano en plataformas del cliente, diseño de la landing).
+- **La IA:** pulir la idea, escribir el código y los documentos, revisar.
+
+**Cómo ha evolucionado:** al inicio usaba Gemini en un chat normal, copiando y pegando código. Hoy trabajo mucho mejor con Claude (etapa cero en la nube, Claude Code en VS Code, repositorios con memoria, bitácora y reglas).
+
+**Canal de avisos (2026-10-26):** los avisos del vigía de proyectos de ALOIO llegan por **Telegram**, igual que los de ADJUDICADO. **Resúmenes (2026-10-26):** seis, por fecha de calendario: diario, semanal, mensual, trimestral, semestral y anual. Detalle en `estudio/resumenes-del-vigia.md`.
+
+**Ego (2026-10-27, D-0030 a D-0036):** el agente central de Gregory y su puerta única. Gregory le habla por Telegram o tocando su muñeco en la oficina; Ego reporta cómo va la empresa, hace de vigía de los proyectos, lleva la bandeja de aprobaciones (Gregory aprueba todo por Telegram) y reparte los encargos a cada área. Tiene todas las especialidades de la empresa. Cada jefe humano de departamento tendrá su propio agente jefe, que revisa el trabajo de su área antes de pasarlo a aprobación. **Nombres:** «Ego» es solo el central; los productos propios tienen el suyo: Ego Adjudicado, Ego Pixel Fund. Detalle en `estudio/ego.md`.
+
+**Organigrama v2 (2026-10-28, D-0055 y D-0056):** Ego y seis departamentos, cada uno con su agente jefe: Construcción (Kakashi), Comercial y marca (Jiraiya), Clientes y entrega (Shikamaru), Finanzas (Nanami), Legal y registro (Kurapika) y Estudio y método (Netero); 35 agentes en total. Niveles de aprobación y lista de lo delicado: D-0057. Fichas de cada agente: `estudio/fichas/`. Lo que saben los agentes vive en la biblioteca **Gedo Mazo** (`gedo-mazo/`, D-0053), con base en ECC (D-0049). **Personajes de los seis jefes para la oficina: aprobados el 2026-10-28** (D-0059), hechos en Blender sobre un kit de Envato. **Ego es Sukuna** en el cuerpo de Megumi (D-0063). Agentes con nombre: Hinata, Nobara, Sai, Neji, Sakura, Killua, Gon, Shoko (D-0065), Kite y Komugi (D-0074). Detalle: `central/oficina/personajes/LEEME.md`.
+
+**Temas abiertos el 2026-10-29 (por decidir, sin prisa):**
+- **Agentes con voz** (recepcionista que atiende llamadas, audios de WhatsApp y pasa a Ventas o a Gregory): el plan le gusta, las herramientas y costos también; las decisiones, más adelante (D-0077). Documento: «Agentes que hablan con personas».
+- **Instagram** (comenta y recibe, comunidad): alternativa a ManyChat; se evaluó OpenReply. Por decidir.
+- **Facturación electrónica:** Sterling García será el proveedor (su API aún no se instala); meta a futuro: que ALOIO sea PSFE; al registrar la SRL, incluir desarrollo de software como actividad (D-0078). Detalle en `estudio/formalizacion.md`.
+- **Análisis de espectro completo** (qué más podría tener ALOIO): recomendaciones por revisar.
+- Todo lo aprobado «por ahora» se revisa después con el socio **Yan Hernández** (D-0076).
+
+## Mis números
+- **Primer trabajo cobrado:** filtro de leads para Best Vacations Tours, 2 días de trabajo, aproximadamente $150 USD (Gregory, 2026-10-27: «por ahora digamos que ese fue el precio»; fue hace meses y no recuerda la cifra exacta; se deja como aproximada).
+- **Referencia de precio:** ese trabajo quedó por debajo del rango objetivo de $500 a $2,000; sirve como precio de una oferta de entrada pequeña y como punto de comparación.
+- **Diagnóstico inicial (política firme, confirmada el 2026-10-26):** entrevista con preguntas y revisión de documentos y procesos del cliente por **50 USD**, que se descuentan del precio final si el cliente decide trabajar con ALOIO. Razón: mi tiempo vale y así no lo pierdo con curiosos. Es como el electricista que cobra el levantamiento y lo descuenta si lo contratas. **Entregable:** el diagnóstico completo con sus hallazgos, más una propuesta con plan de implementación completo y cotización que muestra el descuento de los 50 USD. **Plazo:** fecha de compromiso de **48 horas a partir del levantamiento** (la entrevista y la entrega de documentos); si termino antes, se entrega antes, pero la fecha prometida es esa. Es ajustable según el tamaño del levantamiento, y el ajuste se le avisa al cliente al empezar.
+- **Meta:** ver sección 2 (por clientes). Meta mensual en dinero: se define con los precios de paquete.
+- **Paquetes y precios por paquete: se definen más adelante**, después de registrar la empresa, los servicios y la marca (decisión del 2026-10-26). Mientras tanto se vende el diagnóstico de 50 USD y soluciones personalizadas cotizadas caso por caso. **Mantenimiento (idea de Gregory, 2026-10-26, sin precios todavía):** depende de dónde viva la solución.
+  - **Si ALOIO la aloja en sus servidores:** cobra un **mantenimiento mensual** y **no cobra los arreglos** (sería responsabilidad de ALOIO; Gregory no está seguro de la parte legal: por confirmar con un abogado).
+  - **Si el cliente tiene su propio servidor:** cobra **cada arreglo cotizado como tal**, ni mensual ni por horas.
+  - **Regla confirmada (2026-10-26):** un **cambio nuevo** (algo que el cliente quiere distinto de lo entregado) **siempre se cotiza aparte**, aunque la solución esté alojada en servidores de ALOIO. Solo los **arreglos** (fallas de lo entregado) quedan cubiertos por el mantenimiento mensual.
+  Detalle y puntos por definir en `estudio/servicios-y-precios.md`. Montos del mantenimiento mensual: FALTA.
+- **Costos fijos de herramientas (2026-10-26):** IA: 2 cuentas de Claude de 20 USD y 1 de Gemini de 20 USD (60 USD/mes), para desarrollar e investigar. Hostinger (precios en euros, según la captura): correo profesional 11,98 €, servidor grande 35,99 € y servidor mediano 21,49 € (los tres renuevan a inicios de noviembre; parecen mensuales, por confirmar), dominios 59,99 € + 59,99 € + 16,99 € al año (renuevan en septiembre de 2027). La prueba gratuita de correo masivo **fue cancelada por Gregory el 2026-10-26** (no la usaba). Total aproximado: **60 USD + unos 81 € al mes** (≈ 69,46 € de servidores y correo + ≈ 11,41 € de dominios prorrateados). Servidor grande = la app ADJUDICADO; servidor mediano = IA de ADJUDICADO, vigía, copias de seguridad y Pixel Fund (a futuro cada uno tendrá su propio servidor). Costo por proyecto y comisiones por referidos de Hostinger: `estudio/costos-fijos.md`.
+
