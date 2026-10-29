@@ -33,13 +33,13 @@ _Última actualización: 2026-10-29 15:45 · por: sesión del cerebro y las pant
 
 ## Próximos pasos
 _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md` · vista: [Plan maestro de ALOIO: cómo vamos](https://claude.ai/artifact/THW3PpR8CKg5N7Be5fATwX)._
-1. **Cerebro en vivo (D-0079, 2026-10-29):** los proyectos avisan al cerebro en cada subida y lo leen al iniciar. Pendiente en la PC de Gregory: en cada proyecto, «trae lo nuevo de GitHub» e iniciar sesión (se activa el aviso); comprobar que la primera subida diga «Cerebro avisado». En ADJUDICADO, unir a `main` la rama del método.
+1. **Cerebro en vivo (D-0079, 2026-10-29):** los proyectos avisan al cerebro en cada subida y lo leen al iniciar. Pendiente en la PC de Gregory: en cada proyecto, «trae lo nuevo de GitHub» e iniciar sesión (se activa el aviso); comprobar que la primera subida diga «Cerebro avisado». La rama del método de ADJUDICADO ya está unida a `main` (2026-10-29) y el aviso se probó con una subida real.
 1b. **Historial del cerebro (D-0080):** Gregory pide la exportación de datos de claude.ai y la adjunta; se limpia con `scripts/historial-cerebro.py` y se sube a `aloio-historial/byaloio/`.
 1c. **Seguridad:** Pixel Fund tiene escrita la dirección de su servidor en `docs/bitacora/DECISIONES.md`: pedirle a su agente que la quite (y del historial de cambios si se decide).
 2. **Próxima sesión (etapa cero, en la nube):** revisar las fichas de Finanzas y Legal; escribir las de Estudio y método y Construcción; especialidades propias de Ego; guion de Recepción.
 3. Después: ajustar la especificación de Ego v1 y `docs/PLAN.md` (camino 1 de D-0054 y defensa de D-0051), armar el plan por entregas y recién entonces construir en VS Code.
 4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.
-5. Los cuatro proyectos ya tienen el método v1 y suben sus conversaciones a `aloio-historial` (hecho por Gregory el 2026-10-28). Falta solo unir a `main` la rama del método de ADJUDICADO.
+5. Los cuatro proyectos tienen el método v1, suben sus conversaciones a `aloio-historial` y están conectados en vivo con el cerebro (D-0079).
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
 7. Oficina y personajes: sentar a los ocho agentes en sus puestos; nombres y personajes de los agentes de Finanzas, Legal, Estudio y método y Construcción; las poses de oficina de cada uno. Todo está en la rama `personajes-oficina`; Gregory pidió **no unirla todavía** a la principal.
 8. El cerebro con la araña: elegida la araña de alambre 3D (D-0073); falta darle más detalle para que se mueva más real y más fluida; que se actualice solo cuando exista Ego y que repita el camino real de cada respuesta de Ego (D-0067). Piloto operable (girar, acercar, leer cada punto, buscar, filtrar) hecho el 2026-10-29, pendiente de que Gregory lo vea (D-0068).

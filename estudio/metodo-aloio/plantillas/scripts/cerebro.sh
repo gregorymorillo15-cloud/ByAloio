@@ -69,7 +69,7 @@ leer() {
     gancho="$(git -C "$ROOT" rev-parse --git-path hooks/pre-push 2>/dev/null)"
     case "$gancho" in /*|?:*) ;; *) gancho="$ROOT/$gancho" ;; esac
     if [ -n "$gancho" ] && [ ! -f "$gancho" ]; then
-      printf '#!/usr/bin/env bash\n# Método ALOIO: avisa al cerebro antes de cada subida. Nunca bloquea la subida.\nbash "$(git rev-parse --show-toplevel)/scripts/cerebro.sh" avisar >/dev/null 2>&1 || true\nexit 0\n' > "$gancho"
+      printf '#!/usr/bin/env bash\n# Método ALOIO: avisa al cerebro antes de cada subida. Nunca bloquea la subida.\nbash "$(git rev-parse --show-toplevel)/scripts/cerebro.sh" avisar 2>/dev/null || true\nexit 0\n' > "$gancho"
       chmod +x "$gancho" 2>/dev/null
       echo "(Se activó el aviso automático al cerebro en cada subida de este proyecto.)"
     fi

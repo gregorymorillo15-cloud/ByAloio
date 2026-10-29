@@ -149,9 +149,10 @@ Análisis: [El espectro completo de ALOIO](https://claude.ai/artifact/EE78V3yAiU
 - [x] Sin n8n (D-0029); Rowboat fuera (D-0043); GSD se quita (D-0045)
 - [x] ECC como base de Gedo Mazo (D-0049)
 - [x] J-ROD, Reels Studio y ADJUDICADO con el método v1, aplicado desde la PC el 2026-10-28; los cuatro suben sus conversaciones a `aloio-historial` en cada cierre
-- [ ] ADJUDICADO: unir a `main` la rama del método (`claude/cool-faraday-2am4l8`); en GitHub aún no está unida
+- [x] ADJUDICADO: rama del método unida a `main` (2026-10-29)
 - [x] Cerebro conectado en vivo: cada proyecto le avisa en cada subida y lo lee al iniciar (D-0079)
-- [ ] Comprobar en la PC la primera subida real de cada proyecto (que el cerebro diga «avisado»)
+- [x] Aviso al cerebro probado con una subida real de ADJUDICADO (2026-10-29)
+- [ ] Activarlo en la PC de Gregory: en cada proyecto, traer lo nuevo de GitHub y abrir sesión
 - [ ] Conversaciones del cerebro en `aloio-historial` desde la exportación de claude.ai (D-0080), y luego cada semana
 - [ ] Pixel Fund: quitar la dirección del servidor escrita en `docs/bitacora/DECISIONES.md`
 - [ ] Piloto de Gedo Mazo en la central, midiendo el contexto
