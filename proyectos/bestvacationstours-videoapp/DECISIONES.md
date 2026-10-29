@@ -1,0 +1,113 @@
+# Decisiones del proyecto
+
+Las toma Gregory (o el cliente, en lo suyo). Las nuevas se añaden al final.
+
+De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes estaban repartidas en `CLAUDE.md`, `docs/`, `template.json`, el historial de git y las conversaciones. Llevan la fecha en que se tomaron.
+
+### D-0001 · 2026-10-28 · Método ALOIO v1 aplicado
+- **Contexto**: el estado vivía en `CLAUDE.md` y no había bitácora, ni comandos de sesión, ni arranque automático.
+- **Decisión**: Gregory aprobó aplicar el kit v1. Se crearon `docs/bitacora/`, `docs/PLAN.md`, `/iniciar-sesion`, `/cerrar-sesion` y el gancho de arranque. El estado salió del `CLAUDE.md`. No hay hitos de cobro («no aplica»). Las conversaciones van limpias al repositorio privado `aloio-historial` (carpeta `bestvacationstours-videoapp/`), igual que en todos los proyectos de Gregory.
+- **Alternativas**: seguir con el estado en `CLAUDE.md` y en la memoria de Claude. Se descartó porque Ego no la lee y se pierde entre PCs.
+- **Consecuencias**: `PLAN_IMPLEMENTACION.md` queda como detalle por fase y cada sesión se cierra con `/cerrar-sesion`.
+
+### D-0002 · 2026-10-24 · Claude decide, el código ejecuta (reconstruido)
+- **Contexto**: había que definir cómo usar la IA sin perder control ni calidad.
+- **Decisión**: el modelo solo devuelve JSON (clasificación, guion, plan de footage, verificación) y el motor renderiza de forma determinista desde `edl.json` + `template.json`. No se genera voz ni video con IA, y nada específico de un cliente va en el código. Stack: Electron + React + TypeScript, con un motor en Python que habla por JSON-lines.
+- **Alternativas**: edición generada por IA (sin control ni repetibilidad).
+- **Consecuencias**: test golden contra los videos aprobados; los prompts se versionan en `apps/desktop/src/main/ai/prompts/`.
+
+### D-0003 · 2026-10-24 · Brandbook de BVT en todo y sin tarjeta final (reconstruido)
+- **Contexto**: las referencias venían de otras agencias, con sus colores y fuentes.
+- **Decisión**: la interfaz y los gráficos siguen `docs/BRANDBOOK.md` (azul #1368AE, naranja #DA871F, gris #AAABAB, Montserrat y Uni Neue, logo oficial sin alterar). Ninguna plantilla lleva tarjeta final: el video termina en su cierre o en el CTA.
+- **Alternativas**: copiar el estilo de las referencias (descartado: de ellas solo se toma la estructura y los efectos).
+- **Consecuencias**: commit 9652ca8; reglas 13 y 14 del `CLAUDE.md`.
+
+### D-0004 · 2026-10-24 · Método de plantillas por versiones (reconstruido)
+- **Contexto**: hacía falta llegar a plantillas que a Gregory le encanten sin repetir indicaciones.
+- **Decisión**: videos de prueba numerados (`-v1`, `-v2`…, sin sobrescribir). Cada ronda cambia solo lo que Gregory pide. Cuando una versión le encanta, se guarda tal cual como método: `template.json` sube de versión y su EDL va a `referencia/`.
+- **Alternativas**: diseñar la plantilla en abstracto antes de probarla.
+- **Consecuencias**: skill `producir-video-prueba` §9; carril B del plan.
+
+### D-0005 · 2026-10-24 · Hypit solo como herramienta de desarrollo (reconstruido)
+- **Contexto**: la licencia de Hypit no permite meterlo en un producto que se vende a terceros sin licencia comercial.
+- **Decisión**: se usa para el trabajo de ALOIO y sus clientes, pero no es dependencia de `apps/` ni de `engine/`.
+- **Consecuencias**: si la app se vende a agencias, hay que reemplazar lo que haga Hypit o comprar su licencia.
+
+### D-0006 · 2026-10-24 · Higgsfield apagado (reconstruido)
+- **Decisión**: el módulo Higgsfield (MCP) queda apagado hasta que Gregory lo indique.
+
+### D-0007 · 2026-10-24 · yt-dlp aprobado; Firecrawl descartado (reconstruido)
+- **Contexto**: hay lugares exactos que no están en los bancos de footage.
+- **Decisión**: Gregory aprobó yt-dlp para YouTube y Vimeo, con versión fijada y sin `--exec` ni cookies (por los CVE-2023-40581, CVE-2024-22423, CVE-2024-38519 y CVE-2023-35934). Firecrawl queda descartado.
+- **Alternativas**: Firecrawl (no descarga video, es AGPL y tiene fallos críticos).
+- **Consecuencias**: está pendiente instalarlo y crear `tools/footage_web.py`.
+
+### D-0008 · 2026-10-24 · Efectos de sonido con moderación (reconstruido)
+- **Contexto**: en Japón v2 se puso un clic en cada corte y Gregory dijo «te excediste».
+- **Decisión**: el clic de cámara va solo con el flash de foto y solo en las 3 primeras transiciones. El título entra con *shine*, no con *pop*. Nada de líneas finas ni destellos borrosos en los títulos.
+- **Consecuencias**: Japón v3 aprobado y P2 1.4.
+
+### D-0009 · 2026-10-24 · Footage solo de video (reconstruido)
+- **Decisión**: nada de fotos con zoom («así sale mejor»). Si no hay toma, se pide el clip o se busca otra fuente.
+
+### D-0010 · 2026-10-24/25 · Sello de destino obligatorio (reconstruido)
+- **Contexto**: el cliente veía el título del inicio «básico».
+- **Decisión**: el título de cada video usa una fuente que evoque su destino (región, país o una de sus ciudades). Se busca primero en `FUENTES/lugares exrangeros/`, luego en Google Fonts y luego en sitios gratuitos. Nunca la fuente de una marca.
+- **Consecuencias**: catálogo `header.title_styles` (japon, reino_unido, europa, paris, disney, imperial) y etapa 5b `titleStyle` obligatoria en la app.
+
+### D-0011 · 2026-10-25 · Precio en el sello como texto corto (reconstruido)
+- **Decisión**: en el estado final del header va el precio bajo la fecha, en texto normal y corto («$5,590 PP»), sin barra azul, sin caja y sin «desde». Gregory lo pidió.
+
+### D-0012 · 2026-10-25 · Fuentes de footage y orden de preferencia (reconstruido)
+- **Decisión**:
+  1. clips del cliente (base local);
+  2. Artlist (cuenta paga, la favorita del cliente);
+  3. Envato;
+  4. Pixabay y Pexels.
+
+  Las descargas de Artlist y Envato las hace una persona, porque sus condiciones prohíben bots. Siempre se busca el estilo del cliente: celular vertical, calle, gente y vivencias del viajero. El dron es el último recurso.
+- **Alternativas**: paisajes aéreos «majestuosos» (rechazados dos veces).
+- **Consecuencias**: la fuente `local` de `FootageSource` se consulta primero.
+
+### D-0013 · 2026-10-25 · Inglaterra v3 rechazada: se respeta el ritmo de la plantilla (reconstruido)
+- **Contexto**: la v3 metió 59 tomas de ~0,78 s y Gregory dijo «los arreglos dañaron la plantilla».
+- **Decisión**: se vuelve a la v2 como base y solo se cambian las tomas, con el mismo ritmo de cortes.
+
+### D-0014 · 2026-10-25 · Nada con marca de agua, nunca (reconstruido)
+- **Decisión**: ni siquiera como relleno provisional. Si una toma solo existe con marca de agua, se usa otra y se avisa. Gregory lo pidió dos veces.
+- **Consecuencias**: regla 15 del `CLAUDE.md`.
+
+### D-0015 · 2026-10-25 · Gancho icónico y revisión de la voz (reconstruido)
+- **Decisión**:
+  - El video abre siempre con las tomas más icónicas del tour, nunca con transporte ni con algo genérico.
+  - Antes de montar se revisa la voz de la locutora (tartamudeos, repeticiones, correcciones) y se corta la toma mala, sin cambiar la velocidad.
+- **Consecuencias**: `tools/revisar_voz_trozos.py` y `recortar_voz.py`; etapa 3b `voiceReview` obligatoria en la app.
+
+### D-0016 · 2026-10-25 · Plantilla 2 oficial v1.5 (reconstruido)
+- **Decisión**: «esta plantilla oficialmente es la plantilla 2». La aprobaron 5 tours: Monumentos v5, Euro Disney v4, Círculo Imperial v2, Inglaterra v6 y Japón v6.
+- **Consecuencias**: `template.json → metodo_1_5` y `referencia/plantilla-2-v1.5/`.
+
+### D-0017 · 2026-10-25 · Euro Disney: Slinky Dog en lugar del selfi (reconstruido)
+- **Contexto**: la toma del selfi venía de un archivo de un posible creador de redes, de origen dudoso.
+- **Decisión**: se cambió por la atracción Slinky Dog de Pixabay (v4).
+- **Consecuencias**: queda confirmar con el cliente el origen de los otros clips de ese tipo (E-0005).
+
+### D-0018 · 2026-10-24 · Las licencias no frenan el contenido de prueba (reconstruido)
+- **Decisión**: las licencias de fuentes y footage se anotan, pero no detienen el trabajo de contenido. Sí hay que resolverlas antes de **pautar**.
+- **Consecuencias**: E-0002, E-0003 y E-0004 quedan abiertos hasta la pauta.
+
+### D-0019 · 2026-10-24 · Entorno sin permisos de administrador (reconstruido)
+- **Contexto**: la PC tiene bloqueos de Windows.
+- **Decisión**: Python con uv en `.venv`, ffmpeg portátil en `bin/win` y `PYTHONUTF8=1`. Se prefieren instalaciones portátiles. La regla de revisar los fallos conocidos antes de instalar sigue vigente.
+
+### D-0020 · 2026-10-28 · La Plantilla 1 lleva las transiciones y sonidos de la Plantilla 2
+- **Contexto**: al revisar la v3 de Japón con asesoras (P1 1.4), Gregory vio que le faltan los efectos y sonidos de transición «en la forma que los aplicamos a la Plantilla 2».
+- **Decisión**: la v4 de la P1 aplica el método de la P2 1.5, con los mismos archivos de `EFECTOS DE SONIDO/EFECTOS` y volúmenes, y con moderación (D-0008):
+  - flash de foto con clic de cámara solo en los 3 primeros cortes;
+  - desenfoque radial con sonido de zoom en los cambios de sección (escena ↔ voz en off);
+  - flash de exposición con *dramatic zoom* antes del cierre de la asesora;
+  - *shine* cuando el título queda nítido;
+  - *pop* en la fecha y en el precio.
+  Los efectos propios de la P1 (zoom con golpe cuando entra la asesora) se conservan.
+- **Alternativas**: dejar los sonidos actuales de la P1 (solo entrada de la asesora y precio). Gregory los ve insuficientes.
+- **Consecuencias**: no se toca `templates/plantilla-1/template.json` hasta que Gregory apruebe la v4 (D-0004). Para hacerla faltan los clips r1–r5 de la asesora, que no están en la PC.

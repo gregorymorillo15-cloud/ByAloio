@@ -1,0 +1,90 @@
+# Plan del proyecto
+
+Cada fase termina solo cuando se cumple su **«Terminado significa»**. No se empieza una fase sin cerrar la anterior, salvo que Gregory lo autorice. Una tarea se marca `[x]` solo cuando su prueba pasó.
+
+No se agrupa por cobros (Gregory, 2026-10-28). El detalle de cada fase (archivos, estructura y prompts) sigue en [`PLAN_IMPLEMENTACION.md`](PLAN_IMPLEMENTACION.md). Este archivo es el resumen que se marca.
+
+Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
+- **Carril A**: la app.
+- **Carril B**: videos de prueba hechos a mano con cada plantilla. Cada video aprobado deja un EDL que se convierte en caso de prueba del motor.
+
+## Carril A · la app
+
+### Fase 0 · Base
+- [ ] Monorepo (npm workspaces, ESLint + Prettier, TypeScript estricto)
+- [ ] App Electron + Vite + React con el tema de marca BVT
+- [ ] Paquete Python del motor (pyproject, ruff, pytest)
+- [ ] Protocolo JSON-lines: `ping`, `probe`, `version`
+- [ ] Script que descarga ffmpeg por plataforma a `bin/`
+- [ ] Ajustes y claves con `safeStorage`
+- [ ] CI en GitHub Actions (lint + tests de TS y Python)
+
+**Terminado significa**: `npm run dev` abre la app; el botón «Probar motor» devuelve la versión del motor y de ffmpeg (con libass); la CI está en verde.
+
+### Fase 1 · Motor de render
+- [ ] Esquemas de plantilla, EDL, proyecto y marca (zod + pydantic)
+- [ ] Piezas, tomas, cámara (zoom a 3×, sin tmix) y audio (-14 LUFS por frase, música con ducking, efectos)
+- [ ] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos
+- [ ] Marca desde `brand.json` (colores, fuentes y reglas del logo)
+- [ ] Test golden de `referencia/plantilla-1-v3/`
+- [ ] Botón «Render de prueba» con progreso
+
+**Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final.
+
+### Fase 2 · Transcripción e IA
+- [ ] Normalización (proxies a 30 fps, audio mono de 44,1 kHz)
+- [ ] Transcripción con faster-whisper + VAD (-33 dB) y segunda pasada por frase
+- [ ] `AIEngine` con adaptador de Claude y salida validada
+- [ ] Prompts versionados: clasificar, guion, plan de footage, verificar, comentarios, revisar la voz (3b) y elegir el sello (5b)
+- [ ] `project.json` como máquina de estados con caché por etapa
+- [ ] Lectura del documento del tour (PDF)
+- [ ] Registro del costo de IA por video
+
+**Terminado significa**: con los clips de Japón (r1–r5), el guion propuesto coincide con el de la v3 en piezas y orden, y la clasificación escena / voz en off acierta en los 5 clips.
+
+### Fase 3 · Footage y biblioteca
+- [ ] `FootageSource` con Pixabay, Pexels, local y yt-dlp
+- [ ] Filtro de IA y renders; caché de 24 h
+- [ ] Verificación visual (¿real?, ¿del lugar?, confianza)
+- [ ] Biblioteca SQLite con fuente y licencia por toma
+- [ ] Plan B: pedir el clip al usuario
+
+**Terminado significa**: 3 videos completos sin ninguna toma generada por IA ni de otra ciudad, y cada toma con su licencia registrada.
+
+### Fase 4 · Interfaz completa
+- [ ] Pantallas: proyectos, nuevo video, clips, guion, footage, textos, render y control de calidad, biblioteca y ajustes
+- [ ] Ajustes por comentarios sobre la vista previa (solo se re-renderiza lo que cambia)
+
+**Terminado significa**: Gregory produce un video completo sin tocar código ni la terminal.
+
+### Fase 5 · Exportación para Meta
+- [ ] 9:16, 4:5 y 1:1, regenerando los gráficos para cada lienzo
+- [ ] Variantes de ~30 s y ~15 s, ganchos y CTA alternos, con y sin precio
+- [ ] Control de la zona segura y hoja de textos del anuncio
+
+**Terminado significa**: el paquete de un tour sube sin advertencias al Administrador de anuncios.
+
+### Fase 6 · Instalador
+- [ ] electron-builder + motor con PyInstaller + ffmpeg incluido
+- [ ] Whisper se descarga en el primer uso; firma y actualización automática
+
+**Terminado significa**: se instala y produce un video en una PC limpia, sin Python ni ffmpeg.
+
+### Fase 7 · Extras
+- [ ] Adaptadores de OpenAI y Gemini, servidor MCP, Higgsfield (apagado), más plantillas y varios usuarios
+
+**Terminado significa**: se define cuando Gregory elija cuáles entran.
+
+## Carril B · videos de prueba
+- [x] **B1** Japón Milenario · P2: aprobado en su v3 (2026-10-24), P2 1.4. Referencia final: v6 en la P2 1.5
+- [x] **B2** Inglaterra y Escocia · P2: v6 aprobada (2026-10-25)
+- [x] **B4** Monumentos v5, Euro Disney v4 y Círculo Imperial v2 · P2: aprobados (2026-10-25), **P2 1.5 oficial**
+- [ ] **B3** Japón con asesoras · P1: rehacer la v3 como v4 con colores de marca, sin tarjeta final, solo video, sello de destino y las transiciones y sonidos de la P2 (D-0020). Faltan los clips r1–r5 de la asesora (el video v3 ya está en `referencia/BVT_Japon_asesoras_v3.mp4`, fuera de git)
+- [ ] **B5** Entrevista · P3: primer montaje (faltan los clips de la asesora entrevistada)
+
+**Terminado significa** (por video): Gregory lo aprueba, su EDL queda en `referencia/` y lo aprendido sube la versión del `template.json`.
+
+## Ideas para después (no comprometidas)
+- Más plantillas, nuevas a partir de referencias (skill `desmontar-referencia`).
+- Subir `captions.y` de la P2 de 1245 a ~1150 por la zona segura de Meta.
+- Sombra suave en las cajas de color de la P2.
