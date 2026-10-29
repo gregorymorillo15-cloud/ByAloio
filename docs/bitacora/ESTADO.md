@@ -36,6 +36,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.
 5. Regularizar los proyectos desde la PC: Pixel Fund ya aplica el método v1; faltan J-ROD, Reels Studio y ADJUDICADO («trae lo nuevo de GitHub y aplica el método ALOIO»). Cada uno sube sus conversaciones a `aloio-historial`.
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
+9. Pantallas de la central (D-0069 a D-0072): definidas (despacho con cerebro y oficina; lobby en modo visita con el nombre que elija el visitante y su muñeco). Se construyen cuando la oficina esté en vivo.
 7. Oficina y personajes: sentar a los ocho agentes en sus puestos; nombres y personajes de los agentes de Finanzas, Legal, Estudio y método y Construcción; las poses de oficina de cada uno. Todo está en la rama `personajes-oficina`; Gregory pidió **no unirla todavía** a la principal.
 8. El cerebro con la araña: Gregory elige entre la araña del reel y la de alambre 3D (las dos están guardadas); que se actualice solo cuando exista Ego y que repita el camino real de cada respuesta de Ego (D-0067). Piloto operable (girar, acercar, leer cada punto, buscar, filtrar) hecho el 2026-10-29, pendiente de que Gregory lo vea (D-0068).
 
@@ -47,7 +48,6 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 - Propuesta al cerebro (no se editó, regla de `central/CLAUDE.md`): anotar en `estudio/fichas/README.md` y en el organigrama los nombres de los ocho agentes (D-0065) y que Ego es Sukuna (D-0063).
 - Con qué araña se queda el cerebro: la del reel o la de alambre 3D.
 - Cómo se mide el porcentaje de automatización que se le dice a un cliente, y qué lleva la muestra no operable para clientes (D-0068).
-- Muñeco del visitante (D-0072): confirmar las tres propuestas (azar si el registro no lo deja claro, que no se parezca a un agente, mismo muñeco si el cliente vuelve).
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
 - Si Jan aporta capital o trabajo a la SRL.
 - Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y paquetes.
