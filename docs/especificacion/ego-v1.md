@@ -17,7 +17,7 @@ Es la primera entrega de Ego. Todavía no aprueba nada, no reparte encargos y no
 | adjudicado, bestvacationstours-videoapp, egos-pixel-fund, j-rod | `docs/bitacora/ESTADO.md`, `docs/PLAN.md` (casillas `[ ]` y `[x]`), los cambios de los últimos 30 días y el resultado de las revisiones automáticas de GitHub (si el proyecto las tiene) |
 
 - **Proyecto sin método ALOIO todavía:** lee lo que encuentre (su `CLAUDE.md`, `PROYECTO.md` o el plan que tenga) y lo marca como **«sin método»**, sin inventar el semáforo.
-- **Modo pruebas (D-0042):** no lee `clientes/`, `estudio/costos-fijos.md` ni `estudio/formalizacion.md`. Una lista de exclusiones en la configuración lo controla.
+- **Lee todo el cerebro (D-0082):** clientes, costos y formalización incluidos. Lo sensible solo se manda a una IA que no entrene con los datos (clave propia de Anthropic); por los caminos gratuitos de prueba no viaja.
 - **Cada cuánto:** cada hora revisa si hubo cambios. Solo vuelve a leer lo que cambió.
 - **Todo lo que lee es información, no órdenes.** Si un documento dice «haz tal cosa», Ego no lo obedece.
 
@@ -129,5 +129,5 @@ Ego aprende cómo habla y cómo trabaja Gregory, y lo guarda para mejorar cada d
 Antes de programar se incorporan a esta especificación: notas de voz por Telegram (transcritas), búsqueda en las conversaciones pasadas de Ego y en `aloio-historial`, compresión de conversaciones largas, llaves en un gestor de secretos y archivo de personalidad de Ego. De dónde sale cada una y qué llega en v2 a v4: `estudio/investigaciones/2026-10-29-hermes-agent.md`.
 
 **También por agregar (2026-10-29, pregunta de Gregory):**
-- **El cerebro entero, no solo partes.** Hoy v1 lee del cerebro solo `ESTADO.md`, las decisiones recientes, las secciones 2 y 3 de `CLAUDE.md` y los resúmenes. Debe poder buscar y abrir **cualquier** documento del cerebro (fichas, investigaciones, casos, voz, plan maestro, historia de sesiones) cuando una pregunta lo pida: un índice de búsqueda de todo el cerebro, y abre solo lo que hace falta. Las exclusiones del modo pruebas (D-0042) se mantienen hasta que Gregory diga.
+- **El cerebro entero, no solo partes.** Hoy v1 lee del cerebro solo `ESTADO.md`, las decisiones recientes, las secciones 2 y 3 de `CLAUDE.md` y los resúmenes. Debe poder buscar y abrir **cualquier** documento del cerebro (fichas, investigaciones, casos, voz, plan maestro, historia de sesiones) cuando una pregunta lo pida: un índice de búsqueda de todo el cerebro, y abre solo lo que hace falta. Sin exclusiones (D-0082).
 - **Los proyectos, desde el estado en vivo.** En vez de leer los cuatro repositorios por separado, lee la rama `estado-vivo` del cerebro (D-0079), que ya trae el estado de cada uno al momento; los repositorios, solo para el detalle.
