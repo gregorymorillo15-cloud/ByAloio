@@ -47,6 +47,8 @@ Gregory escribe en lenguaje normal y Ego responde con los datos que leyó y calc
 
 **Reglas de las respuestas:** en español llano y cortas; sin JSON, sin jerga y sin inventar; cada dato con su fuente (el archivo o el cambio de donde salió); si no sabe, lo dice y ofrece dónde mirar. Si la pregunta pide **hacer** algo (aprobar, mandar, cambiar), responde que eso llega en v2 y no lo hace.
 
+**El camino de cada respuesta (D-0067):** el código guarda, para cada respuesta, qué documentos o cambios abrió Ego y en qué orden, y cuáles terminaron como fuente. Lo anota el código, no la IA, y solo lo que se abrió de verdad. Con ese registro, la araña del cerebro repite después el camino real de la búsqueda (opción B). La animación llega con la oficina; v1 solo deja el registro listo.
+
 ### 2.5 Avisos inmediatos
 De la lista de `estudio/resumenes-del-vigia.md`, v1 cubre los que se pueden ver desde los repositorios:
 1. Un proyecto pasa a **rojo**, o lleva dos semanas sin avance.
@@ -87,7 +89,7 @@ Ego aprende cómo habla y cómo trabaja Gregory, y lo guarda para mejorar cada d
 - **Dónde:** `central/` de ByAloio (D-0041). Python 3.12 con `uv`, pruebas con `pytest`, revisión con `ruff` y `mypy`, como Pixel Fund.
 - **Piezas de Pixel Fund que se estudian para reaprovechar:** el envío por Telegram (`engine/src/fund/notify/`), el cliente de IA por omniroute con lista de modelos de respaldo y el registro de llamadas (`engine/src/fund/agents/llm.py`, `call.py`, `store.py`). Se copia la idea y lo que sirva, adaptado.
 - **IA:** pruebas con omniroute (caminos gratuitos, sin datos sensibles); producción con clave propia de Anthropic (D-0042). Una lista de modelos en la configuración.
-- **Memoria de Ego:** una base SQLite en el servidor: última lectura de cada repositorio, historia del semáforo, gasto de IA, avisos enviados y conversaciones.
+- **Memoria de Ego:** una base SQLite en el servidor: última lectura de cada repositorio, historia del semáforo, gasto de IA, avisos enviados y conversaciones y el camino de cada respuesta (D-0067).
 - **Dónde corre:** servidor mediano, en su contenedor, siempre encendido (escucha Telegram y lleva sus horarios). Hora de República Dominicana.
 - **Configuración en un archivo** (sin claves): repositorios y sus apodos, horarios, exclusiones del modo pruebas, umbrales del semáforo, tope de gasto y modelos de IA.
 
