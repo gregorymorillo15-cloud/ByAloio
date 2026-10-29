@@ -10,4 +10,4 @@
 - **Memoria:** `CAMBIOS-2026-09-15.md`. No tiene `CLAUDE.md`, bitácora, skills ni comandos de sesión: FALTA
 - **Siguiente paso:** FALTA
 - **Bloqueos:** FALTA
-- **Método ALOIO:** pendiente de regularizar; se parte del kit `proyectos/j-rod-kit/` (`estudio/metodo-aloio/regularizar/j-rod.md`).
+- **Método ALOIO:** aplicado el 2026-10-28 desde la PC (bitácora y `docs/PLAN.md`). Basket está en fase 8 (entregado y en uso); la expansión (deportes pendientes y sistema en el VPS) vuelve a la etapa cero: hay una propuesta de fases del 2026-10-21 sin aprobar.

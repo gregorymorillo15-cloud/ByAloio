@@ -13,6 +13,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0003 · 2026-10-29 · resuelto
+- **Síntoma**: se le dijo a Gregory que faltaba aplicar el método en J-ROD, Reels Studio y ADJUDICADO, cuando él ya lo había hecho el 2026-10-28.
+- **Contexto**: revisión de «todo está conectado».
+- **Causa raíz**: la revisión se hizo con `ESTADO.md` y las fichas de `proyectos/` del cerebro, que no se actualizaron cuando los proyectos aplicaron el método; no se abrieron los repositorios de los proyectos.
+- **Arreglo**: se revisaron los cinco repositorios y `aloio-historial`; se actualizaron las fichas de proyectos, el plan maestro y `ESTADO.md`.
+- **Lección**: el estado de un proyecto se comprueba en su propio repositorio (su `ESTADO.md`), nunca solo en la copia del cerebro.
+
 <!-- Añadir entradas nuevas arriba. Siguiente id: E-0008 -->
 
 ### E-0007 · 2026-10-29 · resuelto

@@ -13,7 +13,7 @@
 - **Bloqueos:** auditoría de seguridad en curso (`auditoria-seguridad/CONTINUAR.md`).
 - **Papel en el portafolio:** caso principal (propuesto, pendiente de confirmar).
 - **Su agente:** el EGO de la app pasa a llamarse **Ego Adjudicado** (D-0035), también en los textos de la app. Se cambia al regularizar el proyecto.
-- **Método ALOIO:** pendiente de regularizar (`estudio/metodo-aloio/regularizar/adjudicado.md`).
+- **Método ALOIO:** aplicado el 2026-10-28 desde la PC (bitácora, `docs/PLAN.md`, sin GSD). Fase del ciclo: 6 (con partes en 8, producción desde el 2026-10-05). Plan: fases 0, 1 y 4 cerradas; 2 al 96 %, 3.5 al 87 %, 3.6 al 88 %, 3 al 67 %, 4.5 al 50 %; 1.5 (Stripe) y 1.6 (e-CF) sin empezar. **Ojo:** el trabajo del método está en la rama `claude/cool-faraday-2am4l8` y, al 2026-10-29, `main` en GitHub no la tiene (4 cambios por unir), aunque su ESTADO dice que está unida.
 
 
 ## Planes de suscripción (según PROYECTO.md de ADJUDICADO, 2026-10-26; pueden cambiar)

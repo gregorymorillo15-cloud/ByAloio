@@ -148,7 +148,8 @@ Análisis: [El espectro completo de ALOIO](https://claude.ai/artifact/EE78V3yAiU
 - [x] Repositorio `aloio-historial` creado; Claude Code guarda las conversaciones 10 años (D-0039)
 - [x] Sin n8n (D-0029); Rowboat fuera (D-0043); GSD se quita (D-0045)
 - [x] ECC como base de Gedo Mazo (D-0049)
-- [ ] Regularizar J-ROD, Reels Studio y ADJUDICADO desde la PC (y quitarles GSD)
+- [x] J-ROD, Reels Studio y ADJUDICADO con el método v1, aplicado desde la PC el 2026-10-28; los cuatro suben sus conversaciones a `aloio-historial` en cada cierre
+- [ ] ADJUDICADO: unir a `main` la rama del método (`claude/cool-faraday-2am4l8`); en GitHub aún no está unida
 - [ ] Piloto de Gedo Mazo en la central, midiendo el contexto
 - [ ] Límite mensual de gasto en IA por proyecto
 
