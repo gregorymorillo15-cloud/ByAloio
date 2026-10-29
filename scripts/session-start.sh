@@ -45,5 +45,19 @@ if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   fi
 fi
 
+# Estado en vivo de los proyectos (rama estado-vivo, la escriben solos los proyectos; D-0079).
+if git -C "$ROOT" fetch -q origin estado-vivo 2>/dev/null; then
+  echo "--- PROYECTOS EN VIVO (rama estado-vivo; para el detalle: git show origin/estado-vivo:proyectos/<proyecto>/ESTADO.md) ---"
+  git -C "$ROOT" show origin/estado-vivo:proyectos/README.md 2>/dev/null | sed -n '/^|/p'
+  for n in $(git -C "$ROOT" ls-tree --name-only origin/estado-vivo proyectos/ 2>/dev/null); do
+    [ "$n" = "proyectos/README.md" ] && continue
+    git -C "$ROOT" show "origin/estado-vivo:$n/vivo.md" 2>/dev/null | grep -E '^- \*\*(AVISO|Ramas en GitHub sin unir)' | grep -v 'ninguna' | sed "s#^#${n#proyectos/}: #"
+    pc="$(git -C "$ROOT" show "origin/estado-vivo:$n/ESTADO.md" 2>/dev/null | sed -n '/^## Para el cerebro/,/^## /p' | sed '1d;$d' | grep -v '^[[:space:]]*$')"
+    [ -n "$pc" ] && { echo "Para el cerebro, desde ${n#proyectos/} (incorporarlo y anotarlo en DECISIONES):"; echo "$pc"; }
+  done
+else
+  echo "AVISO: no se pudo leer el estado en vivo de los proyectos (rama estado-vivo)."
+fi
+
 echo "=== Sigue /iniciar-sesion antes de escribir código. Todo a Gregory, en español. ==="
 exit 0

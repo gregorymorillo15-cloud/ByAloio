@@ -1,5 +1,7 @@
 # ADJUDICADO
 
+> **Estado al día:** rama `estado-vivo` del cerebro (`proyectos/<proyecto>/`), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no cambia.
+
 - **Qué es:** plataforma para empresas que venden al Estado dominicano: radar de licitaciones con ponderación por rubros, documentos y contratos automáticos, firma dentro de la app, facturación electrónica, plan de pago por empresa.
 - **Repositorio:** `gregorymorillo15-cloud/adjudicado` (privado)
 - **Etapa cero:** chat del 17 al 19 de septiembre en Claude (investigación de licitaciones, API pública de compras, decisiones). Resultado: la especificación `PROYECTO.md`.

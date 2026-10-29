@@ -1,5 +1,7 @@
 # J-ROD
 
+> **Estado al día:** rama `estado-vivo` del cerebro (`proyectos/<proyecto>/`), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no cambia.
+
 - **Qué es:** aplicación de estadísticas de baloncesto en vivo con overlay para transmisión.
 - **Repositorio:** `gregorymorillo15-cloud/j-rod` (privado)
 - **Stack:** React, Vite, Dexie, Electron.

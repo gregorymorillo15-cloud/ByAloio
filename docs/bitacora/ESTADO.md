@@ -33,7 +33,9 @@ _Última actualización: 2026-10-29 15:45 · por: sesión del cerebro y las pant
 
 ## Próximos pasos
 _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md` · vista: [Plan maestro de ALOIO: cómo vamos](https://claude.ai/artifact/THW3PpR8CKg5N7Be5fATwX)._
-1. Hecho (2026-10-28): Gregory configuró en su PC que Claude Code guarde las conversaciones 10 años (`cleanupPeriodDays`, D-0039).
+1. **Cerebro en vivo (D-0079, 2026-10-29):** los proyectos avisan al cerebro en cada subida y lo leen al iniciar. Pendiente en la PC de Gregory: en cada proyecto, «trae lo nuevo de GitHub» e iniciar sesión (se activa el aviso); comprobar que la primera subida diga «Cerebro avisado». En ADJUDICADO, unir a `main` la rama del método.
+1b. **Historial del cerebro (D-0080):** Gregory pide la exportación de datos de claude.ai y la adjunta; se limpia con `scripts/historial-cerebro.py` y se sube a `aloio-historial/byaloio/`.
+1c. **Seguridad:** Pixel Fund tiene escrita la dirección de su servidor en `docs/bitacora/DECISIONES.md`: pedirle a su agente que la quite (y del historial de cambios si se decide).
 2. **Próxima sesión (etapa cero, en la nube):** revisar las fichas de Finanzas y Legal; escribir las de Estudio y método y Construcción; especialidades propias de Ego; guion de Recepción.
 3. Después: ajustar la especificación de Ego v1 y `docs/PLAN.md` (camino 1 de D-0054 y defensa de D-0051), armar el plan por entregas y recién entonces construir en VS Code.
 4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.

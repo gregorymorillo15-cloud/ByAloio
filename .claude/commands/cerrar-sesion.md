@@ -12,6 +12,7 @@ Sigue el cierre de sesión del método ALOIO. No digas que la sesión está cerr
 7. **Estado:** reescribe `docs/bitacora/ESTADO.md` (fase, semáforo, próximos pasos concretos, bloqueos, decisiones pendientes).
 8. **Documentación:** si cambió un comportamiento, actualiza los documentos que correspondan.
 9. **Guardar y subir:** commit `cierre de sesión AAAA-MM-DD` y sube a GitHub todo lo pendiente.
+9b. **Historial (D-0080):** si pasó una semana desde la última copia de las conversaciones del cerebro en `aloio-historial/byaloio/`, recuérdale a Gregory pedir la exportación de datos de claude.ai para limpiarla con `scripts/historial-cerebro.py`.
 10. **Resumen para Gregory:** 3 a 5 líneas en español llano: qué se hizo, qué falta y qué necesita decidir.
 
 $ARGUMENTS

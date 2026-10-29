@@ -120,7 +120,8 @@ Voz propia en `voz/`: leerla antes de escribir cualquier texto en mi nombre. Hay
 - `estudio/formalizacion.md` → pasos para registrar la empresa en República Dominicana.
 - `estudio/capacidades.md` → mapa de herramientas que sabemos crear (capacidades demostradas) (se actualiza al cerrar cada proyecto).
 - `estudio/casos/` → casos reales resueltos (hoy: filtro de leads de Best Vacations Tours).
-- `proyectos/` → una ficha por proyecto: adjudicado, egos, reels-studio, j-rod.
+- `proyectos/` → una ficha por proyecto: adjudicado, egos, reels-studio, j-rod (lo que no cambia: qué es, cliente, papel).
+- **Rama `estado-vivo`** → el estado de cada proyecto **en vivo**: cada proyecto lo escribe solo en cada subida a GitHub (`proyectos/<proyecto>/`, índice en `proyectos/README.md`; D-0079). Para cualquier pregunta sobre cómo va un proyecto, se responde desde ahí, no desde las fichas.
 - `marketing/guion-ejemplo-adjudicado.md` → guion de ejemplo de un comercial.
 - `clientes/`, `ventas/`, `marketing/`, `voz/` → poco contenido todavía.
 - `tablero/` → informes semanales.
@@ -163,8 +164,11 @@ La IA no recuerda sola de una sesión a otra: **aprende a través de este archiv
 - (2026-10-29) Aprueba «por ahora» y revisa después con su socio Yan: marcar esas aprobaciones como provisionales.
 - (2026-10-29) Cuando le gusta un plan pero no quiere decidir todavía, lo dice: se guarda como pendiente y no se le insiste.
 - (2026-10-29) Quiere un plan de implementación que, al desarrollar, le diga dónde va y qué falta; y saber que todo (cerebro, sesiones, proyectos y plan) está conectado.
+- (2026-10-29) El cerebro debe saberlo todo al momento, para que la IA y los agentes consulten solo el cerebro y ahorren búsquedas. Si el cerebro no se entera de un cambio, ese es el error que hay que arreglar.
+- (2026-10-29) Quiere guardado el histórico de todas las conversaciones, también las del cerebro.
 
 ## Al iniciar y al cerrar una sesión (método ALOIO v1)
+0. **El cerebro está conectado en vivo con los proyectos (D-0079):** ellos le avisan en cada subida y lo leen al iniciar cada sesión. El arranque del cerebro muestra la tabla de proyectos en vivo, sus avisos y lo que cada uno dejó «Para el cerebro»; eso se incorpora en la sesión.
 1. El arranque automático carga `docs/bitacora/ESTADO.md`, la última sesión y los errores abiertos. Luego `/iniciar-sesion`: proponer el objetivo y esperar mi confirmación.
 2. Durante: cada error resuelto va a `docs/bitacora/ERRORES.md` en el momento, con su causa; cada decisión, a `DECISIONES.md`.
 3. Al cerrar (`/cerrar-sesion` o «cerramos»): actualizar `ESTADO.md`, errores, decisiones, «Cómo me adapto a Gregory», el diario en `docs/bitacora/sesiones/` y, si se cerró una fase, `docs/bitacora/historia.md`; guardar y subir a GitHub. Al cerrar un proyecto o una entrega importante: actualizar `estudio/capacidades.md`.

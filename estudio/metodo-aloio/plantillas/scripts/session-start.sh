@@ -45,5 +45,8 @@ if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   fi
 fi
 
+# Método ALOIO: el cerebro de la empresa, al día (D-0079).
+bash "$ROOT/scripts/cerebro.sh" leer 2>/dev/null || true
+
 echo "=== Sigue /iniciar-sesion antes de escribir código. Todo a Gregory, en español. ==="
 exit 0

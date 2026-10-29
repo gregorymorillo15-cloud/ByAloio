@@ -60,10 +60,17 @@ Si el proyecto ya tenía su plan o su especificación con otro nombre (por ejemp
 - **Semáforo (aprobado, D-0044):** verde = al menos una tarea comprobada en los últimos 5 días; amarillo = muchos cambios y ninguna tarea cerrada, o más de 72 horas esperando algo del cliente; rojo = más de 5 días quieto si es de cliente, o más de 14 si es propio.
 - **Productos propios:** cada uno tiene su agente «Ego + proyecto» (Ego Adjudicado, Ego Pixel Fund), separado de Ego central. Las aprobaciones siempre son de Gregory (D-0035).
 
+### El cerebro, en vivo (D-0079, 2026-10-29)
+- **Proyecto → cerebro:** `scripts/cerebro.sh avisar` copia el estado del proyecto (ESTADO, plan, decisiones, errores, historia, última sesión y `vivo.md` con rama, último cambio y ramas sin unir) a la rama `estado-vivo` del cerebro, en `proyectos/<proyecto>/`. Lo hace solo Git **antes de cada subida a GitHub** (gancho `pre-push`, que el arranque instala) y otra vez al cerrar sesión. Usa las credenciales de Git de la PC; no hay llaves nuevas.
+- **Cerebro → proyecto:** al iniciar cada sesión, `scripts/cerebro.sh leer` trae el cerebro al día en `~/.aloio/cerebro` y muestra los próximos pasos de la empresa, las últimas decisiones y todos los proyectos en vivo. Para todo lo que toque a la empresa, el agente del proyecto consulta el cerebro antes de decidir.
+- **Lo que el proyecto quiere que sepa la empresa** va en la sección `## Para el cerebro` de su `ESTADO.md`; al iniciar sesión en el cerebro aparece y se incorpora.
+- **Regla:** al terminar cada tarea, guardar y subir. Lo que no se sube, el cerebro no lo ve.
+- Antes de subir, se bloquea cualquier archivo que parezca tener una clave o una dirección de servidor.
+
 ## 6. Archivo de construcción (D-0039)
 1. Diario de cada sesión en el repositorio.
 2. `docs/bitacora/historia.md`: cómo se construyó, fase por fase, con las decisiones y los errores que marcaron el camino. Se reconstruye una vez desde las conversaciones guardadas en la PC y el historial de cambios, y luego se alimenta en cada cierre de fase.
-3. Copia completa de las conversaciones en el repositorio privado `aloio-historial`, con claves y contraseñas borradas antes de subir. Nunca dentro de los proyectos.
+3. Copia completa de las conversaciones en el repositorio privado `aloio-historial`, con claves y contraseñas borradas antes de subir. Nunca dentro de los proyectos. Las del cerebro (sesiones en la nube) salen de la exportación de datos de claude.ai y se limpian con `scripts/historial-cerebro.py` (D-0080).
 
 ## 7. Reglas que no se negocian
 1. Siempre en español con Gregory.

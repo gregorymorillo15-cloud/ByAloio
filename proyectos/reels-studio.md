@@ -1,5 +1,7 @@
 # Reels Studio (primer cliente: Best Vacations Tours)
 
+> **Estado al día:** rama `estado-vivo` del cerebro (`proyectos/<proyecto>/`), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no cambia.
+
 - **Estado: ACTIVO.** Gregory lo está trabajando ahora mismo (dato del 2026-10-26). Lo que sigue refleja el último vistazo al repositorio (2026-10-24) y puede estar desactualizado; la fuente de verdad es el repositorio del proyecto.
 - **Qué es:** app de escritorio que convierte el material de agencias de viajes en reels verticales para pautar en Meta, con plantillas JSON.
 - **Cómo lo explica Gregory (2026-10-26):** software hecho a la medida de la necesidad del cliente: una aplicación que **edita sus videos automáticamente** a partir de plantillas construidas a medida de videos **ya catalogados como ganadores**. No es conocimiento de turismo, es automatización de video.
