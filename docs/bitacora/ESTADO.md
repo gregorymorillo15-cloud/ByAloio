@@ -36,9 +36,9 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 4. Pendiente urgente de negocio: meta del primer cliente antes del 25-nov-2026. Las plantillas de diagnóstico y propuesta son lo que más urge (fichas de Clientes y entrega). Gregory decide cuándo se trabaja.
 5. Regularizar los proyectos desde la PC: Pixel Fund ya aplica el método v1; faltan J-ROD, Reels Studio y ADJUDICADO («trae lo nuevo de GitHub y aplica el método ALOIO»). Cada uno sube sus conversaciones a `aloio-historial`.
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
-9. Pantallas de la central (D-0069 a D-0072): definidas (despacho con cerebro y oficina; lobby en modo visita con el nombre que elija el visitante y su muñeco). Se construyen cuando la oficina esté en vivo.
 7. Oficina y personajes: sentar a los ocho agentes en sus puestos; nombres y personajes de los agentes de Finanzas, Legal, Estudio y método y Construcción; las poses de oficina de cada uno. Todo está en la rama `personajes-oficina`; Gregory pidió **no unirla todavía** a la principal.
 8. El cerebro con la araña: Gregory elige entre la araña del reel y la de alambre 3D (las dos están guardadas); que se actualice solo cuando exista Ego y que repita el camino real de cada respuesta de Ego (D-0067). Piloto operable (girar, acercar, leer cada punto, buscar, filtrar) hecho el 2026-10-29, pendiente de que Gregory lo vea (D-0068).
+9. Pantallas de la central (D-0069 a D-0072): definidas (despacho con cerebro y oficina; lobby en modo visita con el nombre que elija el visitante y su muñeco). Se construyen cuando la oficina esté en vivo.
 
 ## Bloqueos
 - Ninguno para empezar la fase 0. Las fases 1, 3, 4 y 6 de Ego necesitan algo de Gregory (llave de GitHub, bot de Telegram, clave de omniroute, servidor); está anotado en cada fase.
