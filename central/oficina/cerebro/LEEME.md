@@ -6,7 +6,7 @@ Página animada donde los documentos de este repositorio forman un **cerebro de 
 - `cerebro-arana.html` · **la araña del reel**: cuerpo cian que brilla con núcleo rosa, 16 patas punteadas que tocan los puntos. Cómo se ve: `vista-muestra.png`.
 - `cerebro-arana-alambre.html` · **la araña de alambre 3D**, como la animación spider1_plex que compró Gregory: patas largas como tubos grises con anillos de puntos en las articulaciones, abdomen de malla y tórax de puntos; camina moviendo las 8 patas por turnos y, mientras lee, tantea con las delanteras. Cómo se ve: `vista-alambre.png`.
 
-Gregory vio las dos el 2026-10-28 y le gustan ambas; la elección queda pendiente (D-0061).
+Gregory vio las dos el 2026-10-28 y el 2026-10-29 **eligió la de alambre** (D-0073). La del reel queda guardada como historia. Siguiente: más detalle para que se mueva más real y más fluida.
 
 ## Piloto operable (2026-10-29, D-0068)
 `cerebro-operable.html` · el mismo cerebro, pero se puede usar. Es solo para el panel de Gregory: lleva dentro el texto de todos los documentos.
