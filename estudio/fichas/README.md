@@ -23,6 +23,7 @@ Todo lo aprobado «por ahora» se revisará más adelante con el socio, Yan Hern
 - Cada jefe revisa desde cero con base ECC `agent-evaluator` y devuelve con la corrección; a la segunda devolución lo sube (D-0034).
 
 ## Pendientes que salieron de las fichas
+- Voz y llamadas de Hinata, Nobara y los demás agentes con contacto humano: propuesta en [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2), por aprobar.
 - Nombres propios de los agentes de cada equipo (mismo anime que su jefe).
 - Guion de Recepción; sitio web de ALOIO y número de WhatsApp Business.
 - Plantillas del informe de diagnóstico y de la propuesta (urgente por la meta del 25 de noviembre).
