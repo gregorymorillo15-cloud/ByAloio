@@ -11,7 +11,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 - **Semáforo:** verde (avance hoy: organigrama v2, jefes con nombre, lista de lo delicado, fichas de dos departamentos, personajes de los seis jefes, el cerebro con la araña, el edificio de la central, Ego y ocho agentes)
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0067, método ALOIO v1 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0068, método ALOIO v1 y su kit.
 - **La central en 3D (foto fija):** el edificio con su plano definitivo (D-0062, D-0064) en `central/oficina/edificio/`, con Ego y los seis jefes sentados en sus escritorios. Se rehace con los programas de esa carpeta (Blender 5.2.2). Diseño de la versión en vivo: `docs/especificacion/oficina-3d.md`.
 - **Ego:** Sukuna en el cuerpo de Megumi, aprobado por ahora (D-0063).
 - **Agentes con personaje:** Hinata, Nobara, Sai y Neji (Comercial y marca); Sakura, Killua, Gon y Shoko (Clientes y entrega) (D-0065). Ropa normal; personajes femeninos con pecho grande y blusa en V (D-0066).
@@ -37,7 +37,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 5. Regularizar los proyectos desde la PC: Pixel Fund ya aplica el método v1; faltan J-ROD, Reels Studio y ADJUDICADO («trae lo nuevo de GitHub y aplica el método ALOIO»). Cada uno sube sus conversaciones a `aloio-historial`.
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
 7. Oficina y personajes: sentar a los ocho agentes en sus puestos; nombres y personajes de los agentes de Finanzas, Legal, Estudio y método y Construcción; las poses de oficina de cada uno. Todo está en la rama `personajes-oficina`; Gregory pidió **no unirla todavía** a la principal.
-8. El cerebro con la araña: Gregory elige entre la araña del reel y la de alambre 3D (las dos están guardadas); que se actualice solo cuando exista Ego y que repita el camino real de cada respuesta de Ego (D-0067).
+8. El cerebro con la araña: Gregory elige entre la araña del reel y la de alambre 3D (las dos están guardadas); que se actualice solo cuando exista Ego y que repita el camino real de cada respuesta de Ego (D-0067). Piloto operable (girar, acercar, leer cada punto, buscar, filtrar) hecho el 2026-10-29, pendiente de que Gregory lo vea (D-0068).
 
 ## Bloqueos
 - Ninguno para empezar la fase 0. Las fases 1, 3, 4 y 6 de Ego necesitan algo de Gregory (llave de GitHub, bot de Telegram, clave de omniroute, servidor); está anotado en cada fase.
@@ -46,6 +46,7 @@ _Última actualización: 2026-10-28 17:30 · por: sesión de la oficina y person
 - Nombres de los agentes de Finanzas, Legal, Estudio y método y Construcción (los de Comercial y Clientes ya están, D-0065).
 - Propuesta al cerebro (no se editó, regla de `central/CLAUDE.md`): anotar en `estudio/fichas/README.md` y en el organigrama los nombres de los ocho agentes (D-0065) y que Ego es Sukuna (D-0063).
 - Con qué araña se queda el cerebro: la del reel o la de alambre 3D.
+- Cómo se mide el porcentaje de automatización que se le dice a un cliente, y qué lleva la muestra no operable para clientes (D-0068).
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
 - Si Jan aporta capital o trabajo a la SRL.
 - Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y paquetes.

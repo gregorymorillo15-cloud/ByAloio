@@ -8,6 +8,16 @@ Página animada donde los documentos de este repositorio forman un **cerebro de 
 
 Gregory vio las dos el 2026-10-28 y le gustan ambas; la elección queda pendiente (D-0061).
 
+## Piloto operable (2026-10-29, D-0068)
+`cerebro-operable.html` · el mismo cerebro, pero se puede usar. Es solo para el panel de Gregory: lleva dentro el texto de todos los documentos.
+- **Girar:** arrastrar con el ratón (o el dedo). **Acercar:** la rueda (o pellizcar). **Mover:** clic derecho y arrastrar. **Centrar:** botón o doble clic en el fondo. Si no se toca en 6 segundos, gira solo, despacio.
+- **Pasar por encima de un punto:** nombre del documento, carpeta y FALTA.
+- **Clic en un punto:** la araña camina hasta él y se abre un panel con el documento completo, con sus FALTA marcados, la fecha de su último cambio y los documentos que cita y que lo citan. Los documentos citados dentro del texto y en los botones se pueden abrir con un clic.
+- **Buscar:** escribir una palabra enciende los documentos que la contienen; Enter abre el siguiente.
+- **Pestañas de carpeta:** clic para ver solo esa zona; otro clic quita el filtro.
+- **Botones:** «Paseo» enciende o apaga el recorrido solo de la araña; «Araña» cambia entre la del reel y la de alambre.
+- Se pone al día con `node central/oficina/cerebro/construir-operable.js` (diseño en `plantilla-operable.html`). Las dos páginas aprobadas (D-0061) no cambian.
+
 ## Cómo verla
 Abrir cualquiera de los dos archivos con doble clic: corre en el navegador, sin servidor ni instalación. Solo necesita internet para las letras (si no hay, usa letras del sistema).
 
