@@ -288,3 +288,7 @@ Gregory aprobó «por ahora» las fichas de Nanami, Contador, Impuestos, Kurapik
 
 ## D-0076 · 2026-10-29 · Revisión posterior con el socio
 Gregory revisará más adelante con su socio, **Yan Hernández**, lo aprobado «por ahora» en la etapa cero, y habrá que volver a confirmarlo. Las aprobaciones de fichas y organigrama quedan válidas para seguir trabajando, marcadas como pendientes de esa revisión.
+
+## D-0077 · 2026-10-29 · Agentes con voz: el plan gusta, las decisiones después
+Gregory leyó la propuesta [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2) y dijo que le gusta el plan, las herramientas (Voicebox para diseñar voces, Pipecat para conversar en vivo, WhatsApp por la API y línea de Twilio en RD) y que los costos le parecen razonables. Las seis decisiones del documento, y las pendientes de las fichas, las tomará más adelante: por ahora sigue trayendo lo que quiere integrar.
+
