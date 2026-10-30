@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-30 09:45 · por: cierre de la sesión de aprobaciones, diagramas y documentación para el socio, en la nube (Claude)_
+_Última actualización: 2026-10-30 10:55 · por: cierre de la sesión de Ego v1 versión 2, plan por entregas e investigación legal de RD, en la nube (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -11,7 +11,7 @@ _Última actualización: 2026-10-30 09:45 · por: cierre de la sesión de aproba
 - **Semáforo:** verde (avance hoy: todas las fichas y skills aprobadas, voz, Instagram y espectro decididos, tres direcciones, diagramas y PDF formal para Yan; etapa cero cerrada)
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0107, método ALOIO v1 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0108, método ALOIO v1 y su kit.
 - **La central en 3D (foto fija):** el edificio con su plano definitivo (D-0062, D-0064) en `central/oficina/edificio/`, con Ego y los seis jefes sentados en sus escritorios. Se rehace con los programas de esa carpeta (Blender 5.2.2). Diseño de la versión en vivo: `docs/especificacion/oficina-3d.md`.
 - **Ego:** Sukuna en el cuerpo de Megumi, aprobado por ahora (D-0063).
 - **Agentes con personaje:** Hinata, Nobara, Sai y Neji (Comercial y marca); Sakura, Killua, Gon y Shoko (Clientes y entrega) (D-0065). Ropa normal; personajes femeninos con pecho grande y blusa en V (D-0066).
@@ -27,6 +27,7 @@ _Última actualización: 2026-10-30 09:45 · por: cierre de la sesión de aproba
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- Sesión del 2026-10-30 (Ego v1 versión 2 y plan por entregas aprobados, cerebro copiado en la PC, investigación legal de RD, en la nube): ver `docs/bitacora/sesiones/2026-10-30-1055.md`.
 - Sesión del 2026-10-29 noche al 2026-10-30 (aprobaciones, revisión de las 680 skills, diagramas y PDF para Yan, cierre de la etapa cero, en la nube): ver `docs/bitacora/sesiones/2026-10-30-0945.md`.
 - Sesión del 2026-10-28: ver `docs/bitacora/sesiones/2026-10-28-0859.md`.
 - Sesión del 2026-10-28 (personajes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1130.md`.
@@ -42,7 +43,8 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1c. **Seguridad:** Pixel Fund tiene escrita la dirección de su servidor en `docs/bitacora/DECISIONES.md`: pedirle a su agente que la quite (y del historial de cambios si se decide).
 1d. **Índice del cerebro y verificación (D-0083):** `INDICE.md` (se rehace con `node scripts/indice-cerebro.js`) y `scripts/verificar-cerebro.sh` al iniciar cada sesión. Mantener: al cerrar sesión, rehacer el índice.
 2. **Etapa 1, primera tarea (D-0107):** poner al día `docs/especificacion/ego-v1.md` con D-0081 (voz, búsqueda en conversaciones, compresión, bóveda de llaves, personalidad), D-0082, D-0083, la defensa de D-0051, el camino 1 de D-0054 y las especialidades de D-0101; escribir el plan por entregas; Gregory lo aprueba. **Escritos el 2026-10-30** (especificación versión 2 y «Plan por entregas» en `docs/PLAN.md`); **aprobados por ahora (D-0108)**, con las llaves cifradas en nuestro servidor. Siguiente: programar la pieza 0 y Ego v1 en VS Code desde la PC. Después: pieza 0 (Gedo Mazo con SkillSpector) y Ego v1 en VS Code, desde la PC de Gregory.
-2b. **Investigación a cargo de Gregory:** skills de República Dominicana (DGII, e-CF, ONAPI, Cámara de Comercio, TSS) y repositorios de agentes administrativos (headcount ya es uno).
+2b. **Skills de República Dominicana:** la investigación legal y tributaria llegó y está filtrada (`estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`). Falta: la segunda investigación de Gemini (formatos 606 a 609 e IR-17, salario mínimo y TSS en números, plazos en feriados y adaptar headcount a RD; prompt en `estudio/investigaciones/2026-10-30-prompt-formatos-dgii-tss.md`); comprobar en fuentes oficiales los costos de constitución, el reglamento de la Ley 30-26, los códigos de actividad del RNC y las sentencias citadas; y las respuestas del contador y el abogado. Ya se pueden escribir: vigilancia de cambios en leyes (Ijichi), pasos para formalizar la SRL (Beans) y cláusulas de contrato (Cheadle).
+2b-bis. **Repositorios de agentes administrativos:** investigación a cargo de Gregory (headcount ya es uno).
 2c. **Seguridad, sin esperar a Ego:** llave propia de Claude para Maki con tope (D-0091); Maki y Gojo revisan los 24 hallazgos de ADJUDICADO; guardar el informe de Lee Bryan en `clientes/`.
 4. **Urgente de negocio:** meta del primer cliente antes del 25-nov-2026. Lo que más urge: plantillas del informe de diagnóstico y de la propuesta. Gregory decide cuándo se trabaja.
 5. Los cuatro proyectos tienen el método v1, suben sus conversaciones a `aloio-historial` y están conectados en vivo con el cerebro (D-0079).
@@ -55,6 +57,8 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Ninguno para empezar la fase 0. Las fases 1, 3, 4 y 6 de Ego necesitan algo de Gregory (llave de GitHub, bot de Telegram, clave de omniroute, servidor); está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
+- **Nuevo (2026-10-30), de la investigación legal:** domicilio de la empresa, Distrito Nacional o provincia Santo Domingo (decide la Cámara y el costo); régimen simplificado u ordinario para 2027, con el contador, **antes de finales de diciembre de 2026** (según el informe, se pide 60 días antes del último día hábil de febrero); si se retiene el 15 % al pagar a Anthropic, Hostinger y otros del exterior y si se suma a los costos (contador); qué proveedor autorizado de facturación electrónica se usa (Sterling García u otro con conexión para programas); si Hinata avisa al empezar que es un asistente virtual, como recomienda el informe aunque ninguna ley lo exige (revisa D-0103, con el abogado).
+- **Idea guardada como pendiente (2026-10-30):** un servicio para replicar el sistema de ALOIO en otras empresas, nuevas o existentes, con plantilla y proceso (nombre propuesto: Kage Bunshin; alternativa: Ryōiki Tenkai). Para tenerlo listo: que nada propio de ALOIO quede escrito dentro del código de Ego, todo en su configuración. Gregory no lo ha decidido.
 - Resuelto el 2026-10-30: fichas y skills de todos los agentes (D-0102), voz y horario de traspasos (D-0103), Instagram (D-0104) y espectro completo (D-0105).
 - Guion de Hinata: la frase sobre los datos («no la compartimos ni la divulgamos» en vez de «no almacenar»), qué es Auto Reel y si J-ROD necesita permiso de su dueño ([guion](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ)).
 - Plataforma de enlace de pago: AZUL, PayPal o las dos, al abrir la cuenta para cobrar (D-0099).

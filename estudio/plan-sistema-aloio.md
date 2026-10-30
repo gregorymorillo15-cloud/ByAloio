@@ -48,7 +48,9 @@ Guía y requisitos: `estudio/formalizacion.md`. Lista completa: [Formalizar ALOI
 - [ ] Objeto social amplio en los estatutos (software, automatización e IA, proveedor de facturación electrónica, web y contenido, alojamiento, capacitación)
 - [ ] Dónde va Pixel Fund: esta SRL, otra o a nombre de Gregory
 - [ ] Cómo pasan los programas a la empresa (aporte, licencia o cesión): ByAloio, ADJUDICADO, Pixel Fund, Reels Studio y J-ROD
-- [ ] Domicilio de la empresa
+- [ ] Domicilio de la empresa: Distrito Nacional o provincia Santo Domingo (decide la Cámara de Comercio)
+- [ ] Régimen simplificado u ordinario para 2027, con el contador, antes de finales de diciembre de 2026 (`estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`)
+- [ ] Certificación MIPYME en el MICM (gratis) después del RNC
 - [ ] Estatutos con el abogado: gerente único, derechos de Yan, preferencia y salida, mayorías
 - [ ] Nombre comercial en ONAPI (ALOIO STUDIOS, S.R.L.)
 - [ ] Registro mercantil en la Cámara de Comercio

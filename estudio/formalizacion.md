@@ -54,3 +54,10 @@ Para una persona física, los requisitos cambian: FALTA verificar con la DGII.
 
 ## Cobrar con enlace de pago (D-0099, 2026-10-30)
 Sin Stripe (no abre cuentas a empresas de RD). Candidatos: Link de Pagos de AZUL (Banco Popular) para clientes de RD y PayPal para clientes de afuera; botón de pago de CardNET si hay página web. Requisitos y comisiones: FALTA, preguntar al abrir la cuenta para cobrar.
+
+## Investigación legal y tributaria del 2026-10-30
+Informe de Gemini y su filtro: `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`. Lo principal para formalizar:
+- **Aporte de Yan:** la ley no admite trabajo como capital. Camino propuesto: Yan paga su 10 % del capital, su trabajo va en los estatutos como prestaciones accesorias (Ley 479-08, art. 22) y un pacto de socios dice qué pasa si sale antes de tiempo. Lo redacta el abogado.
+- **Pasos:** nombre comercial en ONAPI, estatutos, impuesto de constitución (se deroga desde 2027 por la Ley 30-26), registro mercantil, RNC, certificado digital y alta como emisor electrónico, marca «ByAloio», cuenta bancaria y certificación MIPYME. **Costos: FALTA** (en el informe salieron dañados o se contradicen).
+- **Factura electrónica:** las empresas nuevas tienen 120 días desde su inscripción; el informe recomienda emitir e-CF desde la primera factura, y con la Norma General 02-2026 (vigente desde el 16-sep-2026) los clientes empresas ya no retienen el 30 % del ITBIS.
+- **Régimen:** decidir con el contador el régimen simplificado o el ordinario para 2027 antes de finales de diciembre de 2026.

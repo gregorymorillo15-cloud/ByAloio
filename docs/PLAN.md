@@ -58,7 +58,7 @@ Salieron de la sesión de seguridad, desmonte y repositorios (D-0085 a D-0096). 
 - [ ] Escanear con SkillSpector, copiar, traducir y adaptar: lo elegido de ECC (D-0049), security-audit de Cloudflare (D-0086), Lean REA (D-0092), Diagram Design con los colores de ALOIO (D-0095) y las skills elegidas de headcount (D-0096). Nada entra con riesgo alto sin la revisión de Gojo y la aprobación de Gregory.
 - [ ] Revisión automática del catálogo en GitHub (que cada skill tenga origen, licencia, fuentes y límites, y que no haya nombres repetidos); la cuida Komugi.
 - [ ] Escribir las skills propias: bitacora-aloio (ANBU 15), registro-de-hallazgos e informe-de-auditoria-aloio (Gojo), vigilancia-de-llaves y registro-de-accesos (Tengen), desmonte-en-limpio (Ging y Dwun).
-- [ ] Skills de República Dominicana para Ijichi, Beans y Mei Mei, con la investigación que traerá Gregory.
+- [ ] Skills de República Dominicana para Ijichi, Beans, Mei Mei y Cheadle, desde `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md` y la segunda investigación (formatos de la DGII, TSS, plazos y headcount); cada dato con su fuente oficial y su fecha; lo que depende del contador o el abogado queda en FALTA.
 - [ ] Revisar si las skills de headcount están pensadas para Estados Unidos y adaptarlas a RD.
 - [ ] El kit del método copia a cada repositorio solo las skills que usa (`.claude/agents/` y `.claude/skills/`), y se quitan los plugins instalados de forma global.
 
