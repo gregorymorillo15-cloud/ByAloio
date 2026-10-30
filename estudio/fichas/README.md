@@ -29,6 +29,7 @@ Todo lo aprobado «por ahora» se revisará más adelante con el socio, Yan Hern
 ## Pendientes que salieron de las fichas
 - Skills para los ocho jefes tras revisar las 680 skills de ECC, headcount y Hermes (2026-10-30): [Skills para los jefes de área: revisión completa](https://claude.ai/artifact/M9NJMp4FDeda7z98zFaTRC). Se suman 42; por aprobar.
 - Skills para los 15 ANBU tras la misma revisión (2026-10-30): [Skills para el equipo de Construcción: revisión completa](https://claude.ai/artifact/HjwPrQrKmw4Pyp1YJNNqax). Se suman 34; por aprobar.
+- Skills para los otros 18 agentes, incluido el equipo de Gojo (2026-10-30): [Skills para los demás agentes: revisión completa](https://claude.ai/artifact/HKBx6sGs8y73ZDwYeGVgVi). Se suman 51; por aprobar.
 - Voz y llamadas de Hinata, Nobara y los demás agentes con contacto humano: propuesta en [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2), por aprobar.
 - ~~Pasar a las fichas ya aprobadas las skills de headcount y Diagram Design, el poder de freno de Kurapika y la tabla de tareas~~: hecho el 2026-10-29 (noche) en los cuatro documentos y en `estudio/ego.md`. También quedaron en las fichas los nombres de los agentes (D-0065, D-0089).
 - Skills propias por escribir: bitacora-aloio, registro-de-hallazgos, informe-de-auditoria-aloio, vigilancia-de-llaves, registro-de-accesos, desmonte-en-limpio y las de República Dominicana (DGII, e-CF, ONAPI, Cámara de Comercio, TSS; investigación a cargo de Gregory).
