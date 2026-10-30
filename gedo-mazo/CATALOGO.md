@@ -29,6 +29,7 @@ Departamentos (carpeta): `ego`, `comercial-y-marca`, `clientes-y-entrega`, `cons
    Cada valor va **entre comillas**: si una frase lleva dos puntos sin comillas, el encabezado queda roto y SkillSpector no revisa el texto (E-0011).
 6. **Segundo escaneo:** la versión ya adaptada se vuelve a escanear, y tiene que salir revisada al 100 % («cobertura»); si no, no entra. Se anota en su informe.
 7. **Registro:** se agrega a la tabla de abajo. Tengen repite el escaneo cada mes.
+8. **Revisión automática:** `node scripts/revisar-gedo-mazo.js` comprueba los puntos 5 y 7 (encabezado completo y entre comillas, nombre igual a su carpeta, informe de escaneo existente, una sola vez en la tabla). GitHub la corre sola en cada subida que toque `gedo-mazo/` (`.github/workflows/revisar-gedo-mazo.yml`); si falla, la skill no entra.
 
 ## Skills que ya entraron
 
