@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-28 11:35 NY · por: sesión del método ALOIO, IA gratuita, Telegram de las salas y personajes de IA (D-0063 a D-0068)_
+_Última actualización: 2026-10-30 18:00 NY · por: sesión de análisis de la caída del 29–30 de octubre (D-0069)_
 
 - **Proyecto:** Egos Pixel Fund (fondo automatizado de ETF de EE. UU. con oficina pixel)
 - **Repositorio:** `gregorymorillo15-cloud/Egos-Pixel-Fund`
@@ -8,12 +8,13 @@ _Última actualización: 2026-10-28 11:35 NY · por: sesión del método ALOIO, 
 - **Agente del proyecto:** Ego Pixel Fund (por construir; nunca aprueba nada de dinero)
 - **Fase del ciclo ALOIO:** 6 · Construcción con pruebas
 - **Fase del plan (`docs/PLAN.md` → `docs/08-roadmap.md`):** Fase 3 · Equipo de agentes, en prueba de 10 días (con la Fase 2 ≈ 96 %)
-- **Semáforo:** verde · tareas comprobadas hoy (equipo con IA gratuita probado en seco, Telegram de las salas y personajes desplegados)
-- **Gasto en IA del mes:** 0 USD medido (16 llamadas; todas cuentan 0 porque `prices` está vacío). Cline gastó su último saldo el 2026-10-27; hoy solo se usan rutas gratuitas (D-0066).
+- **Semáforo:** verde · los ciclos del 28, 29 y 30 de octubre terminaron bien, con los seis agentes respondiendo
+- **Resultado del fondo (práctica):** 99 486,82 $ el 2026-10-30 (−0,5 % desde el inicio, −1,46 % desde el máximo del 28-oct). La caída se debe al mercado: Alphabet el 29-oct e Intel/Amazon el 30-oct hundieron a QQQ (−4,8 %) y SPY (−2,1 %). No es un fallo del sistema.
+- **Gasto en IA del mes:** 0 USD medido (42 llamadas a 2026-10-30; todas cuentan 0 porque `prices` está vacío). Cline gastó su último saldo el 2026-10-27; hoy solo se usan rutas gratuitas (D-0066).
 - **Historia:** `docs/bitacora/historia.md`
 
 ## Fase actual
-**Fase 3 · Equipo de agentes (overlay)**: 3a–3c construidas y encendidas. **Día 1 (2026-10-27) sin decisión de IA**: Cline se quedó sin saldo tras los analistas (E-0049); el ciclo siguió sin overlay y no cuenta como ciclo con agentes (sí para la Fase 2). **Desde hoy, solo modelos gratuitos** (D-0066); el ciclo del 2026-10-28 16:30 NY es el primero con ellos. Pendiente 3d: Kronos en sombra. En paralelo: laboratorio, Polymarket (Copia y Arbitraje) y panel nuevo (Fase 4 adelantada).
+**Fase 3 · Equipo de agentes (overlay)**: 3a–3c construidas y encendidas. **Día 1 (2026-10-27) sin decisión de IA**: Cline se quedó sin saldo tras los analistas (E-0049); el ciclo siguió sin overlay y no cuenta como ciclo con agentes (sí para la Fase 2). **Solo modelos gratuitos** (D-0066). **Días válidos con agentes: 3 de 10** (ciclos 14, 17 y 20, del 28 al 30 de octubre): los seis respondieron (el Técnico necesitó un reintento el 29 y el 30), hubo decisión y se aplicó, y ningún peso quedó por encima del Quant salvo BIL, que recoge lo recortado. Pendiente 3d: Kronos en sombra. En paralelo: laboratorio, Polymarket (Copia y Arbitraje) y panel nuevo (Fase 4 adelantada).
 
 ## Qué funciona
 - **Equipo de IA en el ciclo de las 16:30 NY** (`engine/src/fund/agents/`): Macro, Técnico y Noticias en paralelo → debate Alcista/Bajista de 2 rondas → Gestor → regla de consenso en `risk/consensus.py` → `risk_check`. Solo reduce. Si la IA falla, el ciclo sigue sin overlay y **el motivo queda en `agent_runs`** («sin saldo (402)», «sin cupo o límite de peticiones (429)»).
@@ -35,7 +36,8 @@ _Última actualización: 2026-10-28 11:35 NY · por: sesión del método ALOIO, 
 - Postgres temporal para las pruebas `pg`: ver E-0046.
 
 ## Próximos pasos
-1. **Ciclo del 2026-10-28 16:30 NY** (primero con IA gratuita): comprobar en `agent_runs` que respondieron los seis, en `agent_overlays` que hubo decisión sin ningún peso por encima del Quant, que el resumen de Telegram trae la sección de IA y que llegaron los mensajes del laboratorio (16:45) y de Polymarket (17:00). Es el día 1 válido de los 10 ciclos con agentes.
+1. **Lunes 2026-11-02 a la apertura**: comprobar que se llenan las órdenes del nuevo reparto del ciclo 20 (EFA 13 % e IWM 7 % entran por primera vez, BIL baja del 25 % al 9 %, QQQ al 16 %). Preguntar a Gregory si llegaron bien los mensajes de Telegram de las tres salas (no se ha comprobado).
+1b. **Propuesta para Gregory**: en el resumen de Telegram de las 16:30, una línea «Por qué se movió el mercado hoy» con la opinión del agente de Noticias, en llano.
 2. **Cuando Gregory recargue saldo** (Cline u OrcaRouter): poner Claude delante en `config/agents.yaml`, darle precio en `prices` para que cuente el tope de 20 USD, prueba en seco y copiar la lista.
 3. **Tarjeta «Equipo de IA»** en la planta del panel (opinión de cada agente, debate, decisión del Gestor, cartera con y sin IA) con una API de solo lectura sobre `agent_runs` y `agent_overlays`.
 4. **Laboratorio**: órdenes que siguen sin llenarse (DBC sin llenar y VNQ a medias el 2026-10-27; E-0034).
@@ -47,6 +49,7 @@ _Última actualización: 2026-10-28 11:35 NY · por: sesión del método ALOIO, 
 - Sin saldo en ninguna IA de pago (Gregory recargará más adelante). Mientras tanto, solo rutas gratuitas, que pueden limitar peticiones o desaparecer.
 
 ## Decisiones pendientes de Gregory
+- **Calendario de resultados de empresas para la IA** (idea del 2026-10-30, tras la caída del 29–30 por Alphabet, Intel y Amazon): `docs/09-decisiones-abiertas.md` #13. Primero, prueba en el Laboratorio; en el fondo, nada hasta terminar la prueba de 10 días.
 - ¿Cambio la tabla de Polymarket a «apuestas cerradas» con el motivo de cada cierre (stop, objetivo o resuelta)?
 - ¿Pasamos el panel al dorado de Egos? («luego vemos»).
 - ¿Activamos caché y compresión en Caddy para los modelos 3D? (reinicio de 1–2 s también para Adjudicado).
