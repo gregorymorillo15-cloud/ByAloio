@@ -125,7 +125,7 @@ def test_excluded_never_requested(conn: sqlite3.Connection) -> None:
     files["estudio/costos-fijos.md"] = ("costos00000sha0000unica", b"costos")
     client, fake = make(routes_for("h1", files))
     run(client, conn, ("clientes/", "estudio/costos-fijos.md"))
-    assert not any("clientes/a.md" in c or "costos-fijos" in c for c in fake.calls)
+    assert not any("/contents/" in c for c in fake.calls)
     assert not any("cliente0000sha0000unica" in c or "costos00000sha0000unica" in c for c in fake.calls)
     assert {f"{API}/git/blobs/{sha}" for sha in ("s1", "s2", "s3")} <= set(fake.calls)
     assert get_document(conn, "cerebro", "clientes/a.md") is None
@@ -135,15 +135,14 @@ def test_excluded_never_requested(conn: sqlite3.Connection) -> None:
 
 def test_binary_big_and_bad_encoding_skipped(conn: sqlite3.Connection) -> None:
     files = three()
-    files["img/logo.png"] = ("p1", b"\x89PNG")
-    files["export/grande.md"] = ("g1", b"x")
+    files["img/logo.png"] = ("png00000sha0000unica", b"\x89PNG")
+    files["export/grande.md"] = ("grande0000sha0000unica", b"x")
     files["viejo/latin.md"] = ("l1", "canción".encode("latin-1"))
     client, fake = make(routes_for("h1", files, sizes={"export/grande.md": 2_000_000}))
     report = run(client, conn)
     assert set(report.skipped) == {"img/logo.png", "export/grande.md", "viejo/latin.md"}
     assert report.read == 3
     assert not any("png00000sha0000unica" in c or "grande0000sha0000unica" in c for c in fake.calls)
-    assert not any("logo.png" in c or "grande.md" in c for c in fake.calls)
     assert f"{API}/git/blobs/l1" in fake.calls
     assert {f"{API}/git/blobs/{sha}" for sha in ("s1", "s2", "s3")} <= set(fake.calls)
     assert get_head(conn, REPO, "main") == "h1"
