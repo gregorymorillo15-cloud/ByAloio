@@ -1,6 +1,6 @@
 # Kit del método ALOIO
 
-**Versión del kit: v1 (2026-10-27)**, anotada en `KIT-VERSION`. El método completo está en `estudio/metodologia.md` del cerebro (D-0038); en cada proyecto, su copia es `docs/metodo-aloio/METODO.md`.
+**Versión del kit: v2 (2026-10-30; v1 del 2026-10-27)**, anotada en `KIT-VERSION`. Qué trae cada versión: `regularizar/v2.md`. El método completo está en `estudio/metodologia.md` del cerebro (D-0038); en cada proyecto, su copia es `docs/metodo-aloio/METODO.md`.
 
 Este kit es lo que se copia a cada repositorio para que trabaje con el método ALOIO. Lo aplica **el agente de cada proyecto, en la PC de Gregory**, cuando Gregory le dice «trae lo nuevo de GitHub». Desde la nube solo se suben archivos nuevos que no chocan con su trabajo.
 

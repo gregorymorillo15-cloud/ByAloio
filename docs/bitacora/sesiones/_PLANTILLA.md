@@ -13,6 +13,7 @@
 ## Verificación (resultado real)
 - Pruebas:
 - Revisión de código / tipos:
+- **Agentes:** (quién revisó y su resultado, separados por «;»: `Kakashi: APROBADO; ANBU 3: DEVUELTO (2 hallazgos)`; o `ninguno`)
 
 ## Errores
 - (ids de `ERRORES.md`)

@@ -574,3 +574,9 @@ Gregory: «lo apruebo». (Se anotó primero como D-0116; pasó a D-0119 porque e
 - **Línea de agentes en el diario (tarea 9):** cambia el kit del método y se sube a los cuatro proyectos; se le propone a Gregory aparte y espera su «sí».
 - **Forma de construir:** por encargos con revisión de cada tarea (la recomendada; Gregory no eligió otra).
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0120 · 2026-10-30 · Método ALOIO v2: la línea de agentes en el diario
+Gregory: «okey si» (tarea 9 de la fase 1 de Ego, D-0054, especificación §2.12).
+- **Qué cambia:** la plantilla del diario lleva `- **Agentes:** Nombre: APROBADO; Nombre: DEVUELTO (N hallazgos)` (o `ninguno`) y `/cerrar-sesion` pide llenarla. Ego la lee de `ultima-sesion.md` en `estado-vivo` para el resumen diario.
+- **Cómo llega a los proyectos:** el kit pasa a v2 (`estudio/metodo-aloio/regularizar/v2.md`); en cada uno de los cuatro proyectos se deja `REGULARIZAR-METODO-ALOIO.md` y su agente lo aplica cuando Gregory dice «trae lo nuevo de GitHub». Cada subida a un proyecto se le confirma a Gregory antes.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

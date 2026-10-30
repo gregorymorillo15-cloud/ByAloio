@@ -1,6 +1,6 @@
 # Método ALOIO
 
-Versión de trabajo diario (v1, 2026-10-27, D-0038). La versión formal para clientes está en el documento «Metodología ALOIO» (Claude Docs). El kit para aplicarlo en cada repositorio está en `estudio/metodo-aloio/`.
+Versión de trabajo diario (v1, 2026-10-27, D-0038; v2, 2026-10-30, D-0120: línea de agentes en el diario). La versión formal para clientes está en el documento «Metodología ALOIO» (Claude Docs). El kit para aplicarlo en cada repositorio está en `estudio/metodo-aloio/`.
 
 **Principio:** la IA propone y las pruebas comprueban; las decisiones las toma Gregory (y el cliente, en lo suyo). Nada se construye sobre una suposición que no esté escrita y aprobada.
 
