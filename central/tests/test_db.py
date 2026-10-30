@@ -77,3 +77,22 @@ def test_bad_color_rejected(tmp_path: Path) -> None:
             "INSERT INTO traffic_lights (project, color, reason, computed_at) "
             "VALUES ('x', 'morado', 'r', 't')"
         )
+
+
+def test_not_a_database_refused_in_spanish(tmp_path: Path) -> None:
+    path = tmp_path / "ego.sqlite"
+    path.write_text("esto no es una base de datos" * 100, encoding="utf-8")
+    with pytest.raises(DatabaseError) as caught:
+        open_db(path)
+    assert "no se puede abrir la memoria de Ego" in str(caught.value)
+
+
+def test_folder_as_database_refused_in_spanish(tmp_path: Path) -> None:
+    with pytest.raises(DatabaseError):
+        open_db(tmp_path)
+
+
+def test_parent_is_a_file_refused_in_spanish(tmp_path: Path) -> None:
+    (tmp_path / "archivo").write_text("x", encoding="utf-8")
+    with pytest.raises(DatabaseError):
+        open_db(tmp_path / "archivo" / "ego.sqlite")

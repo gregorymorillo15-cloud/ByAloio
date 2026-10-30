@@ -95,3 +95,77 @@ def test_broken_toml_message(tmp_path: Path) -> None:
 def test_db_path_relative_to_config_dir(tmp_path: Path) -> None:
     config = load_config(write(tmp_path, EXAMPLE.read_text(encoding="utf-8")))
     assert config.db_path == tmp_path / "datos" / "ego.sqlite"
+
+
+def test_ansi_file_message_in_spanish(tmp_path: Path) -> None:
+    path = tmp_path / "ego.toml"
+    path.write_bytes(EXAMPLE.read_text(encoding="utf-8").encode("cp1252"))
+    with pytest.raises(ConfigError) as caught:
+        load_config(path)
+    assert "guárdalo como UTF-8" in str(caught.value)
+
+
+def test_unreadable_path_message_in_spanish(tmp_path: Path) -> None:
+    with pytest.raises(ConfigError) as caught:
+        load_config(tmp_path)
+    assert "no se puede abrir el archivo de configuración" in str(caught.value)
+
+
+def test_utc_offset_out_of_range(tmp_path: Path) -> None:
+    text = EXAMPLE.read_text(encoding="utf-8").replace("utc_offset_hours = -4", "utc_offset_hours = 99")
+    assert "«utc_offset_hours» tiene que estar entre -23 y 23" in error_for(tmp_path, text)
+
+
+def test_key_as_field_name_not_echoed(tmp_path: Path) -> None:
+    fake = "gh" + "p_" + "F" * 30
+    message = error_for(tmp_path, f"{fake} = 1\n" + EXAMPLE.read_text(encoding="utf-8"))
+    assert fake not in message
+    assert "parece una llave" in message
+
+
+def test_key_as_value_rejected_without_echo(tmp_path: Path) -> None:
+    fake = "gh" + "p_" + "F" * 30
+    text = EXAMPLE.read_text(encoding="utf-8").replace('"gregorymorillo15-cloud/j-rod"', f'"{fake}"')
+    message = error_for(tmp_path, text)
+    assert fake not in message
+    assert "parece contener una llave" in message
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        ('monthly_usd = "50"', 'monthly_usd = "nan"', "«budget.monthly_usd» tiene que ser mayor que cero"),
+        ('monthly_usd = "50"', 'monthly_usd = "-5"', "«budget.monthly_usd» tiene que ser mayor que cero"),
+        ('warn_ratio = "0.8"', 'warn_ratio = "1.5"', "«budget.warn_ratio» tiene que estar entre 0 y 1"),
+        ("green_days = 5", "green_days = -3", "«thresholds.green_days» tiene que ser mayor que cero"),
+        ('nicknames = ["el basket"]', 'nicknames = [""]', "apodo vacío"),
+        ('name = "J-ROD"', 'name = "ADJUDICADO"', "nombre repetido «ADJUDICADO»"),
+        (
+            "telegram_chat_id = 0",
+            "telegram_chat_id = true",
+            "«telegram_chat_id» tiene que ser un número entero",
+        ),
+    ],
+)
+def test_bad_values_named(tmp_path: Path, old: str, new: str, expected: str) -> None:
+    text = EXAMPLE.read_text(encoding="utf-8")
+    assert old in text
+    assert expected in error_for(tmp_path, text.replace(old, new))
+
+
+def test_missing_section_reported_once(tmp_path: Path) -> None:
+    text = EXAMPLE.read_text(encoding="utf-8").replace("[schedule]", "schedule = 'x'\n[sin_uso]")
+    message = error_for(tmp_path, text.replace("[sin_uso]\n", "[budget2]\n"))
+    assert "«schedule» tiene que ser una sección" in message
+    assert "schedule.daily" not in message
+
+
+def test_natural_times_and_capital_day_accepted(tmp_path: Path) -> None:
+    text = (
+        EXAMPLE.read_text(encoding="utf-8")
+        .replace('daily = "19:00"', "daily = 19:00:00")
+        .replace('weekly_day = "domingo"', 'weekly_day = "Domingo"')
+    )
+    config = load_config(write(tmp_path, text))
+    assert config.schedule.daily.hour == 19
+    assert config.schedule.weekly_day == "domingo"

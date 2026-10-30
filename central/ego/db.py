@@ -83,20 +83,30 @@ class SearchHit:
 
 def open_db(path: Path) -> sqlite3.Connection:
     """Open (or create) Ego's memory and make sure its tables exist."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
-    version = conn.execute("PRAGMA user_version").fetchone()[0]
-    if version > SCHEMA_VERSION:
-        conn.close()
+    conn: sqlite3.Connection | None = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(path)
+        version = conn.execute("PRAGMA user_version").fetchone()[0]
+        if version > SCHEMA_VERSION:
+            raise DatabaseError(
+                f"la base {path} es de una versión más nueva de Ego ({version}); "
+                f"este Ego conoce hasta la {SCHEMA_VERSION}"
+            )
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.executescript(SCHEMA)
+        conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+        conn.commit()
+        return conn
+    except (sqlite3.Error, OSError, DatabaseError) as error:
+        if conn is not None:
+            conn.close()
+        if isinstance(error, DatabaseError):
+            raise
         raise DatabaseError(
-            f"la base {path} es de una versión más nueva de Ego ({version}); "
-            f"este Ego conoce hasta la {SCHEMA_VERSION}"
-        )
-    conn.execute("PRAGMA foreign_keys = ON")
-    conn.executescript(SCHEMA)
-    conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
-    conn.commit()
-    return conn
+            f"no se puede abrir la memoria de Ego en {path}: "
+            "no es una base de Ego o la carpeta no se puede usar"
+        ) from None
 
 
 def index_document(conn: sqlite3.Connection, source: str, path: str, body: str) -> None:

@@ -10,6 +10,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Literal, cast
 
+from ego.secret_patterns import find_secrets
+
 Kind = Literal["cliente", "propio"]
 Weekday = Literal["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 WEEKDAYS: tuple[str, ...] = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
@@ -76,7 +78,12 @@ class _Reader:
     def table(self, data: dict[str, Any], prefix: str, allowed: tuple[str, ...]) -> None:
         for key in data:
             name = f"{prefix}{key}"
-            if any(word in key.lower() for word in SECRET_WORDS):
+            if find_secrets(key):
+                self.problems.append(
+                    "un nombre de campo parece una llave: "
+                    "las llaves no van en la configuración, van en la bóveda"
+                )
+            elif any(word in key.lower() for word in SECRET_WORDS):
                 self.problems.append(f"«{name}»: las llaves no van en la configuración, van en la bóveda")
             elif key not in allowed:
                 self.problems.append(f"no conozco «{name}» (¿está bien escrito?)")
@@ -87,51 +94,84 @@ class _Reader:
             return None
         return data[key]
 
-    def integer(self, data: dict[str, Any], prefix: str, key: str) -> int:
+    def integer(
+        self, data: dict[str, Any], prefix: str, key: str, low: int | None = None, high: int | None = None
+    ) -> int:
         value = self.get(data, prefix, key)
-        if value is not None and (not isinstance(value, int) or isinstance(value, bool)):
+        if value is None:
+            return 0
+        if not isinstance(value, int) or isinstance(value, bool):
             self.problems.append(f"«{prefix}{key}» tiene que ser un número entero")
             return 0
-        return value or 0
+        if low is not None and high is not None and not low <= value <= high:
+            self.problems.append(f"«{prefix}{key}» tiene que estar entre {low} y {high}")
+        elif low is not None and high is None and value < low:
+            self.problems.append(f"«{prefix}{key}» tiene que ser mayor que cero")
+        return value
 
     def text(self, data: dict[str, Any], prefix: str, key: str) -> str:
         value = self.get(data, prefix, key)
         if value is not None and (not isinstance(value, str) or not value.strip()):
             self.problems.append(f"«{prefix}{key}» tiene que ser un texto no vacío")
             return ""
+        if value is not None and find_secrets(value):
+            self.problems.append(self.secret_value(prefix, key))
+            return ""
         return value or ""
+
+    @staticmethod
+    def secret_value(prefix: str, key: str) -> str:
+        return (
+            f"«{prefix}{key}» parece contener una llave o una dirección de servidor; "
+            "eso no va en la configuración"
+        )
 
     def texts(self, data: dict[str, Any], prefix: str, key: str) -> tuple[str, ...]:
         value = self.get(data, prefix, key)
         if value is not None and (not isinstance(value, list) or not all(isinstance(v, str) for v in value)):
             self.problems.append(f"«{prefix}{key}» tiene que ser una lista de textos")
             return ()
+        if value is not None and any(find_secrets(v) for v in value):
+            self.problems.append(self.secret_value(prefix, key))
+            return ()
         return tuple(value or ())
 
     def clock(self, data: dict[str, Any], prefix: str, key: str) -> time:
-        value = self.text(data, prefix, key)
+        value = self.get(data, prefix, key)
+        if isinstance(value, time):  # written without quotes: daily = 19:00:00
+            return value
         try:
-            hour, minute = (int(part) for part in value.split(":"))
+            hour, minute = (int(part) for part in str(value).split(":"))
             return time(hour, minute)
         except ValueError:
-            if value:
+            if value is not None:
                 self.problems.append(f"«{prefix}{key}» tiene que ser una hora como 19:00")
             return time(0, 0)
 
-    def decimal(self, data: dict[str, Any], prefix: str, key: str) -> Decimal:
+    def decimal(self, data: dict[str, Any], prefix: str, key: str, at_most_one: bool = False) -> Decimal:
         value = self.get(data, prefix, key)
+        if value is None:
+            return Decimal(0)
         try:
-            return Decimal(str(value)) if value is not None else Decimal(0)
+            number = Decimal(str(value))
         except InvalidOperation:
             self.problems.append(f"«{prefix}{key}» tiene que ser un número")
             return Decimal(0)
+        if at_most_one and not (number.is_finite() and 0 < number <= 1):
+            self.problems.append(f"«{prefix}{key}» tiene que estar entre 0 y 1")
+        elif not at_most_one and not (number.is_finite() and number > 0):
+            self.problems.append(f"«{prefix}{key}» tiene que ser mayor que cero")
+        return number
 
-    def section(self, data: dict[str, Any], key: str) -> dict[str, Any]:
+    def section(self, data: dict[str, Any], key: str) -> tuple[_Reader, dict[str, Any]]:
+        """The section and the reader for its fields. If the section is missing or wrong, that one
+        problem is reported and its fields are read quietly, so one mistake gives one line."""
         value = self.get(data, "", key)
         if value is not None and not isinstance(value, dict):
             self.problems.append(f"«{key}» tiene que ser una sección [{key}]")
-            return {}
-        return cast(dict[str, Any], value or {})
+        if isinstance(value, dict):
+            return self, cast(dict[str, Any], value)
+        return _Reader([]), {}
 
 
 def _repos(reader: _Reader, data: dict[str, Any]) -> tuple[Repo, ...]:
@@ -143,6 +183,8 @@ def _repos(reader: _Reader, data: dict[str, Any]) -> tuple[Repo, ...]:
         return ()
     repos: list[Repo] = []
     seen: set[str] = set()
+    seen_names: set[str] = set()
+    seen_github: set[str] = set()
     for index, item in enumerate(value, start=1):
         prefix = f"repos {index}."
         if not isinstance(item, dict):
@@ -154,17 +196,21 @@ def _repos(reader: _Reader, data: dict[str, Any]) -> tuple[Repo, ...]:
             reader.problems.append(f"«{prefix}kind» tiene que ser «cliente» o «propio»")
         nicknames = reader.texts(item, prefix, "nicknames")
         for nickname in nicknames:
+            if not nickname.strip():
+                reader.problems.append(f"apodo vacío en «repos {index}»")
+                continue
             if nickname.lower() in seen:
                 reader.problems.append(f"apodo repetido «{nickname}»")
             seen.add(nickname.lower())
-        repos.append(
-            Repo(
-                name=reader.text(item, prefix, "name"),
-                github=reader.text(item, prefix, "github"),
-                nicknames=nicknames,
-                kind=cast(Kind, kind),
-            )
-        )
+        name = reader.text(item, prefix, "name")
+        github = reader.text(item, prefix, "github")
+        if name and name.lower() in seen_names:
+            reader.problems.append(f"nombre repetido «{name}»")
+        if github and github.lower() in seen_github:
+            reader.problems.append(f"repositorio de GitHub repetido «{github}»")
+        seen_names.add(name.lower())
+        seen_github.add(github.lower())
+        repos.append(Repo(name=name, github=github, nicknames=nicknames, kind=cast(Kind, kind)))
     return tuple(repos)
 
 
@@ -174,6 +220,13 @@ def load_config(path: Path) -> Config:
         raw = path.read_text(encoding="utf-8-sig")
     except FileNotFoundError:
         raise ConfigError(f"no encuentro el archivo de configuración: {path}") from None
+    except UnicodeDecodeError:
+        raise ConfigError(
+            "el archivo de configuración no está en UTF-8: "
+            f"ábrelo con el Bloc de notas y guárdalo como UTF-8: {path}"
+        ) from None
+    except OSError:
+        raise ConfigError(f"no se puede abrir el archivo de configuración: {path}") from None
     try:
         data = tomllib.loads(raw)
     except tomllib.TOMLDecodeError as error:
@@ -200,13 +253,13 @@ def load_config(path: Path) -> Config:
         ),
     )
 
-    schedule_data = reader.section(data, "schedule")
-    reader.table(schedule_data, "schedule.", ("daily", "weekly_day", "weekly"))
-    weekly_day = reader.text(schedule_data, "schedule.", "weekly_day")
+    schedule_reader, schedule_data = reader.section(data, "schedule")
+    schedule_reader.table(schedule_data, "schedule.", ("daily", "weekly_day", "weekly"))
+    weekly_day = schedule_reader.text(schedule_data, "schedule.", "weekly_day").lower()
     if weekly_day and weekly_day not in WEEKDAYS:
         problems.append("«schedule.weekly_day» tiene que ser un día de la semana, como «domingo»")
 
-    thresholds_data = reader.section(data, "thresholds")
+    thresholds_reader, thresholds_data = reader.section(data, "thresholds")
     threshold_keys = (
         "green_days",
         "yellow_changes",
@@ -214,29 +267,29 @@ def load_config(path: Path) -> Config:
         "red_client_days",
         "red_own_days",
     )
-    reader.table(thresholds_data, "thresholds.", threshold_keys)
+    thresholds_reader.table(thresholds_data, "thresholds.", threshold_keys)
 
-    budget_data = reader.section(data, "budget")
-    reader.table(budget_data, "budget.", ("monthly_usd", "warn_ratio"))
+    budget_reader, budget_data = reader.section(data, "budget")
+    budget_reader.table(budget_data, "budget.", ("monthly_usd", "warn_ratio"))
 
     db_path = Path(reader.text(data, "", "db_path"))
     config = Config(
-        utc_offset_hours=reader.integer(data, "", "utc_offset_hours"),
+        utc_offset_hours=reader.integer(data, "", "utc_offset_hours", low=-23, high=23),
         telegram_chat_id=reader.integer(data, "", "telegram_chat_id"),
         db_path=db_path if db_path.is_absolute() else path.parent / db_path,
         repos=_repos(reader, data),
         schedule=Schedule(
-            daily=reader.clock(schedule_data, "schedule.", "daily"),
+            daily=schedule_reader.clock(schedule_data, "schedule.", "daily"),
             weekly_day=cast(Weekday, weekly_day),
-            weekly=reader.clock(schedule_data, "schedule.", "weekly"),
+            weekly=schedule_reader.clock(schedule_data, "schedule.", "weekly"),
         ),
         test_mode_exclusions=reader.texts(data, "", "test_mode_exclusions"),
         thresholds=Thresholds(
-            *(reader.integer(thresholds_data, "thresholds.", key) for key in threshold_keys)
+            *(thresholds_reader.integer(thresholds_data, "thresholds.", key, low=1) for key in threshold_keys)
         ),
         budget=Budget(
-            monthly_usd=reader.decimal(budget_data, "budget.", "monthly_usd"),
-            warn_ratio=reader.decimal(budget_data, "budget.", "warn_ratio"),
+            monthly_usd=budget_reader.decimal(budget_data, "budget.", "monthly_usd"),
+            warn_ratio=budget_reader.decimal(budget_data, "budget.", "warn_ratio", at_most_one=True),
         ),
         ai_models=reader.texts(data, "", "ai_models"),
     )

@@ -29,15 +29,18 @@ if command -v node >/dev/null 2>&1; then node "$ROOT/scripts/indice-cerebro.js" 
 if command -v node >/dev/null 2>&1; then gedo="$(node "$ROOT/scripts/revisar-gedo-mazo.js")" || { echo "$gedo"; avisos=1; }; fi
 
 if [ -f "$ROOT/central/pyproject.toml" ]; then
-  if command -v uv >/dev/null 2>&1; then
-    fallas=""
-    (cd "$ROOT/central" && uv run --frozen pytest -q >/dev/null 2>&1) || fallas="$fallas pruebas"
-    (cd "$ROOT/central" && uv run --frozen ruff check . >/dev/null 2>&1) || fallas="$fallas ruff"
-    (cd "$ROOT/central" && uv run --frozen ruff format --check . >/dev/null 2>&1) || fallas="$fallas formato"
-    (cd "$ROOT/central" && uv run --frozen mypy . >/dev/null 2>&1) || fallas="$fallas mypy"
-    [ -n "$fallas" ] && { echo "AVISO: el código de Ego no pasa sus revisiones:$fallas. Ver desde central/: uv run pytest, ruff y mypy."; avisos=1; }
+  if ! command -v uv >/dev/null 2>&1; then
+    echo "AVISO: no está uv en esta máquina; no se revisó el código de Ego (central/)."; avisos=1
+  elif [ ! -d "$ROOT/central/.venv" ]; then
+    # Without its environment, uv would download packages; this check never installs anything.
+    echo "AVISO: el código de Ego no tiene su entorno preparado; no se revisó. Prepararlo (baja paquetes): cd central && uv sync --frozen"; avisos=1
   else
-    echo "AVISO: no está uv en esta máquina; no se revisó el código de Ego (central/)."
+    fallas=""
+    (cd "$ROOT/central" && uv run --frozen --offline pytest -q >/dev/null 2>&1) || fallas="$fallas pruebas"
+    (cd "$ROOT/central" && uv run --frozen --offline ruff check . >/dev/null 2>&1) || fallas="$fallas ruff"
+    (cd "$ROOT/central" && uv run --frozen --offline ruff format --check . >/dev/null 2>&1) || fallas="$fallas formato"
+    (cd "$ROOT/central" && uv run --frozen --offline mypy . >/dev/null 2>&1) || fallas="$fallas mypy"
+    [ -n "$fallas" ] && { echo "AVISO: el código de Ego no pasa sus revisiones:$fallas. Ver desde central/: uv run pytest, uv run ruff check ., uv run ruff format --check . y uv run mypy ."; avisos=1; }
   fi
 fi
 

@@ -1,30 +1,12 @@
 """Guard: no keys, passwords or server addresses written anywhere in central/ (central/CLAUDE.md, rule 7)."""
 
-import re
 from pathlib import Path
+
+from ego.secret_patterns import find_secrets
 
 CENTRAL = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".venv", ".mypy_cache", ".ruff_cache", ".pytest_cache", "__pycache__", "datos", "oficina"}
 TEXT_SUFFIXES = {".py", ".toml", ".md", ".txt", ".example", ".cfg", ".ini", ".json", ".yml", ".yaml", ""}
-
-# Patterns are built from pieces so this file never looks like it holds a key itself.
-PATTERNS = {
-    "llave de Telegram": re.compile(r"\b\d{8,10}" + ":" + r"[A-Za-z0-9_-]{35}\b"),
-    "llave de GitHub": re.compile("gh" + "p_[A-Za-z0-9]{20,}|github" + "_pat_[A-Za-z0-9_]{20,}"),
-    "llave de Anthropic": re.compile("sk" + "-ant-[A-Za-z0-9_-]{10,}"),
-    "dirección IP": re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
-}
-ALLOWED_IPS = {"127.0.0.1", "0.0.0.0"}  # noqa: S104 - only the names of the safe local addresses
-
-
-def find_secrets(text: str) -> list[str]:
-    found = []
-    for name, pattern in PATTERNS.items():
-        for match in pattern.finditer(text):
-            if name == "dirección IP" and match.group() in ALLOWED_IPS:
-                continue
-            found.append(name)
-    return found
 
 
 def files_to_check() -> list[Path]:

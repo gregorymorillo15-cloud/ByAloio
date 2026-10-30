@@ -43,3 +43,24 @@ def test_repr_and_str_hide_value() -> None:
 def test_unknown_name_rejected() -> None:
     with pytest.raises(ValueError):
         load_secret("password", {})
+
+
+def test_secret_cannot_be_pickled_or_copied() -> None:
+    import copy
+    import pickle
+
+    secret = load_secret("ai_api_key", {"EGO_AI_API_KEY": FAKE})
+    with pytest.raises(TypeError):
+        pickle.dumps(secret)
+    with pytest.raises(TypeError):
+        copy.copy(secret)
+    with pytest.raises(TypeError):
+        copy.deepcopy(secret)
+
+
+def test_unreadable_credential_message_without_bytes(tmp_path: Path) -> None:
+    (tmp_path / "github_token").write_bytes(b"\xff\xfe\x00bad")
+    with pytest.raises(SecretMissingError) as caught:
+        load_secret("github_token", {"CREDENTIALS_DIRECTORY": str(tmp_path)})
+    assert "no se puede leer la llave «github_token»" in str(caught.value)
+    assert "0xff" not in str(caught.value)
