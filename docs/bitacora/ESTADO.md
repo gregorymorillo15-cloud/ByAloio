@@ -26,6 +26,7 @@ _Última actualización: 2026-10-29 21:40 · por: cierre de la sesión de seguri
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- 2026-10-30: diagramas de ALOIO terminado para Yan en `estudio/diagramas/` ([página](https://claude.ai/artifact/9fHiyoD8uKLZTYnfCZ34Pa)).
 - Sesión del 2026-10-28: ver `docs/bitacora/sesiones/2026-10-28-0859.md`.
 - Sesión del 2026-10-28 (personajes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1130.md`.
 - Sesión del 2026-10-28 (la oficina, Ego y los primeros agentes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1330.md`.
