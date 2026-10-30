@@ -193,3 +193,20 @@ def test_head_roundtrip(tmp_path: Path) -> None:
     set_head(conn, "r", "main", "def", "t2")
     assert get_head(conn, "r", "main") == "def"
     assert get_head(conn, "r", "otra") is None
+
+
+def test_save_document_rolls_back_when_indexing_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from ego import db
+
+    conn = open_db(tmp_path / "ego.sqlite")
+
+    def boom(*args: object) -> None:
+        raise sqlite3.OperationalError("falla simulada")
+
+    monkeypatch.setattr(db, "_index", boom)
+    with pytest.raises(sqlite3.OperationalError):
+        save_document(conn, "cerebro", "a.md", "s1", "texto", "2026-10-30T10:00:00+00:00")
+    assert get_document(conn, "cerebro", "a.md") is None
+    assert stored_shas(conn, "cerebro") == {}

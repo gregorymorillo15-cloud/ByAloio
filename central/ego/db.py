@@ -137,11 +137,16 @@ def open_db(path: Path) -> sqlite3.Connection:
         ) from None
 
 
+def _index(conn: sqlite3.Connection, source: str, path: str, body: str) -> None:
+    """Replace a document in the word search; the caller owns the transaction."""
+    conn.execute("DELETE FROM search_index WHERE source = ? AND path = ?", (source, path))
+    conn.execute("INSERT INTO search_index (source, path, body) VALUES (?, ?, ?)", (source, path, body))
+
+
 def index_document(conn: sqlite3.Connection, source: str, path: str, body: str) -> None:
     """Add a document to the word search, replacing its previous version."""
     with conn:
-        conn.execute("DELETE FROM search_index WHERE source = ? AND path = ?", (source, path))
-        conn.execute("INSERT INTO search_index (source, path, body) VALUES (?, ?, ?)", (source, path, body))
+        _index(conn, source, path, body)
 
 
 def search(conn: sqlite3.Connection, query: str, limit: int = 10) -> list[SearchHit]:
@@ -167,7 +172,7 @@ def save_document(
             "INSERT OR REPLACE INTO documents (source, path, blob_sha, body, read_at) VALUES (?, ?, ?, ?, ?)",
             (source, path, blob_sha, body, read_at),
         )
-        index_document(conn, source, path, body)
+        _index(conn, source, path, body)
 
 
 def delete_document(conn: sqlite3.Connection, source: str, path: str) -> None:
