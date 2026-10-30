@@ -163,16 +163,36 @@ def search(conn: sqlite3.Connection, query: str, limit: int = 10) -> list[Search
     return [SearchHit(source, path, snippet) for source, path, snippet in rows]
 
 
+def _save(conn: sqlite3.Connection, source: str, path: str, blob_sha: str, body: str, read_at: str) -> None:
+    conn.execute(
+        "INSERT OR REPLACE INTO documents (source, path, blob_sha, body, read_at) VALUES (?, ?, ?, ?, ?)",
+        (source, path, blob_sha, body, read_at),
+    )
+    _index(conn, source, path, body)
+
+
 def save_document(
     conn: sqlite3.Connection, source: str, path: str, blob_sha: str, body: str, read_at: str
 ) -> None:
     """Store a document read from outside (always marked external) and index it, in one step."""
     with conn:
-        conn.execute(
-            "INSERT OR REPLACE INTO documents (source, path, blob_sha, body, read_at) VALUES (?, ?, ?, ?, ?)",
-            (source, path, blob_sha, body, read_at),
-        )
-        _index(conn, source, path, body)
+        _save(conn, source, path, blob_sha, body, read_at)
+
+
+def save_document_with_findings(
+    conn: sqlite3.Connection,
+    source: str,
+    path: str,
+    blob_sha: str,
+    body: str,
+    read_at: str,
+    findings: list[Finding],
+) -> None:
+    """Store a document, index it and record its findings in one step: all of it or none."""
+    with conn:
+        _save(conn, source, path, blob_sha, body, read_at)
+        for finding in findings:
+            _add_finding(conn, source, finding, read_at)
 
 
 def delete_document(conn: sqlite3.Connection, source: str, path: str) -> None:
@@ -206,10 +226,14 @@ def set_head(conn: sqlite3.Connection, repo: str, branch: str, sha: str, checked
         )
 
 
+def _add_finding(conn: sqlite3.Connection, source: str, finding: Finding, found_at: str) -> None:
+    conn.execute(
+        "INSERT OR IGNORE INTO findings (source, path, line, phrase, found_at) VALUES (?, ?, ?, ?, ?)",
+        (source, finding.path, finding.line, finding.phrase, found_at),
+    )
+
+
 def add_finding(conn: sqlite3.Connection, source: str, finding: Finding, found_at: str) -> None:
     """Record a hidden-order finding; the same path, line and phrase is stored only once."""
     with conn:
-        conn.execute(
-            "INSERT OR IGNORE INTO findings (source, path, line, phrase, found_at) VALUES (?, ?, ?, ?, ?)",
-            (source, finding.path, finding.line, finding.phrase, found_at),
-        )
+        _add_finding(conn, source, finding, found_at)

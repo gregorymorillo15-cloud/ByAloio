@@ -2,24 +2,25 @@
 
 from __future__ import annotations
 
+import re
 import sqlite3
 from dataclasses import dataclass
 from datetime import datetime
 
 from ego.config import BrainSource
 from ego.db import (
-    add_finding,
     delete_document,
     get_head,
-    save_document,
+    save_document_with_findings,
     set_head,
     stored_shas,
 )
-from ego.github import GitHubClient
+from ego.github import GitHubClient, GitHubError
 from ego.injection import find_injections
 
 TEXT_EXTENSIONS = (".md", ".txt", ".toml", ".json", ".csv", ".yml", ".yaml")
 MAX_BYTES = 1_000_000  # 1 MB
+_VALID_BRANCH = re.compile(r"[A-Za-z0-9._][A-Za-z0-9._/-]*")
 
 
 @dataclass(frozen=True)
@@ -38,8 +39,13 @@ def brain_branch(client: GitHubClient, brain: BrainSource) -> str:
     """Branch of the brain that is current, named in a one-line file; `main` if missing or empty."""
     client.head(brain.repo, brain.live_branch)  # raises if the repository itself cannot be read
     text = client.file_text(brain.repo, brain.live_branch, brain.branch_file)
-    name = (text or "").strip()
-    return name or "main"
+    lines = (text or "").strip().splitlines()
+    name = lines[0].strip() if lines else ""
+    if not name:
+        return "main"
+    if not _VALID_BRANCH.fullmatch(name) or ".." in name or "//" in name:
+        raise GitHubError(f"el archivo {brain.branch_file} de {brain.repo} no trae un nombre de rama válido")
+    return name
 
 
 def is_excluded(path: str, exclusions: tuple[str, ...]) -> bool:
@@ -97,9 +103,7 @@ def sync_repo(
             skipped.append(path)
             continue
         found = find_injections(path, text)
-        save_document(conn, source, path, entry.sha, text, stamp)
-        for finding in found:
-            add_finding(conn, source, finding, stamp)
+        save_document_with_findings(conn, source, path, entry.sha, text, stamp, found)
         findings += len(found)
         read += 1
 
