@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-30 14:05 · por: cierre de la sesión de la tarde en la nube (fichas y skills al repositorio, segunda investigación de RD)_
+_Última actualización: 2026-10-30 17:15 · por: cierre de la sesión de las skills de RD, en la nube (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -29,6 +29,7 @@ _Última actualización: 2026-10-30 14:05 · por: cierre de la sesión de la tar
 
 ## Qué se hizo desde la última revisión
 - Sesión del 2026-10-30 (pieza 0: SkillSpector y Gedo Mazo, en la PC): ver `docs/bitacora/sesiones/2026-10-30-1001.md`.
+- Sesión del 2026-10-30, final de la tarde (skills de RD sobre skills de oficio, D-0111 y E-0013, ocho borradores): ver `docs/bitacora/sesiones/2026-10-30-1715.md`.
 - Sesión del 2026-10-30 en la tarde (fichas y skills aprobadas copiadas al repositorio, segunda investigación de RD, en la nube): ver `docs/bitacora/sesiones/2026-10-30-1405.md`.
 - Sesión del 2026-10-30 (Ego v1 versión 2 y plan por entregas aprobados, cerebro copiado en la PC, investigación legal de RD, en la nube): ver `docs/bitacora/sesiones/2026-10-30-1055.md`.
 - Sesión del 2026-10-29 noche al 2026-10-30 (aprobaciones, revisión de las 680 skills, diagramas y PDF para Yan, cierre de la etapa cero, en la nube): ver `docs/bitacora/sesiones/2026-10-30-0945.md`.
