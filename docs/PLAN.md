@@ -113,6 +113,7 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empe
 - [ ] Exclusiones del modo pruebas (D-0042).
 - [ ] Escritura solo en `tablero/` de ByAloio, impedida por código en cualquier otra ruta.
 - [ ] Lo leído se guarda marcado como datos externos.
+- **Pendiente, decide Gregory (2026-10-30):** `aloio-historial` guarda las conversaciones en archivos `.jsonl` de más de 1 MB, que Ego hoy se salta; hasta resolverlo, la búsqueda en el historial (especificación §2.9, «¿cuándo decidimos lo de Rowboat?») no funciona. Propuesta: leer cada `.jsonl` por partes, una conversación por documento. Se decide antes de la fase 4.
 
 **Terminado significa**: pasan las comprobaciones 2, 3, 5 y 7e de la especificación (§6); una lectura real del cerebro, de `estado-vivo` y de los cuatro repositorios, sin enviar nada, muestra en la terminal qué encontró de cada uno, y una búsqueda de prueba en el cerebro encuentra el documento correcto.
 
