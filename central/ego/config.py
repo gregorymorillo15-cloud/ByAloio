@@ -53,7 +53,16 @@ class Budget:
 
 
 @dataclass(frozen=True)
+class BrainSource:
+    repo: str
+    live_branch: str
+    branch_file: str
+    history_repo: str
+
+
+@dataclass(frozen=True)
 class Config:
+    test_mode: bool
     utc_offset_hours: int
     telegram_chat_id: int
     db_path: Path
@@ -63,6 +72,7 @@ class Config:
     thresholds: Thresholds
     budget: Budget
     ai_models: tuple[str, ...]
+    brain: BrainSource
 
     @property
     def tz(self) -> timezone:
@@ -107,6 +117,20 @@ class _Reader:
             self.problems.append(f"«{prefix}{key}» tiene que estar entre {low} y {high}")
         elif low is not None and high is None and value < low:
             self.problems.append(f"«{prefix}{key}» tiene que ser mayor que cero")
+        return value
+
+    def boolean(self, data: dict[str, Any], prefix: str, key: str) -> bool:
+        value = self.get(data, prefix, key)
+        if value is not None and not isinstance(value, bool):
+            self.problems.append(f"«{prefix}{key}» tiene que ser verdadero o falso")
+            return False
+        return bool(value)
+
+    def repo_name(self, data: dict[str, Any], prefix: str, key: str) -> str:
+        value = self.text(data, prefix, key)
+        if value and not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", value):
+            self.problems.append(f"«{prefix}{key}» tiene que ser como dueño/nombre")
+            return ""
         return value
 
     def text(self, data: dict[str, Any], prefix: str, key: str) -> str:
@@ -241,6 +265,7 @@ def load_config(path: Path) -> Config:
         data,
         "",
         (
+            "test_mode",
             "utc_offset_hours",
             "telegram_chat_id",
             "db_path",
@@ -249,6 +274,7 @@ def load_config(path: Path) -> Config:
             "schedule",
             "thresholds",
             "budget",
+            "brain",
             "repos",
         ),
     )
@@ -272,8 +298,12 @@ def load_config(path: Path) -> Config:
     budget_reader, budget_data = reader.section(data, "budget")
     budget_reader.table(budget_data, "budget.", ("monthly_usd", "warn_ratio"))
 
+    brain_reader, brain_data = reader.section(data, "brain")
+    brain_reader.table(brain_data, "brain.", ("repo", "live_branch", "branch_file", "history_repo"))
+
     db_path = Path(reader.text(data, "", "db_path"))
     config = Config(
+        test_mode=reader.boolean(data, "", "test_mode"),
         utc_offset_hours=reader.integer(data, "", "utc_offset_hours", low=-23, high=23),
         telegram_chat_id=reader.integer(data, "", "telegram_chat_id"),
         db_path=db_path if db_path.is_absolute() else path.parent / db_path,
@@ -292,6 +322,12 @@ def load_config(path: Path) -> Config:
             warn_ratio=budget_reader.decimal(budget_data, "budget.", "warn_ratio", at_most_one=True),
         ),
         ai_models=reader.texts(data, "", "ai_models"),
+        brain=BrainSource(
+            repo=brain_reader.repo_name(brain_data, "brain.", "repo"),
+            live_branch=brain_reader.text(brain_data, "brain.", "live_branch"),
+            branch_file=brain_reader.text(brain_data, "brain.", "branch_file"),
+            history_repo=brain_reader.repo_name(brain_data, "brain.", "history_repo"),
+        ),
     )
     if problems:
         raise ConfigError("\n".join(problems))

@@ -169,3 +169,42 @@ def test_natural_times_and_capital_day_accepted(tmp_path: Path) -> None:
     config = load_config(write(tmp_path, text))
     assert config.schedule.daily.hour == 19
     assert config.schedule.weekly_day == "domingo"
+
+
+def test_brain_section_loaded() -> None:
+    brain = load_config(EXAMPLE).brain
+    assert brain.repo == "gregorymorillo15-cloud/ByAloio"
+    assert brain.live_branch == "estado-vivo"
+    assert brain.branch_file == "RAMA-DEL-CEREBRO"
+    assert brain.history_repo == "gregorymorillo15-cloud/aloio-historial"
+
+
+def test_test_mode_loaded() -> None:
+    assert load_config(EXAMPLE).test_mode is True
+
+
+def test_test_mode_required(tmp_path: Path) -> None:
+    assert "falta «test_mode»" in error_for(tmp_path, example_without("test_mode"))
+
+
+def test_test_mode_must_be_boolean(tmp_path: Path) -> None:
+    text = EXAMPLE.read_text(encoding="utf-8").replace("test_mode = true", 'test_mode = "si"')
+    assert "«test_mode» tiene que ser verdadero o falso" in error_for(tmp_path, text)
+
+
+@pytest.mark.parametrize("key", ["repo", "history_repo"])
+def test_brain_repo_must_be_owner_slash_name(tmp_path: Path, key: str) -> None:
+    text = EXAMPLE.read_text(encoding="utf-8")
+    line = next(row for row in text.splitlines() if row.startswith(f"{key} = "))
+    message = error_for(tmp_path, text.replace(line, f'{key} = "ByAloio"'))
+    assert f"brain.{key}" in message
+    assert "dueño/nombre" in message
+
+
+def test_brain_section_missing_reported_once(tmp_path: Path) -> None:
+    text = EXAMPLE.read_text(encoding="utf-8")
+    start = text.index("[brain]")
+    end = text.index("\n[", start + 1) if "\n[" in text[start + 1 :] else len(text)
+    message = error_for(tmp_path, text[:start] + text[end:])
+    assert "falta «brain»" in message
+    assert "brain.repo" not in message

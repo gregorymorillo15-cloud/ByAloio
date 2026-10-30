@@ -10,6 +10,9 @@ telegram_chat_id = 0
 # Memoria de Ego. Si la ruta no empieza en la raíz, se cuenta desde la carpeta de este archivo.
 db_path = "datos/ego.sqlite"
 
+# En modo pruebas Ego no lee los archivos de `test_mode_exclusions`, D-0042.
+test_mode = true
+
 # Archivos que Ego nunca lee en modo pruebas (D-0042).
 test_mode_exclusions = ["clientes/", "estudio/costos-fijos.md", "estudio/formalizacion.md"]
 
@@ -33,6 +36,13 @@ red_own_days = 14
 [budget]
 monthly_usd = "50"
 warn_ratio = "0.8"
+
+# De dónde lee Ego el cerebro (solo lectura).
+[brain]
+repo = "gregorymorillo15-cloud/ByAloio"
+live_branch = "estado-vivo"
+branch_file = "RAMA-DEL-CEREBRO"   # archivo de estado-vivo que dice la rama del cerebro
+history_repo = "gregorymorillo15-cloud/aloio-historial"
 
 [[repos]]
 name = "ByAloio"
