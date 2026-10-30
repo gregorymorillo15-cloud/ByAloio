@@ -51,3 +51,6 @@ Para una persona física, los requisitos cambian: FALTA verificar con la DGII.
 ## Fuentes
 - DGII, «Cómo formalizar tu negocio» (PDF): https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/contribuyentes/rnc/Documents/Como-formalizar-tu-negocio.pdf
 - Siempre al Día, facturación electrónica para micro y pequeñas empresas: https://siemprealdia.co/republica-dominicana/impuestos/facturacion-electronica-para-micro-y-pequenas-empresas/
+
+## Cobrar con enlace de pago (D-0099, 2026-10-30)
+Sin Stripe (no abre cuentas a empresas de RD). Candidatos: Link de Pagos de AZUL (Banco Popular) para clientes de RD y PayPal para clientes de afuera; botón de pago de CardNET si hay página web. Requisitos y comisiones: FALTA, preguntar al abrir la cuenta para cobrar.

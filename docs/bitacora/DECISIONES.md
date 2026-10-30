@@ -391,3 +391,10 @@ Quedan por revisar con Gregory:
 
 Falta además el portafolio, la cuenta para cobrar y confirmar qué es Auto Reel y si J-ROD necesita permiso de su dueño.
 
+## D-0099 · 2026-10-30 · Sin Stripe: enlace de pago que funcione en RD
+Stripe no abre cuentas a empresas de República Dominicana; solo funciona creando una empresa en EE. UU. Gregory decidió **no usar Stripe** y buscar un enlace de pago que funcione en RD. Candidatos encontrados, sin comisiones ni requisitos confirmados todavía:
+- **Link de Pagos de AZUL** (Banco Popular): genera enlaces que se mandan por WhatsApp, redes, correo o SMS para pagar con tarjeta de débito o crédito. Calza con Hinata.
+- **Botón de pago de CardNET**: pago con Visa, Mastercard o Amex, en pesos o dólares. Es más para una página web que para un enlace por chat.
+- **PayPal**: funciona en RD, con cuenta de empresa y retiro a bancos del país en pesos. Útil para clientes de afuera; su comisión es más alta.
+Recomendación: AZUL para clientes de RD y PayPal para los de afuera. Se decide al abrir la cuenta para cobrar, después de registrar la SRL (requisitos y comisiones: FALTA, preguntar al banco). Resuelve uno de los puntos de D-0098.
+
