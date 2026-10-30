@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import urllib.error
@@ -88,8 +89,11 @@ def urllib_transport(url: str, headers: Mapping[str, str]) -> Response:
         with opener.open(request, timeout=TIMEOUT_SECONDS) as reply:
             return Response(reply.status, _lower(reply.headers.items()), reply.read())
     except urllib.error.HTTPError as error:
-        return Response(error.code, _lower(error.headers.items()), error.read())
-    except (urllib.error.URLError, TimeoutError, OSError):
+        try:
+            return Response(error.code, _lower(error.headers.items()), error.read())
+        except (http.client.HTTPException, TimeoutError, OSError):
+            raise GitHubError("sin conexión: se cortó la respuesta de GitHub") from None
+    except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError):
         raise GitHubError("sin conexión: no se pudo llegar a GitHub") from None
 
 
@@ -110,16 +114,25 @@ class GitHubClient:
 
     def head(self, repo: str, branch: str) -> str:
         data = self._json(repo, f"commits/{_q(branch)}")
-        return str(data["sha"])
+        sha = data.get("sha")
+        if not isinstance(sha, str) or not sha:
+            raise _unexpected(repo)
+        return sha
 
     def tree(self, repo: str, sha: str) -> Tree:
         data = self._json(repo, f"git/trees/{_q(sha)}?recursive=1")
-        files = {
-            item["path"]: TreeFile(item["sha"], int(item.get("size", 0)))
-            for item in data.get("tree", [])
-            if item.get("type") == "blob"
-        }
-        return Tree(files=files, truncated=bool(data.get("truncated", False)))
+        try:
+            files: dict[str, TreeFile] = {}
+            for item in data.get("tree", []):
+                if item.get("type") != "blob":
+                    continue
+                path, blob_sha = item["path"], item["sha"]
+                if not isinstance(path, str) or not isinstance(blob_sha, str):
+                    raise ValueError
+                files[path] = TreeFile(blob_sha, int(item.get("size", 0)))
+            return Tree(files=files, truncated=bool(data.get("truncated", False)))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            raise _unexpected(repo) from None
 
     def blob(self, repo: str, sha: str) -> bytes:
         return self._get(repo, f"git/blobs/{_q(sha)}", raw=True).body
@@ -133,18 +146,29 @@ class GitHubClient:
         )
         commits: list[Commit] = []
         pages = 0
-        while url is not None and pages < MAX_PAGES:
+        while url is not None:
+            if pages >= MAX_PAGES:
+                raise GitHubError(f"la lista de cambios de «{repo}» es demasiado larga para leerla completa")
             pages += 1
             response = self._request(repo, url, raw=False)
-            for item in json.loads(response.body):
-                info = item["commit"]
-                commits.append(
-                    Commit(
-                        sha=item["sha"],
-                        date=_parse_date(info["committer"]["date"]),
-                        message=str(info["message"]).split("\n", 1)[0],
+            try:
+                items = json.loads(response.body)
+                if not isinstance(items, list):
+                    raise ValueError
+                for item in items:
+                    info = item["commit"]
+                    sha = item["sha"]
+                    if not isinstance(sha, str):
+                        raise ValueError
+                    commits.append(
+                        Commit(
+                            sha=sha,
+                            date=_parse_date(info["committer"]["date"]),
+                            message=str(info["message"]).split("\n", 1)[0],
+                        )
                     )
-                )
+            except (KeyError, TypeError, ValueError, AttributeError):
+                raise _unexpected(repo) from None
             match = NEXT_LINK_RE.search(_ci(response.headers, "link"))
             url = match.group(1) if match else None
             if url is not None and not url.startswith(API_BASE):
@@ -153,19 +177,29 @@ class GitHubClient:
 
     def latest_run(self, repo: str, branch: str) -> RunStatus | None:
         data = self._json(repo, f"actions/runs?branch={_q(branch)}&per_page=1")
-        runs = data.get("workflow_runs", [])
-        if not runs:
-            return None
-        run = runs[0]
-        conclusion = run.get("conclusion")
-        finished = (
-            _parse_date(run["updated_at"]) if conclusion is not None and run.get("updated_at") else None
-        )
-        return RunStatus(conclusion, str(run.get("html_url", "")), finished)
+        try:
+            runs = data.get("workflow_runs", [])
+            if not runs:
+                return None
+            run = runs[0]
+            conclusion = run.get("conclusion")
+            finished = (
+                _parse_date(run["updated_at"]) if conclusion is not None and run.get("updated_at") else None
+            )
+            return RunStatus(
+                None if conclusion is None else str(conclusion), str(run.get("html_url", "")), finished
+            )
+        except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+            raise _unexpected(repo) from None
 
     def file_text(self, repo: str, branch: str, path: str) -> str | None:
+        """Text of a file, or None on a 404.
+
+        A 404 also covers "the repository is not included in the token", so callers
+        call head() first: it raises for that case instead of returning None.
+        """
         try:
-            response = self._get(repo, f"contents/{quote(path, safe='/')}?ref={_q(branch)}", raw=True)
+            response = self._get(repo, f"contents/{_q(path)}?ref={_q(branch)}", raw=True)
         except GitHubNotFound:
             return None
         try:
@@ -176,15 +210,18 @@ class GitHubClient:
     # -- internals ---------------------------------------------------------
 
     def _url(self, repo: str, rest: str) -> str:
-        if not REPO_RE.match(repo) or any(part in (".", "..") for part in repo.split("/")):
+        if not REPO_RE.fullmatch(repo) or any(part in (".", "..") for part in repo.split("/")):
             raise GitHubError(f"«{repo}» no es un repositorio válido (debe ser dueño/nombre)")
         return f"{API_BASE}repos/{repo}/{rest}"
 
     def _json(self, repo: str, rest: str) -> dict[str, Any]:
         try:
-            return cast("dict[str, Any]", json.loads(self._get(repo, rest, raw=False).body))
+            data = json.loads(self._get(repo, rest, raw=False).body)
         except (ValueError, UnicodeDecodeError):
-            raise GitHubError(f"GitHub respondió algo ilegible para «{repo}»") from None
+            raise _unexpected(repo) from None
+        if not isinstance(data, dict):
+            raise _unexpected(repo)
+        return cast("dict[str, Any]", data)
 
     def _get(self, repo: str, rest: str, raw: bool) -> Response:
         return self._request(repo, self._url(repo, rest), raw)
@@ -200,7 +237,7 @@ class GitHubClient:
             response = self._transport(url, headers)
         except GitHubError as error:
             raise GitHubError(f"{error} (repositorio «{repo}»)") from None
-        if response.status < 400:
+        if 200 <= response.status < 300:
             return response
         raise self._error_for(repo, response)
 
@@ -212,7 +249,7 @@ class GitHubClient:
             try:
                 reset = datetime.fromtimestamp(int(headers["x-ratelimit-reset"]), DOMINICAN_TIME)
                 when = f"; se libera a las {reset:%H:%M} (hora de RD)"
-            except (KeyError, ValueError):
+            except (KeyError, ValueError, OverflowError, OSError):
                 pass
             return GitHubError(f"se agotó el límite de pedidos a GitHub para «{repo}»{when}")
         if status == 401:
@@ -233,7 +270,13 @@ class GitHubNotFound(GitHubError):
 
 
 def _q(segment: str) -> str:
+    if any(part in (".", "..") for part in segment.split("/")):
+        raise GitHubError(f"«{segment}» no es una ruta válida")
     return quote(segment, safe="/")
+
+
+def _unexpected(repo: str) -> GitHubError:
+    return GitHubError(f"respuesta inesperada de GitHub en «{repo}»")
 
 
 def _ci(headers: Mapping[str, str], name: str) -> str:

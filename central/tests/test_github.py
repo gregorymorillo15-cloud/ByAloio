@@ -1,5 +1,7 @@
+import http.client
 import json
 import urllib.request
+from collections.abc import Callable
 from datetime import UTC, datetime
 
 import pytest
@@ -19,6 +21,7 @@ from ego.secrets import Secret
 from tests.fakes import ConnectionDownTransport, FakeTransport
 
 API = "https://api.github.com/repos/aloio/cerebro"
+REPO = "aloio/cerebro"
 FAKE_TOKEN = "gh" + "p_" + "Zz9" * 12
 
 
@@ -219,3 +222,171 @@ def test_redirect_to_other_host_fails() -> None:
     request = urllib.request.Request("https://api.github.com/x")
     with pytest.raises(GitHubError):
         handler.redirect_request(request, None, 302, "Found", {}, "https://otro.com/y")
+
+
+HTML = Response(200, {}, b"<html>mantenimiento</html>")
+SINCE = datetime(2026, 10, 1, tzinfo=UTC)
+CALLS: dict[str, Callable[[GitHubClient], object]] = {
+    "head": lambda c: c.head(REPO, "main"),
+    "tree": lambda c: c.tree(REPO, "abc"),
+    "commits": lambda c: c.commits_since(REPO, "main", SINCE),
+    "run": lambda c: c.latest_run(REPO, "main"),
+}
+URLS = {
+    "head": f"{API}/commits/main",
+    "tree": f"{API}/git/trees/abc?recursive=1",
+    "commits": f"{API}/commits?sha=main&since=2026-10-01T00:00:00Z&per_page=100",
+    "run": f"{API}/actions/runs?branch=main&per_page=1",
+}
+
+
+@pytest.mark.parametrize("name", list(CALLS))
+@pytest.mark.parametrize(
+    "body",
+    [b"<html>x</html>", b"[]", b"null", b'"texto"', b"{}", b"\xff\xfe"],
+)
+def test_weird_200_bodies_only_raise_github_error(name: str, body: bytes) -> None:
+    client, _ = make({URLS[name]: Response(200, {}, body)})
+    try:
+        CALLS[name](client)
+    except GitHubError as error:
+        assert REPO in str(error)
+    # a harmless empty answer ({} for tree/run, [] for commits) may be valid: no other exception allowed
+
+
+@pytest.mark.parametrize("name", list(CALLS))
+def test_html_with_200_is_github_error(name: str) -> None:
+    client, _ = make({URLS[name]: HTML})
+    with pytest.raises(GitHubError, match="respuesta inesperada"):
+        CALLS[name](client)
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        {"commit": {"message": "m", "committer": {"date": "2026-10-02T10:00:00Z"}}},
+        {"sha": "c1"},
+        {"sha": "c1", "commit": {"message": "m", "committer": {}}},
+        {"sha": "c1", "commit": {"message": "m", "committer": {"date": "no es fecha"}}},
+        "no es objeto",
+    ],
+)
+def test_commits_with_missing_fields(item: object) -> None:
+    client, _ = make({URLS["commits"]: ok([item])})
+    with pytest.raises(GitHubError, match="respuesta inesperada"):
+        client.commits_since(REPO, "main", SINCE)
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        {"type": "blob", "sha": "s1", "size": 1},
+        {"type": "blob", "path": "a", "size": 1},
+        {"type": "blob", "path": "a", "sha": "s1", "size": "grande"},
+        "no es objeto",
+    ],
+)
+def test_tree_with_bad_entries(entry: object) -> None:
+    client, _ = make({URLS["tree"]: ok({"truncated": False, "tree": [entry]})})
+    with pytest.raises(GitHubError, match="respuesta inesperada"):
+        client.tree(REPO, "abc")
+
+
+def test_latest_run_with_bad_date() -> None:
+    run = {"conclusion": "success", "html_url": "u", "updated_at": "ayer"}
+    client, _ = make({URLS["run"]: ok({"workflow_runs": [run]})})
+    with pytest.raises(GitHubError, match="respuesta inesperada"):
+        client.latest_run(REPO, "main")
+
+
+METHODS: dict[str, Callable[[GitHubClient, str], object]] = {
+    "head": lambda c, r: c.head(r, "main"),
+    "tree": lambda c, r: c.tree(r, "abc"),
+    "blob": lambda c, r: c.blob(r, "abc"),
+    "commits": lambda c, r: c.commits_since(r, "main", SINCE),
+    "run": lambda c, r: c.latest_run(r, "main"),
+    "file_text": lambda c, r: c.file_text(r, "main", "a.md"),
+}
+
+
+@pytest.mark.parametrize("name", list(METHODS))
+@pytest.mark.parametrize("repo", ["aloio/cerebro\n", "aloio/cerebro ", "a/b\n"])
+def test_repo_with_trailing_junk_rejected_on_every_method(name: str, repo: str) -> None:
+    client, fake = make({})
+    with pytest.raises(GitHubError):
+        METHODS[name](client, repo)
+    assert fake.calls == []
+
+
+@pytest.mark.parametrize("status", [301, 302, 304, 100])
+def test_non_2xx_is_an_error(status: int) -> None:
+    client, _ = make({f"{API}/git/blobs/s1": Response(status, {}, b"")})
+    with pytest.raises(GitHubError, match=str(status)):
+        client.blob(REPO, "s1")
+
+
+def test_commit_list_too_long_is_an_error_not_partial(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(github, "MAX_PAGES", 2)
+    p1 = URLS["commits"]
+    p2 = p1 + "&page=2"
+    p3 = p1 + "&page=3"
+    client, _ = make(
+        {
+            p1: ok([commit_item("c1")], {"link": f'<{p2}>; rel="next"'}),
+            p2: ok([commit_item("c2")], {"link": f'<{p3}>; rel="next"'}),
+        }
+    )
+    with pytest.raises(GitHubError, match="demasiado larga"):
+        client.commits_since(REPO, "main", SINCE)
+
+
+def test_dot_segments_rejected() -> None:
+    client, fake = make({})
+    for call in (
+        lambda: client.head(REPO, "../x"),
+        lambda: client.head(REPO, "a/./b"),
+        lambda: client.tree(REPO, ".."),
+        lambda: client.blob(REPO, "../../x"),
+        lambda: client.commits_since(REPO, "..", SINCE),
+        lambda: client.latest_run(REPO, "x/../y"),
+        lambda: client.file_text(REPO, "main", "../secret"),
+        lambda: client.file_text(REPO, "..", "a"),
+    ):
+        with pytest.raises(GitHubError):
+            call()
+    assert fake.calls == []
+
+
+def test_rate_limit_message_survives_absurd_reset() -> None:
+    headers = {"x-ratelimit-remaining": "0", "x-ratelimit-reset": "9" * 30}
+    client, _ = make({f"{API}/commits/main": Response(403, headers, b"{}")})
+    with pytest.raises(GitHubError, match="límite"):
+        client.head(REPO, "main")
+
+
+class _BrokenBody:
+    status = 200
+    headers = {"a": "b"}
+
+    def read(self) -> bytes:
+        raise http.client.IncompleteRead(b"")
+
+    def __enter__(self) -> "_BrokenBody":
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+
+@pytest.mark.parametrize("failure", ["http_exception", "body_read"])
+def test_transport_http_client_failures_become_no_connection(
+    monkeypatch: pytest.MonkeyPatch, failure: str
+) -> None:
+    def fake_open(self: object, request: object, data: object = None, timeout: float = 0) -> object:
+        if failure == "http_exception":
+            raise http.client.RemoteDisconnected("cortado")
+        return _BrokenBody()
+
+    monkeypatch.setattr(urllib.request.OpenerDirector, "open", fake_open)
+    with pytest.raises(GitHubError, match="sin conexión"):
+        urllib_transport("https://api.github.com/x", {})
