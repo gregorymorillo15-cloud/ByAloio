@@ -516,3 +516,11 @@ Gregory: «Apruebo la personalidad de Ego». El texto de `central/ego/personalid
 
 ## D-0115 · 2026-10-30 · Las plantillas de diagnóstico y propuesta se posponen para avanzar con el desarrollo
 Gregory: «aún no veo necesario esta parte, quisiera avanzar con el desarrollo; ponlo pendiente y lo haremos más adelante». Las plantillas siguen en el plan maestro como pendientes; lo que deben llevar ya está decidido en las fichas de Sakura y Killua y en `estudio/servicios-y-precios.md`. La meta del primer cliente (25-nov-2026) no cambia.
+
+## D-0116 · 2026-10-30 · Plan de la fase 1 de Ego aprobado
+Gregory: «lo apruebo». Plan detallado en `docs/planes/2026-10-30-fase-1.md`.
+- **Sin bibliotecas nuevas:** GitHub se lee con lo que trae Python, solo con pedidos de lectura; las pruebas nunca usan internet.
+- **Llave de GitHub de Ego:** de grano fino, a 90 días, solo para ByAloio, los cuatro proyectos y `aloio-historial`; permisos de solo lectura (contenido y revisiones automáticas). La escritura en `tablero/` se pide al llegar a la fase 3. En la PC la llave no se guarda en ningún archivo: se escribe al abrir la terminal.
+- **Línea de agentes en el diario (tarea 9):** cambia el kit del método y se sube a los cuatro proyectos; se le propone a Gregory aparte y espera su «sí».
+- **Forma de construir:** por encargos con revisión de cada tarea (la recomendada; Gregory no eligió otra).
+- **Provisional:** sí, como todo lo aprobado «por ahora».
