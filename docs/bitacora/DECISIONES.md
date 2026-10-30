@@ -486,3 +486,11 @@ Gregory: «perfecto» (a la forma de adaptar, vista en `ego:chief-of-staff`) y �
 - **Aprobadas por Gregory las 18 piezas con avisos de nivel alto**, todos falsas alarmas: `agent-evaluator`, `api-design`, `codebase-onboarding`, `coding-standards`, `decision-questionnaire`, `diagram-design`, `docker-patterns`, `fastapi-patterns`, `git-workflow`, `growth-log`, `inherit-legacy-style`, `prisma-patterns`, `safety-guard`, `santa-method`, `search-first`, `security-audit`, `security-review` y `tdd-workflow`. Mientras Gojo no exista como agente, la revisión de los avisos la hizo la IA de la sesión y quedó en cada informe de `gedo-mazo/escaneos/`.
 - **Para después:** adaptar las 86 piezas escaneadas por tandas, según quién las use primero (primero las de Construcción para la fase 0 de Ego); las 127 skills de D-0102 (E-0012) y Lean REA, que ya no existe en `a16z` (no se usa `aicodeking/leanrea` sin aprobación).
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0111 · 2026-10-30 · La revisión automática de Gedo Mazo corre en cada sesión, no en GitHub
+Gregory: «no me gustan esos riesgos» y «hagámoslo como recomiendas».
+- **Qué se hizo:** `scripts/revisar-gedo-mazo.js`, con 19 pruebas, comprueba que cada skill tenga origen, licencia, fuentes, límites y escaneo entre comillas, que se llame como su carpeta, que exista su informe y que esté una sola vez en el catálogo.
+- **Dónde corre:** dentro de `scripts/verificar-cerebro.sh`, al iniciar y al cerrar cada sesión, en la PC o en la nube.
+- **Opciones:** (a) en GitHub, en cada subida: corre aunque nadie abra sesión, pero estrena un servicio con riesgos conocidos (piezas de terceros alteradas, como CVE-2025-30066; permisos de más; órdenes metidas desde propuestas de cambio), aunque todos tenían protección; (b) en cada sesión: sin servicios nuevos ni claves, y toda subida al cerebro pasa por una sesión. **Elegida (b).**
+- **Para después:** las revisiones en GitHub se vuelven a decidir al armar la base del código de Ego (fase 0), con sus riesgos explicados.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

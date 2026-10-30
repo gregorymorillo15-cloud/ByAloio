@@ -3,6 +3,7 @@
 #  1. Cada proyecto: lo último que el cerebro sabe (rama estado-vivo) es lo último que hay en GitHub.
 #  2. El índice del cerebro (INDICE.md) refleja todos los documentos.
 #  3. No hay cambios del cerebro sin guardar o sin subir.
+#  4. Gedo Mazo pasa su revisión: cada skill con origen, licencia, fuentes, límites y escaneo, sin nombres repetidos.
 # Solo avisa; no cambia nada.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,6 +25,7 @@ for d in $(git -C "$ROOT" ls-tree --name-only origin/estado-vivo proyectos/ 2>/d
 done
 
 if command -v node >/dev/null 2>&1; then node "$ROOT/scripts/indice-cerebro.js" --revisar >/dev/null || { echo "AVISO: el índice del cerebro no está al día: node scripts/indice-cerebro.js"; avisos=1; }; fi
+if command -v node >/dev/null 2>&1; then gedo="$(node "$ROOT/scripts/revisar-gedo-mazo.js")" || { echo "$gedo"; avisos=1; }; fi
 
 [ -n "$(git -C "$ROOT" status --porcelain 2>/dev/null)" ] && { echo "AVISO: el cerebro tiene cambios sin guardar."; avisos=1; }
 sin_subir="$(git -C "$ROOT" rev-list --count @{u}..HEAD 2>/dev/null || echo 0)"
