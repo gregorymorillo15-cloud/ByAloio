@@ -13,6 +13,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0013 · 2026-10-30 · resuelto
+- **Síntoma**: al revisar las 680 skills para Finanzas y Legal se dejaron fuera `tax`, `payroll-operations`, `employment-compliance`, `excel-author` y `3-statement-model` por estar «pensadas para Estados Unidos»; Gregory señaló que lo que traen es el oficio, que sirve en cualquier país.
+- **Contexto**: definición de las skills de República Dominicana, en la nube.
+- **Causa raíz**: se juzgó cada skill por su país y no por el oficio que enseña.
+- **Arreglo**: D-0111: el oficio sale de esas skills y la capa de RD, de las investigaciones.
+- **Lección**: al revisar una skill de otro país, separar el oficio (se usa) de las reglas locales (se reemplazan con las de RD).
+
 ### E-0012 · 2026-10-30 · resuelto
 - **Síntoma**: al llenar Gedo Mazo no se pudo saber qué 127 skills se aprobaron el 2026-10-30 para los jefes, los ANBU y los otros 18 agentes (D-0102), ni las fichas completas de los agentes.
 - **Contexto**: pieza 0, en la PC de Gregory.

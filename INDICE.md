@@ -3,7 +3,7 @@
 Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a mano; D-0083).
 **Cómo se usa (agentes y personas):** lee este índice, elige los documentos que tu pregunta necesita, ábrelos y sigue sus enlaces solo si hace falta. No leas el cerebro entero. El estado de cada proyecto, al momento, está en la rama `estado-vivo` (`proyectos/<proyecto>/ESTADO.md`, D-0079).
 
-219 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
+228 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
 
 ## (raíz)
 - `CLAUDE.md` (34) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
@@ -35,11 +35,11 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/ESTADO.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`
 
 ## docs/bitacora
-- `docs/bitacora/DECISIONES.md` (13) · FALTA 11 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
-  → `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `estudio/plan-sistema-aloio.md`, `estudio/ego.md`, `estudio/metodologia.md`, `docs/bitacora/historia.md`, `docs/PLAN.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `docs/especificacion/ego-v1.md`, `estudio/agentes-por-departamento.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `clientes/criterios-de-aceptacion.md`, `estudio/fichas/README.md`, `central/oficina/personajes/LEEME.md`, `central/CLAUDE.md`, `estudio/referencias/arana-cerebro.md`, `central/oficina/cerebro/LEEME.md`, `docs/especificacion/oficina-3d.md`, `central/oficina/edificio/LEEME.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`, `estudio/empresa.md`, `gedo-mazo/ORIGEN.md`
+- `docs/bitacora/DECISIONES.md` (13) · FALTA 12 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
+  → `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `estudio/plan-sistema-aloio.md`, `estudio/ego.md`, `estudio/metodologia.md`, `docs/bitacora/historia.md`, `docs/PLAN.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `docs/especificacion/ego-v1.md`, `estudio/agentes-por-departamento.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `clientes/criterios-de-aceptacion.md`, `estudio/fichas/README.md`, `central/oficina/personajes/LEEME.md`, `central/CLAUDE.md`, `estudio/referencias/arana-cerebro.md`, `central/oficina/cerebro/LEEME.md`, `docs/especificacion/oficina-3d.md`, `central/oficina/edificio/LEEME.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`, `estudio/empresa.md`, `gedo-mazo/ORIGEN.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`
 - `docs/bitacora/ERRORES.md` (7) · **Bitácora de errores** · Cada error resuelto se anota en el momento, con su causa raíz. Leer las lecciones activas al iniciar cada sesión.
   → `gedo-mazo/CATALOGO.md`, `CLAUDE.md`, `estudio/formalizacion.md`
-- `docs/bitacora/ESTADO.md` (12) · FALTA 2 · **Estado del proyecto** · Última actualización: 2026-10-30 14:05 · por: cierre de la sesión de la tarde en la nube (fichas y skills al repositorio, segunda investigación de RD)
+- `docs/bitacora/ESTADO.md` (12) · FALTA 1 · **Estado del proyecto** · Última actualización: 2026-10-30 14:05 · por: cierre de la sesión de la tarde en la nube (fichas y skills al repositorio, segunda investigación de RD)
   → `docs/PLAN.md`, `docs/especificacion/oficina-3d.md`, `estudio/organigrama-empresa.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/sesiones/2026-10-30-1001.md`, `docs/bitacora/sesiones/2026-10-30-1405.md`, `docs/bitacora/sesiones/2026-10-30-1055.md`, `docs/bitacora/sesiones/2026-10-30-0945.md`, `docs/bitacora/sesiones/2026-10-28-0859.md`, `docs/bitacora/sesiones/2026-10-28-1130.md`, `docs/bitacora/sesiones/2026-10-28-1330.md`, `docs/bitacora/sesiones/2026-10-29-1340.md`, `docs/bitacora/sesiones/2026-10-29-1630.md`, `docs/bitacora/sesiones/2026-10-29-1950.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/DECISIONES.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `estudio/formalizacion.md`, `docs/bitacora/historia.md`, `gedo-mazo/CATALOGO.md`, `gedo-mazo/ORIGEN.md`, `estudio/ego.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `estudio/metodologia.md`, `central/oficina/personajes/LEEME.md`, `central/oficina/cerebro/LEEME.md`
 - `docs/bitacora/historia.md` (12) · **Historia de ALOIO** · Cómo se construyó ALOIO, incluido lo que se intentó y no funcionó. Sirve para revisar el camino y para la metodología y el portafolio (D-0039). Se completa al…
 - `docs/bitacora/sesiones/2026-10-26.md` (0) · **Sesión 2026-10-26** · Entrevista ARAÑA (una pregunta a la vez) y construcción del cerebro: formalización, cliente ideal, productos propios y sus metas, organigramas y panel, prompts…
@@ -116,7 +116,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `estudio/organigrama-empresa.md`, `central/oficina/personajes/LEEME.md`, `estudio/ego.md`
 
 ## estudio/formalizacion.md
-- `estudio/formalizacion.md` (14) · FALTA 4 · **Formalización de ALOIO STUDIOS (República Dominicana)** · Estado al 2026-10-26: nada formalizado todavía (dicho por Gregory).
+- `estudio/formalizacion.md` (15) · FALTA 4 · **Formalización de ALOIO STUDIOS (República Dominicana)** · Estado al 2026-10-26: nada formalizado todavía (dicho por Gregory).
   → `estudio/investigaciones/2026-10-27-guia-operativa-filtro.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`
 
 ## estudio/investigaciones
@@ -126,9 +126,9 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `estudio/investigaciones/2026-10-28-ecc.md` (4) · **ECC: qué aprovecha ALOIO (2026-10-28, D-0049)** · Fuente: github.com/affaan-m/ECC, versión 2.2.3, licencia MIT («Copyright (c) 2026 Affaan Mustafa»). Revisado en la etapa cero del 2026-10-28. Documento complet…
 - `estudio/investigaciones/2026-10-29-hermes-agent.md` (3) · **Hermes Agent → Ego: qué se toma, qué hay que construir y cómo se vigila** · Revisión del 2026-10-29 sobre el código de github.com/NousResearch/hermes-agent (licencia MIT, último cambio revisado: 088f657e, 29-oct-2026). Se clonó solo pa…
   → `docs/especificacion/ego-v1.md`, `docs/PLAN.md`
-- `estudio/investigaciones/2026-10-30-formatos-dgii-tss-filtro.md` (1) · FALTA 1 · **Filtro de la segunda investigación: formatos de la DGII, TSS, plazos y headcoun…** · Lectura del informe de Gemini (2026-10-30-formatos-dgii-tss-gemini.md), comparado con el filtro legal del mismo día (2026-10-30-marco-legal-rd-filtro.md) y con…
+- `estudio/investigaciones/2026-10-30-formatos-dgii-tss-filtro.md` (2) · FALTA 1 · **Filtro de la segunda investigación: formatos de la DGII, TSS, plazos y headcoun…** · Lectura del informe de Gemini (2026-10-30-formatos-dgii-tss-gemini.md), comparado con el filtro legal del mismo día (2026-10-30-marco-legal-rd-filtro.md) y con…
 - `estudio/investigaciones/2026-10-30-formatos-dgii-tss-gemini.md` (0) · **Investigación de Gemini: formatos de la DGII, TSS, plazos y adaptación de headc…** · Copia del informe que trajo Gregory el 2026-10-30 (prompt en 2026-10-30-prompt-formatos-dgii-tss.md). Es material de consulta, no fuente de verdad: lo que se u…
-- `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md` (4) · FALTA 1 · **Filtro de la investigación legal y tributaria de RD (2026-10-30)** · Lectura del informe de Gemini (2026-10-30-marco-legal-rd-gemini.md), comparado con lo decidido en el cerebro y con una comprobación rápida en la web el mismo d…
+- `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md` (6) · FALTA 1 · **Filtro de la investigación legal y tributaria de RD (2026-10-30)** · Lectura del informe de Gemini (2026-10-30-marco-legal-rd-gemini.md), comparado con lo decidido en el cerebro y con una comprobación rápida en la web el mismo d…
   → `estudio/formalizacion.md`, `estudio/costos-fijos.md`
 - `estudio/investigaciones/2026-10-30-marco-legal-rd-gemini.md` (0) · **Investigación de Gemini: marco legal y tributario de RD para ALOIO (2026-10-30)** · Copia del informe de Gemini Deep Research que trajo Gregory el 2026-10-30 (prompts en 2026-10-30-prompts-leyes-rd.md). Es material de consulta, no fuente de ve…
 - `estudio/investigaciones/2026-10-30-prompt-formatos-dgii-tss.md` (0) · **Prompt para Gemini Deep Research: formatos de la DGII, TSS, plazos y adaptación…** · Pedido de Gregory el 2026-10-30. Cubre lo que no trajo la investigación legal (2026-10-30-marco-legal-rd-filtro.md): el detalle técnico para que Mei Mei e Ijic…
@@ -219,6 +219,16 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/agentes/empresa/aprobado-2026-10-30/skills-demas-agentes.md` (0) · **Skills para los demás agentes: revisión completa** · 2026-10-30 · @gregory mota Morillo
 - `gedo-mazo/agentes/empresa/aprobado-2026-10-30/skills-jefes.md` (0) · **Skills para los jefes de área: revisión completa** · 2026-10-30 · @gregory mota Morillo
   → `ventas/objeciones.md`
+- `gedo-mazo/borradores/rd/LEEME.md` (0) · FALTA 1 · **Borradores de las skills de República Dominicana (D-0111)** · Escritos el 2026-10-30 desde la nube. Todavía no entraron a Gedo Mazo: falta la aduana completa del CATALOGO.md (escaneo con SkillSpector, lectura de hallazgos…
+  → `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `estudio/investigaciones/2026-10-30-formatos-dgii-tss-filtro.md`, `estudio/formalizacion.md`
+- `gedo-mazo/borradores/rd/finanzas/calendario-fiscal-rd/SKILL.md` (0) · **Calendario fiscal de República Dominicana** · name: "finanzas:calendario-fiscal-rd"
+- `gedo-mazo/borradores/rd/finanzas/formatos-dgii/SKILL.md` (0) · FALTA 1 · **Formatos de la DGII y el IR-17** · name: "finanzas:formatos-dgii"
+- `gedo-mazo/borradores/rd/finanzas/impuestos-rd/SKILL.md` (0) · FALTA 4 · **Impuestos en República Dominicana** · name: "finanzas:impuestos-rd"
+- `gedo-mazo/borradores/rd/finanzas/nomina-rd/SKILL.md` (0) · FALTA 1 · **Nómina y contratación en República Dominicana** · name: "finanzas:nomina-rd"
+- `gedo-mazo/borradores/rd/finanzas/registro-contable-rd/SKILL.md` (0) · FALTA 2 · **Registro contable en República Dominicana** · name: "finanzas:registro-contable-rd"
+- `gedo-mazo/borradores/rd/finanzas/vigilancia-normativa-rd/SKILL.md` (0) · **Vigilancia de las normas de República Dominicana** · name: "finanzas:vigilancia-normativa-rd"
+- `gedo-mazo/borradores/rd/legal-y-registro/contratos-rd/SKILL.md` (0) · FALTA 3 · **Contratos de ALOIO en República Dominicana** · name: "legal-y-registro:contratos-rd"
+- `gedo-mazo/borradores/rd/legal-y-registro/formalizar-srl-rd/SKILL.md` (0) · FALTA 4 · **Formalizar una SRL en República Dominicana** · name: "legal-y-registro:formalizar-srl-rd"
 - `gedo-mazo/escaneos/comercial-y-marca/agente-marketing-agent.md` (0) · **Escaneo de comercial-y-marca:marketing-agent (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/marketing-agent.md.
 - `gedo-mazo/escaneos/construccion/accessibility.md` (0) · **Escaneo de construccion:accessibility** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/accessibility/.
 - `gedo-mazo/escaneos/construccion/agent-harness-construction.md` (0) · **Escaneo de construccion:agent-harness-construction** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/agent-harness-construction/.
