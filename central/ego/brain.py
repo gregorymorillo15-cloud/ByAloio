@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 import sqlite3
 from dataclasses import dataclass
@@ -11,11 +12,12 @@ from ego.config import BrainSource
 from ego.db import (
     delete_document,
     get_head,
+    get_head_tag,
     save_document_with_findings,
     set_head,
     stored_shas,
 )
-from ego.github import GitHubClient, GitHubError
+from ego.github import GitHubClient, GitHubError, GitHubNotFound
 from ego.injection import find_injections
 
 TEXT_EXTENSIONS = (".md", ".txt", ".toml", ".json", ".csv", ".yml", ".yaml")
@@ -45,6 +47,14 @@ def brain_branch(client: GitHubClient, brain: BrainSource) -> str:
         return "main"
     if not _VALID_BRANCH.fullmatch(name) or ".." in name or "//" in name:
         raise GitHubError(f"el archivo {brain.branch_file} de {brain.repo} no trae un nombre de rama válido")
+    if name != "main":
+        try:
+            client.head(brain.repo, name)
+        except GitHubNotFound:
+            raise GitHubError(
+                f"la rama «{name}» que indica {brain.branch_file} no existe en GitHub "
+                "(puede que ya se haya unido)"
+            ) from None
     return name
 
 
@@ -78,7 +88,8 @@ def sync_repo(
     """
     stamp = now.isoformat()
     sha = client.head(repo, branch)
-    if get_head(conn, repo, branch) == sha:
+    tag = _exclusions_tag(exclusions)
+    if get_head(conn, repo, branch) == sha and get_head_tag(conn, repo, branch) == tag:
         return SyncReport(source, sha, False, 0, 0, (), 0, False)
 
     tree = client.tree(repo, sha)
@@ -116,8 +127,15 @@ def sync_repo(
         delete_document(conn, source, path)
         removed += 1
 
-    set_head(conn, repo, branch, sha, stamp)
+    set_head(conn, repo, branch, sha, stamp, tag)
     return SyncReport(source, sha, True, read, removed, tuple(skipped), findings, tree.truncated)
+
+
+def _exclusions_tag(exclusions: tuple[str, ...]) -> str:
+    """Short digest of what is left out, saved with the head so a change forces a new reading."""
+    if not exclusions:
+        return ""
+    return hashlib.sha256("\n".join(sorted(exclusions)).encode()).hexdigest()[:12]
 
 
 def _decode(data: bytes) -> str | None:

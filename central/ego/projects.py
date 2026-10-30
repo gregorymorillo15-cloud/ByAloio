@@ -11,7 +11,7 @@ from typing import Literal
 from ego.brain import sync_repo
 from ego.config import Config, Repo
 from ego.db import get_document, save_document_with_findings
-from ego.github import Commit, GitHubClient, GitHubError, RunStatus
+from ego.github import Commit, GitHubClient, GitHubError, GitHubNotFound, RunStatus
 from ego.injection import find_injections
 
 DEFAULT_BRANCH = "main"
@@ -108,29 +108,30 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
         if team_note:
             notes.append(team_note)
 
+    tests: RunStatus | None = None
     try:
-        github_sha = client.head(repo.github, branch)
+        try:
+            github_sha = client.head(repo.github, branch)
+        except GitHubNotFound:
+            if branch == DEFAULT_BRANCH:
+                raise
+            client.head(repo.github, DEFAULT_BRANCH)  # the repository itself is readable
+            notes.append(
+                f"la rama «{branch}» que indica vivo.md de «{repo.name}» no existe en GitHub "
+                "(puede que ya se haya unido)"
+            )
+            return _unreadable(repo, has_method, branch, live_sha, team, notes)
         commits = tuple(client.commits_since(repo.github, branch, now - timedelta(days=WINDOW_DAYS)))
-        tests = client.latest_run(repo.github, branch)
+        try:
+            tests = client.latest_run(repo.github, branch)
+        except GitHubError:
+            notes.append(f"pruebas de GitHub: no se pudieron ver para «{repo.name}».")
         if not has_method:
             notes.append(f"«{repo.name}» todavía no usa el método ALOIO: no se calcula semáforo.")
             notes.extend(_read_fallback(client, conn, repo, now))
     except GitHubError as error:
         notes.append(f"No se pudo leer «{repo.name}» en GitHub: {error}")
-        return ProjectStatus(
-            repo.name,
-            repo.github,
-            has_method,
-            branch,
-            live_sha,
-            "",
-            False,
-            None,
-            (),
-            None,
-            team,
-            tuple(notes),
-        )
+        return _unreadable(repo, has_method, branch, live_sha, team, notes)
 
     stale = False
     stale_since: datetime | None = None
@@ -158,6 +159,19 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
     )
 
 
+def _unreadable(
+    repo: Repo,
+    has_method: bool,
+    branch: str,
+    live_sha: str | None,
+    team: tuple[TeamResult, ...],
+    notes: list[str],
+) -> ProjectStatus:
+    return ProjectStatus(
+        repo.name, repo.github, has_method, branch, live_sha, "", False, None, (), None, team, tuple(notes)
+    )
+
+
 def _parse_vivo(text: str) -> tuple[str | None, str | None]:
     sha = _SHA_RE.search(text)
     branch = _BRANCH_RE.search(text)
@@ -177,7 +191,10 @@ def _stale_since(commits: tuple[Commit, ...], live_sha: str) -> datetime | None:
 def _read_fallback(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: datetime) -> list[str]:
     """Save the first of CLAUDE.md, PROYECTO.md, PLAN.md that exists, as external data."""
     for path in FALLBACK_FILES:
-        text = client.file_text(repo.github, DEFAULT_BRANCH, path)
+        try:
+            text = client.file_text(repo.github, DEFAULT_BRANCH, path)
+        except GitHubError as error:
+            return [f"No se pudo leer {path} de «{repo.name}»: {error}"]
         if text is not None:
             found = find_injections(path, text)
             save_document_with_findings(conn, repo.name, path, FILE_TEXT_MARKER, text, now.isoformat(), found)

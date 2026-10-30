@@ -280,3 +280,35 @@ def test_commits_use_a_30_day_window(conn: sqlite3.Connection, config: Config) -
 
 def test_status_type_is_exported() -> None:
     assert ProjectStatus.__name__ == "ProjectStatus"
+
+
+def test_work_branch_that_no_longer_exists_is_explained(conn: sqlite3.Connection, config: Config) -> None:
+    vivo = VIVO_MD.replace("Rama de trabajo:** main", "Rama de trabajo:** rama-vieja")
+    routes = vivo_routes({"proyectos/j-rod/vivo.md": vivo})
+    routes.update(repo_routes(JROD, LONG_SHA, []))  # main exists, rama-vieja does not
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    assert p.github_sha == ""
+    text = " ".join(p.notes)
+    assert "rama-vieja" in text and "no existe" in text and "vivo.md" in text
+    assert "llave" not in text
+
+
+def test_failing_test_status_does_not_lose_the_project(conn: sqlite3.Connection, config: Config) -> None:
+    routes = vivo_routes({"proyectos/j-rod/vivo.md": VIVO_MD})
+    routes.update(repo_routes(JROD, LONG_SHA, [commit(LONG_SHA, "2026-10-29T19:38:00Z")]))
+    routes[f"{api(JROD)}/actions/runs?branch=main&per_page=1"] = Response(403, {}, b"{}")
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    assert p.github_sha == LONG_SHA and len(p.commits_30d) == 1 and p.tests is None
+    assert any("pruebas de GitHub: no se pudieron ver" in n for n in p.notes)
+
+
+def test_failing_fallback_read_keeps_the_rest(conn: sqlite3.Connection, config: Config) -> None:
+    routes = vivo_routes({"proyectos/otro/vivo.md": "x"})
+    routes.update(repo_routes(JROD, "abc1234", [commit("abc1234", "2026-10-29T19:38:00Z")]))
+    routes[f"{api(JROD)}/contents/CLAUDE.md?ref=main"] = Response(500, {}, b"{}")
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    assert p.github_sha == "abc1234" and len(p.commits_30d) == 1 and p.tests is not None
+    assert any("CLAUDE.md" in n and "500" in n for n in p.notes)

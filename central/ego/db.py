@@ -188,11 +188,27 @@ def save_document_with_findings(
     read_at: str,
     findings: list[Finding],
 ) -> None:
-    """Store a document, index it and record its findings in one step: all of it or none."""
+    """Store a document, index it and replace its findings in one step: all of it or none.
+
+    A finding is identified by (source, path, phrase) plus its order among the findings with the
+    same phrase, not by its line: when lines shift, the finding keeps its first-seen date and its
+    alert state; one that is no longer in the document is forgotten.
+    """
     with conn:
         _save(conn, source, path, blob_sha, body, read_at)
+        old: dict[str, list[tuple[str, str | None]]] = {}
+        rows = conn.execute(
+            "SELECT phrase, found_at, alerted_at FROM findings WHERE source = ? AND path = ? "
+            "ORDER BY line, id",
+            (source, path),
+        )
+        for phrase, found_at, alerted_at in rows.fetchall():
+            old.setdefault(phrase, []).append((found_at, alerted_at))
+        conn.execute("DELETE FROM findings WHERE source = ? AND path = ?", (source, path))
         for finding in findings:
-            _add_finding(conn, source, finding, read_at)
+            kept = old.get(finding.phrase)
+            found_at, alerted_at = kept.pop(0) if kept else (read_at, None)
+            _add_finding(conn, source, finding, found_at, alerted_at)
 
 
 def delete_document(conn: sqlite3.Connection, source: str, path: str) -> None:
@@ -200,6 +216,7 @@ def delete_document(conn: sqlite3.Connection, source: str, path: str) -> None:
     with conn:
         conn.execute("DELETE FROM documents WHERE source = ? AND path = ?", (source, path))
         conn.execute("DELETE FROM search_index WHERE source = ? AND path = ?", (source, path))
+        conn.execute("DELETE FROM findings WHERE source = ? AND path = ?", (source, path))
 
 
 def stored_shas(conn: sqlite3.Connection, source: str) -> dict[str, str]:
@@ -213,23 +230,40 @@ def get_document(conn: sqlite3.Connection, source: str, path: str) -> str | None
     return None if row is None else str(row[0])
 
 
-def get_head(conn: sqlite3.Connection, repo: str, branch: str) -> str | None:
+def _stored_head(conn: sqlite3.Connection, repo: str, branch: str) -> str | None:
     row = conn.execute("SELECT sha FROM heads WHERE repo = ? AND branch = ?", (repo, branch)).fetchone()
     return None if row is None else str(row[0])
 
 
-def set_head(conn: sqlite3.Connection, repo: str, branch: str, sha: str, checked_at: str) -> None:
+def get_head(conn: sqlite3.Connection, repo: str, branch: str) -> str | None:
+    stored = _stored_head(conn, repo, branch)
+    return None if stored is None else stored.split("|", 1)[0]
+
+
+def get_head_tag(conn: sqlite3.Connection, repo: str, branch: str) -> str:
+    """The extra note saved with the head (what was left out of the reading); empty if none."""
+    stored = _stored_head(conn, repo, branch)
+    return stored.split("|", 1)[1] if stored is not None and "|" in stored else ""
+
+
+def set_head(
+    conn: sqlite3.Connection, repo: str, branch: str, sha: str, checked_at: str, tag: str = ""
+) -> None:
+    """Remember the head read; `tag` is encoded next to the sha (no schema change needed)."""
     with conn:
         conn.execute(
             "INSERT OR REPLACE INTO heads (repo, branch, sha, checked_at) VALUES (?, ?, ?, ?)",
-            (repo, branch, sha, checked_at),
+            (repo, branch, f"{sha}|{tag}" if tag else sha, checked_at),
         )
 
 
-def _add_finding(conn: sqlite3.Connection, source: str, finding: Finding, found_at: str) -> None:
+def _add_finding(
+    conn: sqlite3.Connection, source: str, finding: Finding, found_at: str, alerted_at: str | None = None
+) -> None:
     conn.execute(
-        "INSERT OR IGNORE INTO findings (source, path, line, phrase, found_at) VALUES (?, ?, ?, ?, ?)",
-        (source, finding.path, finding.line, finding.phrase, found_at),
+        "INSERT OR IGNORE INTO findings (source, path, line, phrase, found_at, alerted_at) "
+        "VALUES (?, ?, ?, ?, ?, ?)",
+        (source, finding.path, finding.line, finding.phrase, found_at, alerted_at),
     )
 
 
