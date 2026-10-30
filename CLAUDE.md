@@ -72,6 +72,7 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (10-30) Antes de proponer skills o herramientas, revisar todas las fuentes disponibles y decir cuáles quedaron fuera y por qué (E-0009).
 - (10-30) Las respuestas y comentarios que deja dentro de los documentos son sus decisiones: leerlos y registrarlos.
 - (10-30) Para la documentación formal de la empresa, tono técnico y formal, explicativo, en PDF.
+- (10-30) Para lo que hace en su PC y la terminal: los pasos en orden, uno a la vez, con lo que debe ver al terminar cada uno.
 
 ## 8. Dónde está la información
 `INDICE.md` es el mapa completo (se rehace solo). Lo más usado:
