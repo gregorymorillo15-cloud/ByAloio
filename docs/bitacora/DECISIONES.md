@@ -509,3 +509,7 @@ Gregory: «Sí» a las tres recomendaciones.
 - **Revisiones:** las pruebas, ruff y mypy de `central/` corren en la PC en cada sesión, dentro de `scripts/verificar-cerebro.sh`, igual que Gedo Mazo (D-0112). GitHub se vuelve a decidir en la fase 6, cuando Ego vaya al servidor.
 - **Llaves (D-0108):** en la fase 0 se hace el código que las recibe (la carpeta de llaves de `systemd-creds` o, en la PC, variables de entorno); la parte del servidor se arma en la fase 6, con Gregory paso a paso.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0114 · 2026-10-30 · Personalidad de Ego aprobada
+Gregory: «Apruebo la personalidad de Ego». El texto de `central/ego/personalidad.md` queda aprobado por ahora: seguro y directo, no adula, dice lo incómodo, sin teatro, en español llano y en pocas líneas; las cuatro especialidades de v1; y lo que nunca hace. Sigue abierto si el abogado del diablo actúa por su cuenta o solo cuando se le pide (recomendación: solo en decisiones de nivel 1 que cuesten dinero o comprometan a ALOIO). Cambiarlo es nivel 1.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
