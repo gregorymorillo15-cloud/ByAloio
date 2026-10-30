@@ -1,0 +1,36 @@
+[project]
+name = "ego"
+version = "0.1.0"
+description = "Ego, el central de ALOIO STUDIOS"
+requires-python = "==3.12.*"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "ruff==0.17.0", "mypy==2.4.0"]
+
+[tool.uv]
+# D-0112: nothing published in the last two weeks. Move only after a new vulnerability review.
+exclude-newer = "2026-10-16T00:00:00Z"
+# Ego is an app, not a library: no build step and no build backend to install.
+package = false
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+# The 3D office (Blender scripts) is not part of Ego and is checked on its own.
+extend-exclude = ["oficina"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+exclude = ["^oficina/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
