@@ -58,6 +58,6 @@ El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por 
 Gregory → Ego → ocho departamentos con su jefe: Comercial y marca (Recepción, Ventas, Contenido, Investigador de mercado), Clientes y entrega (Diagnóstico, Propuestas, Seguimiento de entrega, Soporte), Construcción (15 agentes de desarrollo, D-0050), Finanzas (Contador, Impuestos), Legal y registro (Formalización, Contratos) Estudio y método (Investigador, Memoria del cerebro), Seguridad y auditoría (Gojo, con Maki y Tengen, D-0085) y Desmonte (Ging, con Dwun y Razor, D-0092). Tengen le pasa a Ego los avisos urgentes de seguridad, y Ego se los pasa a Gregory. Aparte: Ego Adjudicado y Ego Pixel Fund. Fichas en `estudio/fichas/`.
 
 ## Por definir
-- Especialidades propias de Ego.
+- Especialidades propias de Ego: borrador del 2026-10-30 en [Ficha de Ego: especialidades propias](https://claude.ai/artifact/G2Gs4mwZFZephgCjgUhF5v), por aprobar.
 - Fichas de Estudio y método y de Construcción; revisión de las de Finanzas y Legal.
 - Guion de Recepción.
