@@ -43,6 +43,7 @@ Voz propia en `voz/`: **leerla antes de escribir cualquier texto en mi nombre**;
 - Cada decisión importante llega con opciones, pros, contras y una recomendación; yo elijo y queda en `docs/bitacora/DECISIONES.md`.
 - Lo visual se me muestra dibujado antes de construirlo.
 - Se corrigen también los hallazgos menores y se prueba contra los servicios reales además de los dobles.
+- **Decisiones de la web (2026-10-30):** las que se toman en claude.ai llevan «(WEB)» después del número (ejemplo: `D-0116 (WEB)`) y llegan como archivo nuevo a `docs/bitacora/web/`. Antes de dar un número aquí, revisar también esa carpeta: un número usado por la web ya está ocupado. Al traerlas, se copian a `DECISIONES.md` con su «(WEB)» y su número; si ese número ya se usó aquí, se toma el siguiente libre y se anota el cambio. Detalle: `docs/bitacora/web/LEEME.md`.
 
 ## 7. Cómo me adapto a Gregory
 La IA aprende a través de esta sección: cada corrección o preferencia nueva se agrega con su fecha sin esperar a que la pida (si dudo si es permanente, pregunto en una línea); los patrones se proponen como regla; cada semana se buscan reglas viejas o contradictorias. Lo que ha pedido:
@@ -89,7 +90,7 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 1. Luego `/iniciar-sesion`: proponer el objetivo y esperar mi confirmación.
 2. Durante: cada error resuelto va a `docs/bitacora/ERRORES.md` en el momento, con su causa; cada decisión, a `DECISIONES.md`.
 3. Al cerrar (`/cerrar-sesion` o «cerramos»): rehacer el índice y las páginas del cerebro; actualizar `ESTADO.md`, errores, decisiones, la sección 7, el diario en `docs/bitacora/sesiones/` y, si se cerró una fase, `docs/bitacora/historia.md`; guardar, subir y verificar. Al cerrar un proyecto o una entrega importante: actualizar `estudio/capacidades.md`.
-4. «Trae lo nuevo de GitHub»: revisar cambios sin subir (si los hay, preguntar) y traer.
+4. «Trae lo nuevo de GitHub»: revisar cambios sin subir (si los hay, preguntar) y traer. Si llegó algo nuevo a `docs/bitacora/web/`, pasarlo a `DECISIONES.md` y aplicar sus cambios (sección 6).
 
 ## 10. Construcción de la central (`central/`)
 Aquí se construye Ego (D-0041). La central ya está definida: la etapa cero se cerró el 2026-10-30 y estamos en la etapa 1 (D-0107). Antes de programar, la especificación de Ego v1 y su plan por entregas se ponen al día y Gregory los aprueba. Mientras se construye, los documentos del cerebro no se editan: los cambios se me proponen.

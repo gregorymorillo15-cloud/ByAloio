@@ -1,0 +1,15 @@
+# Decisiones tomadas en la web (claude.ai)
+
+Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. Para que los números de decisión no choquen (pidió esta regla el 2026-10-30):
+
+1. **Las decisiones de la web llevan «(WEB)»** después del número. Ejemplo: `D-0116 (WEB)`.
+2. **Antes de numerar, la web revisa el repositorio** (`docs/bitacora/DECISIONES.md` en la rama de trabajo y esta carpeta) y toma el siguiente número libre.
+3. **La web no edita `DECISIONES.md`**: deja aquí un archivo nuevo por sesión (`decisiones-AAAA-MM-DD-tema.md`), para no chocar con el trabajo de la PC.
+4. **VS Code, antes de numerar**, revisa también esta carpeta: un número usado aquí ya está ocupado.
+5. **Al traer lo nuevo de GitHub**, el agente de VS Code copia estas decisiones a `DECISIONES.md` conservando «(WEB)» y su número, aplica la lista de cambios que traigan y marca el archivo como pasado en la tabla de abajo. Si el número ya se usó, toma el siguiente libre y lo anota en la tabla.
+
+| Archivo | Decisiones | ¿Pasado a DECISIONES.md? |
+| --- | --- | --- |
+| `decisiones-2026-10-30-openbot.md` | D-0116 (WEB) a D-0118 (WEB) | No |
+
+Las decisiones de la web anteriores a esta regla (D-0028 a D-0096) ya están en `DECISIONES.md` sin la marca.
