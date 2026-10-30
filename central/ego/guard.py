@@ -25,10 +25,12 @@ def write_board_file(root: Path, relative: str, text: str) -> Path:
     if requested.is_absolute() or requested.drive or requested.root:
         raise WriteForbiddenError(relative)
     board = root / BOARD_DIR
-    if board.exists() and not board.is_dir():
+    if board.is_symlink() or (board.exists() and not board.is_dir()):
         raise WriteForbiddenError(relative)
     board_resolved = board.resolve()
     target = (board / requested).resolve()
+    if not board_resolved.is_relative_to(root.resolve()):
+        raise WriteForbiddenError(relative)
     if target == board_resolved or not target.is_relative_to(board_resolved):
         raise WriteForbiddenError(relative)
     try:

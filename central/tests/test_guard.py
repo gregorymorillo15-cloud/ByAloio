@@ -34,6 +34,20 @@ def test_rejects_board_as_file(tmp_path: Path) -> None:
         write_board_file(tmp_path, "x.md", "x")
 
 
+def test_rejects_symlinked_board(tmp_path: Path) -> None:
+    root = tmp_path / "root"
+    outside = tmp_path / "afuera"
+    root.mkdir()
+    outside.mkdir()
+    try:
+        (root / "tablero").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("Este sistema no permite crear enlaces simbólicos (falta el modo desarrollador).")
+    with pytest.raises(WriteForbiddenError):
+        write_board_file(root, "ego/x.md", "x")
+    assert list(outside.iterdir()) == []
+
+
 def test_rejects_symlink_out(tmp_path: Path) -> None:
     root = tmp_path / "root"
     outside = tmp_path / "afuera"
@@ -48,9 +62,14 @@ def test_rejects_symlink_out(tmp_path: Path) -> None:
     assert list(outside.iterdir()) == []
 
 
+# Note: a bare `.replace(` is NOT flagged because str.replace is everywhere; only `os.replace(` is.
+# `open(` covers both the builtin and Path.open; the mode is searched on the rest of the line so
+# nested calls such as open(str(p), "w") are caught.
 _FORBIDDEN = re.compile(
-    r"\.write_text\s*\(|\.write_bytes\s*\(|\.unlink\s*\("
-    r"|\bopen\s*\([^)]*['\"][rwax+bt]*[wax][rwax+bt]*['\"]"
+    r"\.write_text\s*\(|\.write_bytes\s*\(|\.unlink\s*\(|\.touch\s*\(|\.rmdir\s*\(|\.rename\s*\("
+    r"|\bos\.(?:remove|rename|replace|unlink|rmdir|removedirs|makedirs|mkdir)\s*\("
+    r"|\bshutil\."
+    r"|\bopen\s*\([^\n]*['\"][rbt+]*[wax][rwxabt+]*['\"]"
 )
 _ALLOWED = {"guard.py", "db.py"}
 
@@ -58,9 +77,10 @@ _ALLOWED = {"guard.py", "db.py"}
 def test_only_writer_in_package() -> None:
     package = Path(__file__).resolve().parent.parent / "ego"
     offenders = [
-        py.name
-        for py in sorted(package.glob("*.py"))
-        if py.name not in _ALLOWED and _FORBIDDEN.search(py.read_text(encoding="utf-8"))
+        py.relative_to(package).as_posix()
+        for py in sorted(package.rglob("*.py"))
+        if py.relative_to(package).as_posix() not in _ALLOWED
+        and _FORBIDDEN.search(py.read_text(encoding="utf-8"))
     ]
     assert offenders == []
 
@@ -73,6 +93,17 @@ def test_scanner_catches_known_patterns() -> None:
         "open(p, 'w')",
         'open(p, "a")',
         "open(p,'x')",
+        'open(str(p), "w")',
+        "open(Path(x), 'a')",
+        "p.open('w')",
+        "p.open(mode='x')",
+        "os.remove(p)",
+        "os.rename(a, b)",
+        "os.replace(a, b)",
+        "shutil.copy(a, b)",
+        "p.rename(q)",
+        "p.touch()",
+        "p.rmdir()",
     ]:
         assert _FORBIDDEN.search(sample), sample
     assert not _FORBIDDEN.search("open(p, 'r')")
