@@ -140,12 +140,12 @@ def d1():
 def d2():
     W, H = 1080, 420
     s = [svg_open("organigrama", W, H, "Organigrama de ALOIO",
-                  "Organigrama de ALOIO: Ego coordina tres grupos de trabajo y ocho departamentos, cada uno con su jefe y su número de agentes.")]
+                  "Organigrama de ALOIO: Ego coordina tres direcciones y ocho departamentos, cada uno con su jefe y su número de agentes.")]
     xs = [16 + i * 132 for i in range(8)]
     cs = [x + 62 for x in xs]
-    groups = [((cs[0] + cs[1]) / 2, "Ganar y atender", "clientes"),
-              ((cs[2] + cs[3]) / 2, "Construir", "productos y clientes"),
-              ((cs[4] + cs[7]) / 2, "Cuidar la empresa", "dinero, ley, seguridad, método")]
+    groups = [((cs[0] + cs[1]) / 2, "Dirección de Negocios", "Comercial · Clientes"),
+              ((cs[2] + cs[3]) / 2, "Dirección de Desarrollo", "Construcción · Desmonte"),
+              ((cs[4] + cs[7]) / 2, "Dirección de Control y Operaciones", "Finanzas · Legal · Seguridad · Estudio")]
     ego_cx = 540
     # conectores
     s.append(path(f"M{ego_cx},96 V124", marker=False))
@@ -159,9 +159,9 @@ def d2():
         for i in range(a, b + 1):
             s.append(path(f"M{cs[i]},236 V260"))
     # cajas
-    s.append(node(ego_cx - 90, 36, 180, 60, "Ego", "representa a Gregory", "focal", tag="central"))
+    s.append(node(ego_cx - 90, 36, 180, 60, "Ego", "representa a los socios", "focal", tag="central"))
     for gcx, name, sub in groups:
-        w = 220 if len(sub) > 24 else 200
+        w = max(200, round((len(name) * 7.4 + 40) / 4) * 4)
         s.append(node(gcx - w / 2, 150, w, 52, name, sub, "store"))
     depts = [("Comercial y marca", "Jiraiya", "4"), ("Clientes y entrega", "Shikamaru", "4"),
              ("Construcción", "Kakashi", "15"), ("Desmonte", "Ging", "2"),
@@ -172,7 +172,7 @@ def d2():
     # nota bajo el organigrama
     s.append(f'<text x="{W/2}" y="372" fill="{MUTED}" font-size="14" font-style="italic" font-family="{SERIF}" text-anchor="middle">'
              f'Gojo y Kurapika pueden frenar el trabajo de cualquier área; solo Gregory lo destraba.</text>')
-    s.append(legend(400, W, [("focal", "Agente central"), ("store", "Grupo de áreas"), ("backend", "Jefe de departamento")]))
+    s.append(legend(400, W, [("focal", "Agente central"), ("store", "Dirección"), ("backend", "Jefe de departamento")]))
     s.append("</svg>")
     return "".join(s)
 
@@ -332,7 +332,7 @@ footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-
 <header>
 <p class="eyebrow">ALOIO STUDIOS · etapa cero · 30 de octubre de 2026</p>
 <h1>ALOIO terminado: una empresa operada por agentes</h1>
-<p class="lead">Así se verá ALOIO cuando esté construido. Gregory dirige; Ego, el agente central, lo representa y coordina a 41 agentes repartidos en ocho departamentos. Lo delicado siempre lo aprueba Gregory. Nada de esto está construido todavía: es el diseño aprobado en la etapa cero, para revisarlo juntos.</p>
+<p class="lead">Así se verá ALOIO cuando esté construido. Los socios dirigen la empresa; Ego, el agente central, los representa y coordina a 41 agentes repartidos en ocho departamentos. Lo delicado siempre lo aprueba Gregory. Nada de esto está construido todavía: es el diseño aprobado en la etapa cero, para revisarlo juntos.</p>
 </header>
 
 <section>
@@ -342,7 +342,7 @@ footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-
 <div class="diagram-container">{{D1}}</div>
 <div class="cards">
 <div class="card"><div class="card-header"><span class="dot coral"></span><h3>Ego, el agente central</h3></div><ul>
-<li>Representa a Gregory como dueño y ve todo el cerebro.</li>
+<li>Representa a los socios como dueños y ve todo el cerebro.</li>
 <li>Resumen diario a las 7:00 p. m. y lote de aprobaciones a las 6:30 a. m.</li>
 <li>Avisa al momento si un proyecto se atrasa o se expone una clave.</li>
 <li>Nunca aprueba en nombre de Gregory.</li></ul></div>
@@ -363,13 +363,13 @@ footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-
 <p class="intro">Cada departamento tiene un agente jefe con nombre de anime, que revisa el trabajo de su equipo antes de que llegue a Gregory. Cuando contratemos a alguien para un área, esa persona toma el lugar del jefe para aprobar lo normal.</p>
 <div class="diagram-container">{{D2}}</div>
 <div class="cards">
-<div class="card"><div class="card-header"><span class="dot coral"></span><h3>Ganar y atender clientes</h3></div><ul>
+<div class="card"><div class="card-header"><span class="dot coral"></span><h3>Dirección de Negocios</h3></div><ul>
 <li>Comercial y marca: Hinata (recepción), Nobara (ventas), Sai (contenido), Neji (mercado).</li>
 <li>Clientes y entrega: Sakura (diagnóstico), Killua (propuestas), Gon (seguimiento), Shoko (soporte).</li></ul></div>
-<div class="card"><div class="card-header"><span class="dot ink"></span><h3>Construir</h3></div><ul>
+<div class="card"><div class="card-header"><span class="dot ink"></span><h3>Dirección de Desarrollo</h3></div><ul>
 <li>Construcción: Kakashi y 15 ANBU, del planificador al documentador.</li>
 <li>Desmonte: Ging, Dwun y Razor estudian herramientas para rehacerlas a nuestra medida.</li></ul></div>
-<div class="card"><div class="card-header"><span class="dot muted"></span><h3>Cuidar la empresa</h3></div><ul>
+<div class="card"><div class="card-header"><span class="dot muted"></span><h3>Dirección de Control y Operaciones</h3></div><ul>
 <li>Finanzas: Nanami, Mei Mei e Ijichi.</li>
 <li>Legal y registro: Kurapika, Beans y Cheadle.</li>
 <li>Seguridad: Gojo, Maki y Tengen.</li>

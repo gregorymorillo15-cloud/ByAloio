@@ -440,3 +440,13 @@ Gregory aprobó [El espectro completo de ALOIO](https://claude.ai/artifact/EE78V
   3. **Retener, en la etapa cero:** el registro de contactos y el informe mensual entran al organigrama y al plan de Ego.
 - La voz de Hinata, el asistente con el saber de la empresa, el portal del cliente y la oficina en vivo siguen en el plan, después del primer cliente pagado.
 
+## D-0106 · 2026-10-30 · Tres direcciones sobre los ocho departamentos
+Gregory nombró las tres ramas del organigrama:
+- **Dirección de Negocios:** Comercial y marca, y Clientes y entrega.
+- **Dirección de Desarrollo:** Construcción y Desmonte.
+- **Dirección de Control y Operaciones:** Finanzas, Legal y registro, Seguridad y auditoría, y Estudio y método.
+
+Por ahora las direcciones solo ordenan el organigrama, sin un agente propio al frente: Ego sigue coordinando directamente a los ocho jefes. Esa fue la recomendación y Gregory no la objetó; se puede revisar si se contrata a un director humano.
+
+En lo que se le muestra a Yan, Ego «representa a los socios», para que el socio no quede excluido. Las aprobaciones de nivel 1 siguen siendo de Gregory (D-0057), hasta la revisión con Yan (D-0076).
+

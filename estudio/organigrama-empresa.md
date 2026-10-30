@@ -32,3 +32,5 @@ Niveles de aprobación y lista de lo delicado: D-0057. Fichas de cada agente: `e
 Hoy todas las áreas las cubre Gregory con ayuda de la IA. Cuando se contrate a alguien para un departamento, esa persona toma el Telegram de su jefe y aprueba el nivel 2 de su área.
 
 **Piezas nuevas con dueño (D-0105):** registro único de contactos, a cargo de Nobara; informe mensual de resultados para cada cliente, a cargo de Gon (lo envía Ego). Fichas y skills de todos los agentes aprobadas por ahora (D-0102).
+
+**Direcciones (D-0106):** Dirección de Negocios (Comercial y marca, Clientes y entrega), Dirección de Desarrollo (Construcción, Desmonte) y Dirección de Control y Operaciones (Finanzas, Legal y registro, Seguridad y auditoría, Estudio y método). Por ahora solo ordenan; no tienen agente propio.
