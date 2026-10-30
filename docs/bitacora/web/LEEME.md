@@ -10,6 +10,6 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 
 | Archivo | Decisiones | ¿Pasado a DECISIONES.md? |
 | --- | --- | --- |
-| `decisiones-2026-10-30-openbot.md` | D-0116 (WEB) a D-0118 (WEB) | No |
+| `decisiones-2026-10-30-openbot.md` | D-0116 (WEB) a D-0118 (WEB) | Sí, el 2026-10-30 (VS Code). La decisión de la PC que también se había numerado D-0116 pasó a D-0119. |
 
 Las decisiones de la web anteriores a esta regla (D-0028 a D-0096) ya están en `DECISIONES.md` sin la marca.
