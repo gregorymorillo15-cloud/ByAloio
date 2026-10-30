@@ -7,7 +7,9 @@ import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+from ego.injection import Finding
+
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS readings (
@@ -63,6 +65,32 @@ CREATE TABLE IF NOT EXISTS answer_paths (
     step INTEGER NOT NULL,
     document TEXT NOT NULL,
     reason TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS documents (
+    source TEXT NOT NULL,
+    path TEXT NOT NULL,
+    blob_sha TEXT NOT NULL,
+    body TEXT NOT NULL,
+    external INTEGER NOT NULL DEFAULT 1 CHECK (external = 1),
+    read_at TEXT NOT NULL,
+    PRIMARY KEY (source, path)
+);
+CREATE TABLE IF NOT EXISTS heads (
+    repo TEXT NOT NULL,
+    branch TEXT NOT NULL,
+    sha TEXT NOT NULL,
+    checked_at TEXT NOT NULL,
+    PRIMARY KEY (repo, branch)
+);
+CREATE TABLE IF NOT EXISTS findings (
+    id INTEGER PRIMARY KEY,
+    source TEXT NOT NULL,
+    path TEXT NOT NULL,
+    line INTEGER NOT NULL,
+    phrase TEXT NOT NULL,
+    found_at TEXT NOT NULL,
+    alerted_at TEXT,
+    UNIQUE (source, path, line, phrase)
 );
 CREATE VIRTUAL TABLE IF NOT EXISTS search_index USING fts5 (
     source UNINDEXED, path UNINDEXED, body, tokenize = "unicode61 remove_diacritics 2"
@@ -128,3 +156,55 @@ def search(conn: sqlite3.Connection, query: str, limit: int = 10) -> list[Search
         (match, limit),
     )
     return [SearchHit(source, path, snippet) for source, path, snippet in rows]
+
+
+def save_document(
+    conn: sqlite3.Connection, source: str, path: str, blob_sha: str, body: str, read_at: str
+) -> None:
+    """Store a document read from outside (always marked external) and index it, in one step."""
+    with conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO documents (source, path, blob_sha, body, read_at) VALUES (?, ?, ?, ?, ?)",
+            (source, path, blob_sha, body, read_at),
+        )
+        index_document(conn, source, path, body)
+
+
+def delete_document(conn: sqlite3.Connection, source: str, path: str) -> None:
+    """Forget a document, also removing it from the word search."""
+    with conn:
+        conn.execute("DELETE FROM documents WHERE source = ? AND path = ?", (source, path))
+        conn.execute("DELETE FROM search_index WHERE source = ? AND path = ?", (source, path))
+
+
+def stored_shas(conn: sqlite3.Connection, source: str) -> dict[str, str]:
+    """Map each stored path of a source to the fingerprint of the version we hold."""
+    rows = conn.execute("SELECT path, blob_sha FROM documents WHERE source = ?", (source,))
+    return {path: sha for path, sha in rows}
+
+
+def get_document(conn: sqlite3.Connection, source: str, path: str) -> str | None:
+    row = conn.execute("SELECT body FROM documents WHERE source = ? AND path = ?", (source, path)).fetchone()
+    return None if row is None else str(row[0])
+
+
+def get_head(conn: sqlite3.Connection, repo: str, branch: str) -> str | None:
+    row = conn.execute("SELECT sha FROM heads WHERE repo = ? AND branch = ?", (repo, branch)).fetchone()
+    return None if row is None else str(row[0])
+
+
+def set_head(conn: sqlite3.Connection, repo: str, branch: str, sha: str, checked_at: str) -> None:
+    with conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO heads (repo, branch, sha, checked_at) VALUES (?, ?, ?, ?)",
+            (repo, branch, sha, checked_at),
+        )
+
+
+def add_finding(conn: sqlite3.Connection, source: str, finding: Finding, found_at: str) -> None:
+    """Record a hidden-order finding; the same path, line and phrase is stored only once."""
+    with conn:
+        conn.execute(
+            "INSERT OR IGNORE INTO findings (source, path, line, phrase, found_at) VALUES (?, ?, ?, ?, ?)",
+            (source, finding.path, finding.line, finding.phrase, found_at),
+        )
