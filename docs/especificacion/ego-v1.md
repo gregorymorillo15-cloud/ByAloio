@@ -1,7 +1,7 @@
 # Especificación de Ego v1
 
 > Etapa cero, fase 2 del ciclo ALOIO. **Aprobada por Gregory el 2026-10-27** (D-0046).
-> **Versión 2, del 2026-10-30, pendiente de la aprobación de Gregory:** incorpora lo decidido después (D-0051, D-0054, D-0067, D-0079, D-0081, D-0082, D-0083, D-0101). Es la primera tarea de la etapa 1 (D-0107).
+> **Versión 2, del 2026-10-30, aprobada por ahora por Gregory el mismo día (D-0108):** incorpora lo decidido después (D-0051, D-0054, D-0067, D-0079, D-0081, D-0082, D-0083, D-0101). Es la primera tarea de la etapa 1 (D-0107).
 > Decisiones en que se apoya: D-0030 a D-0036, D-0041 a D-0045 y las de arriba (`docs/bitacora/DECISIONES.md`). Diseño general de Ego: `estudio/ego.md`.
 
 ## 1. Qué es Ego v1, en una frase
@@ -190,7 +190,9 @@ Lo que la versión 1 dejó «por agregar» ya está en su lugar: notas de voz (�
    - En el propio servidor, con un programa de transcripción gratuito: el audio no sale de ALOIO y no cuesta por uso; es más lento y necesita memoria del servidor.
    - Con un servicio externo de pago por uso: rápido y sin carga para el servidor; el audio sale a un tercero y cuesta poco por minuto.
    - **Recomendación:** en el propio servidor, si al confirmar el espacio (§7, punto 5) tiene memoria suficiente; si no, el servicio externo con tope de gasto y solo para los audios de Gregory.
+   - **Decidido (D-0108):** se aplica la recomendación; se confirma al revisar el servidor.
 2. **Qué bóveda guarda las llaves** (antes de la fase 0).
    - Cifradas en el mismo servidor, con lo que ya trae el sistema o el contenedor: sin terceros ni costo.
    - Un servicio de bóveda en la nube: más cómodo para cambiar llaves; otro tercero y otra cuenta que cuidar.
    - **Recomendación:** cifradas en el mismo servidor, con la revisión de fallos conocidos antes de instalar nada.
+   - **Decidido (D-0108):** cifradas en el mismo servidor, con `systemd-creds` si el sistema del servidor lo permite.

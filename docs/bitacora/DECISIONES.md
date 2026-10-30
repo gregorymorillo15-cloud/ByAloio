@@ -461,3 +461,9 @@ Gregory: «construir esa empresa es nuestra meta [...] avanzaremos a la etapa 1�
   3. Ego v1, fases 0 a 6.
 - **Lo que no cambia:** lo aprobado «por ahora» se revisa con Yan (D-0076); la rama `personajes-oficina` no se une a la principal todavía; el negocio (primer cliente antes del 25-nov) puede adelantarse si Gregory lo decide.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0108 · 2026-10-30 · Especificación de Ego v1 (versión 2) y plan por entregas aprobados; las llaves, cifradas en nuestro servidor
+Gregory: «apruebo todo eso, y sí, guardémosla en nuestro servidor».
+- **Aprobados por ahora** (se revisan con Yan, D-0076): `docs/especificacion/ego-v1.md` versión 2 y el «Plan por entregas» de `docs/PLAN.md`. Con esto se puede programar: primero Gedo Mazo (pieza 0) y después Ego v1, fase por fase.
+- **Bóveda de llaves:** cifradas en el mismo servidor mediano, sin servicios de terceros. Cómo, propuesto: con `systemd-creds`, que ya viene en el sistema (no se instala nada): cada llave se cifra en el servidor y solo ese servidor puede abrirla; al arrancar Ego, el sistema la abre en memoria y se la entrega al contenedor, sin dejarla escrita en claro en el disco. Antes de usarlo: confirmar el sistema del servidor (FALTA) y revisar los fallos conocidos de `systemd-creds` y explicárselos a Gregory (regla de siempre). Si el servidor no lo permite, se trae otra opción equivalente a Gregory antes de decidir.
+- **Notas de voz:** se aplica la recomendación: en nuestro servidor si tiene memoria suficiente; si no, un servicio externo con tope de gasto. Se confirma al revisar el espacio del servidor (antes de la fase 4b).

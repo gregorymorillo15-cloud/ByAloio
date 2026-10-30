@@ -34,7 +34,7 @@ Actualizado el 2026-10-30 con todo lo decidido hasta D-0107. Reemplaza al «plan
 - [x] Decisiones de voz, Instagram y espectro completo (D-0103, D-0104, D-0105).
 
 **Etapa 1: construcción (desde el 2026-10-30)**
-- [ ] Poner al día la especificación de Ego v1 (D-0081, D-0082, D-0083, D-0051, camino 1 de D-0054, D-0101) y escribir el plan por entregas; Gregory lo aprueba (capa 3). Escritos el 2026-10-30 (versión 2 de la especificación y «Plan por entregas» en `docs/PLAN.md`); falta la aprobación.
+- [x] Poner al día la especificación de Ego v1 (D-0081, D-0082, D-0083, D-0051, camino 1 de D-0054, D-0101) y escribir el plan por entregas; Gregory lo aprueba (capa 3). Escritos el 2026-10-30 (versión 2 de la especificación y «Plan por entregas» en `docs/PLAN.md`); aprobados por ahora (D-0108).
 - [ ] Pieza 0: Gedo Mazo con SkillSpector (capa 2).
 - [ ] Construir Ego v1 (`docs/PLAN.md`), y después las entregas v2 a v4 (capa 3).
 

@@ -3,7 +3,7 @@
 Método ALOIO (`estudio/metodologia.md`). Cada fase termina solo cuando se cumple su **«Terminado significa»**. No se empieza una fase sin cerrar la anterior, salvo que Gregory lo autorice. Una tarea se marca `[x]` solo cuando su prueba pasó.
 
 - **Etapa 1, construcción (D-0107, 2026-10-30):** la etapa cero de la central quedó cerrada (D-0048 cumplida). Primero se pone al día la especificación de Ego v1 y su plan por entregas; con eso aprobado, se programa la pieza 0 y Ego v1.
-- **Qué se construye primero:** Gedo Mazo con su aduana (pieza 0) junto con Ego v1, según `docs/especificacion/ego-v1.md` (aprobada, D-0046; versión 2 del 2026-10-30, pendiente de aprobación).
+- **Qué se construye primero:** Gedo Mazo con su aduana (pieza 0) junto con Ego v1, según `docs/especificacion/ego-v1.md` (aprobada, D-0046; versión 2 del 2026-10-30, aprobada por ahora, D-0108).
 - **Dónde:** `central/` (D-0041). Reglas del código: `central/CLAUDE.md`.
 - **Entregas de Ego:** ver «Plan por entregas» abajo. Cada entrega pasa antes por su etapa cero; solo Ego v1 tiene ya sus fases detalladas.
 
@@ -27,7 +27,7 @@ Añadida el 2026-10-29 y ampliada el mismo día con Seguridad, Desmonte y Gedo M
 
 El orden puede cambiar si Gregory lo decide (por ejemplo, adelantar la Recepción por la meta del primer cliente). Los proyectos de cliente y los productos propios (ADJUDICADO, Pixel Fund, J-ROD, Reels Studio) llevan su propio `docs/PLAN.md` en su repositorio.
 
-## Plan por entregas (2026-10-30, pendiente de aprobación)
+## Plan por entregas (2026-10-30, aprobado por ahora, D-0108)
 
 Qué trae cada entrega de Ego y qué se necesita para empezarla. Una entrega empieza solo cuando la anterior pasó su «Terminado significa», salvo que Gregory decida otra cosa. Las piezas de la tabla de arriba con número (2b, 3, 4, 6, 7) se arman dentro de estas entregas o en paralelo, cuando Gregory lo decida.
 
@@ -96,7 +96,7 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empe
 - [ ] Estructura de `central/` (paquete `ego`, `tests/`, `pyproject.toml` con Python 3.12 y `uv`), con versiones fijas.
 - [ ] Revisión de fallos conocidos de cada biblioteca antes de instalarla, explicada a Gregory en llano.
 - [ ] Configuración en archivo (repositorios y apodos, horarios, exclusiones del modo pruebas, umbrales del semáforo, tope de gasto, modelos de IA) validada al arrancar.
-- [ ] Claves desde la bóveda elegida (especificación §3 y §9), nunca en archivos de texto; `.env.example` solo con los nombres, sin valores.
+- [ ] Claves cifradas en el servidor con `systemd-creds` (D-0108): confirmar el sistema del servidor, revisar los fallos conocidos y explicárselos a Gregory; Ego las recibe al arrancar, nunca en archivos de texto; `.env.example` solo con los nombres, sin valores.
 - [ ] Base SQLite con sus tablas (lecturas, semáforo, gasto, avisos, conversaciones, aprendizajes, camino de cada respuesta) y su búsqueda por palabras.
 - [ ] Archivo de personalidad de Ego (`central/ego/personalidad.md`, especificación §2.11) y `central/THIRD_PARTY_NOTICES.md` para el código tomado de Hermes.
 - [ ] Revisiones automáticas en GitHub para `central/` (pruebas, `ruff`, `mypy`) y control de que no haya claves ni direcciones de servidores.
