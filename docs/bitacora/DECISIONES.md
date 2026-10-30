@@ -494,3 +494,10 @@ Gregory: «no me gustan esos riesgos» y «hagámoslo como recomiendas».
 - **Opciones:** (a) en GitHub, en cada subida: corre aunque nadie abra sesión, pero estrena un servicio con riesgos conocidos (piezas de terceros alteradas, como CVE-2025-30066; permisos de más; órdenes metidas desde propuestas de cambio), aunque todos tenían protección; (b) en cada sesión: sin servicios nuevos ni claves, y toda subida al cerebro pasa por una sesión. **Elegida (b).**
 - **Para después:** las revisiones en GitHub se vuelven a decidir al armar la base del código de Ego (fase 0), con sus riesgos explicados.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0112 · 2026-10-30 · Fase 0 de Ego: herramientas de revisión, revisiones en la PC y llaves en dos tiempos
+Gregory: «Sí» a las tres recomendaciones.
+- **Herramientas de construcción, solo en la PC** (nunca en el servidor): pytest 9.1.1, ruff 0.17.0 y mypy 2.4.0, con versiones fijas y la regla de no instalar nada publicado hace menos de dos semanas (`exclude-newer` de uv). Fallos revisados en OSV el 2026-10-30: pytest tuvo CVE-2025-71176 (carpetas temporales), arreglado en 9.0.3; de sus diez piezas, solo Pygments tuvo fallos (cuelgues con textos preparados), arreglados en 2.20.0. Ego no instala nada en la fase 0: usa lo que trae Python (configuración, SQLite y su búsqueda por palabras).
+- **Revisiones:** las pruebas, ruff y mypy de `central/` corren en la PC en cada sesión, dentro de `scripts/verificar-cerebro.sh`, igual que Gedo Mazo (D-0111). GitHub se vuelve a decidir en la fase 6, cuando Ego vaya al servidor.
+- **Llaves (D-0108):** en la fase 0 se hace el código que las recibe (la carpeta de llaves de `systemd-creds` o, en la PC, variables de entorno); la parte del servidor se arma en la fase 6, con Gregory paso a paso.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

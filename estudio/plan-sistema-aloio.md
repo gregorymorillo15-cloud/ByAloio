@@ -16,7 +16,7 @@ Actualizado el 2026-10-30 con todo lo decidido hasta D-0107. Reemplaza al «plan
 
 ## Lo próximo, por horizonte
 **Esta semana**
-- [ ] Plantillas del informe de diagnóstico y de la propuesta con cotización y el descuento de 50 USD (capa 6).
+- [ ] Plantillas del informe de diagnóstico y de la propuesta con cotización y el descuento de 50 USD (capa 6). **Pospuestas por Gregory el 2026-10-30 para avanzar con el desarrollo; se retoman más adelante.** Lo que deben llevar ya está decidido en las fichas de Sakura y Killua (`gedo-mazo/agentes/empresa/aprobado-2026-10-30/fichas-clientes-y-entrega.md`) y en `estudio/servicios-y-precios.md`.
 - [ ] Revisar la renovación de los servidores y el correo de Hostinger (capa 8).
 - [ ] Buscar contador y abogado de confianza (capa 0).
 - [ ] Hablar con tres contadores sobre la factura electrónica de sus clientes (capa 6).
