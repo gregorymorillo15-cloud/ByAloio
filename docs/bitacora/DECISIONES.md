@@ -450,3 +450,14 @@ Por ahora las direcciones solo ordenan el organigrama, sin un agente propio al f
 
 En lo que se le muestra a Yan, Ego «representa a los socios», para que el socio no quede excluido. Las aprobaciones de nivel 1 siguen siendo de Gregory (D-0057), hasta la revisión con Yan (D-0076).
 
+
+## D-0107 · 2026-10-30 · Se cierra la etapa cero de la central y empieza la etapa 1 (construcción)
+Gregory: «construir esa empresa es nuestra meta [...] avanzaremos a la etapa 1».
+- **Qué se cierra:** la etapa cero de la central exigida por D-0048. Está definido el organigrama (Ego, tres direcciones, ocho departamentos y 41 agentes, D-0106), todas las fichas y skills aprobadas por ahora (D-0102), el espectro de servicios (D-0105) y la documentación formal para el socio (`estudio/documentos/`).
+- **Qué empieza:** la etapa 1, construir la empresa diseñada. Se sigue la hoja de ruta de `docs/PLAN.md`.
+- **Orden de arranque:**
+  1. Poner al día la especificación de Ego v1 (`docs/especificacion/ego-v1.md`) con D-0081 (lo de Hermes), D-0082, D-0083, la defensa de D-0051, el camino 1 de D-0054 y las especialidades de D-0101; y escribir el plan por entregas. Gregory lo aprueba antes de programar (sección 7: proyecto entero definido antes de VS Code).
+  2. Pieza 0: Gedo Mazo con SkillSpector como aduana (D-0094).
+  3. Ego v1, fases 0 a 6.
+- **Lo que no cambia:** lo aprobado «por ahora» se revisa con Yan (D-0076); la rama `personajes-oficina` no se une a la principal todavía; el negocio (primer cliente antes del 25-nov) puede adelantarse si Gregory lo decide.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

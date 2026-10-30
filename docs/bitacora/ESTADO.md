@@ -1,32 +1,33 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-29 21:40 · por: cierre de la sesión de seguridad, desmonte y repositorios, en la nube (Claude)_
+_Última actualización: 2026-10-30 09:45 · por: cierre de la sesión de aprobaciones, diagramas y documentación para el socio, en la nube (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
 - **Tipo:** interno de la empresa
 - **Agente del proyecto:** Ego (el central), por construir
-- **Fase del ciclo ALOIO (0 a 8):** etapa cero de la central completa (D-0048). Ego v1 ya tiene especificación y plan; **no se construye hasta definir todos los agentes y el organigrama**
-- **Fase del plan (`docs/PLAN.md`):** en espera hasta cerrar la etapa cero completa
-- **Semáforo:** verde (avance hoy: dos departamentos nuevos, Seguridad y Desmonte; todos los agentes con nombre; cinco repositorios aprobados para Gedo Mazo con SkillSpector como aduana; fichas de Construcción, Seguridad y Desmonte escritas)
+- **Fase del ciclo ALOIO (0 a 8):** **etapa 1, construcción** (D-0107). La etapa cero de la central se cerró el 2026-10-30: organigrama, fichas, skills y espectro de servicios aprobados por ahora
+- **Fase del plan (`docs/PLAN.md`):** antes de la pieza 0. Primera tarea: poner al día la especificación de Ego v1 y escribir el plan por entregas, para que Gregory los apruebe
+- **Semáforo:** verde (avance hoy: todas las fichas y skills aprobadas, voz, Instagram y espectro decididos, tres direcciones, diagramas y PDF formal para Yan; etapa cero cerrada)
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0096, método ALOIO v1 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0107, método ALOIO v1 y su kit.
 - **La central en 3D (foto fija):** el edificio con su plano definitivo (D-0062, D-0064) en `central/oficina/edificio/`, con Ego y los seis jefes sentados en sus escritorios. Se rehace con los programas de esa carpeta (Blender 5.2.2). Diseño de la versión en vivo: `docs/especificacion/oficina-3d.md`.
 - **Ego:** Sukuna en el cuerpo de Megumi, aprobado por ahora (D-0063).
 - **Agentes con personaje:** Hinata, Nobara, Sai y Neji (Comercial y marca); Sakura, Killua, Gon y Shoko (Clientes y entrega) (D-0065). Ropa normal; personajes femeninos con pecho grande y blusa en V (D-0066).
 - **El cerebro con la araña:** página animada aprobada (D-0061) en `central/oficina/cerebro/`; se abre con doble clic y se pone al día con `node central/oficina/cerebro/construir.js`.
 - **Cerebro operable (piloto, D-0068):** `central/oficina/cerebro/cerebro-operable.html`, con la araña de alambre elegida (D-0073): se gira, se acerca, se busca y cada punto se abre con su documento. Se pone al día con `node central/oficina/cerebro/construir-operable.js`. Falta que Gregory lo pruebe.
 - **Personajes de la oficina:** los seis jefes (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika y Netero) aprobados por Gregory, con modelo de Blender, fotos y programa cada uno, en `central/oficina/personajes/` (D-0059, D-0060), más Ego y los ocho agentes de arriba.
-- Organigrama v3 (`estudio/organigrama-empresa.md`): Ego, 8 departamentos y 41 agentes, todos con nombre (D-0055, D-0085, D-0089, D-0090, D-0092); lista de lo delicado (D-0057); poder de freno de Gojo y Kurapika (D-0096); fichas en `estudio/fichas/` (todas aprobadas por ahora, D-0100).
+- Organigrama v3 (`estudio/organigrama-empresa.md`): Ego, 3 direcciones (D-0106), 8 departamentos y 41 agentes, todos con nombre (D-0055, D-0085, D-0089, D-0090, D-0092); lista de lo delicado (D-0057); poder de freno de Gojo y Kurapika (D-0096); fichas en `estudio/fichas/` (todas aprobadas por ahora, D-0100).
 - Gedo Mazo: base ECC (D-0049, D-0053) más security-audit de Cloudflare, Lean REA, Diagram Design y headcount; toda skill entra por SkillSpector (D-0086, D-0092, D-0094 a D-0096). La carpeta `gedo-mazo/` está por crear (pieza 0 de `docs/PLAN.md`).
 - `aloio-historial` creado; Pixel Fund ya sube ahí sus conversaciones.
 - Kit e instrucciones de regularización subidos a los cuatro proyectos.
 - Este repositorio ya trabaja con el método ALOIO v1 (arranque automático y comandos).
+- Documentación de la empresa para el socio: diagramas en `estudio/diagramas/` y PDF formal en `estudio/documentos/`.
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
-- 2026-10-30: diagramas de ALOIO terminado para Yan en `estudio/diagramas/` ([página](https://claude.ai/artifact/9fHiyoD8uKLZTYnfCZ34Pa)).
+- Sesión del 2026-10-29 noche al 2026-10-30 (aprobaciones, revisión de las 680 skills, diagramas y PDF para Yan, cierre de la etapa cero, en la nube): ver `docs/bitacora/sesiones/2026-10-30-0945.md`.
 - Sesión del 2026-10-28: ver `docs/bitacora/sesiones/2026-10-28-0859.md`.
 - Sesión del 2026-10-28 (personajes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1130.md`.
 - Sesión del 2026-10-28 (la oficina, Ego y los primeros agentes, en la PC): ver `docs/bitacora/sesiones/2026-10-28-1330.md`.
@@ -40,11 +41,9 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1b. **Historial del cerebro (D-0080):** Gregory pide la exportación de datos de claude.ai y la adjunta; se limpia con `scripts/historial-cerebro.py` y se sube a `aloio-historial/byaloio/`.
 1c. **Seguridad:** Pixel Fund tiene escrita la dirección de su servidor en `docs/bitacora/DECISIONES.md`: pedirle a su agente que la quite (y del historial de cambios si se decide).
 1d. **Índice del cerebro y verificación (D-0083):** `INDICE.md` (se rehace con `node scripts/indice-cerebro.js`) y `scripts/verificar-cerebro.sh` al iniciar cada sesión. Mantener: al cerrar sesión, rehacer el índice.
-2. **Etapa cero de la central (sigue):** todas las fichas aprobadas por ahora (D-0100); (hecho el 2026-10-29 en la noche: las fichas aprobadas ya tienen las skills de headcount y Diagram Design, el poder de freno, la tabla de tareas y los nombres); **falta: especialidades propias de Ego**; guion de Recepción cerrado por ahora (D-0098, [Guion de Recepción (Hinata)](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ)); quedan tres puntos por revisar en el documento (Stripe en RD, la palabra «almacenar», «unos minutos» de noche). (Hora del lote diario: 6:30 a. m., D-0097.)
+2. **Etapa 1, primera tarea (D-0107):** poner al día `docs/especificacion/ego-v1.md` con D-0081 (voz, búsqueda en conversaciones, compresión, bóveda de llaves, personalidad), D-0082, D-0083, la defensa de D-0051, el camino 1 de D-0054 y las especialidades de D-0101; escribir el plan por entregas; Gregory lo aprueba. Después: pieza 0 (Gedo Mazo con SkillSpector) y Ego v1 en VS Code, desde la PC de Gregory.
 2b. **Investigación a cargo de Gregory:** skills de República Dominicana (DGII, e-CF, ONAPI, Cámara de Comercio, TSS) y repositorios de agentes administrativos (headcount ya es uno).
 2c. **Seguridad, sin esperar a Ego:** llave propia de Claude para Maki con tope (D-0091); Maki y Gojo revisan los 24 hallazgos de ADJUDICADO; guardar el informe de Lee Bryan en `clientes/`.
-2d. **Al empezar a desarrollar:** pieza 0 (Gedo Mazo con SkillSpector) y las tareas nuevas de `docs/PLAN.md`.
-3. **Especificación de Ego v1:** incorporar lo de D-0081 (voz, búsqueda en conversaciones, compresión, bóveda de llaves, personalidad), D-0082 (ve todo el cerebro) y D-0083 (navega con el índice); además, el camino 1 de D-0054 y la defensa de D-0051. Después, el plan por entregas y recién entonces construir en VS Code.
 4. **Urgente de negocio:** meta del primer cliente antes del 25-nov-2026. Lo que más urge: plantillas del informe de diagnóstico y de la propuesta. Gregory decide cuándo se trabaja.
 5. Los cuatro proyectos tienen el método v1, suben sus conversaciones a `aloio-historial` y están conectados en vivo con el cerebro (D-0079).
 6. Esperar las demás partes de la investigación de Gemini y filtrarlas.

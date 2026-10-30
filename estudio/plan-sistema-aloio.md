@@ -1,9 +1,9 @@
 # Plan maestro de ALOIO
 
-Actualizado el 2026-10-29 con todo lo decidido hasta D-0096. Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
+Actualizado el 2026-10-30 con todo lo decidido hasta D-0107. Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
 
 - Este archivo es **la fuente de verdad del avance**: una casilla `[x]` es algo hecho o decidido; `[ ]`, algo pendiente.
-- Lo que se va a programar tiene su **hoja de ruta** en `docs/PLAN.md` (de Gedo Mazo y Ego v1 a la oficina 3D, más las tareas nuevas para cuando empecemos a desarrollar) y cada pieza su plan por fases; hoy todo en espera hasta cerrar la etapa cero (D-0048).
+- Lo que se va a programar tiene su **hoja de ruta** en `docs/PLAN.md` (de Gedo Mazo y Ego v1 a la oficina 3D, más las tareas nuevas para cuando empecemos a desarrollar) y cada pieza su plan por fases; la etapa cero se cerró el 2026-10-30 y ya se avanza en la construcción (D-0107).
 - `/iniciar-sesion` lee este plan y la hoja de ruta para proponer «vamos por aquí; falta esto»; `/cerrar-sesion` los deja al día.
 - Lo aprobado «por ahora» se revisará con el socio, Yan Hernández (D-0076).
 - Vista para leer en el celular: [Plan maestro de ALOIO: cómo vamos](https://claude.ai/artifact/THW3PpR8CKg5N7Be5fATwX) (se rehace cuando cambia este archivo).
@@ -11,7 +11,7 @@ Actualizado el 2026-10-29 con todo lo decidido hasta D-0096. Reemplaza al «plan
 
 ## Dónde estamos
 - **Meta del momento:** 1 cliente pagado antes del 25 de noviembre de 2026 (luego 3 antes del 24-ene-2027 y 5 antes del 26-abr-2027).
-- **Etapa:** etapa cero de la central (planear y diseñar todo antes de programar, D-0037 y D-0048).
+- **Etapa:** etapa 1, construcción de la central (D-0107). La etapa cero (D-0037, D-0048) se cerró el 2026-10-30.
 - **Lo que no puede esperar:** las plantillas de diagnóstico y propuesta, y la renovación de los servidores y el correo de Hostinger (primera semana de noviembre).
 
 ## Lo próximo, por horizonte
@@ -27,12 +27,15 @@ Actualizado el 2026-10-29 con todo lo decidido hasta D-0096. Reemplaza al «plan
 - [ ] Montar el «comenta y recibe» de Instagram con OpenReply y una palabra corta, IA o EGO (decidido en D-0104) (capa 5).
 - [ ] Perfil de Google de ALOIO y preguntas frecuentes, para aparecer en ChatGPT (capa 5).
 
-**Etapa cero (sigue en paralelo)**
-- [ ] (Fichas aprobadas, D-0100; skills y tareas pasadas el 2026-10-29) Falta: pasar a las fichas aprobadas las skills de headcount y Diagram Design y la tabla de tareas; especialidades de Ego y guion de Recepción (capa 2).
+**Etapa cero (cerrada el 2026-10-30, D-0107)**
+- [x] Fichas y skills de todos los agentes, incluido Ego, aprobadas por ahora (D-0100, D-0101, D-0102); guion de Recepción cerrado por ahora (D-0098).
+- [x] Organigrama con tres direcciones (D-0106) y documentación formal de la empresa para el socio (`estudio/documentos/`).
 - [ ] Investigación de Gregory: skills de República Dominicana y repositorios de agentes administrativos (capa 2).
 - [x] Decisiones de voz, Instagram y espectro completo (D-0103, D-0104, D-0105).
 
-**Después de cerrar la etapa cero**
+**Etapa 1: construcción (desde el 2026-10-30)**
+- [ ] Poner al día la especificación de Ego v1 (D-0081, D-0082, D-0083, D-0051, camino 1 de D-0054, D-0101) y escribir el plan por entregas; Gregory lo aprueba (capa 3).
+- [ ] Pieza 0: Gedo Mazo con SkillSpector (capa 2).
 - [ ] Construir Ego v1 (`docs/PLAN.md`), y después las entregas v2 a v4 (capa 3).
 
 ## Capa 0 · Formalización

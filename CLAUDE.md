@@ -23,7 +23,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Estudio In
 - **Detalle:** `estudio/empresa.md` (visión, presencia, metas completas, situación), `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`, `proyectos/`, `estudio/formalizacion.md`.
 
 ## 3. El equipo
-Gregory decide; los agentes investigan, redactan, construyen y revisan. **Ego** (Sukuna, D-0063) es el agente central y la representación de Gregory como dueño: ve todo el cerebro (D-0082) y solo aprueba dentro de los límites de D-0057. Ocho departamentos con su jefe (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika, Netero, Gojo y Ging) y 41 agentes (D-0085, D-0092); Gojo y Kurapika pueden frenar el trabajo de cualquier área (D-0096); toda skill nueva pasa por SkillSpector (D-0094): `estudio/organigrama-empresa.md`, `estudio/fichas/`, `estudio/ego.md`.
+Gregory decide; los agentes investigan, redactan, construyen y revisan. **Ego** (Sukuna, D-0063) es el agente central y la representación de Gregory como dueño: ve todo el cerebro (D-0082) y solo aprueba dentro de los límites de D-0057. Tres direcciones (Negocios, Desarrollo, y Control y Operaciones, D-0106) sobre ocho departamentos con su jefe (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika, Netero, Gojo y Ging) y 41 agentes, todas las fichas aprobadas por ahora (D-0085, D-0092, D-0102); Gojo y Kurapika pueden frenar el trabajo de cualquier área (D-0096); toda skill nueva pasa por SkillSpector (D-0094): `estudio/organigrama-empresa.md`, `estudio/fichas/`, `estudio/ego.md`.
 
 ## 4. Cómo escribo
 Voz propia en `voz/`: **leerla antes de escribir cualquier texto en mi nombre**; objeciones en `ventas/objeciones.md`. Trato respetuoso y directo; en plural, como estudio («estamos», «haremos»); breve y sereno; propone un primer paso concreto y de bajo riesgo; explica las condiciones; ante la urgencia, me anclo en la fecha de compromiso. En el primer contacto: una frase de qué hacemos, el dolor del cliente y preguntas concretas, sin precios.
@@ -68,6 +68,10 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (10-29) El cerebro debe saberlo todo al momento: si no se entera de un cambio, ese es el error a arreglar. Guardar el histórico de todas las conversaciones, también las del cerebro.
 - (10-29) Cuando nombra un repositorio (a veces con el nombre aproximado), buscarlo, revisarlo y decir qué se aprovecha para ALOIO y sus productos, con sus cuidados; aprueba en el momento.
 - (10-29) En los nombres decide él: si no le gustan, propone los suyos (ANBU numerados, Razor y Dwun). Antes de proponer, revisar qué nombres ya están usados en todos los puestos.
+- (10-30) Para el socio, presentar por cargos y nombres de departamento, sin nombres de agentes, y en plural: Ego «representa a los socios».
+- (10-30) Antes de proponer skills o herramientas, revisar todas las fuentes disponibles y decir cuáles quedaron fuera y por qué (E-0009).
+- (10-30) Las respuestas y comentarios que deja dentro de los documentos son sus decisiones: leerlos y registrarlos.
+- (10-30) Para la documentación formal de la empresa, tono técnico y formal, explicativo, en PDF.
 
 ## 8. Dónde está la información
 `INDICE.md` es el mapa completo (se rehace solo). Lo más usado:
@@ -85,4 +89,4 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 4. «Trae lo nuevo de GitHub»: revisar cambios sin subir (si los hay, preguntar) y traer.
 
 ## 10. Construcción de la central (`central/`)
-Aquí se construirá Ego (D-0041). **No se programa hasta definir la central completa** (D-0048). Mientras se construye, los documentos del cerebro no se editan: los cambios se me proponen.
+Aquí se construye Ego (D-0041). La central ya está definida: la etapa cero se cerró el 2026-10-30 y estamos en la etapa 1 (D-0107). Antes de programar, la especificación de Ego v1 y su plan por entregas se ponen al día y Gregory los aprueba. Mientras se construye, los documentos del cerebro no se editan: los cambios se me proponen.
