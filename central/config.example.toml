@@ -1,0 +1,65 @@
+# Configuración de Ego (ejemplo). Sin llaves: las llaves salen de la bóveda (ver .env.example).
+# Especificación: docs/especificacion/ego-v1.md (§2.2, §2.6, §4 y §8).
+
+# Hora de República Dominicana: 4 horas menos que la hora universal, sin cambio de verano.
+utc_offset_hours = -4
+
+# Número de chat de Gregory en Telegram. Lo pone Gregory (el agente le explica cómo verlo).
+telegram_chat_id = 0
+
+# Memoria de Ego. Si la ruta no empieza en la raíz, se cuenta desde la carpeta de este archivo.
+db_path = "datos/ego.sqlite"
+
+# Archivos que Ego nunca lee en modo pruebas (D-0042).
+test_mode_exclusions = ["clientes/", "estudio/costos-fijos.md", "estudio/formalizacion.md"]
+
+# Modelos de IA, en orden de preferencia.
+ai_models = ["modelo-de-ejemplo"]
+
+[schedule]
+daily = "19:00"
+weekly_day = "domingo"
+weekly = "19:00"
+
+# Semáforo (D-0044).
+[thresholds]
+green_days = 5
+yellow_changes = 5
+yellow_client_wait_hours = 72
+red_client_days = 5
+red_own_days = 14
+
+# Tope de gasto en IA (D-0042).
+[budget]
+monthly_usd = "50"
+warn_ratio = "0.8"
+
+[[repos]]
+name = "ByAloio"
+github = "gregorymorillo15-cloud/ByAloio"
+nicknames = ["el cerebro", "la central"]
+kind = "propio"
+
+[[repos]]
+name = "Pixel Fund"
+github = "gregorymorillo15-cloud/egos-pixel-fund"
+nicknames = ["el fondo"]
+kind = "propio"
+
+[[repos]]
+name = "ADJUDICADO"
+github = "gregorymorillo15-cloud/adjudicado"
+nicknames = ["la app"]
+kind = "propio"
+
+[[repos]]
+name = "Reels Studio"
+github = "gregorymorillo15-cloud/bestvacationstours-videoapp"
+nicknames = ["los videos", "BVT"]
+kind = "cliente"
+
+[[repos]]
+name = "J-ROD"
+github = "gregorymorillo15-cloud/j-rod"
+nicknames = ["el basket"]
+kind = "cliente"
