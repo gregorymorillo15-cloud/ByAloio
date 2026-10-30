@@ -3,9 +3,9 @@
 Método ALOIO (`estudio/metodologia.md`). Cada fase termina solo cuando se cumple su **«Terminado significa»**. No se empieza una fase sin cerrar la anterior, salvo que Gregory lo autorice. Una tarea se marca `[x]` solo cuando su prueba pasó.
 
 - **Etapa 1, construcción (D-0107, 2026-10-30):** la etapa cero de la central quedó cerrada (D-0048 cumplida). Primero se pone al día la especificación de Ego v1 y su plan por entregas; con eso aprobado, se programa la pieza 0 y Ego v1.
-- **Qué se construye primero:** Gedo Mazo con su aduana (pieza 0) junto con Ego v1, según `docs/especificacion/ego-v1.md` (aprobada, D-0046).
+- **Qué se construye primero:** Gedo Mazo con su aduana (pieza 0) junto con Ego v1, según `docs/especificacion/ego-v1.md` (aprobada, D-0046; versión 2 del 2026-10-30, pendiente de aprobación).
 - **Dónde:** `central/` (D-0041). Reglas del código: `central/CLAUDE.md`.
-- **Entregas siguientes (sin planificar todavía):** v2 bandeja de aprobaciones, encargos y avisos de servidores, copias, pagos y renovaciones; v3 agentes de área y jefes de departamento; v4 oficina 3D. Cada una pasa antes por su etapa cero.
+- **Entregas de Ego:** ver «Plan por entregas» abajo. Cada entrega pasa antes por su etapa cero; solo Ego v1 tiene ya sus fases detalladas.
 
 ## Hoja de ruta de construcción (todo lo que se va a programar, en orden)
 
@@ -26,6 +26,20 @@ Añadida el 2026-10-29 y ampliada el mismo día con Seguridad, Desmonte y Gedo M
 | Futuro | ALOIO como PSFE | Margen propio en facturación electrónica | Meta, sin plan (D-0078) | — |
 
 El orden puede cambiar si Gregory lo decide (por ejemplo, adelantar la Recepción por la meta del primer cliente). Los proyectos de cliente y los productos propios (ADJUDICADO, Pixel Fund, J-ROD, Reels Studio) llevan su propio `docs/PLAN.md` en su repositorio.
+
+## Plan por entregas (2026-10-30, pendiente de aprobación)
+
+Qué trae cada entrega de Ego y qué se necesita para empezarla. Una entrega empieza solo cuando la anterior pasó su «Terminado significa», salvo que Gregory decida otra cosa. Las piezas de la tabla de arriba con número (2b, 3, 4, 6, 7) se arman dentro de estas entregas o en paralelo, cuando Gregory lo decida.
+
+| Entrega | Qué trae | Necesita antes | Cómo se sabe que terminó |
+| --- | --- | --- | --- |
+| **Pieza 0 · Gedo Mazo** | La biblioteca única de skills con SkillSpector como aduana; las nueve skills que Ego usa en v1 ya escaneadas y adaptadas | Instalar SkillSpector (nivel 1) | Su «Terminado significa», más abajo |
+| **Ego v1 · ve y cuenta** | Lee todo el cerebro y el estado en vivo; semáforo y metas calculados con código; resumen diario y semanal; preguntas por texto y por voz; búsqueda en el cerebro y en su historia; avisos inmediatos; aprende de Gregory; personalidad propia | Llave de GitHub, bot de Telegram, clave de IA, bóveda, espacio en el servidor (especificación §7) | Semana real con Gregory (fase 6) |
+| **Ego v2 · aprueba y encarga** | Bandeja de aprobaciones con los niveles de D-0057 y el lote de las 6:30 a. m. (D-0097); encargos de Gregory a los jefes; avisos de servidores, copias, pagos y renovaciones; resúmenes mensual a anual; de Hermes: tareas programadas hablando, leer PDF y fotos, perfiles para Ego Adjudicado y Ego Pixel Fund, WhatsApp y correo, conexiones MCP con permiso por herramienta, skills que Ego propone y «terminado con evidencia»; aprobación sellada (D-0051); despachador de encargos y lote y bandeja (D-0101); registro único de contactos de Nobara (D-0105); Seguridad en vivo (pieza 2b) | Etapa cero de v2 (abre con lo que Gregory diga en la semana real de v1) | Su propia etapa cero |
+| **Ego v3 · el equipo trabaja** | Los 41 agentes y sus jefes revisando (D-0033, D-0034), con el poder de freno de Gojo y Kurapika (D-0096); árbitro entre áreas (D-0101); informe mensual de cada cliente, que prepara Gon y envía Ego (D-0105); tablero de encargos tomado de Hermes; voz de respuesta junto con Hinata (D-0103); varios modelos para respuestas importantes y puntos de restauración (Hermes, opcionales) | v2 funcionando; etapa cero de v3 | Su propia etapa cero |
+| **Ego v4 · la oficina en vivo** | Oficina 3D y cerebro con la araña conectados a datos reales (D-0067); sótano de Desmonte y sala de control; los avisos en vivo del equipo de construcción desde la PC (D-0054, camino 2); servidor para que la oficina y el panel hablen con Ego | v3 funcionando; personajes nuevos | Su propia etapa cero |
+
+**El negocio puede adelantarse:** la Recepción con texto (pieza 3), el «comenta y recibe» de Instagram (pieza 4) y la factura electrónica (pieza 7) sirven a la meta del primer cliente y pueden construirse en paralelo con Ego si Gregory lo decide (D-0105).
 
 ### Cómo funciona la guía al desarrollar
 1. Al abrir la sesión (`/iniciar-sesion`), el arranque lee `docs/bitacora/ESTADO.md` y este plan, y propone: «vamos por la pieza X, fase Y; la siguiente tarea es Z».
@@ -81,21 +95,26 @@ Salieron de la sesión de seguridad, desmonte y repositorios (D-0085 a D-0096). 
 Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empezar la fase).
 - [ ] Estructura de `central/` (paquete `ego`, `tests/`, `pyproject.toml` con Python 3.12 y `uv`), con versiones fijas.
 - [ ] Revisión de fallos conocidos de cada biblioteca antes de instalarla, explicada a Gregory en llano.
-- [ ] Configuración en archivo (repositorios y apodos, horarios, exclusiones del modo pruebas, umbrales del semáforo, tope de gasto, modelos de IA) validada al arrancar; claves solo por variables de entorno, con `.env.example` sin valores.
-- [ ] Base SQLite con sus tablas (lecturas, semáforo, gasto, avisos, conversaciones).
+- [ ] Configuración en archivo (repositorios y apodos, horarios, exclusiones del modo pruebas, umbrales del semáforo, tope de gasto, modelos de IA) validada al arrancar.
+- [ ] Claves desde la bóveda elegida (especificación §3 y §9), nunca en archivos de texto; `.env.example` solo con los nombres, sin valores.
+- [ ] Base SQLite con sus tablas (lecturas, semáforo, gasto, avisos, conversaciones, aprendizajes, camino de cada respuesta) y su búsqueda por palabras.
+- [ ] Archivo de personalidad de Ego (`central/ego/personalidad.md`, especificación §2.11) y `central/THIRD_PARTY_NOTICES.md` para el código tomado de Hermes.
 - [ ] Revisiones automáticas en GitHub para `central/` (pruebas, `ruff`, `mypy`) y control de que no haya claves ni direcciones de servidores.
 
 **Terminado significa**: `uv run pytest`, `ruff` y `mypy` pasan en la PC y en GitHub; Ego arranca con una configuración de ejemplo y se niega a arrancar si falta un dato obligatorio, diciéndolo en español.
 
-### Fase 1 · Lectura de los repositorios
+### Fase 1 · Lectura del cerebro y de los proyectos
 **Antes:** Gregory crea la llave de GitHub de Ego (el agente lo guía; especificación §3).
-- [ ] Cliente de GitHub de solo lectura para los cinco repositorios; detecta cambios cada hora y solo vuelve a leer lo que cambió.
-- [ ] Lectura de `ESTADO.md`, `PLAN.md`, cambios de 30 días y resultado de las revisiones de GitHub; si el proyecto no tiene método, lo marca «sin método».
+- [ ] Cliente de GitHub de solo lectura para los cinco repositorios; detecta cambios cada hora en el cerebro y en `estado-vivo` y solo vuelve a leer lo que cambió.
+- [ ] Lectura del cerebro con `INDICE.md` como mapa, cualquier documento a pedido y búsqueda por palabras en todo el cerebro y en `aloio-historial`, rehecha cuando cambian (especificación §2.1 y §2.9).
+- [ ] Estado de cada proyecto desde `estado-vivo` (D-0079); de los repositorios, solo el resultado de las revisiones de GitHub y los cambios de 30 días; si el proyecto no tiene método, lo marca «sin método»; si tiene cambios que no llegaron a `estado-vivo`, lo dice.
+- [ ] Agregar la línea de agentes y resultado (APROBADO o DEVUELTO, con hallazgos) a la plantilla del diario y a `/cerrar-sesion` del kit del método, subirla a los cuatro proyectos y leerla de los diarios (D-0054, especificación §2.12).
+- [ ] Detector de frases que parecen órdenes en lo que lee (D-0051, especificación §3).
 - [ ] Exclusiones del modo pruebas (D-0042).
 - [ ] Escritura solo en `tablero/` de ByAloio, impedida por código en cualquier otra ruta.
 - [ ] Lo leído se guarda marcado como datos externos.
 
-**Terminado significa**: pasan las comprobaciones 2, 3 y 5 de la especificación (§6); una lectura real de los cinco repositorios, sin enviar nada, muestra en la terminal qué encontró de cada uno.
+**Terminado significa**: pasan las comprobaciones 2, 3, 5 y 7e de la especificación (§6); una lectura real del cerebro, de `estado-vivo` y de los cuatro repositorios, sin enviar nada, muestra en la terminal qué encontró de cada uno, y una búsqueda de prueba en el cerebro encuentra el documento correcto.
 
 ### Fase 2 · Cálculos
 - [ ] Días desde la última tarea cerrada, porcentaje de la fase, cambios frente a tareas cerradas, estado de las pruebas y próximo cobro.
@@ -118,8 +137,19 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empe
 - [ ] Contador de gasto por llamada, aviso al 80 % y paso a modo sin IA al llegar a 50 USD al mes.
 - [ ] Resúmenes redactados por la IA con los números del código.
 - [ ] Preguntas en lenguaje normal, con apodos, con la fuente de cada dato; si piden hacer algo, explica que llega en v2.
+- [ ] Personalidad, las cuatro especialidades de v1 y las nueve skills de Gedo Mazo cargadas solo cuando hacen falta (especificación §2.11).
+- [ ] Búsqueda en sus conversaciones y camino de cada respuesta guardado por el código (D-0067).
+- [ ] Compresión de conversaciones largas (especificación §2.10).
+- [ ] Contenido externo siempre marcado como datos y defensa tomada de Hermes con sus arreglos (D-0051).
 
-**Terminado significa**: los cinco ejemplos de preguntas de la especificación (§2.4) responden bien y con su fuente en el chat de prueba; con la IA apagada o el tope alcanzado, todo sigue funcionando con plantilla; la prueba del tope pasa.
+**Terminado significa**: los ejemplos de preguntas de la especificación (§2.4) responden bien y con su fuente en el chat de prueba; pasan las comprobaciones 7d, 7f y 7g (§6); con la IA apagada o el tope alcanzado, todo sigue funcionando con plantilla; la prueba del tope pasa.
+
+### Fase 4b · Notas de voz
+**Antes:** Gregory decide dónde se pasan a texto (especificación §9, decisión 1).
+- [ ] Recibir audios por Telegram, pasarlos a texto, mostrar lo entendido en una línea y responder; borrar el audio.
+- [ ] Costo de la transcripción dentro del tope; si falla, pedir el mensaje escrito.
+
+**Terminado significa**: pasa la comprobación 7c (§6) con tres audios reales de Gregory, y el gasto queda anotado.
 
 ### Fase 5 · Avisos inmediatos
 - [ ] Proyecto en rojo o dos semanas sin avance; agente dando vueltas; pruebas en rojo; posible clave expuesta (sin repetirla); meta a 7 días sin cumplir.
@@ -139,7 +169,7 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empe
 
 ### Fase 6 · Servidor y semana real
 **Antes:** Gregory confirma el espacio en el servidor mediano y **autoriza el despliegue** (no se toca producción sin su confirmación).
-- [ ] Contenedor en el servidor mediano, siempre encendido, con copia de la base SQLite.
+- [ ] Contenedor en el servidor mediano, siempre encendido, con copia de la base SQLite y las claves desde la bóveda (comprobación 7h).
 - [ ] Semana real con Gregory.
 
 **Terminado significa**: pasa la comprobación 8 (§6): siete resúmenes diarios y el semanal a su hora, al menos 10 preguntas reales de Gregory con respuestas correctas y con su fuente, el gasto bajo el tope, y Ego guardó y usó al menos un aprendizaje real de Gregory. Gregory dice qué le sobra o le falta, y eso abre la etapa cero de v2.
