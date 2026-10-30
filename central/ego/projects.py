@@ -11,7 +11,7 @@ from typing import Literal
 from ego.brain import sync_repo
 from ego.config import Config, Repo
 from ego.db import get_document, save_document_with_findings
-from ego.github import Commit, GitHubClient, GitHubError, GitHubNotFound, RunStatus
+from ego.github import Commit, GitHubBlocked, GitHubClient, GitHubError, GitHubNotFound, RunStatus
 from ego.injection import find_injections
 
 DEFAULT_BRANCH = "main"
@@ -124,6 +124,8 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
         commits = tuple(client.commits_since(repo.github, branch, now - timedelta(days=WINDOW_DAYS)))
         try:
             tests = client.latest_run(repo.github, branch)
+        except GitHubBlocked:
+            raise
         except GitHubError:
             notes.append(f"pruebas de GitHub: no se pudieron ver para «{repo.name}».")
         if not has_method:

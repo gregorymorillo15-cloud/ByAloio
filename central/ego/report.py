@@ -55,7 +55,7 @@ def render_report(
 
 def clean(text: str) -> str:
     """Drop control characters (ANSI escapes and the like) from text that came from outside."""
-    return "".join(c for c in text if c == "	" or unicodedata.category(c) != "Cc")
+    return "".join(" " if c.isspace() else c for c in text if c.isspace() or unicodedata.category(c) != "Cc")
 
 
 def _finding_line(finding: Finding) -> str:

@@ -312,3 +312,22 @@ def test_failing_fallback_read_keeps_the_rest(conn: sqlite3.Connection, config: 
     p = read_projects(client, conn, config, NOW)[0]
     assert p.github_sha == "abc1234" and len(p.commits_30d) == 1 and p.tests is not None
     assert any("CLAUDE.md" in n and "500" in n for n in p.notes)
+
+
+@pytest.mark.parametrize(
+    ("response", "expected"),
+    [
+        (Response(401, {}, b"{}"), "rechazó la llave"),
+        (Response(403, {"x-ratelimit-remaining": "0"}, b"{}"), "límite"),
+        (Response(403, {"retry-after": "30"}, b"{}"), "esperar"),
+    ],
+)
+def test_key_and_rate_limit_problems_on_test_status_are_not_hidden(
+    conn: sqlite3.Connection, config: Config, response: Response, expected: str
+) -> None:
+    routes = vivo_routes({"proyectos/j-rod/vivo.md": VIVO_MD})
+    routes.update(repo_routes(JROD, LONG_SHA, []))
+    routes[f"{api(JROD)}/actions/runs?branch=main&per_page=1"] = response
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    assert p.github_sha == "" and expected in " ".join(p.notes)

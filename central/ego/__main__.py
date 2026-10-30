@@ -32,7 +32,7 @@ class _Parser(argparse.ArgumentParser):
     def error(self, message: str) -> NoReturn:
         if "not allowed with" in message:
             reason = "--leer y --buscar no se pueden usar juntos; elige uno"
-        elif "expected one argument" in message:
+        elif "expected one argument" in message and "--buscar" in message:
             reason = "--buscar necesita las palabras que quieres buscar"
         elif "--config" in message:
             reason = "falta --config con el archivo de configuración"
@@ -65,7 +65,7 @@ def main(argv: Sequence[str] | None = None, transport: Transport | None = None) 
     parser = _parser()
     args = parser.parse_args(argv)
     if args.buscar is not None and not args.buscar.strip():
-        parser.error("expected one argument")
+        parser.error("argument --buscar: expected one argument")
     try:
         config = load_config(args.config)
         open_db(config.db_path).close()

@@ -142,3 +142,9 @@ def test_control_characters_are_stripped_from_paths_and_findings() -> None:
     evil = Finding("a\x1b[31m.md", 2, "pide ignorar", source="ce\x07rebro")
     text = render_report([], [], [evil])
     assert "\x1b" not in text and "\x07" not in text
+
+
+def test_clean_keeps_word_breaks() -> None:
+    from ego.report import clean
+
+    assert " ".join(clean("foo\nbar baz\x1b[31m").split()) == "foo bar baz[31m"

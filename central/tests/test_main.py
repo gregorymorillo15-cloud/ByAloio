@@ -354,3 +354,10 @@ def test_main_leer_names_the_source_of_each_finding(
     monkeypatch.delenv("CREDENTIALS_DIRECTORY", raising=False)
     assert main(["--config", str(mini_config(tmp_path)), "--leer"], fake_world()) == 0
     assert "CLAUDE.md, línea 1 (cerebro)" in capsys.readouterr().out
+
+
+def test_config_without_value_still_says_config(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit):
+        main(["--config"])
+    err = capsys.readouterr().err
+    assert "--config" in err and "--buscar" not in err

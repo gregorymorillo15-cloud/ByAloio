@@ -256,7 +256,7 @@ class GitHubClient:
                 when = f"; se libera a las {reset:%H:%M} (hora de RD)"
             except (KeyError, ValueError, OverflowError, OSError):
                 pass
-            return GitHubError(f"se agotó el límite de pedidos a GitHub para «{repo}»{when}")
+            return GitHubBlocked(f"se agotó el límite de pedidos a GitHub para «{repo}»{when}")
         if status in (403, 429) and (
             "retry-after" in headers
             or "secondary rate limit" in response.body.decode("utf-8", "replace").lower()
@@ -265,11 +265,11 @@ class GitHubClient:
                 wait = f"{int(headers['retry-after'])} segundos"
             except (KeyError, ValueError):
                 wait = "un momento"
-            return GitHubError(
+            return GitHubBlocked(
                 f"GitHub pide esperar {wait} antes de seguir con «{repo}»; no es un problema de la llave"
             )
         if status == 401:
-            return GitHubError(f"GitHub rechazó la llave (vencida o mal copiada) al leer «{repo}»")
+            return GitHubBlocked(f"GitHub rechazó la llave (vencida o mal copiada) al leer «{repo}»")
         if status == 404:
             return GitHubNotFound(
                 f"GitHub no encontró «{repo}»: sin permiso o el repositorio no está incluido en la llave"
@@ -300,3 +300,7 @@ def _ci(headers: Mapping[str, str], name: str) -> str:
         if key.lower() == name:
             return value
     return ""
+
+
+class GitHubBlocked(GitHubError):
+    """The key was rejected or GitHub asks to wait: never to be hidden behind a partial result."""
