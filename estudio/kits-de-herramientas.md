@@ -21,6 +21,18 @@ Inventario sacado de la configuración de los cuatro repositorios (2026-10-26).
 
 **Hallazgos:** J-ROD no tiene skills ni comandos configurados. Hypit no puede ir dentro de un producto entregado a terceros sin licencia comercial.
 
+## Repositorios aprobados para Gedo Mazo (2026-10-29)
+Todos entran copiados y adaptados (no como plugin), con nota de origen y licencia, y **después de pasar por SkillSpector** (D-0094).
+
+| Repositorio | Licencia | Para quién | Decisión |
+| --- | --- | --- | --- |
+| `cloudflare/security-audit-skill` | MIT | Maki (auditorías) | D-0086 |
+| `morluto/rea` y `a16z/lean-rea` (se empieza con Lean REA) | MIT | Ging y Dwun (desmonte) | D-0092 |
+| `NVIDIA/SkillSpector` | Apache 2.0 | Netero (aduana), Gojo, Tengen | D-0094 |
+| `cathrynlavery/diagram-design` | MIT | Sakura, Killua, ANBU 2 y 15, Sai, Komugi | D-0095 |
+| `cbrock84/headcount` (skills elegidas y sus reglas) | MIT | Finanzas, Legal, Clientes, Comercial, Ego | D-0096 |
+| ECC (`affaan-m/ECC`, lo elegido) | MIT | Construcción y agentes de empresa | D-0049 |
+
 ## Kits propuestos (pendiente de aprobación)
 - **Base** (todo proyecto): Superpowers, Context Mode, security-audit, comandos de sesión, revisión de fallos conocidos.
 - **Interfaces:** Impeccable, UI UX Pro Max, taste-skill.

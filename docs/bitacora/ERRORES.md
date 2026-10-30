@@ -13,6 +13,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0008 · 2026-10-29 · resuelto
+- **Síntoma**: se propuso «Mei Mei» para el Guardia de operación y, minutos después, para el Contador; Gregory preguntó si no se había usado ya.
+- **Contexto**: nombres de los agentes de Seguridad y de Finanzas en la misma sesión.
+- **Causa raíz**: se eligió el nombre para el primer puesto sin mirar qué otros puestos faltaban por nombrar, y luego se descubrió que encajaba mejor en otro.
+- **Arreglo**: se explicó el cambio, Gregory aprobó Mei Mei como Contador y Tengen como Guardia (D-0085, D-0089).
+- **Lección**: antes de proponer nombres, listar todos los puestos que faltan y los nombres ya usados, y repartirlos de una vez.
+
 ### E-0004 · 2026-10-29 · resuelto
 - **Síntoma**: se le dijo a Gregory que ADJUDICADO tenía la rama `portal-proveedor` sin unir y que J-ROD tenía `fix/rebotes-y-tarjetas-claras` sin unir. Las dos ya estaban unidas a `main`.
 - **Contexto**: primeras pruebas del estado en vivo (D-0079), desde copias de los repositorios bajadas a medias (sin historia completa).

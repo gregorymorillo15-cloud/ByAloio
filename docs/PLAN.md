@@ -3,24 +3,26 @@
 Método ALOIO (`estudio/metodologia.md`). Cada fase termina solo cuando se cumple su **«Terminado significa»**. No se empieza una fase sin cerrar la anterior, salvo que Gregory lo autorice. Una tarea se marca `[x]` solo cuando su prueba pasó.
 
 - **En espera (D-0048):** no se construye hasta cerrar la etapa cero de toda la central (todos los agentes y el organigrama).
-- **Qué se construye primero:** Ego v1, según `docs/especificacion/ego-v1.md` (aprobada, D-0046).
+- **Qué se construye primero:** Gedo Mazo con su aduana (pieza 0) junto con Ego v1, según `docs/especificacion/ego-v1.md` (aprobada, D-0046).
 - **Dónde:** `central/` (D-0041). Reglas del código: `central/CLAUDE.md`.
 - **Entregas siguientes (sin planificar todavía):** v2 bandeja de aprobaciones, encargos y avisos de servidores, copias, pagos y renovaciones; v3 agentes de área y jefes de departamento; v4 oficina 3D. Cada una pasa antes por su etapa cero.
 
 ## Hoja de ruta de construcción (todo lo que se va a programar, en orden)
 
-Añadida el 2026-10-29. Esta tabla es la guía al desarrollar: dice **por dónde vamos** y **qué falta**. Cada pieza pasa por su etapa cero (fases 0 a 5 del método) antes de programarse, y al llegar a la fase 5 tiene su propio plan por fases con «Terminado significa» (en este archivo o en `docs/planes/`). El avance de todo lo que no es código está en `estudio/plan-sistema-aloio.md` (plan maestro).
+Añadida el 2026-10-29 y ampliada el mismo día con Seguridad, Desmonte y Gedo Mazo (D-0085 a D-0096). Esta tabla es la guía al desarrollar: dice **por dónde vamos** y **qué falta**. Cada pieza pasa por su etapa cero (fases 0 a 5 del método) antes de programarse, y al llegar a la fase 5 tiene su propio plan por fases con «Terminado significa» (en este archivo o en `docs/planes/`). El avance de todo lo que no es código está en `estudio/plan-sistema-aloio.md` (plan maestro).
 
 | Orden | Pieza | Para qué | Etapa cero | Plan por fases |
 | --- | --- | --- | --- | --- |
+| 0 | Gedo Mazo con su aduana (SkillSpector, D-0094) | Que todos los agentes sepan lo mismo y nada inseguro entre | Repositorios elegidos (D-0049, D-0086, D-0092, D-0095, D-0096) | Abajo, «Gedo Mazo» |
 | 1 | Ego v1 (vigía, resúmenes, preguntas por Telegram) | Saber cómo va todo sin abrir nada | Especificación aprobada (D-0046) | Abajo, fases 0 a 6 |
 | 2 | Ego v2 (bandeja de aprobaciones, encargos, avisos de servidores, pagos y renovaciones; además, lo tomado de Hermes: tareas programadas por voz o texto, skills que Ego propone, perfiles para Ego Adjudicado y Ego Pixel Fund, WhatsApp y correo, MCP; D-0081) | Aprobar todo por Telegram | Falta | Falta |
+| 2b | Seguridad en vivo (Tengen en el servidor, registro de hallazgos de Gojo, avisos urgentes por Ego, escaneo mensual de skills) | Que la central encendida esté vigilada | Fichas escritas (D-0085), por revisar | Falta |
 | 3 | Recepción con texto (Hinata: chat de la web y WhatsApp) | Filtrar curiosos y pasar calificados a Ventas | Ficha aprobada; falta el guion, el sitio web y el número | Falta |
 | 4 | Comenta y recibe de Instagram (OpenReply u otra opción) | Atraer prospectos y crear comunidad | Investigado; decisión pendiente | Falta |
-| 5 | Ego v3 (agentes de área y jefes de departamento) | Que los 35 agentes trabajen y sus jefes revisen | Fichas listas salvo Construcción | Falta |
+| 5 | Ego v3 (agentes de área y jefes de departamento, con el poder de freno de Gojo y Kurapika, D-0096) | Que los 41 agentes trabajen y sus jefes revisen | Todas las fichas escritas; Construcción, Seguridad y Desmonte por revisar | Falta |
 | 6 | Voz (llamadas, audios de WhatsApp, traspasos) | Que Hinata atienda por teléfono | Plan propuesto; decisiones pendientes (D-0077) | Falta |
 | 7 | Conexión con la API de Sterling García (e-CF) | Facturar a los clientes | Falta (cuando haya clientes, D-0078) | Falta |
-| 8 | Ego v4 (oficina 3D y cerebro con la araña conectados a datos reales) | Ver la empresa trabajando | Edificio, personajes y cerebro aprobados (D-0059 a D-0073) | Falta |
+| 8 | Ego v4 (oficina 3D y cerebro con la araña conectados a datos reales; sótano de Desmonte y sala de control de Seguridad) | Ver la empresa trabajando | Edificio, personajes y cerebro aprobados (D-0059 a D-0073); falta el sótano y los personajes nuevos | Falta |
 | Futuro | ALOIO como PSFE | Margen propio en facturación electrónica | Meta, sin plan (D-0078) | — |
 
 El orden puede cambiar si Gregory lo decide (por ejemplo, adelantar la Recepción por la meta del primer cliente). Los proyectos de cliente y los productos propios (ADJUDICADO, Pixel Fund, J-ROD, Reels Studio) llevan su propio `docs/PLAN.md` en su repositorio.
@@ -30,6 +32,48 @@ El orden puede cambiar si Gregory lo decide (por ejemplo, adelantar la Recepció
 2. Una tarea se marca `[x]` solo cuando su prueba pasó; una fase se cierra solo cuando se cumple su «Terminado significa».
 3. Al cerrar la sesión (`/cerrar-sesion`) se actualizan las casillas, `ESTADO.md` («qué falta») y el plan maestro.
 4. Si aparece algo nuevo, se agrega como tarea en su fase o como fila en esta tabla; nunca queda solo en la conversación.
+
+
+## Tareas nuevas para cuando empecemos a desarrollar (2026-10-29)
+
+Salieron de la sesión de seguridad, desmonte y repositorios (D-0085 a D-0096). Instalar cualquier herramienta es nivel 1: se revisan sus fallos conocidos, se explican a Gregory y se instala solo desde el repositorio oficial y nunca de forma global.
+
+### Gedo Mazo (pieza 0, al empezar, junto con la fase 0 de Ego v1)
+- [ ] Instalar SkillSpector desde `github.com/NVIDIA/SkillSpector` (no está en PyPI) y probarlo con una skill de ejemplo.
+- [ ] Crear `gedo-mazo/` (D-0053) con nombres `departamento:skill`, `CATALOGO.md`, `ORIGEN.md` (cada fuente con su licencia: copiar o solo citar) y `reserva.md` (D-0096).
+- [ ] Escanear con SkillSpector, copiar, traducir y adaptar: lo elegido de ECC (D-0049), security-audit de Cloudflare (D-0086), Lean REA (D-0092), Diagram Design con los colores de ALOIO (D-0095) y las skills elegidas de headcount (D-0096). Nada entra con riesgo alto sin la revisión de Gojo y la aprobación de Gregory.
+- [ ] Revisión automática del catálogo en GitHub (que cada skill tenga origen, licencia, fuentes y límites, y que no haya nombres repetidos); la cuida Komugi.
+- [ ] Escribir las skills propias: bitacora-aloio (ANBU 15), registro-de-hallazgos e informe-de-auditoria-aloio (Gojo), vigilancia-de-llaves y registro-de-accesos (Tengen), desmonte-en-limpio (Ging y Dwun).
+- [ ] Skills de República Dominicana para Ijichi, Beans y Mei Mei, con la investigación que traerá Gregory.
+- [ ] Revisar si las skills de headcount están pensadas para Estados Unidos y adaptarlas a RD.
+- [ ] El kit del método copia a cada repositorio solo las skills que usa (`.claude/agents/` y `.claude/skills/`), y se quitan los plugins instalados de forma global.
+
+**Terminado significa**: `gedo-mazo/` existe con su catálogo; cada skill copiada tiene su escaneo de SkillSpector guardado, su origen, su licencia y sus límites; la revisión automática pasa en GitHub; el piloto en `central/` mide cuánto contexto gasta.
+
+### En Claude Code desde la PC (no esperan a Ego)
+- [ ] Llave propia de Claude para Maki, con tope mensual (D-0091); anotar el costo de cada auditoría.
+- [ ] Maki y Gojo: revisar en qué quedaron los 24 hallazgos de ADJUDICADO y abrir el registro de hallazgos.
+- [ ] Auditorías completas de Pixel Fund, J-ROD, Reels Studio y la central (antes de su primer despliegue), con el calendario que se decida tras medir el costo.
+- [ ] Guardar el informe y los hallazgos de la página de Lee Bryan en `clientes/` (D-0088).
+- [ ] Piloto de Desmonte con Lean REA: las piezas de Hermes que necesita Ego (D-0081); comprobar en Windows (Ghidra experimental) y si el modelo se detiene en algún análisis.
+
+### Con Ego v2 (pieza 2b, Seguridad en vivo)
+- [ ] Tengen en el servidor mediano: accesos al bot, lista de llaves (fechas y dónde se usan, nunca su valor), dependencias, resultados de GitHub Actions y entrada de avisos del constructor.
+- [ ] Avisos inmediatos de Tengen a Ego: intento de uso del bot desde otra cuenta, llave expuesta, fallo crítico en una dependencia y caída después de un despliegue.
+- [ ] Registro de hallazgos de Gojo visible en la bandeja; resumen semanal de seguridad.
+- [ ] Escaneo mensual con SkillSpector de las skills instaladas.
+
+### Con Ego v3 (agentes y jefes)
+- [ ] Poder de freno: Gojo y Kurapika pueden detener el trabajo de cualquier departamento; solo Gregory destraba (D-0096).
+- [ ] Ging, Dwun y Razor en el flujo: pedido → revisión de licencia (Cheadle) → especificación → pruebas de equivalencia → Kakashi.
+- [ ] El conteo de automatización (D-0073) incluye a los dos departamentos nuevos.
+
+### Con Ego v4 (oficina 3D)
+- [ ] Sótano en el plano para Desmonte (D-0092) y la sala de control con Gojo, Maki y Tengen (D-0085).
+- [ ] Personajes de Gojo, Maki, Tengen, Ging, Dwun, Razor, Mei Mei, Ijichi, Beans, Cheadle, Kite, Komugi y los ANBU (cómo se distingue cada ANBU sin copiar la máscara del anime).
+
+### Servicios nuevos (capa 6 del plan maestro)
+- [ ] Plantillas del informe de auditoría de seguridad y del informe de desmonte; precio y alcance de los dos servicios (D-0087, D-0093).
 
 ## Ego v1
 

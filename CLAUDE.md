@@ -23,7 +23,7 @@ Gregory Morillo, fundador de ALOIO STUDIOS, en República Dominicana. Estudio In
 - **Detalle:** `estudio/empresa.md` (visión, presencia, metas completas, situación), `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`, `proyectos/`, `estudio/formalizacion.md`.
 
 ## 3. El equipo
-Gregory decide; los agentes investigan, redactan, construyen y revisan. **Ego** (Sukuna, D-0063) es el agente central y la representación de Gregory como dueño: ve todo el cerebro (D-0082) y solo aprueba dentro de los límites de D-0057. Seis departamentos con su jefe (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika y Netero) y 35 agentes: `estudio/organigrama-empresa.md`, `estudio/fichas/`, `estudio/ego.md`.
+Gregory decide; los agentes investigan, redactan, construyen y revisan. **Ego** (Sukuna, D-0063) es el agente central y la representación de Gregory como dueño: ve todo el cerebro (D-0082) y solo aprueba dentro de los límites de D-0057. Ocho departamentos con su jefe (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika, Netero, Gojo y Ging) y 41 agentes (D-0085, D-0092); Gojo y Kurapika pueden frenar el trabajo de cualquier área (D-0096); toda skill nueva pasa por SkillSpector (D-0094): `estudio/organigrama-empresa.md`, `estudio/fichas/`, `estudio/ego.md`.
 
 ## 4. Cómo escribo
 Voz propia en `voz/`: **leerla antes de escribir cualquier texto en mi nombre**; objeciones en `ventas/objeciones.md`. Trato respetuoso y directo; en plural, como estudio («estamos», «haremos»); breve y sereno; propone un primer paso concreto y de bajo riesgo; explica las condiciones; ante la urgencia, me anclo en la fecha de compromiso. En el primer contacto: una frase de qué hacemos, el dolor del cliente y preguntas concretas, sin precios.
@@ -66,6 +66,8 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (10-29) Cuando le gusta un plan pero no decide todavía, se guarda como pendiente sin insistir.
 - (10-29) Quiere un plan que diga dónde vamos y qué falta, y que todo esté conectado.
 - (10-29) El cerebro debe saberlo todo al momento: si no se entera de un cambio, ese es el error a arreglar. Guardar el histórico de todas las conversaciones, también las del cerebro.
+- (10-29) Cuando nombra un repositorio (a veces con el nombre aproximado), buscarlo, revisarlo y decir qué se aprovecha para ALOIO y sus productos, con sus cuidados; aprueba en el momento.
+- (10-29) En los nombres decide él: si no le gustan, propone los suyos (ANBU numerados, Razor y Dwun). Antes de proponer, revisar qué nombres ya están usados en todos los puestos.
 
 ## 8. Dónde está la información
 `INDICE.md` es el mapa completo (se rehace solo). Lo más usado:

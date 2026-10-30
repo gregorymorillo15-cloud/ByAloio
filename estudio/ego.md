@@ -53,8 +53,8 @@ El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por 
 | Pixel Fund | Fase 3: agentes de IA encendidos en práctica | 2026-10-26 | Revisar el primer ciclo real con agentes |
 | J-ROD | v2.3; etapa sin definir | 2026-10-20 | Plan, bitácora y pruebas |
 
-## Organigrama v2 (D-0055)
-Gregory → Ego → seis departamentos con su jefe: Comercial y marca (Recepción, Ventas, Contenido, Investigador de mercado), Clientes y entrega (Diagnóstico, Propuestas, Seguimiento de entrega, Soporte), Construcción (15 agentes de desarrollo, D-0050), Finanzas (Contador, Impuestos), Legal y registro (Formalización, Contratos) y Estudio y método (Investigador, Memoria del cerebro). Aparte: Ego Adjudicado y Ego Pixel Fund. Fichas en `estudio/fichas/`.
+## Organigrama (v2 D-0055, v3 2026-10-29)
+Gregory → Ego → ocho departamentos con su jefe: Comercial y marca (Recepción, Ventas, Contenido, Investigador de mercado), Clientes y entrega (Diagnóstico, Propuestas, Seguimiento de entrega, Soporte), Construcción (15 agentes de desarrollo, D-0050), Finanzas (Contador, Impuestos), Legal y registro (Formalización, Contratos) Estudio y método (Investigador, Memoria del cerebro), Seguridad y auditoría (Gojo, con Maki y Tengen, D-0085) y Desmonte (Ging, con Dwun y Razor, D-0092). Tengen le pasa a Ego los avisos urgentes de seguridad, y Ego se los pasa a Gregory. Aparte: Ego Adjudicado y Ego Pixel Fund. Fichas en `estudio/fichas/`.
 
 ## Por definir
 - Especialidades propias de Ego.

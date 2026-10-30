@@ -313,3 +313,58 @@ Gregory quiere que toda respuesta (la de Claude y la de cualquier agente) salga 
 
 ## D-0084 · 2026-10-29 · Archivo principal del cerebro más corto
 Gregory aprobó la propuesta: el `CLAUDE.md` principal pasa de unos 29 KB a unos 10 KB, para que cada sesión arranque más liviana. Se quedan las reglas completas (lo prohibido, aprobación, idioma, cómo escribe, cómo decide, cómo se adapta la IA) y un resumen de la empresa y del equipo; el resto se movió sin cambios a `estudio/empresa.md`, y la lista larga de documentos la cubre `INDICE.md`. Propuesta y lista de lo movido: `docs/propuestas/2026-10-29-claude-corto/`.
+
+## D-0085 · 2026-10-29 · Departamento de Seguridad y auditoría
+Gregory notó que no había un departamento de seguridad. Se crea el séptimo departamento, **Seguridad y auditoría**, en la sala de control y servidores del plano (D-0064), que no tenía a nadie asignado. Razones: Construcción solo trabaja cuando Gregory abre VS Code (D-0054) y la central encendida necesita vigilancia; además, quien construye no debe auditarse a sí mismo (D-0034).
+- **Jefe: Gojo** (Jujutsu Kaisen): su técnica hace que nada lo toque; guardián frente a Ego (Sukuna). Lleva el registro único de hallazgos de ALOIO, los productos y los clientes, y les da seguimiento hasta cerrarlos.
+- **Auditor: Maki**: con sus lentes ve lo que otros no ven. Auditorías profundas con la skill security-audit de Cloudflare (D-0086) en la central, ADJUDICADO, Pixel Fund, J-ROD, Reels Studio y proyectos de clientes, por calendario y antes de cada lanzamiento. Trabaja en Claude Code desde la PC de Gregory.
+- **Guardia de operación: Tengen**: mantiene las barreras que protegen todo Japón. Vive en el servidor de la central: accesos raros al bot, llaves por vencer o expuestas, dependencias con fallos conocidos, resultados de GitHub Actions y la entrada de avisos del constructor (D-0054).
+- El revisor de seguridad de Kakashi (ANBU 9) sigue revisando cada cambio; Maki hace la revisión externa. Seguridad encuentra y Construcción arregla. La función de vigía de Ego (D-0030) sigue siendo el avance de los proyectos; Ego recibe los avisos de Tengen y se los pasa a Gregory.
+- Niveles (D-0057): auditar y vigilar, nivel 3; aplicar un arreglo, nivel 2; informe a un cliente, cambiar llaves o cortar un acceso, nivel 1.
+- Primera tarea: revisar en qué quedaron los 24 hallazgos de la auditoría de ADJUDICADO.
+
+## D-0086 · 2026-10-29 · La skill security-audit de Cloudflare entra a Gedo Mazo
+Repositorio `cloudflare/security-audit-skill` (MIT), la que Gregory usó en ADJUDICADO (24 hallazgos confirmados). Se aprovecha completa como base de Maki. Entra como ECC (D-0049): se copia, se traduce, se adapta al método y lleva nota de origen y licencia. Necesita un agente que lance agentes en paralelo y Node.js para sus dos validadores; sin caja aislada solo lee el código. Cada repetición relee los hallazgos anteriores y revisa lo que cambió.
+
+## D-0087 · 2026-10-29 · La auditoría de seguridad es un servicio de ALOIO
+Se ofrece a clientes. Precio, alcance y contenido del informe: FALTA. Cotizar y entregar el informe es nivel 1.
+
+## D-0088 · 2026-10-29 · Primer servicio de auditoría entregado: la página de Lee Bryan
+Gregory auditó con la skill de Cloudflare la página de videos de su amigo **Lee Bryan**, a pedido de él, y le corrigió algunos errores. **No se cobró, fue un regalo**, pero cuenta como servicio entregado: a cualquier otra persona se le habría cobrado. Se registra como servicio sin cobro, no como cliente pagado para la meta. Mostrarlo en público necesita su permiso escrito (D-0057). Pendiente: guardar el informe y los hallazgos en `clientes/`.
+
+## D-0089 · 2026-10-29 · Nombres de los agentes de Finanzas y de Legal y registro
+Cierra lo pendiente de D-0075 (mismo anime que su jefe, D-0056). Finanzas (Nanami): **Contador = Mei Mei** (solo le importa el dinero y cobra cada favor) e **Impuestos = Ijichi** (el asistente que lleva trámites, papeles y plazos). Legal y registro (Kurapika): **Formalización = Beans** (secretario de Netero, lleva los trámites de la Asociación) y **Contratos = Cheadle** (redacta las reglas de la elección y hace que se cumplan). Mei Mei se había propuesto antes para el Guardia; se movió al Contador y el Guardia es Tengen.
+
+## D-0090 · 2026-10-29 · El equipo de Construcción son los ANBU de Kakashi
+Idea de Gregory: los 15 agentes de Construcción no llevan nombres de personajes; son **ANBU numerados**, el escuadrón de élite que Kakashi llegó a dirigir. El número sigue el orden del trabajo: 1 Planificador, 2 Arquitecto, 3 Explorador, 4 Guía de pruebas, 5 Revisor de Python, 6 Revisor de FastAPI, 7 Revisor web, 8 Revisor de base de datos, 9 Revisor de seguridad, 10 Cazador de fallas silenciosas, 11 Simplificador, 12 Resolvedor de errores, 13 Probador web, 14 Especialista SEO, 15 Documentador. Pendiente: cómo se distingue cada uno en la oficina 3D (la máscara ANBU es un símbolo del anime y no se copia, D-0056).
+
+## D-0091 · 2026-10-29 · Maki tiene su propia llave de Claude
+Para medir cuánto cuesta cada auditoría, Maki usa una llave de API de Anthropic propia, separada de la de Ego (D-0042). Pendiente: su tope mensual. La frecuencia de las auditorías (propuesta: una al mes por proyecto activo y antes de cada lanzamiento) se ajusta con lo medido.
+
+## D-0092 · 2026-10-29 · Departamento de Desmonte, con REA
+Gregory pidió un departamento para aprovechar la ingeniería inversa: suele usar herramientas de código abierto y a veces necesita rediseñar o crear desde cero un código que cumpla la función de otra herramienta (ejemplo ya decidido: las piezas de Hermes para Ego, D-0081; parecido: `desmontar-referencia` de Reels Studio).
+- **Base: REA (Reverse Engineer Anything)**, `github.com/morluto/rea` (MIT): servidor MCP con su skill para estudiar programas compilados (Ghidra, IDA, Hopper), apps JavaScript y Electron, Android, .NET, páginas web y más. **Se empieza con Lean REA** (`a16z/lean-rea`), un solo archivo de skill, más rápido y barato en una prueba publicada; REA completo si hace falta.
+- Cuidados (nivel 1, regla de oro): solo desde el repositorio oficial (circularon copias falsas con virus); nunca instalación global, sino por el kit del método; lo analizado viaja a la IA, así que nada de clientes sin permiso; la captura en ejecución solo en caja aislada; en Windows Ghidra es experimental y Hopper es de Mac; IDA, Hopper y JEB requieren licencia propia, Ghidra es gratis. Una guía reporta que los modelos recientes de Claude a veces se detienen en análisis de ingeniería inversa: se verá en el piloto.
+- **Jefe: Ging** (Hunter x Hunter), el cazador de ruinas que construyó Greed Island desde cero. **Desmontador: Dwun** (estudia con REA y escribe la especificación sin copiar código). **Comparador: Razor** (prueba que lo nuevo hace lo mismo o más). Dwun y Razor crearon Greed Island con Ging. Construcción construye; Seguridad audita.
+- **Lugar: un sótano**, piso bajo nuevo que hay que agregar al plano de la oficina (D-0064).
+- **Regla de licencias:** antes de desmontar, Cheadle revisa la licencia. MIT o Apache: se puede tomar código con nota de origen. GPL o AGPL: reconstrucción en limpio (quien construye trabaja con la especificación, sin ver el código original), para que lo nuevo sea tecnología propia. Programas cerrados: solo con fines legales (conectarse con ellos, estudiar algo propio o con permiso del dueño), nunca para copiar su código, siempre nivel 1.
+- Total: Ego, 8 departamentos y 41 agentes.
+
+## D-0093 · 2026-10-29 · Desmonte es un servicio de ALOIO
+Ejemplos: rescatar un sistema viejo sin documentación; reemplazar una herramienta cara por una propia; conectar programas que no se hablan; sacar datos atrapados en formatos viejos; revisar qué datos envía una app antes de usarla (con Seguridad); estudiar el comportamiento de una función pública para diseñar algo propio. Condición: el programa es del cliente o el fin es legal, y Kurapika lo revisa antes de empezar. Cotizar es nivel 1. Precio y alcance: FALTA.
+
+## D-0094 · 2026-10-29 · SkillSpector de NVIDIA, aduana de Gedo Mazo
+`github.com/NVIDIA/SkillSpector` (Apache 2.0, Python). Revisa una skill antes de instalarla y da un puntaje de riesgo: análisis fijo (patrones, comportamiento del código, firmas de virus, fallos conocidos de dependencias en OSV.dev) y, opcional, revisión con IA que reduce falsas alarmas. Acepta repositorios, zip, carpetas o un archivo; trae modo MCP.
+- **Ninguna skill entra a Gedo Mazo sin pasar por SkillSpector**, incluidas las ya elegidas (ECC, Cloudflare, Lean REA, Diagram Design, headcount, piezas de Hermes).
+- Netero (puerta de Gedo Mazo, D-0074) corre el escaneo y lo adjunta al pedido de aprobación; riesgo alto o señales de intención maliciosa: lo revisa Gojo antes de llegar a Gregory. Tengen repite el escaneo cada mes.
+- La revisión con IA usa una llave aparte para medir su costo; para escaneos rápidos, solo la etapa fija.
+- Puede entrar en el servicio de auditoría para clientes que usen agentes con skills.
+- Instalarlo es nivel 1, solo desde el repositorio oficial (no está en PyPI).
+
+## D-0095 · 2026-10-29 · Diagram Design para los diagramas de ALOIO
+`github.com/cathrynlavery/diagram-design` (MIT, de Cathryn Lavery): convierte un pedido en lenguaje normal en un diagrama editorial (HTML, SVG o PNG), adapta los colores a la marca, versiones clara, oscura y editorial, importa Mermaid. Entra copiada y adaptada a Gedo Mazo (no como plugin), después de SkillSpector, con los colores de ALOIO. Usos: Sakura (mapa del proceso actual y del automatizado en el diagnóstico de 50 USD), Killua (propuestas), ANBU 2 y ANBU 15 (arquitectura y documentación), Sai (redes) y Komugi (mapas del cerebro). No reemplaza la oficina 3D ni el cerebro con la araña.
+
+## D-0096 · 2026-10-29 · headcount: skills de empresa y reglas para Gedo Mazo
+`github.com/cbrock84/headcount` (MIT, de Chris Brock): una organización de agentes para Claude Code armada como empresa, con un director sobre 16 departamentos y entre 143 y 172 skills (`departamento:skill`), cada departamento instalable aparte. Aporta a la investigación pendiente de agentes administrativos.
+- **Skills para nuestros agentes**, copiadas y adaptadas después de SkillSpector: Finanzas (economía por unidad, modelos financieros, costos, controles internos) para Nanami y Mei Mei; cumplimiento normativo para Kurapika y Cheadle, adaptado a RD; diseño de procesos para Sakura; niveles de servicio para Gon y Shoko; generación de demanda para Jiraiya y Nobara; oficina del director para Ego. Personas, en reserva hasta contratar gente. Revisar si están pensadas para Estados Unidos.
+- **Reglas que se adoptan:** (1) **poder de freno**: Gojo y Kurapika pueden detener el trabajo de cualquier departamento por un problema grave; el revisado no puede pasarlo por alto; solo Gregory destraba. (2) Cada skill de Gedo Mazo cita sus fuentes, y cada fuente lleva su licencia (copiar o solo citar). (3) Nombres `departamento:skill` en Gedo Mazo. (4) Revisión automática del catálogo de Gedo Mazo, a cargo de Komugi. (5) Cada skill dice sus límites y cuándo hace falta un profesional humano.
