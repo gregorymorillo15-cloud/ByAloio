@@ -32,7 +32,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 
 ## docs/PLAN.md
 - `docs/PLAN.md` (36) · FALTA 2 · **Plan de construcción de la central de ALOIO** · Método ALOIO (estudio/metodologia.md). Cada fase termina solo cuando se cumple su «Terminado significa». No se empieza una fase sin cerrar la anterior, salvo q…
-  → `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/ESTADO.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`
+  → `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/ESTADO.md`, `gedo-mazo/CATALOGO.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`
 
 ## docs/bitacora
 - `docs/bitacora/DECISIONES.md` (13) · FALTA 11 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
@@ -197,7 +197,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `estudio/investigaciones/2026-10-29-hermes-agent.md`
 
 ## gedo-mazo
-- `gedo-mazo/CATALOGO.md` (2) · FALTA 1 · **Catálogo de Gedo Mazo** · Gedo Mazo es la biblioteca única de agentes y skills de ALOIO STUDIOS (D-0030, D-0053): lo que saben todos nuestros agentes vive aquí.
+- `gedo-mazo/CATALOGO.md` (3) · **Catálogo de Gedo Mazo** · Gedo Mazo es la biblioteca única de agentes y skills de ALOIO STUDIOS (D-0030, D-0053): lo que saben todos nuestros agentes vive aquí.
   → `estudio/investigaciones/2026-10-28-ecc.md`
 - `gedo-mazo/ORIGEN.md` (2) · FALTA 1 · **Origen de lo que hay en Gedo Mazo** · Cada fuente con su licencia y qué se puede hacer con ella (D-0096). Al copiar la primera skill de una fuente, su aviso de licencia se guarda tal cual en licenc…
 - `gedo-mazo/agentes/empresa/aprobado-2026-10-30/LEEME.md` (0) · FALTA 1 · **Fichas y skills aprobadas el 2026-10-30 (copia de los documentos de Claude)** · Arreglo de E-0012. Hasta hoy, las fichas de los agentes y las listas de skills aprobadas (D-0100, D-0101, D-0102) solo estaban en documentos de Claude hechos d…
