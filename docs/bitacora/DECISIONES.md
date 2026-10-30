@@ -398,3 +398,6 @@ Stripe no abre cuentas a empresas de República Dominicana; solo funciona creand
 - **PayPal**: funciona en RD, con cuenta de empresa y retiro a bancos del país en pesos. Útil para clientes de afuera; su comisión es más alta.
 Recomendación: AZUL para clientes de RD y PayPal para los de afuera. Se decide al abrir la cuenta para cobrar, después de registrar la SRL (requisitos y comisiones: FALTA, preguntar al banco). Resuelve uno de los puntos de D-0098.
 
+## D-0100 · 2026-10-30 · Fichas de Construcción, Seguridad y Desmonte aprobadas; guion de Hinata cerrado por ahora
+Gregory revisó las fichas de Kakashi, los 15 ANBU, Gojo, Maki, Tengen, Ging, Dwun y Razor ([documento](https://claude.ai/artifact/JTXs6yTspxPTQni8Hym6P6)) y las dio por buenas sin cambios. Con esto, **las fichas de los 41 agentes están aprobadas «por ahora»**, pendientes de la revisión con Yan (D-0076). Gregory también cerró «por ahora» el guion de Hinata (D-0098). Siguen abiertos en ese documento la palabra «almacenar», qué dice Hinata de noche, el portafolio, Auto Reel y el permiso de J-ROD. En el organigrama solo falta definir las especialidades propias de Ego.
+

@@ -16,10 +16,10 @@ Añadida el 2026-10-29 y ampliada el mismo día con Seguridad, Desmonte y Gedo M
 | 0 | Gedo Mazo con su aduana (SkillSpector, D-0094) | Que todos los agentes sepan lo mismo y nada inseguro entre | Repositorios elegidos (D-0049, D-0086, D-0092, D-0095, D-0096) | Abajo, «Gedo Mazo» |
 | 1 | Ego v1 (vigía, resúmenes, preguntas por Telegram) | Saber cómo va todo sin abrir nada | Especificación aprobada (D-0046) | Abajo, fases 0 a 6 |
 | 2 | Ego v2 (bandeja de aprobaciones, encargos, avisos de servidores, pagos y renovaciones; además, lo tomado de Hermes: tareas programadas por voz o texto, skills que Ego propone, perfiles para Ego Adjudicado y Ego Pixel Fund, WhatsApp y correo, MCP; D-0081) | Aprobar todo por Telegram | Falta | Falta |
-| 2b | Seguridad en vivo (Tengen en el servidor, registro de hallazgos de Gojo, avisos urgentes por Ego, escaneo mensual de skills) | Que la central encendida esté vigilada | Fichas escritas (D-0085), por revisar | Falta |
+| 2b | Seguridad en vivo (Tengen en el servidor, registro de hallazgos de Gojo, avisos urgentes por Ego, escaneo mensual de skills) | Que la central encendida esté vigilada | Fichas aprobadas por ahora (D-0100) | Falta |
 | 3 | Recepción con texto (Hinata: chat de la web y WhatsApp) | Filtrar curiosos y pasar calificados a Ventas | Ficha aprobada; falta el guion, el sitio web y el número | Falta |
 | 4 | Comenta y recibe de Instagram (OpenReply u otra opción) | Atraer prospectos y crear comunidad | Investigado; decisión pendiente | Falta |
-| 5 | Ego v3 (agentes de área y jefes de departamento, con el poder de freno de Gojo y Kurapika, D-0096) | Que los 41 agentes trabajen y sus jefes revisen | Todas las fichas escritas; Construcción, Seguridad y Desmonte por revisar | Falta |
+| 5 | Ego v3 (agentes de área y jefes de departamento, con el poder de freno de Gojo y Kurapika, D-0096) | Que los 41 agentes trabajen y sus jefes revisen | Todas las fichas aprobadas por ahora (D-0100) | Falta |
 | 6 | Voz (llamadas, audios de WhatsApp, traspasos) | Que Hinata atienda por teléfono | Plan propuesto; decisiones pendientes (D-0077) | Falta |
 | 7 | Conexión con la API de Sterling García (e-CF) | Facturar a los clientes | Falta (cuando haya clientes, D-0078) | Falta |
 | 8 | Ego v4 (oficina 3D y cerebro con la araña conectados a datos reales; sótano de Desmonte y sala de control de Seguridad) | Ver la empresa trabajando | Edificio, personajes y cerebro aprobados (D-0059 a D-0073); falta el sótano y los personajes nuevos | Falta |

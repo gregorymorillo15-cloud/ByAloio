@@ -20,7 +20,7 @@ Actualizado el 2026-10-29 con todo lo decidido hasta D-0096. Reemplaza al «plan
 - [ ] Revisar la renovación de los servidores y el correo de Hostinger (capa 8).
 - [ ] Buscar contador y abogado de confianza (capa 0).
 - [ ] Hablar con tres contadores sobre la factura electrónica de sus clientes (capa 6).
-- [ ] Revisar las fichas de Construcción, Seguridad y Desmonte y enviar las correcciones pendientes (capa 2).
+- [x] Revisar las fichas de Construcción, Seguridad y Desmonte (aprobadas por ahora, D-0100).
 
 **Antes del 25 de noviembre**
 - [ ] Primer cliente pagado (capa 6).
@@ -28,7 +28,7 @@ Actualizado el 2026-10-29 con todo lo decidido hasta D-0096. Reemplaza al «plan
 - [ ] Perfil de Google de ALOIO y preguntas frecuentes, para aparecer en ChatGPT (capa 5).
 
 **Etapa cero (sigue en paralelo)**
-- [ ] Aprobar las fichas de Construcción, Seguridad y Desmonte; pasar a las fichas aprobadas las skills de headcount y Diagram Design y la tabla de tareas; especialidades de Ego y guion de Recepción (capa 2).
+- [ ] (Fichas aprobadas, D-0100; skills y tareas pasadas el 2026-10-29) Falta: pasar a las fichas aprobadas las skills de headcount y Diagram Design y la tabla de tareas; especialidades de Ego y guion de Recepción (capa 2).
 - [ ] Investigación de Gregory: skills de República Dominicana y repositorios de agentes administrativos (capa 2).
 - [ ] Decisiones pendientes de voz, Instagram y espectro completo (capas 4, 5 y 6).
 

@@ -11,9 +11,9 @@ Los textos completos están hoy en documentos de Claude (enlaces abajo). Cuando 
 | Finanzas | Nanami | Mei Mei (Contador), Ijichi (Impuestos) (D-0089) | Aprobadas por ahora (D-0075) | [Fichas · Finanzas y Legal](https://claude.ai/artifact/LGuQB3eK6ANbmnG6WndrQf) |
 | Legal y registro | Kurapika | Beans (Formalización), Cheadle (Contratos) (D-0089) | Aprobadas por ahora (D-0075) | (mismo documento) |
 | Estudio y método | Netero | Kite (Investigador, I+D), Komugi (Memoria del cerebro) | Aprobadas por ahora (D-0074), con tabla de tareas | [Fichas · Estudio y método](https://claude.ai/artifact/1bsLLPpgb5fFiUGw6AN3bP) |
-| Construcción | Kakashi | ANBU 1 a ANBU 15 (D-0090) | Escritas el 2026-10-29, por revisar | [Fichas · Construcción, Seguridad y Desmonte](https://claude.ai/artifact/JTXs6yTspxPTQni8Hym6P6) |
-| Seguridad y auditoría | Gojo | Maki (Auditor), Tengen (Guardia de operación) | Escritas el 2026-10-29, por revisar | (mismo documento) |
-| Desmonte | Ging | Dwun (Desmontador), Razor (Comparador) | Escritas el 2026-10-29, por revisar | (mismo documento) |
+| Construcción | Kakashi | ANBU 1 a ANBU 15 (D-0090) | Aprobadas por ahora (D-0100) | [Fichas · Construcción, Seguridad y Desmonte](https://claude.ai/artifact/JTXs6yTspxPTQni8Hym6P6) |
+| Seguridad y auditoría | Gojo | Maki (Auditor), Tengen (Guardia de operación) | Aprobadas por ahora (D-0100) | (mismo documento) |
+| Desmonte | Ging | Dwun (Desmontador), Razor (Comparador) | Aprobadas por ahora (D-0100) | (mismo documento) |
 
 Todo lo aprobado «por ahora» se revisará más adelante con el socio, Yan Hernández (D-0076).
 
@@ -30,7 +30,7 @@ Todo lo aprobado «por ahora» se revisará más adelante con el socio, Yan Hern
 - Voz y llamadas de Hinata, Nobara y los demás agentes con contacto humano: propuesta en [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2), por aprobar.
 - ~~Pasar a las fichas ya aprobadas las skills de headcount y Diagram Design, el poder de freno de Kurapika y la tabla de tareas~~: hecho el 2026-10-29 (noche) en los cuatro documentos y en `estudio/ego.md`. También quedaron en las fichas los nombres de los agentes (D-0065, D-0089).
 - Skills propias por escribir: bitacora-aloio, registro-de-hallazgos, informe-de-auditoria-aloio, vigilancia-de-llaves, registro-de-accesos, desmonte-en-limpio y las de República Dominicana (DGII, e-CF, ONAPI, Cámara de Comercio, TSS; investigación a cargo de Gregory).
-- Guion de Recepción: aprobado con cambios el 2026-10-30 (D-0098): [Guion de Recepción (Hinata)](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ). Falta el portafolio, la cuenta para cobrar y tres puntos por revisar. Sitio web de ALOIO y número de WhatsApp Business.
+- Guion de Recepción: aprobado con cambios el 2026-10-30 (D-0098): [Guion de Recepción (Hinata)](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ). Cerrado por ahora (D-0100). Falta el portafolio, la cuenta para cobrar y tres puntos por revisar. Sitio web de ALOIO y número de WhatsApp Business.
 - Plantillas del informe de diagnóstico y de la propuesta (urgente por la meta del 25 de noviembre).
 - Ejemplos de arreglo frente a cambio nuevo; montos del mantenimiento.
 - Herramientas de imagen y video para Contenido.
