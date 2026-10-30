@@ -27,6 +27,7 @@ Todo lo aprobado «por ahora» se revisará más adelante con el socio, Yan Hern
 - Cada skill cita sus fuentes y dice sus límites; toda skill pasa por SkillSpector antes de entrar a Gedo Mazo (D-0094, D-0096).
 
 ## Pendientes que salieron de las fichas
+- Skills para los ocho jefes tras revisar las 680 skills de ECC, headcount y Hermes (2026-10-30): [Skills para los jefes de área: revisión completa](https://claude.ai/artifact/M9NJMp4FDeda7z98zFaTRC). Se suman 42; por aprobar.
 - Voz y llamadas de Hinata, Nobara y los demás agentes con contacto humano: propuesta en [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2), por aprobar.
 - ~~Pasar a las fichas ya aprobadas las skills de headcount y Diagram Design, el poder de freno de Kurapika y la tabla de tareas~~: hecho el 2026-10-29 (noche) en los cuatro documentos y en `estudio/ego.md`. También quedaron en las fichas los nombres de los agentes (D-0065, D-0089).
 - Skills propias por escribir: bitacora-aloio, registro-de-hallazgos, informe-de-auditoria-aloio, vigilancia-de-llaves, registro-de-accesos, desmonte-en-limpio y las de República Dominicana (DGII, e-CF, ONAPI, Cámara de Comercio, TSS; investigación a cargo de Gregory).
