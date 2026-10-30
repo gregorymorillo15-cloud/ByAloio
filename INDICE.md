@@ -3,10 +3,10 @@
 Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a mano; D-0083).
 **Cómo se usa (agentes y personas):** lee este índice, elige los documentos que tu pregunta necesita, ábrelos y sigue sus enlaces solo si hace falta. No leas el cerebro entero. El estado de cada proyecto, al momento, está en la rama `estado-vivo` (`proyectos/<proyecto>/ESTADO.md`, D-0079).
 
-91 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
+92 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
 
 ## (raíz)
-- `CLAUDE.md` (26) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
+- `CLAUDE.md` (27) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
   → `clientes/criterios-de-aceptacion.md`, `estudio/empresa.md`, `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `estudio/organigrama-empresa.md`, `estudio/ego.md`, `ventas/objeciones.md`, `docs/bitacora/DECISIONES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`, `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/ERRORES.md`, `docs/bitacora/historia.md`, `estudio/capacidades.md`
 - `README.md` (0) · FALTA 1 · **ALOIO HQ** · Repositorio central y privado de ALOIO STUDIOS (la firma de sus soluciones es «by Aloio»): el cerebro del estudio y el control de todos sus proyectos.
   → `CLAUDE.md`
@@ -121,6 +121,8 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `estudio/investigaciones/2026-10-28-ecc.md` (3) · **ECC: qué aprovecha ALOIO (2026-10-28, D-0049)** · Fuente: github.com/affaan-m/ECC, versión 2.2.3, licencia MIT («Copyright (c) 2026 Affaan Mustafa»). Revisado en la etapa cero del 2026-10-28. Documento complet…
 - `estudio/investigaciones/2026-10-29-hermes-agent.md` (3) · **Hermes Agent → Ego: qué se toma, qué hay que construir y cómo se vigila** · Revisión del 2026-10-29 sobre el código de github.com/NousResearch/hermes-agent (licencia MIT, último cambio revisado: 088f657e, 29-oct-2026). Se clonó solo pa…
   → `docs/especificacion/ego-v1.md`, `docs/PLAN.md`
+- `estudio/investigaciones/2026-10-30-prompts-leyes-rd.md` (0) · **Prompts para Gemini Deep Research: leyes, impuestos y resoluciones de República…** · Pedido de Gregory el 2026-10-30, por recomendación de Yan: que los agentes de Finanzas (Nanami, Mei Mei, Ijichi) y de Legal y registro (Kurapika, Beans, Cheadl…
+  → `CLAUDE.md`
 - `estudio/investigaciones/README.md` (0) · **Investigaciones** · Aquí se guarda el resultado de cada investigación (Gemini) antes de diseñar los agentes del área. Un archivo por área.
 
 ## estudio/kits-de-herramientas.md
