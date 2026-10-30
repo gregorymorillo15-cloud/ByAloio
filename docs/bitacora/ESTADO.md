@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-30 11:20 · por: cierre de la sesión de la pieza 0 (Gedo Mazo y SkillSpector), en la PC (Claude)_
+_Última actualización: 2026-10-30 14:05 · por: cierre de la sesión de la tarde en la nube (fichas y skills al repositorio, segunda investigación de RD)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -29,6 +29,7 @@ _Última actualización: 2026-10-30 11:20 · por: cierre de la sesión de la pie
 
 ## Qué se hizo desde la última revisión
 - Sesión del 2026-10-30 (pieza 0: SkillSpector y Gedo Mazo, en la PC): ver `docs/bitacora/sesiones/2026-10-30-1001.md`.
+- Sesión del 2026-10-30 en la tarde (fichas y skills aprobadas copiadas al repositorio, segunda investigación de RD, en la nube): ver `docs/bitacora/sesiones/2026-10-30-1405.md`.
 - Sesión del 2026-10-30 (Ego v1 versión 2 y plan por entregas aprobados, cerebro copiado en la PC, investigación legal de RD, en la nube): ver `docs/bitacora/sesiones/2026-10-30-1055.md`.
 - Sesión del 2026-10-29 noche al 2026-10-30 (aprobaciones, revisión de las 680 skills, diagramas y PDF para Yan, cierre de la etapa cero, en la nube): ver `docs/bitacora/sesiones/2026-10-30-0945.md`.
 - Sesión del 2026-10-28: ver `docs/bitacora/sesiones/2026-10-28-0859.md`.
@@ -49,12 +50,12 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
    - b. **Fase 0 de Ego v1** (`docs/PLAN.md`): escribir su plan detallado, revisar los fallos conocidos de cada biblioteca antes de instalarla y explicárselos a Gregory, y armar la base de `central/`. Para las claves con `systemd-creds` hacen falta los datos del servidor.
    - c. **Adaptar por tandas las 86 piezas escaneadas**, empezando por las de Construcción que se usan en la fase 0 (Python, pruebas, seguridad, Git y revisión de código, unas 16). Fijar la versión de cada herramienta que se ejecute con `npx` (12 piezas).
    - d. Para cerrar la pieza 0 falta además medir cuánto contexto gasta el piloto en `central/`, que necesita a Ego funcionando.
-2b. **Skills de República Dominicana:** la investigación legal y tributaria llegó y está filtrada (`estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`). Falta: la segunda investigación de Gemini (formatos 606 a 609 e IR-17, salario mínimo y TSS en números, plazos en feriados y adaptar headcount a RD; prompt en `estudio/investigaciones/2026-10-30-prompt-formatos-dgii-tss.md`); comprobar en fuentes oficiales los costos de constitución, el reglamento de la Ley 30-26, los códigos de actividad del RNC y las sentencias citadas; y las respuestas del contador y el abogado. Ya se pueden escribir: vigilancia de cambios en leyes (Ijichi), pasos para formalizar la SRL (Beans) y cláusulas de contrato (Cheadle).
+2b. **Skills de República Dominicana:** las dos investigaciones llegaron y están filtradas (`estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md` y `2026-10-30-formatos-dgii-tss-filtro.md`): formatos 606 a 609 e IR-17, salario mínimo y TSS, plazos y feriados 2026-2027, y cómo adaptar headcount. Falta: comprobar cada campo en las guías oficiales de la DGII al escribir la skill, los costos de constitución, las respuestas del contador y el abogado, y los datos de ALOIO que aún no existen (domicilio, RNC, clase de riesgo en la TSS, proveedor de factura electrónica). Ya se pueden escribir en Gedo Mazo las de Mei Mei, Ijichi, Beans y Cheadle, con FALTA donde corresponda.
 2b-bis. **Repositorios de agentes administrativos:** investigación a cargo de Gregory (headcount ya es uno).
 2c. **Seguridad, sin esperar a Ego:** llave propia de Claude para Maki con tope (D-0091); Maki y Gojo revisan los 24 hallazgos de ADJUDICADO; guardar el informe de Lee Bryan en `clientes/`.
 4. **Urgente de negocio:** meta del primer cliente antes del 25-nov-2026. Lo que más urge: plantillas del informe de diagnóstico y de la propuesta. Gregory decide cuándo se trabaja.
 5. Los cuatro proyectos tienen el método v1, suben sus conversaciones a `aloio-historial` y están conectados en vivo con el cerebro (D-0079).
-6. Esperar las demás partes de la investigación de Gemini y filtrarlas.
+6. Investigaciones de Gemini de RD: completas y filtradas (2026-10-30).
 7. Oficina y personajes: sentar a los ocho agentes en sus puestos; agregar el sótano de Desmonte al plano y poner a Seguridad en la sala de control; personajes de Gojo, Maki, Tengen, Ging, Dwun, Razor, Mei Mei, Ijichi, Beans, Cheadle, Kite, Komugi y los ANBU (sin copiar la máscara del anime); las poses de oficina de cada uno. Todo está en la rama `personajes-oficina`; Gregory pidió **no unirla todavía** a la principal.
 8. El cerebro con la araña: elegida la araña de alambre 3D (D-0073); falta darle más detalle para que se mueva más real y más fluida; que se actualice solo cuando exista Ego y que repita el camino real de cada respuesta de Ego (D-0067). Piloto operable (girar, acercar, leer cada punto, buscar, filtrar) hecho el 2026-10-29, pendiente de que Gregory lo vea (D-0068).
 9. Pantallas de la central (D-0069 a D-0072): definidas (despacho con cerebro y oficina; lobby en modo visita con el nombre que elija el visitante y su muñeco). Se construyen cuando la oficina esté en vivo.
@@ -64,7 +65,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 
 ## Decisiones pendientes de Gregory
 - Resuelto el 2026-10-30: fichas y skills de todos los agentes (D-0102), voz y horario de traspasos (D-0103), Instagram (D-0104), espectro completo (D-0105) y las 18 piezas de Gedo Mazo con avisos altos (D-0110).
-- **Las 127 skills de D-0102 y las fichas completas (E-0012):** están solo en documentos de Claude de la nube que desde la PC no se abren. Compartirlos o copiarlos al repositorio (`gedo-mazo/agentes/empresa/<departamento>/`).
+- Resuelto el 2026-10-30 en la tarde: las 127 skills y las fichas completas ya están en `gedo-mazo/agentes/empresa/aprobado-2026-10-30/` (E-0012).
 - **Lean REA (D-0092):** `a16z/lean-rea` ya no existe; decidir si se busca su fuente oficial, si se revisa `aicodeking/leanrea` (otro dueño; posible copia) o si se usa REA completo (`morluto/rea`).
 - **Nuevo (2026-10-30), de la investigación legal:** domicilio de la empresa, Distrito Nacional o provincia Santo Domingo (decide la Cámara y el costo); régimen simplificado u ordinario para 2027, con el contador, **antes de finales de diciembre de 2026** (según el informe, se pide 60 días antes del último día hábil de febrero); si se retiene el 15 % al pagar a Anthropic, Hostinger y otros del exterior y si se suma a los costos (contador); qué proveedor autorizado de facturación electrónica se usa (Sterling García u otro con conexión para programas); si Hinata avisa al empezar que es un asistente virtual, como recomienda el informe aunque ninguna ley lo exige (revisa D-0103, con el abogado).
 - **Idea guardada como pendiente (2026-10-30):** un servicio para replicar el sistema de ALOIO en otras empresas, nuevas o existentes, con plantilla y proceso (nombre propuesto: Kage Bunshin; alternativa: Ryōiki Tenkai). Para tenerlo listo: que nada propio de ALOIO quede escrito dentro del código de Ego, todo en su configuración. Gregory no lo ha decidido.

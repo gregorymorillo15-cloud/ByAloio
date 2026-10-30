@@ -13,11 +13,11 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-### E-0012 · 2026-10-30 · abierto
+### E-0012 · 2026-10-30 · resuelto
 - **Síntoma**: al llenar Gedo Mazo no se pudo saber qué 127 skills se aprobaron el 2026-10-30 para los jefes, los ANBU y los otros 18 agentes (D-0102), ni las fichas completas de los agentes.
 - **Contexto**: pieza 0, en la PC de Gregory.
 - **Causa raíz**: esas listas y las fichas se escribieron solo en documentos de Claude hechos desde la nube; al repositorio llegaron únicamente los enlaces, y desde la PC esos documentos no se pueden abrir.
-- **Arreglo**: pendiente. Gregory comparte los documentos o se copian al repositorio (`gedo-mazo/agentes/empresa/<departamento>/`, como ya decía `estudio/fichas/README.md`).
+- **Arreglo**: el 2026-10-30, desde la nube, se copiaron tal cual a `gedo-mazo/agentes/empresa/aprobado-2026-10-30/` las tres listas de skills (42 + 34 + 51 = 127), las cinco fichas por departamento, la ficha de Ego y el guion de Recepción. Desde entonces la fuente de verdad es el repositorio; los documentos de Claude quedan para leer y comentar. Falta repartir cada ficha en `gedo-mazo/agentes/empresa/<departamento>/` durante la pieza 0.
 - **Lección**: lo aprobado se guarda en el repositorio, no solo como enlace a un documento externo.
 
 ### E-0011 · 2026-10-30 · resuelto
