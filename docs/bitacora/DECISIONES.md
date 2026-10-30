@@ -513,3 +513,6 @@ Gregory: «Sí» a las tres recomendaciones.
 ## D-0114 · 2026-10-30 · Personalidad de Ego aprobada
 Gregory: «Apruebo la personalidad de Ego». El texto de `central/ego/personalidad.md` queda aprobado por ahora: seguro y directo, no adula, dice lo incómodo, sin teatro, en español llano y en pocas líneas; las cuatro especialidades de v1; y lo que nunca hace. Sigue abierto si el abogado del diablo actúa por su cuenta o solo cuando se le pide (recomendación: solo en decisiones de nivel 1 que cuesten dinero o comprometan a ALOIO). Cambiarlo es nivel 1.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0115 · 2026-10-30 · Las plantillas de diagnóstico y propuesta se posponen para avanzar con el desarrollo
+Gregory: «aún no veo necesario esta parte, quisiera avanzar con el desarrollo; ponlo pendiente y lo haremos más adelante». Las plantillas siguen en el plan maestro como pendientes; lo que deben llevar ya está decidido en las fichas de Sakura y Killua y en `estudio/servicios-y-precios.md`. La meta del primer cliente (25-nov-2026) no cambia.

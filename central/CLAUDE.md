@@ -21,7 +21,10 @@ Aquí se construye Ego (y después la bandeja, los agentes y la oficina). Las re
 12. **No editar los documentos del cerebro** (`estudio/`, `proyectos/`, `clientes/`, `ventas/`, `voz/`, `marketing/` ni el `CLAUDE.md` de la raíz) mientras se construye. Si algo del cerebro debe cambiar, se le propone a Gregory. Sí se actualizan `docs/bitacora/`, `docs/PLAN.md` y `docs/planes/`.
 
 ## Stack y comandos
-- Python 3.12 con `uv`. Desde `central/`: `uv sync`, `uv run pytest`, `uv run ruff check .`, `uv run mypy .`.
+- Python 3.12 con `uv`. Desde `central/`: `uv sync --frozen`, `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy .`. Arrancar: `uv run python -m ego --config config.example.toml`.
+- Sin bibliotecas de terceros para funcionar (`dependencies = []`); solo pytest, ruff y mypy para construir, con versión fija y `exclude-newer` (nada publicado hace menos de dos semanas) (D-0113). Ego no se empaqueta (`package = false`), así no baja ningún programa de empaquetado.
+- Las revisiones corren solas en cada sesión dentro de `scripts/verificar-cerebro.sh` (D-0113); no en GitHub por ahora.
+- `central/oficina/` (Blender) queda fuera de ruff y mypy: no es parte de Ego.
 - Base: SQLite. Telegram, GitHub e IA con clientes propios y versiones fijas.
 - Piezas para estudiar en Pixel Fund (`gregorymorillo15-cloud/egos-pixel-fund`): `engine/src/fund/notify/` (Telegram) y `engine/src/fund/agents/llm.py`, `call.py`, `store.py` (IA con modelos de respaldo y registro de llamadas). Se toma la idea y lo que sirva, adaptado.
 - Código y nombres en inglés; comentarios breves en inglés; todo lo que lee Gregory (mensajes, documentos, resúmenes) en español llano.

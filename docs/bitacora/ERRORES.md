@@ -13,6 +13,20 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0015 · 2026-10-30 · resuelto
+- **Síntoma**: al cerrar la fase 0, la verificación del cerebro decía «el índice no está al día» justo después de rehacerlo, y el índice incluía un archivo de mypy de `central/.venv` y el registro temporal de la construcción.
+- **Contexto**: fase 0 de Ego, en la PC.
+- **Causa raíz**: `scripts/indice-cerebro.js` solo saltaba `.git` y `node_modules`; con `central/` aparecieron carpetas de herramientas y registros temporales que no son parte del cerebro.
+- **Arreglo**: el índice y los dos programas de las páginas del cerebro (`construir.js` y `construir-operable.js`) saltan también `.venv`, `.superpowers` y las cachés de Python (2026-10-30).
+- **Lección**: cuando un repositorio suma código con su propio entorno, revisar que los programas que recorren carpetas sepan qué saltar.
+
+### E-0014 · 2026-10-30 · resuelto
+- **Síntoma**: la sesión de la PC y la de la nube usaron a la vez el número D-0111 para decisiones distintas; al unir el trabajo hubo choque en `DECISIONES.md`.
+- **Contexto**: trabajo en paralelo en la PC (fase 0 de Ego) y en la nube (skills de RD).
+- **Causa raíz**: cada sesión toma el siguiente número libre de su copia, sin saber que la otra también está anotando.
+- **Arreglo**: se respetó el número de la que subió primero (D-0111, skills de RD) y se renumeraron las de la PC a D-0112 y D-0113 en todos sus archivos.
+- **Lección**: cuando hay dos sesiones abiertas, traer lo nuevo de GitHub justo antes de anotar una decisión; si chocan, gana la que subió primero y la otra renumera.
+
 ### E-0013 · 2026-10-30 · resuelto
 - **Síntoma**: al revisar las 680 skills para Finanzas y Legal se dejaron fuera `tax`, `payroll-operations`, `employment-compliance`, `excel-author` y `3-statement-model` por estar «pensadas para Estados Unidos»; Gregory señaló que lo que traen es el oficio, que sirve en cualquier país.
 - **Contexto**: definición de las skills de República Dominicana, en la nube.

@@ -11,7 +11,7 @@ const aqui = __dirname;
 const archivos = [];
 (function recorrer(dir) {
   for (const nombre of fs.readdirSync(dir)) {
-    if (nombre === ".git" || nombre === "node_modules") continue;
+    if ([".git", "node_modules", ".venv", ".superpowers", "__pycache__", ".mypy_cache", ".ruff_cache", ".pytest_cache"].includes(nombre)) continue; // herramientas y temporales (E-0015)
     const ruta = path.join(dir, nombre);
     if (fs.statSync(ruta).isDirectory()) recorrer(ruta);
     else if (nombre.endsWith(".md")) archivos.push(path.relative(raiz, ruta).split(path.sep).join("/"));
