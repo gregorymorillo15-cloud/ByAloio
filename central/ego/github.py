@@ -1,0 +1,243 @@
+"""Read-only GitHub client (spec §2.1). It only knows how to GET from https://api.github.com/."""
+
+from __future__ import annotations
+
+import json
+import re
+import urllib.error
+import urllib.request
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta, timezone
+from typing import Any, cast
+from urllib.parse import quote
+
+from ego.secrets import Secret
+
+API_BASE = "https://api.github.com/"
+TIMEOUT_SECONDS = 30
+MAX_PAGES = 50
+DOMINICAN_TIME = timezone(timedelta(hours=-4))
+REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+NEXT_LINK_RE = re.compile(r'<([^>]+)>\s*;\s*rel="next"')
+
+
+class GitHubError(Exception):
+    """Something went wrong talking to GitHub. The message is plain Spanish and never holds the key."""
+
+
+@dataclass(frozen=True)
+class Response:
+    status: int
+    headers: Mapping[str, str]
+    body: bytes
+
+
+Transport = Callable[[str, Mapping[str, str]], Response]
+
+
+@dataclass(frozen=True)
+class TreeFile:
+    sha: str
+    size: int
+
+
+@dataclass(frozen=True)
+class Tree:
+    files: dict[str, TreeFile]
+    truncated: bool
+
+
+@dataclass(frozen=True)
+class Commit:
+    sha: str
+    date: datetime
+    message: str
+
+
+@dataclass(frozen=True)
+class RunStatus:
+    conclusion: str | None
+    url: str
+    finished_at: datetime | None
+
+
+class SameHostRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect that leaves api.github.com."""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        if not newurl.startswith(API_BASE):
+            raise GitHubError("GitHub quiso enviar la lectura a otro sitio y se bloqueó por seguridad")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def urllib_transport(url: str, headers: Mapping[str, str]) -> Response:
+    if not url.startswith(API_BASE):
+        raise GitHubError("solo se permite hablar con api.github.com")
+    request = urllib.request.Request(url, headers=dict(headers), method="GET")  # noqa: S310 - host checked above
+    opener = urllib.request.build_opener(SameHostRedirect)
+    try:
+        with opener.open(request, timeout=TIMEOUT_SECONDS) as reply:
+            return Response(reply.status, _lower(reply.headers.items()), reply.read())
+    except urllib.error.HTTPError as error:
+        return Response(error.code, _lower(error.headers.items()), error.read())
+    except (urllib.error.URLError, TimeoutError, OSError):
+        raise GitHubError("sin conexión: no se pudo llegar a GitHub") from None
+
+
+def _lower(items: Any) -> dict[str, str]:
+    return {str(k).lower(): str(v) for k, v in items}
+
+
+def _parse_date(text: str) -> datetime:
+    return datetime.fromisoformat(text)
+
+
+class GitHubClient:
+    def __init__(self, token: Secret, transport: Transport = urllib_transport) -> None:
+        self._token = token
+        self._transport = transport
+
+    # -- public, read-only -------------------------------------------------
+
+    def head(self, repo: str, branch: str) -> str:
+        data = self._json(repo, f"commits/{_q(branch)}")
+        return str(data["sha"])
+
+    def tree(self, repo: str, sha: str) -> Tree:
+        data = self._json(repo, f"git/trees/{_q(sha)}?recursive=1")
+        files = {
+            item["path"]: TreeFile(item["sha"], int(item.get("size", 0)))
+            for item in data.get("tree", [])
+            if item.get("type") == "blob"
+        }
+        return Tree(files=files, truncated=bool(data.get("truncated", False)))
+
+    def blob(self, repo: str, sha: str) -> bytes:
+        return self._get(repo, f"git/blobs/{_q(sha)}", raw=True).body
+
+    def commits_since(self, repo: str, branch: str, since: datetime) -> list[Commit]:
+        if since.tzinfo is None:
+            since = since.replace(tzinfo=UTC)
+        stamp = since.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        url: str | None = self._url(
+            repo, f"commits?sha={_q(branch)}&since={quote(stamp, safe=':-')}&per_page=100"
+        )
+        commits: list[Commit] = []
+        pages = 0
+        while url is not None and pages < MAX_PAGES:
+            pages += 1
+            response = self._request(repo, url, raw=False)
+            for item in json.loads(response.body):
+                info = item["commit"]
+                commits.append(
+                    Commit(
+                        sha=item["sha"],
+                        date=_parse_date(info["committer"]["date"]),
+                        message=str(info["message"]).split("\n", 1)[0],
+                    )
+                )
+            match = NEXT_LINK_RE.search(_ci(response.headers, "link"))
+            url = match.group(1) if match else None
+            if url is not None and not url.startswith(API_BASE):
+                raise GitHubError(f"GitHub devolvió una página fuera de api.github.com para «{repo}»")
+        return commits
+
+    def latest_run(self, repo: str, branch: str) -> RunStatus | None:
+        data = self._json(repo, f"actions/runs?branch={_q(branch)}&per_page=1")
+        runs = data.get("workflow_runs", [])
+        if not runs:
+            return None
+        run = runs[0]
+        conclusion = run.get("conclusion")
+        finished = (
+            _parse_date(run["updated_at"]) if conclusion is not None and run.get("updated_at") else None
+        )
+        return RunStatus(conclusion, str(run.get("html_url", "")), finished)
+
+    def file_text(self, repo: str, branch: str, path: str) -> str | None:
+        try:
+            response = self._get(repo, f"contents/{quote(path, safe='/')}?ref={_q(branch)}", raw=True)
+        except GitHubNotFound:
+            return None
+        try:
+            return response.body.decode("utf-8")
+        except UnicodeDecodeError:
+            raise GitHubError(f"el archivo «{path}» de «{repo}» no es texto en UTF-8") from None
+
+    # -- internals ---------------------------------------------------------
+
+    def _url(self, repo: str, rest: str) -> str:
+        if not REPO_RE.match(repo) or any(part in (".", "..") for part in repo.split("/")):
+            raise GitHubError(f"«{repo}» no es un repositorio válido (debe ser dueño/nombre)")
+        return f"{API_BASE}repos/{repo}/{rest}"
+
+    def _json(self, repo: str, rest: str) -> dict[str, Any]:
+        try:
+            return cast("dict[str, Any]", json.loads(self._get(repo, rest, raw=False).body))
+        except (ValueError, UnicodeDecodeError):
+            raise GitHubError(f"GitHub respondió algo ilegible para «{repo}»") from None
+
+    def _get(self, repo: str, rest: str, raw: bool) -> Response:
+        return self._request(repo, self._url(repo, rest), raw)
+
+    def _request(self, repo: str, url: str, raw: bool) -> Response:
+        headers = {
+            "Accept": "application/vnd.github.raw+json" if raw else "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "ego-aloio",
+            "Authorization": f"Bearer {self._token.reveal()}",
+        }
+        try:
+            response = self._transport(url, headers)
+        except GitHubError as error:
+            raise GitHubError(f"{error} (repositorio «{repo}»)") from None
+        if response.status < 400:
+            return response
+        raise self._error_for(repo, response)
+
+    def _error_for(self, repo: str, response: Response) -> GitHubError:
+        status = response.status
+        headers = {k.lower(): v for k, v in response.headers.items()}
+        if status in (403, 429) and headers.get("x-ratelimit-remaining") == "0":
+            when = ""
+            try:
+                reset = datetime.fromtimestamp(int(headers["x-ratelimit-reset"]), DOMINICAN_TIME)
+                when = f"; se libera a las {reset:%H:%M} (hora de RD)"
+            except (KeyError, ValueError):
+                pass
+            return GitHubError(f"se agotó el límite de pedidos a GitHub para «{repo}»{when}")
+        if status == 401:
+            return GitHubError(f"GitHub rechazó la llave (vencida o mal copiada) al leer «{repo}»")
+        if status == 404:
+            return GitHubNotFound(
+                f"GitHub no encontró «{repo}»: sin permiso o el repositorio no está incluido en la llave"
+            )
+        if status == 403:
+            return GitHubError(
+                f"la llave no tiene permiso para leer «{repo}» o el repositorio no está incluido en ella"
+            )
+        return GitHubError(f"GitHub respondió con el error {status} al leer «{repo}»")
+
+
+class GitHubNotFound(GitHubError):
+    """404: used internally so file_text can answer None for a missing file."""
+
+
+def _q(segment: str) -> str:
+    return quote(segment, safe="/")
+
+
+def _ci(headers: Mapping[str, str], name: str) -> str:
+    for key, value in headers.items():
+        if key.lower() == name:
+            return value
+    return ""
