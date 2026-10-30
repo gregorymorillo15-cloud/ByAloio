@@ -390,3 +390,27 @@ def test_transport_http_client_failures_become_no_connection(
     monkeypatch.setattr(urllib.request.OpenerDirector, "open", fake_open)
     with pytest.raises(GitHubError, match="sin conexión"):
         urllib_transport("https://api.github.com/x", {})
+
+
+def test_head_asks_for_the_plain_sha() -> None:
+    client, fake = make({f"{API}/commits/main": Response(200, {}, b"abc123def\n")})
+    assert client.head(REPO, "main") == "abc123def"
+    assert fake.headers[0]["Accept"] == "application/vnd.github.sha"
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        Response(403, {"retry-after": "60"}, b"{}"),
+        Response(429, {"Retry-After": "60"}, b"{}"),
+        Response(403, {}, b'{"message": "You have exceeded a secondary rate limit."}'),
+    ],
+)
+def test_secondary_rate_limit_asks_to_wait(response: Response) -> None:
+    client, _ = make({f"{API}/commits/main": response})
+    with pytest.raises(GitHubError) as info:
+        client.head(REPO, "main")
+    message = str(info.value)
+    assert "GitHub pide esperar" in message and "no es un problema de la llave" in message
+    if "retry-after" in {k.lower() for k in response.headers}:
+        assert "60 segundos" in message

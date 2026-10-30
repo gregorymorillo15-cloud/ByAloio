@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Mapping
 
 from ego.github import GitHubError, Response
@@ -18,7 +19,16 @@ class FakeTransport:
     def __call__(self, url: str, headers: Mapping[str, str]) -> Response:
         self.calls.append(url)
         self.headers.append(dict(headers))
-        return self.routes.get(url, Response(404, {}, b'{"message": "Not Found"}'))
+        response = self.routes.get(url, Response(404, {}, b'{"message": "Not Found"}'))
+        if response.status == 200 and headers.get("Accept") == "application/vnd.github.sha":
+            # GitHub answers the sha media type with the bare sha; routes may still be written as a commit.
+            try:
+                data = json.loads(response.body)
+            except ValueError:
+                return response
+            if isinstance(data, dict) and isinstance(data.get("sha"), str):
+                return Response(200, response.headers, data["sha"].encode())
+        return response
 
 
 class ConnectionDownTransport:

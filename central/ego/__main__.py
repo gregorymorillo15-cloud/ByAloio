@@ -17,7 +17,7 @@ from ego.db import DatabaseError, open_db, search
 from ego.github import GitHubClient, GitHubError, Transport, urllib_transport
 from ego.injection import Finding
 from ego.projects import read_projects
-from ego.report import render_report
+from ego.report import clean, render_report
 from ego.secrets import SecretMissingError, load_secret
 
 
@@ -30,7 +30,15 @@ class _SpanishFormatter(argparse.HelpFormatter):
 
 class _Parser(argparse.ArgumentParser):
     def error(self, message: str) -> NoReturn:
-        self.exit(2, "Ego no arranca: falta --config con el archivo de configuración\n")
+        if "not allowed with" in message:
+            reason = "--leer y --buscar no se pueden usar juntos; elige uno"
+        elif "expected one argument" in message:
+            reason = "--buscar necesita las palabras que quieres buscar"
+        elif "--config" in message:
+            reason = "falta --config con el archivo de configuración"
+        else:
+            reason = "no entiendo lo que se escribió; revisa las opciones con --help"
+        self.exit(2, f"Ego no arranca: {reason}\n")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -50,20 +58,32 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None, transport: Transport | None = None) -> int:
-    # On Windows a redirected output may be cp1252: never let a path with odd letters break the message.
-    if isinstance(sys.stdout, io.TextIOWrapper):
-        sys.stdout.reconfigure(errors="backslashreplace")
-    args = _parser().parse_args(argv)
+    # Always UTF-8 (Git Bash on Windows would use cp1252 and garble the accents); never fail on odd letters.
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+    parser = _parser()
+    args = parser.parse_args(argv)
+    if args.buscar is not None and not args.buscar.strip():
+        parser.error("expected one argument")
     try:
         config = load_config(args.config)
         open_db(config.db_path).close()
     except (ConfigError, DatabaseError) as error:
         print(f"Ego no arranca:\n{error}", file=sys.stderr)
         return 2
-    if args.buscar is not None:
-        return _search(config.db_path, args.buscar)
-    if args.leer:
-        return _read(config, transport or urllib_transport)
+    try:
+        if args.buscar is not None:
+            return _search(config.db_path, args.buscar)
+        if args.leer:
+            return _read(config, transport or urllib_transport)
+    except sqlite3.Error:
+        print(
+            "La memoria de Ego falló a mitad de trabajo (la base de datos no respondió). "
+            "Revisa que haya espacio en el disco y que ningún otro programa la tenga abierta.",
+            file=sys.stderr,
+        )
+        return 2
     print(f"Ego listo: {len(config.repos)} proyectos, memoria en {config.db_path}.")
     return 0
 
@@ -77,17 +97,17 @@ def _search(db_path: Path, words: str) -> int:
     if not hits:
         print("No encontré nada con esas palabras.")
     for hit in hits:
-        snippet = " ".join(hit.snippet.split())
-        print(f"{hit.path}\n    {snippet}")
+        snippet = " ".join(clean(hit.snippet).split())
+        print(f"{clean(hit.path)}\n    {snippet}")
     return 0
 
 
 def _new_findings(conn: sqlite3.Connection, since: datetime) -> list[Finding]:
     rows = conn.execute(
-        "SELECT path, line, phrase FROM findings WHERE found_at >= ? ORDER BY source, path, line",
+        "SELECT path, line, phrase, source FROM findings WHERE found_at >= ? ORDER BY source, path, line",
         (since.isoformat(),),
     )
-    return [Finding(path, line, phrase) for path, line, phrase in rows]
+    return [Finding(path, line, phrase, source) for path, line, phrase, source in rows]
 
 
 def _older_findings(conn: sqlite3.Connection, before: datetime) -> int:

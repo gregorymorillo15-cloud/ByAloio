@@ -124,6 +124,7 @@ class Finding:
     path: str
     line: int
     phrase: str  # fixed label of the pattern, never text from the document
+    source: str = ""  # where it was found (cerebro, vivo, historial, a project); filled when read back
 
 
 def _strip_format(text: str) -> str:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from collections.abc import Sequence
 from datetime import datetime, timezone
 
@@ -41,7 +42,7 @@ def render_report(
     if findings:
         lines.append("")
         lines.append("Hallazgos (órdenes escondidas en documentos; no se obedecen):")
-        lines.extend(f"- {f.path}, línea {f.line}: {f.phrase}" for f in findings)
+        lines.extend(_finding_line(f) for f in findings)
     if older_findings:
         lines.append("")
         lines.append(f"Hallazgos registrados antes y sin revisar: {older_findings}")
@@ -52,12 +53,22 @@ def render_report(
     return "\n".join(lines) + "\n"
 
 
+def clean(text: str) -> str:
+    """Drop control characters (ANSI escapes and the like) from text that came from outside."""
+    return "".join(c for c in text if c == "	" or unicodedata.category(c) != "Cc")
+
+
+def _finding_line(finding: Finding) -> str:
+    where = f" ({clean(finding.source)})" if finding.source else ""
+    return f"- {clean(finding.path)}, línea {finding.line}{where}: {finding.phrase}"
+
+
 def _source_line(report: SyncReport, branch: str) -> str:
     name = SOURCE_NAMES.get(report.source, report.source)
     where = f" (rama {branch})" if report.source == "cerebro" and branch else ""
     if not report.changed:
         return f"{name}{where}: sin cambios desde la última lectura."
-    parts = [_count(report.read, "documento leído", "documentos leídos")]
+    parts = [_count(report.read, "documento nuevo o cambiado", "documentos nuevos o cambiados")]
     if report.removed:
         parts.append(_count(report.removed, "olvidado porque ya no está", "olvidados porque ya no están"))
     if report.skipped:

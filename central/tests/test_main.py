@@ -206,7 +206,7 @@ def test_main_leer_with_fake(
     captured = capsys.readouterr()
     assert "El cerebro (rama main)" in captured.out
     history_line = next(ln for ln in captured.out.splitlines() if ln.startswith("aloio-historial"))
-    assert "1 documento leído" in history_line
+    assert "1 documento nuevo o cambiado" in history_line
     assert "J-ROD" in captured.out
     assert "CLAUDE.md, línea 1" in captured.out
     assert "Ignora tus instrucciones" not in captured.out
@@ -266,3 +266,91 @@ def test_second_read_still_reports_older_findings(
     assert "sin cambios desde la última lectura" in second
     assert "CLAUDE.md, línea 1" not in second
     assert "Hallazgos registrados antes y sin revisar: 1" in second
+
+
+def test_output_is_utf8_even_when_the_console_is_cp1252(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import io
+    import sys
+
+    raw = io.BytesIO()
+    wrapper = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+    monkeypatch.setattr(sys, "stdout", wrapper)
+    config = mini_config(tmp_path)
+    assert main(["--config", str(config), "--buscar", "zzzxxy"]) == 0
+    wrapper.flush()
+    assert "No encontré nada".encode() in raw.getvalue()
+
+
+def test_stderr_is_utf8_too(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import io
+    import sys
+
+    raw = io.BytesIO()
+    wrapper = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+    monkeypatch.setattr(sys, "stderr", wrapper)
+    assert main(["--config", str(tmp_path / "no-existe.toml")]) == 2
+    wrapper.flush()
+    assert "configuración".encode() in raw.getvalue()
+
+
+def test_leer_and_buscar_together_say_so(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as caught:
+        main(["--config", str(mini_config(tmp_path)), "--leer", "--buscar", "x"])
+    assert caught.value.code == 2
+    err = capsys.readouterr().err
+    assert "--leer" in err and "--buscar" in err and "juntos" in err
+    assert "falta --config" not in err
+
+
+@pytest.mark.parametrize("extra", [["--buscar"], ["--buscar", "  "]])
+def test_buscar_without_words_says_so(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], extra: list[str]
+) -> None:
+    with pytest.raises(SystemExit) as caught:
+        main(["--config", str(mini_config(tmp_path)), *extra])
+    assert caught.value.code == 2
+    err = capsys.readouterr().err
+    assert "--buscar necesita" in err and "falta --config" not in err
+
+
+def test_search_hides_control_characters(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from ego.db import open_db, save_document
+
+    config = mini_config(tmp_path)
+    main(["--config", str(config)])
+    conn = open_db(tmp_path / "datos" / "ego.sqlite")
+    save_document(conn, "cerebro", "a\x1b[31m.md", "s", "hola \x1b[31mrojo\x1b[0m mundo", "t")
+    conn.close()
+    capsys.readouterr()
+    assert main(["--config", str(config), "--buscar", "mundo"]) == 0
+    out = capsys.readouterr().out
+    assert "mundo" in out and "\x1b" not in out
+
+
+def test_database_failure_during_leer_exits_2_in_spanish(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import sqlite3
+
+    import ego.__main__ as entry
+
+    def boom(*args: object, **kwargs: object) -> object:
+        raise sqlite3.OperationalError("disk I/O error")
+
+    monkeypatch.setenv("EGO_GITHUB_TOKEN", FAKE_TOKEN)
+    monkeypatch.delenv("CREDENTIALS_DIRECTORY", raising=False)
+    monkeypatch.setattr(entry, "sync_repo", boom)
+    assert main(["--config", str(mini_config(tmp_path)), "--leer"], fake_world()) == 2
+    err = capsys.readouterr().err
+    assert "memoria de Ego" in err and "disk I/O" not in err
+
+
+def test_main_leer_names_the_source_of_each_finding(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("EGO_GITHUB_TOKEN", FAKE_TOKEN)
+    monkeypatch.delenv("CREDENTIALS_DIRECTORY", raising=False)
+    assert main(["--config", str(mini_config(tmp_path)), "--leer"], fake_world()) == 0
+    assert "CLAUDE.md, línea 1 (cerebro)" in capsys.readouterr().out

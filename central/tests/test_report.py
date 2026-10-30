@@ -95,7 +95,7 @@ def sync(**changes: object) -> SyncReport:
 def test_singular_values() -> None:
     one = sync(read=1, removed=1, skipped=("a.png",), findings=1)
     text = render_report([one], [project(commits_30d=(Commit(LONG, NOW, "m"),))], [])
-    assert "1 documento leído" in text
+    assert "1 documento nuevo o cambiado" in text
     assert "1 olvidado porque ya no está" in text
     assert "1 saltado (no es texto o pesa más de 1 MB)" in text
     assert "1 hallazgo" in text and "1 hallazgos" not in text
@@ -105,18 +105,18 @@ def test_singular_values() -> None:
 def test_plural_and_zero_values() -> None:
     many = sync(read=2, removed=2, skipped=("a.png", "b.png"))
     text = render_report([many], [project(commits_30d=())], [])
-    assert "2 documentos leídos" in text
+    assert "2 documentos nuevos o cambiados" in text
     assert "2 olvidados porque ya no están" in text
     assert "2 saltados (no son texto o pesan más de 1 MB)" in text
     assert "0 cambios en 30 días" in text
     zero = render_report([sync()], [], [])
-    assert "0 documentos leídos" in zero and "olvidados" not in zero and "saltado" not in zero
+    assert "0 documentos nuevos o cambiados" in zero and "olvidados" not in zero and "saltado" not in zero
 
 
 def test_unchanged_and_truncated_lines() -> None:
     text = render_report([sync(changed=False), sync(source="historial", truncated=True, read=3)], [], [])
     assert "El cerebro: sin cambios desde la última lectura." in text
-    assert "aloio-historial: 3 documentos leídos, sin hallazgos. GitHub cortó la lista" in text
+    assert "aloio-historial: 3 documentos nuevos o cambiados, sin hallazgos. GitHub cortó la lista" in text
 
 
 def test_unknown_live_sha_and_stale_without_date() -> None:
@@ -131,3 +131,14 @@ def test_unknown_live_sha_and_stale_without_date() -> None:
 def test_older_findings_line() -> None:
     assert "Hallazgos registrados antes y sin revisar: 3" in render_report([], [], [], older_findings=3)
     assert "registrados antes" not in render_report([], [], [], older_findings=0)
+
+
+def test_finding_lines_name_their_source() -> None:
+    text = render_report([], [], [Finding("CLAUDE.md", 1, "pide ignorar", source="cerebro")])
+    assert "- CLAUDE.md, línea 1 (cerebro): pide ignorar" in text
+
+
+def test_control_characters_are_stripped_from_paths_and_findings() -> None:
+    evil = Finding("a\x1b[31m.md", 2, "pide ignorar", source="ce\x07rebro")
+    text = render_report([], [], [evil])
+    assert "\x1b" not in text and "\x07" not in text

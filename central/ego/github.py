@@ -20,6 +20,8 @@ TIMEOUT_SECONDS = 30
 MAX_PAGES = 50
 DOMINICAN_TIME = timezone(timedelta(hours=-4))
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+SHA_ACCEPT = "application/vnd.github.sha"
+SHA_RE = re.compile(r"[A-Za-z0-9]{1,64}")
 NEXT_LINK_RE = re.compile(r'<([^>]+)>\s*;\s*rel="next"')
 
 
@@ -113,9 +115,12 @@ class GitHubClient:
     # -- public, read-only -------------------------------------------------
 
     def head(self, repo: str, branch: str) -> str:
-        data = self._json(repo, f"commits/{_q(branch)}")
-        sha = data.get("sha")
-        if not isinstance(sha, str) or not sha:
+        body = self._get(repo, f"commits/{_q(branch)}", raw=False, accept=SHA_ACCEPT).body
+        try:
+            sha = body.decode("ascii").strip()
+        except UnicodeDecodeError:
+            raise _unexpected(repo) from None
+        if not SHA_RE.fullmatch(sha):
             raise _unexpected(repo)
         return sha
 
@@ -223,12 +228,12 @@ class GitHubClient:
             raise _unexpected(repo)
         return cast("dict[str, Any]", data)
 
-    def _get(self, repo: str, rest: str, raw: bool) -> Response:
-        return self._request(repo, self._url(repo, rest), raw)
+    def _get(self, repo: str, rest: str, raw: bool, accept: str | None = None) -> Response:
+        return self._request(repo, self._url(repo, rest), raw, accept)
 
-    def _request(self, repo: str, url: str, raw: bool) -> Response:
+    def _request(self, repo: str, url: str, raw: bool, accept: str | None = None) -> Response:
         headers = {
-            "Accept": "application/vnd.github.raw+json" if raw else "application/vnd.github+json",
+            "Accept": accept or ("application/vnd.github.raw+json" if raw else "application/vnd.github+json"),
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "ego-aloio",
             "Authorization": f"Bearer {self._token.reveal()}",
@@ -252,6 +257,17 @@ class GitHubClient:
             except (KeyError, ValueError, OverflowError, OSError):
                 pass
             return GitHubError(f"se agotó el límite de pedidos a GitHub para «{repo}»{when}")
+        if status in (403, 429) and (
+            "retry-after" in headers
+            or "secondary rate limit" in response.body.decode("utf-8", "replace").lower()
+        ):
+            try:
+                wait = f"{int(headers['retry-after'])} segundos"
+            except (KeyError, ValueError):
+                wait = "un momento"
+            return GitHubError(
+                f"GitHub pide esperar {wait} antes de seguir con «{repo}»; no es un problema de la llave"
+            )
         if status == 401:
             return GitHubError(f"GitHub rechazó la llave (vencida o mal copiada) al leer «{repo}»")
         if status == 404:
