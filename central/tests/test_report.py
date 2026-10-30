@@ -75,3 +75,59 @@ def test_report_shows_unreadable_project_and_notes() -> None:
     text = render_report(reports(), [broken], [], notes=["No pude leer aloio-historial: x"])
     assert "j-rod: no se pudo leer en GitHub" in text
     assert "No pude leer aloio-historial" in text
+
+
+def sync(**changes: object) -> SyncReport:
+    values: dict[str, object] = {
+        "source": "cerebro",
+        "sha": LONG,
+        "changed": True,
+        "read": 0,
+        "removed": 0,
+        "skipped": (),
+        "findings": 0,
+        "truncated": False,
+    }
+    values.update(changes)
+    return SyncReport(**values)  # type: ignore[arg-type]
+
+
+def test_singular_values() -> None:
+    one = sync(read=1, removed=1, skipped=("a.png",), findings=1)
+    text = render_report([one], [project(commits_30d=(Commit(LONG, NOW, "m"),))], [])
+    assert "1 documento leído" in text
+    assert "1 olvidado porque ya no está" in text
+    assert "1 saltado (no es texto o pesa más de 1 MB)" in text
+    assert "1 hallazgo" in text and "1 hallazgos" not in text
+    assert "1 cambio en 30 días" in text
+
+
+def test_plural_and_zero_values() -> None:
+    many = sync(read=2, removed=2, skipped=("a.png", "b.png"))
+    text = render_report([many], [project(commits_30d=())], [])
+    assert "2 documentos leídos" in text
+    assert "2 olvidados porque ya no están" in text
+    assert "2 saltados (no son texto o pesan más de 1 MB)" in text
+    assert "0 cambios en 30 días" in text
+    zero = render_report([sync()], [], [])
+    assert "0 documentos leídos" in zero and "olvidados" not in zero and "saltado" not in zero
+
+
+def test_unchanged_and_truncated_lines() -> None:
+    text = render_report([sync(changed=False), sync(source="historial", truncated=True, read=3)], [], [])
+    assert "El cerebro: sin cambios desde la última lectura." in text
+    assert "aloio-historial: 3 documentos leídos, sin hallazgos. GitHub cortó la lista" in text
+
+
+def test_unknown_live_sha_and_stale_without_date() -> None:
+    unknown = project(name="A", live_sha=None)
+    stale = project(name="B", stale=True, stale_since=None)
+    text = render_report([], [unknown, stale], [])
+    assert "A: con método, rama main, no se sabe si está al día con el cerebro" in text
+    assert "B tiene cambios que el cerebro no sabe (rama main)" in text
+    assert "desde el" not in text
+
+
+def test_older_findings_line() -> None:
+    assert "Hallazgos registrados antes y sin revisar: 3" in render_report([], [], [], older_findings=3)
+    assert "registrados antes" not in render_report([], [], [], older_findings=0)

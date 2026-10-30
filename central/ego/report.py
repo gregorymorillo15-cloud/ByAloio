@@ -27,6 +27,7 @@ def render_report(
     *,
     brain_branch: str = "",
     notes: Sequence[str] = (),
+    older_findings: int = 0,
     now: datetime | None = None,
     tz: timezone = DOMINICAN_TIME,
 ) -> str:
@@ -41,6 +42,9 @@ def render_report(
         lines.append("")
         lines.append("Hallazgos (órdenes escondidas en documentos; no se obedecen):")
         lines.extend(f"- {f.path}, línea {f.line}: {f.phrase}" for f in findings)
+    if older_findings:
+        lines.append("")
+        lines.append(f"Hallazgos registrados antes y sin revisar: {older_findings}")
     lines.append("")
     lines.append("Proyectos:")
     for project in projects:
@@ -53,12 +57,19 @@ def _source_line(report: SyncReport, branch: str) -> str:
     where = f" (rama {branch})" if report.source == "cerebro" and branch else ""
     if not report.changed:
         return f"{name}{where}: sin cambios desde la última lectura."
-    parts = [f"{report.read} documentos leídos"]
+    parts = [_count(report.read, "documento leído", "documentos leídos")]
     if report.removed:
-        parts.append(f"{report.removed} olvidados porque ya no están")
+        parts.append(_count(report.removed, "olvidado porque ya no está", "olvidados porque ya no están"))
     if report.skipped:
-        parts.append(f"{len(report.skipped)} saltados por no ser texto, pesar mucho o estar excluidos")
-    parts.append(_count(report.findings, "hallazgo") if report.findings else "sin hallazgos")
+        # Excluded files never reach `skipped`; it holds non-text and oversized ones.
+        parts.append(
+            _count(
+                len(report.skipped),
+                "saltado (no es texto o pesa más de 1 MB)",
+                "saltados (no son texto o pesan más de 1 MB)",
+            )
+        )
+    parts.append(_count(report.findings, "hallazgo", "hallazgos") if report.findings else "sin hallazgos")
     text = f"{name}{where}: " + ", ".join(parts) + "."
     if report.truncated:
         text += " GitHub cortó la lista de archivos: la lectura puede estar incompleta."
@@ -81,7 +92,7 @@ def _project_lines(project: ProjectStatus, tz: timezone) -> list[str]:
     notes = [f"    · {note}" for note in project.notes]
     if not project.github_sha:
         return [f"- {project.name}: no se pudo leer en GitHub.", *notes]
-    changes = f"{len(project.commits_30d)} cambios en {WINDOW_DAYS} días"
+    changes = _count(len(project.commits_30d), "cambio", "cambios") + f" en {WINDOW_DAYS} días"
     tests = f"pruebas de GitHub: {_tests_text(project.tests)}"
     if not project.has_method:
         head = f"- {project.name}: sin método ALOIO, rama {project.branch}"
@@ -97,5 +108,5 @@ def _project_lines(project: ProjectStatus, tz: timezone) -> list[str]:
     return [f"{head}; {changes}; {tests}", *notes]
 
 
-def _count(number: int, noun: str) -> str:
-    return f"{number} {noun}" + ("" if number == 1 else "s")
+def _count(number: int, singular: str, plural: str) -> str:
+    return f"{number} {singular if number == 1 else plural}"

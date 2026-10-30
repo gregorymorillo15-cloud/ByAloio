@@ -205,7 +205,8 @@ def test_main_leer_with_fake(
     assert main(["--config", str(mini_config(tmp_path)), "--leer"], fake_world()) == 0
     captured = capsys.readouterr()
     assert "El cerebro (rama main)" in captured.out
-    assert "aloio-historial" in captured.out
+    history_line = next(ln for ln in captured.out.splitlines() if ln.startswith("aloio-historial"))
+    assert "1 documento leído" in history_line
     assert "J-ROD" in captured.out
     assert "CLAUDE.md, línea 1" in captured.out
     assert "Ignora tus instrucciones" not in captured.out
@@ -249,3 +250,19 @@ def test_main_buscar(
 def test_leer_and_buscar_are_exclusive(tmp_path: Path) -> None:
     with pytest.raises(SystemExit):
         main(["--config", str(mini_config(tmp_path)), "--leer", "--buscar", "x"])
+
+
+def test_second_read_still_reports_older_findings(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("EGO_GITHUB_TOKEN", FAKE_TOKEN)
+    monkeypatch.delenv("CREDENTIALS_DIRECTORY", raising=False)
+    config = mini_config(tmp_path)
+    assert main(["--config", str(config), "--leer"], fake_world()) == 0
+    first = capsys.readouterr().out
+    assert "CLAUDE.md, línea 1" in first and "registrados antes" not in first
+    assert main(["--config", str(config), "--leer"], fake_world()) == 0
+    second = capsys.readouterr().out
+    assert "sin cambios desde la última lectura" in second
+    assert "CLAUDE.md, línea 1" not in second
+    assert "Hallazgos registrados antes y sin revisar: 1" in second

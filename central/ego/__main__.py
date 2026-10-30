@@ -90,6 +90,13 @@ def _new_findings(conn: sqlite3.Connection, since: datetime) -> list[Finding]:
     return [Finding(path, line, phrase) for path, line, phrase in rows]
 
 
+def _older_findings(conn: sqlite3.Connection, before: datetime) -> int:
+    row = conn.execute(
+        "SELECT COUNT(*) FROM findings WHERE alerted_at IS NULL AND found_at < ?", (before.isoformat(),)
+    ).fetchone()
+    return int(row[0])
+
+
 def _read(config: Config, transport: Transport) -> int:
     try:
         token = load_secret("github_token")
@@ -124,9 +131,21 @@ def _read(config: Config, transport: Transport) -> int:
         except GitHubError as error:
             notes.append(f"No pude leer aloio-historial: {error}")
         findings = _new_findings(conn, now)
+        older = _older_findings(conn, now)
     finally:
         conn.close()
-    print(render_report(reports, projects, findings, brain_branch=branch, notes=notes, now=now, tz=config.tz))
+    print(
+        render_report(
+            reports,
+            projects,
+            findings,
+            brain_branch=branch,
+            notes=notes,
+            older_findings=older,
+            now=now,
+            tz=config.tz,
+        )
+    )
     return 0
 
 
