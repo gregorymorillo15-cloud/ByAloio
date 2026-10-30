@@ -377,7 +377,7 @@ Gregory aprobó el guion de Hinata ([Guion de Recepción (Hinata)](https://claud
 - Hinata atiende **las 24 horas** y dice que es **asistente virtual** desde el primer mensaje. Con esto queda resuelta una de las seis decisiones de D-0077.
 - Cuando pasa una conversación, una persona responde **en unos minutos**.
 - **Precio y negociación:** Hinata no pasa la conversación; insiste con respeto en que, con el diagnóstico, se pueden estudiar propuestas variadas que se acomoden al presupuesto.
-- **Fechas:** dependen del diagnóstico (48 horas); la propuesta lleva el cronograma en diagramas.
+- **Fechas:** dependen del diagnóstico (48 horas); con la propuesta se presenta el cronograma. Nota interna, que Hinata no dice: Killua lo hace en diagramas con Diagram Design.
 - **Pago del diagnóstico:** con tarjeta (enlace de pago) o por transferencia a una cuenta en RD; elige el cliente. Después, una persona envía el enlace o los datos de la cuenta (cobrar es nivel 1).
 - **Trabajos hechos:** no se enumeran; se invita al portafolio (casos, productos propios y soluciones como J-ROD y Auto Reel).
 - **Quejas:** se atiende con amabilidad y se buscan soluciones; el descuento de regalo, solo si algo falló de verdad, lo decide Gregory.
