@@ -91,7 +91,7 @@ Organigrama: `estudio/organigrama-empresa.md`. Fichas: `estudio/fichas/`.
 - [ ] Guion de Recepción y ficha de conocimiento de Hinata
 - [ ] Huecos del organigrama: quién vende ADJUDICADO, quién opera los servidores, quién lleva el diseño de marca
 - [ ] Dueños de las piezas nuevas: registro de contactos (Nobara) e informe mensual (Gon)
-- [ ] Hora del lote diario de los jefes
+- [x] Hora del lote diario de los jefes: 6:30 a. m. (D-0097)
 - [ ] Crear la carpeta `gedo-mazo/` con lo elegido de ECC, Cloudflare, Lean REA, Diagram Design y headcount, todo pasado por SkillSpector (D-0049, D-0053, D-0094); tareas en `docs/PLAN.md`
 - [ ] Revisar con Yan lo aprobado «por ahora» (D-0076)
 

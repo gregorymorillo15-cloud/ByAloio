@@ -18,7 +18,7 @@ El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por 
 ## La estructura de agentes
 - **Gregory y Ego:** ven toda la empresa.
 - **Cada jefe humano de departamento y su agente jefe:** personaje en la oficina y Telegram propio; ven solo su departamento. El agente jefe tiene las habilidades de sus agentes, **revisa el trabajo antes de pasarlo a aprobación**, lo devuelve con la corrección si está mal (máximo dos veces; después lo sube a la persona o a Gregory) y revisa desde cero (D-0033, D-0034). Cada departamento tiene su jefe desde ya, aunque no haya persona a cargo (D-0055): Kakashi (Construcción), Jiraiya (Comercial y marca), Shikamaru (Clientes y entrega), Nanami (Finanzas), Kurapika (Legal y registro) y Netero (Estudio y método) (D-0056).
-- Lo delicado (dinero, impuestos, precios, contratos, lo que sale a nombre de ALOIO) sube a Gregory aunque el jefe ya lo haya aprobado. Lista exacta y niveles de aprobación en D-0057: nivel 1 siempre sube a Gregory; nivel 2 lo aprueba el jefe (mientras no haya empleados, llega a Gregory en un lote diario); nivel 3 lo hace el agente solo.
+- Lo delicado (dinero, impuestos, precios, contratos, lo que sale a nombre de ALOIO) sube a Gregory aunque el jefe ya lo haya aprobado. Lista exacta y niveles de aprobación en D-0057: nivel 1 siempre sube a Gregory; nivel 2 lo aprueba el jefe (mientras no haya empleados, llega a Gregory en un lote diario a las 6:30 a. m., D-0097); nivel 3 lo hace el agente solo.
 
 ## Nombres (D-0035)
 - **Ego** a secas: solo el agente central de ALOIO.

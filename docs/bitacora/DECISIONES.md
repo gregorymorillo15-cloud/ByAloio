@@ -281,7 +281,7 @@ Gregory aprobó «por ahora» las fichas de Netero, Investigador y Memoria del c
 - Los cambios al cerebro de este departamento llegan a Gregory en **un paquete semanal** (domingo, con la revisión del cerebro), salvo lo urgente.
 - Las novedades de ECC se revisan **una vez al mes** (ajusta «cada cierto tiempo» de D-0049).
 - Netero mide la calidad de los agentes de toda la empresa (informe mensual) y es la puerta de Gedo Mazo.
-Pendiente: la hora del lote diario de los jefes.
+Pendiente: la hora del lote diario de los jefes (resuelto en D-0097).
 
 ## D-0075 · 2026-10-29 · Fichas de Finanzas y Legal aprobadas por ahora
 Gregory aprobó «por ahora» las fichas de Nanami, Contador, Impuestos, Kurapika, Formalización y Contratos ([documento](https://claude.ai/artifact/LGuQB3eK6ANbmnG6WndrQf)). Siguen abiertos: nombres de esos cuatro agentes, contador y abogado de confianza, dónde se lleva la contabilidad y si Yan aporta capital o trabajo.
@@ -368,3 +368,6 @@ Ejemplos: rescatar un sistema viejo sin documentación; reemplazar una herramien
 `github.com/cbrock84/headcount` (MIT, de Chris Brock): una organización de agentes para Claude Code armada como empresa, con un director sobre 16 departamentos y entre 143 y 172 skills (`departamento:skill`), cada departamento instalable aparte. Aporta a la investigación pendiente de agentes administrativos.
 - **Skills para nuestros agentes**, copiadas y adaptadas después de SkillSpector: Finanzas (economía por unidad, modelos financieros, costos, controles internos) para Nanami y Mei Mei; cumplimiento normativo para Kurapika y Cheadle, adaptado a RD; diseño de procesos para Sakura; niveles de servicio para Gon y Shoko; generación de demanda para Jiraiya y Nobara; oficina del director para Ego. Personas, en reserva hasta contratar gente. Revisar si están pensadas para Estados Unidos.
 - **Reglas que se adoptan:** (1) **poder de freno**: Gojo y Kurapika pueden detener el trabajo de cualquier departamento por un problema grave; el revisado no puede pasarlo por alto; solo Gregory destraba. (2) Cada skill de Gedo Mazo cita sus fuentes, y cada fuente lleva su licencia (copiar o solo citar). (3) Nombres `departamento:skill` en Gedo Mazo. (4) Revisión automática del catálogo de Gedo Mazo, a cargo de Komugi. (5) Cada skill dice sus límites y cuándo hace falta un profesional humano.
+
+## D-0097 · 2026-10-30 · El lote diario llega a las 6:30 a. m.
+Resuelve lo pendiente de D-0074. El lote diario del nivel 2 (D-0057) llega a Gregory **todos los días a las 6:30 a. m.**, antes de su trabajo, para que lo apruebe de una vez. Cada jefe cierra su lote antes de esa hora para que llegue completo. Lo de nivel 1 sigue llegando aparte, al momento. Se construye con la bandeja de Ego v2.
