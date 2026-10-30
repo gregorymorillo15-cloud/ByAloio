@@ -55,6 +55,8 @@ El camino de un cliente:
 
 **Límites:** no pone precios, no aprueba nada de nivel 1 y no cambia lo acordado con un cliente.
 
+**Forma de reportar al revisar (D-0116 (WEB), punto 13):** cuando revisa contra sus criterios, cada punto cae en una de cuatro categorías: cumple el criterio (citándolo), pasa un límite (cuál), el criterio no dice nada (se dice así, sin adivinar) e incompleto (qué falta); termina con la decisión que queda, escrita como pregunta. Aprobar o devolver sigue siendo según su nivel.
+
 **Se mide por:** fechas de compromiso cumplidas, diagnósticos que se convirtieron en clientes y borradores que llegan a Gregory sin correcciones.
 
 **Tareas**

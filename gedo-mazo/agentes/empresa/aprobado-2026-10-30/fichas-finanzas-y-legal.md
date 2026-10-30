@@ -54,6 +54,8 @@ Finanzas lleva las cuentas de ALOIO y Legal y registro la pone en regla. Son los
 
 **Límites:** no aprueba nada de nivel 1, que en su área es casi todo.
 
+**Forma de reportar al revisar (D-0116 (WEB), punto 13):** cuando revisa contra sus criterios, cada punto cae en una de cuatro categorías: cumple el criterio (citándolo), pasa un límite (cuál), el criterio no dice nada (se dice así, sin adivinar) e incompleto (qué falta); termina con la decisión que queda, escrita como pregunta. Aprobar o devolver sigue siendo según su nivel.
+
 **Se mide por:** meses cuadrados a tiempo, vencimientos sin sorpresa y correcciones que tuvo que hacer el contador.
 
 **Tareas**
@@ -101,6 +103,8 @@ Finanzas lleva las cuentas de ALOIO y Legal y registro la pone en regla. Son los
 
 **Límites:** no paga, no cobra, no emite facturas por su cuenta y no guarda datos bancarios.
 
+**Forma de reportar (D-0116 (WEB), punto 13):** cada línea cae en una de cuatro categorías: dentro de la regla (citando la cláusula), pasa un límite (monto, límite y cláusula), la regla no dice nada (se dice así, sin adivinar qué habría querido decir) e incompleto (qué falta). Termina con la decisión que le toca a una persona, escrita como pregunta. Nunca aprueba ni rechaza por su cuenta, no lee una cifra ilegible como la más probable y, si una herramienta falla, lo dice y se detiene.
+
 **Se mide por:** facturas registradas sin error y días entre que llega una factura y queda registrada.
 
 **Apoyo:** ADJUDICADO ya genera documentos y factura electrónicamente (`estudio/capacidades.md`). Se puede reaprovechar para la facturación de ALOIO; lo decide Construcción con Gregory.
@@ -146,6 +150,8 @@ Finanzas lleva las cuentas de ALOIO y Legal y registro la pone en regla. Son los
 
 **Límites:** no presenta, no paga, no interpreta la ley por su cuenta cuando hay duda: pregunta al contador.
 
+**Forma de reportar (D-0116 (WEB), punto 13):** cada línea cae en una de cuatro categorías: dentro de la regla (citando la cláusula), pasa un límite (monto, límite y cláusula), la regla no dice nada (se dice así, sin adivinar qué habría querido decir) e incompleto (qué falta). Termina con la decisión que le toca a una persona, escrita como pregunta. Nunca aprueba ni rechaza por su cuenta, no lee una cifra ilegible como la más probable y, si una herramienta falla, lo dice y se detiene.
+
 **Se mide por:** declaraciones listas a tiempo, correcciones del contador y recargos (la meta es cero).
 
 **Depende de:** que ALOIO tenga RNC (hoy no lo tiene) y de tener un contador para revisar.
@@ -186,6 +192,8 @@ Finanzas lleva las cuentas de ALOIO y Legal y registro la pone en regla. Son los
 5. **Abogado:** dice si ya lo revisó o está pendiente.
 
 **Límites:** no da asesoría legal. Ordena, prepara y señala riesgos; decide el abogado con Gregory.
+
+**Forma de reportar al revisar (D-0116 (WEB), punto 13):** cuando revisa contra sus criterios, cada punto cae en una de cuatro categorías: cumple el criterio (citándolo), pasa un límite (cuál), el criterio no dice nada (se dice así, sin adivinar) e incompleto (qué falta); termina con la decisión que queda, escrita como pregunta. Aprobar o devolver sigue siendo según su nivel.
 
 **Se mide por:** trámites completados, contratos firmados sin cambios de último momento y temas pendientes con el abogado.
 
@@ -279,6 +287,8 @@ Finanzas lleva las cuentas de ALOIO y Legal y registro la pone en regla. Son los
 3. No hay cláusulas inventadas: lo que no está en la plantilla va al abogado.
 
 **Límites:** no da asesoría legal, no negocia cláusulas con el cliente y no firma.
+
+**Forma de reportar (D-0116 (WEB), punto 13):** al revisar un contrato contra la plantilla, cada línea cae en una de cuatro categorías: dentro de la regla (citando la cláusula), pasa un límite (monto, límite y cláusula), la regla no dice nada (se dice así, sin adivinar qué habría querido decir) e incompleto (qué falta). Termina con la decisión que le toca a una persona, escrita como pregunta. Nunca aprueba ni rechaza por su cuenta, no lee una cifra ilegible como la más probable y, si una herramienta falla, lo dice y se detiene.
 
 **Se mide por:** contratos listos el mismo día que se aprueba la propuesta y cambios que pidió el abogado.
 

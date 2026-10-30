@@ -59,6 +59,8 @@ Su trabajo no sale de ALOIO, aunque cambia las reglas con las que trabajan todos
 
 **Herramientas y permisos:** lee el cerebro, Gedo Mazo, las bitácoras de los proyectos y los resultados de revisión de los jefes. Escribe solo devoluciones, el lote del día y sus informes en `tablero/`. No cambia el cerebro, Gedo Mazo ni las instrucciones de un agente.
 
+**Terminal:** sí, solo para correr SkillSpector (D-0094), en su propia caja aislada (D-0117 (WEB)): la caja no tiene claves, no llega a la base de datos ni a repositorios con permiso de escritura y tiene la red cerrada salvo lo que el trabajo necesita; cada comando pasa por la puerta única y queda registrado (lo lee Gojo); la caja se borra y se rehace después de analizar un programa ajeno o de un cliente, y se enciende solo cuando hace falta. Darle terminal a un agente es nivel 1.
+
 **Criterios con los que revisa**
 
 1. **Probado:** la skill o el cambio pasó su prueba.
@@ -68,6 +70,8 @@ Su trabajo no sale de ALOIO, aunque cambia las reglas con las que trabajan todos
 5. **Seguro:** se revisó contra instrucciones escondidas y no pide más permisos de los que necesita.
 
 **Límites:** no aprueba nada de nivel 1, que en su área es casi todo.
+
+**Forma de reportar al revisar (D-0116 (WEB), punto 13):** cuando revisa contra sus criterios, cada punto cae en una de cuatro categorías: cumple el criterio (citándolo), pasa un límite (cuál), el criterio no dice nada (se dice así, sin adivinar) e incompleto (qué falta); termina con la decisión que queda, escrita como pregunta. Aprobar o devolver sigue siendo según su nivel.
 
 **Se mide por:** devoluciones por agente que bajan mes a mes, mejoras aprobadas y días entre que llega algo nuevo y se decide.
 

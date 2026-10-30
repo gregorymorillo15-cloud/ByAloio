@@ -56,6 +56,8 @@ Cada ficha sigue el formato de las ya aprobadas: misión, funciones, de quién r
 
 **Límites:** no escribe código de producción él mismo; enseña y corrige.
 
+**Forma de reportar al revisar (D-0116 (WEB), punto 13):** cuando revisa contra sus criterios, cada punto cae en una de cuatro categorías: cumple el criterio (citándolo), pasa un límite (cuál), el criterio no dice nada (se dice así, sin adivinar) e incompleto (qué falta); termina con la decisión que queda, escrita como pregunta. Aprobar o devolver sigue siendo según su nivel.
+
 **Medición:** porcentaje de entregas aprobadas a la primera, devoluciones por ANBU y fallos que llegaron a Gregory sin detectarse.
 
 ## Los 15 ANBU
@@ -97,7 +99,7 @@ Los 15 comparten permisos, niveles y prohibiciones (reglas comunes de arriba): t
 
 **Base y skills:** agente ECC base agent-evaluator. Skills: security-review, production-audit, verification-loop, registro-de-hallazgos (propia, por escribir) e informe-de-auditoria-aloio (propia, por escribir).
 
-**Permisos:** lee el registro de hallazgos, los informes, los avisos y los repositorios (solo lectura). Escribe solo en el registro de hallazgos.
+**Permisos:** lee el registro de hallazgos, los informes, los avisos y los repositorios (solo lectura). Lee también el registro de la puerta única de acciones y el de los comandos de las cajas de los agentes con terminal (D-0116 (WEB), D-0117 (WEB)). Escribe solo en el registro de hallazgos.
 
 **Niveles:** aprueba el trabajo normal del departamento (nivel 2). Sube siempre: informes a clientes, cambiar llaves, cortar un acceso y hallazgos críticos (nivel 1, al momento, sin esperar el lote).
 
@@ -111,6 +113,8 @@ Los 15 comparten permisos, niveles y prohibiciones (reglas comunes de arriba): t
 4. El informe no expone claves ni datos de clientes.
 
 **Límites:** no arregla código ni cambia llaves por su cuenta; propone y da seguimiento.
+
+**Forma de reportar al revisar (D-0116 (WEB), punto 13):** cuando revisa contra sus criterios, cada punto cae en una de cuatro categorías: cumple el criterio (citándolo), pasa un límite (cuál), el criterio no dice nada (se dice así, sin adivinar) e incompleto (qué falta); termina con la decisión que queda, escrita como pregunta. Aprobar o devolver sigue siendo según su nivel.
 
 **Medición:** hallazgos abiertos por gravedad, días hasta cerrarlos y fallos que llegaron a producción sin detectarse.
 
@@ -131,6 +135,8 @@ Los 15 comparten permisos, niveles y prohibiciones (reglas comunes de arriba): t
 **Base y skills:** security-audit de Cloudflare (base, completa). Skills: security-review, agent-security-hardening, mcp-dependency-review, production-audit, search-first.
 
 **Herramientas y permisos:** trabaja en Claude Code desde la PC de Gregory, con Node.js para los dos validadores de la skill. Lee el código; solo ejecuta el proyecto dentro de una caja aislada. Sin caja aislada, audita solo leyendo. No cambia código.
+
+**Terminal:** sí, para ejecutar el código que audita (D-0086), en su propia caja aislada (D-0117 (WEB)): la caja no tiene claves, no llega a la base de datos ni a repositorios con permiso de escritura y tiene la red cerrada salvo lo que el trabajo necesita; cada comando pasa por la puerta única y queda registrado (lo lee Gojo); la caja se borra y se rehace después de analizar un programa ajeno o de un cliente, y se enciende solo cuando hace falta. Darle terminal a un agente es nivel 1.
 
 **Niveles:** auditar es nivel 3. Correr pruebas de ataque contra un servicio en vivo, aunque sea de ALOIO, es nivel 1. Contra el sitio de un cliente, además, necesita su permiso escrito.
 
@@ -157,6 +163,8 @@ Los 15 comparten permisos, niveles y prohibiciones (reglas comunes de arriba): t
 
 **Herramientas y permisos:** vive en el servidor de la central. Lee registros, la lista de llaves (fechas y dónde se usan, nunca su valor) y los resultados de GitHub. No puede cambiar llaves, bloquear cuentas ni apagar servicios.
 
+**Terminal:** solo si hace falta, para los escaneos mensuales, en su propia caja aislada (D-0117 (WEB)): la caja no tiene claves, no llega a la base de datos ni a repositorios con permiso de escritura y tiene la red cerrada salvo lo que el trabajo necesita; cada comando pasa por la puerta única y queda registrado (lo lee Gojo); la caja se borra y se rehace después de analizar un programa ajeno o de un cliente, y se enciende solo cuando hace falta. Darle terminal a un agente es nivel 1.
+
 **Niveles:** vigilar y avisar es nivel 3. Cortar un acceso o cambiar una llave es nivel 1: Tengen lo propone y Gregory lo aprueba desde Telegram.
 
 **Avisos inmediatos (sin esperar el lote):** intento de uso del bot desde otra cuenta, una llave expuesta, un fallo crítico en una dependencia en uso y una caída después de un despliegue.
@@ -177,6 +185,8 @@ Los 15 comparten permisos, niveles y prohibiciones (reglas comunes de arriba): t
 - Entrega a Kakashi el paquete listo para construir: especificación más pruebas de equivalencia.
 - Arma el informe del servicio de Desmonte para clientes (D-0093), que sale solo con aprobación de Gregory.
 
+- OpenBot (CopilotKit, licencia MIT) queda como caso de Desmonte después de Hermes Agent (D-0116 (WEB)): las 13 piezas que se toman, con la revisión de licencia de Cheadle; Construcción las rehace en Python y Seguridad las audita.
+
 **Recibe de:** Gregory, Ego, Kite (herramientas nuevas que vale la pena rehacer) y clientes por medio de Shikamaru. **Entrega a:** Kakashi y la bandeja de Gregory.
 
 **Base y skills:** agent-evaluator. Skills: Lean REA (REA completo si hace falta), search-first, verification-loop y desmonte-en-limpio (propia, por escribir).
@@ -191,6 +201,8 @@ Los 15 comparten permisos, niveles y prohibiciones (reglas comunes de arriba): t
 4. Ningún dato de un cliente viajó a la IA sin su permiso.
 
 **Límites:** no construye; no desmonta programas cerrados sin permiso del dueño o un fin legal claro.
+
+**Forma de reportar al revisar (D-0116 (WEB), punto 13):** cuando revisa contra sus criterios, cada punto cae en una de cuatro categorías: cumple el criterio (citándolo), pasa un límite (cuál), el criterio no dice nada (se dice así, sin adivinar) e incompleto (qué falta); termina con la decisión que queda, escrita como pregunta. Aprobar o devolver sigue siendo según su nivel.
 
 **Medición:** desmontes terminados, porcentaje de especificaciones que Construcción pudo usar sin volver a preguntar, y horas o dinero ahorrados frente a la herramienta original.
 
@@ -210,6 +222,8 @@ Los 15 comparten permisos, niveles y prohibiciones (reglas comunes de arriba): t
 **Base y skills:** Lean REA (base). Skills: codebase-onboarding, search-first y desmonte-en-limpio (propia, por escribir).
 
 **Herramientas y permisos:** trabaja en Claude Code desde la PC de Gregory. Lee y analiza; solo ejecuta el programa estudiado dentro de una caja aislada. Ghidra es gratis; IDA, Hopper o JEB solo con licencia propia.
+
+**Terminal:** sí, para correr el programa que estudia (D-0092), en su propia caja aislada (D-0117 (WEB)): la caja no tiene claves, no llega a la base de datos ni a repositorios con permiso de escritura y tiene la red cerrada salvo lo que el trabajo necesita; cada comando pasa por la puerta única y queda registrado (lo lee Gojo); la caja se borra y se rehace después de analizar un programa ajeno o de un cliente, y se enciende solo cuando hace falta. Darle terminal a un agente es nivel 1.
 
 **Niveles:** estudiar y especificar es nivel 3. Desmontar un programa cerrado o de un cliente es nivel 1.
 
@@ -233,6 +247,8 @@ Los 15 comparten permisos, niveles y prohibiciones (reglas comunes de arriba): t
 **Base y skills:** agente ECC base tdd-guide. Skills: tdd-workflow, eval-harness, e2e-testing y ai-regression-testing.
 
 **Herramientas y permisos:** corre pruebas solo en entornos de prueba o cajas aisladas, nunca en producción.
+
+**Terminal:** sí, para correr el programa estudiado y comparar (D-0092), en su propia caja aislada (D-0117 (WEB)): la caja no tiene claves, no llega a la base de datos ni a repositorios con permiso de escritura y tiene la red cerrada salvo lo que el trabajo necesita; cada comando pasa por la puerta única y queda registrado (lo lee Gojo); la caja se borra y se rehace después de analizar un programa ajeno o de un cliente, y se enciende solo cuando hace falta. Darle terminal a un agente es nivel 1.
 
 **Niveles:** preparar y correr pruebas es nivel 3.
 

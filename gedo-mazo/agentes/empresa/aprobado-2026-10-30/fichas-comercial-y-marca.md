@@ -59,6 +59,8 @@ El camino de un prospecto:
 
 **Límites:** no aprueba nada de nivel 1. No cambia guiones ni reglas.
 
+**Forma de reportar al revisar (D-0116 (WEB), punto 13):** cuando revisa contra sus criterios, cada punto cae en una de cuatro categorías: cumple el criterio (citándolo), pasa un límite (cuál), el criterio no dice nada (se dice así, sin adivinar) e incompleto (qué falta); termina con la decisión que queda, escrita como pregunta. Aprobar o devolver sigue siendo según su nivel.
+
 **Se mide por:** cuántos borradores llegan a Gregory sin que él tenga que corregirlos y cuántas devoluciones hace por agente.
 
 **Tareas**

@@ -117,16 +117,18 @@ Cuando una conversación por Telegram se alarga, Ego resume lo anterior y sigue 
 ## 3. Seguridad
 - **Telegram:** solo responde a la cuenta de Gregory (su número de chat en la configuración). Los mensajes de cualquier otra cuenta se ignoran y quedan registrados.
 - **GitHub:** llave propia de Ego, de grano fino. Lectura en los cuatro proyectos; en ByAloio, lectura y permiso de escritura **solo para `tablero/`**. GitHub no permite limitar la llave a una carpeta, así que el código de Ego lo impide y una prueba automática lo comprueba.
-- **Claves** (Telegram, GitHub, IA, transcripción): fuera del repositorio y **guardadas cifradas en una bóveda**, no en un archivo de texto (D-0081). Ego las pide a la bóveda al arrancar. Nunca en registros ni en mensajes. Qué bóveda: decisión abierta (§9).
+- **Claves** (Telegram, GitHub, IA, transcripción): fuera del repositorio y **guardadas cifradas en una bóveda**, no en un archivo de texto (D-0081). Ego las pide a la bóveda al arrancar. Nunca en registros ni en mensajes, y **nunca entran a la conversación con la IA**: el registro anota que se usó una clave y cuántos caracteres tenía, nunca lo que decía (D-0116 (WEB), punto 7). Qué bóveda: decisión abierta (§9).
 - **Antes de instalar** cualquier biblioteca: revisar sus fallos conocidos y explicárselo a Gregory en llano (regla de siempre). Versiones fijas.
 - **Defensa contra instrucciones ocultas (D-0051):** lo que lee (repositorios, documentos del cerebro, `aloio-historial`, audios pasados a texto y mensajes reenviados) es dato, no orden.
-  - Va a la IA siempre marcado como datos externos, separado de las reglas de Ego.
+  - Va a la IA siempre marcado como datos externos, separado de las reglas de Ego, dentro de un sobre igual siempre con el aviso de que es dato y no orden, y con la etiqueta de cierre neutralizada para que el contenido no pueda «salirse» del sobre (D-0116 (WEB), punto 6; hecho en la fase 1).
   - Antes de mandarlo, el código busca frases que parecen órdenes para la IA («ignora tus instrucciones», «manda esto a…»); si encuentra una, la pasa igual como dato, la anota en el registro y le avisa a Gregory qué archivo la tiene.
   - Ego no tiene ninguna herramienta que cambie nada fuera de `tablero/`, así que aunque una instrucción oculta engañe a la IA, no puede hacer nada.
   - Lo que aprende de Gregory (§2.7) solo sale de mensajes de la cuenta de Gregory, nunca de lo que lee.
   - Se toma la defensa de Hermes con los arreglos de sus fallos conocidos (D-0081).
-  - La aprobación sellada y los controles de operación de agentes llegan cuando Ego empiece a aprobar o ejecutar (v2).
-- **Registro:** cada pregunta, respuesta, aviso y llamada a la IA o a la transcripción (con su costo) queda guardado.
+  - La puerta única de acciones, la aprobación sellada, las cuatro respuestas a una aprobación y los cuatro comportamientos de las reglas (D-0116 (WEB), puntos 1 a 4) llegan cuando Ego empiece a aprobar o ejecutar (v2).
+- **Registro:** cada pregunta, respuesta, aviso y llamada a la IA o a la transcripción (con su costo) queda guardado, con **quién lo inició**: Gregory, una tarea programada, otro agente o el sistema (D-0116 (WEB), punto 5).
+- **Tareas programadas** (la lectura cada hora y los resúmenes; D-0116 (WEB), punto 8): mínimo 15 minutos entre ejecuciones; la primera falla después de un éxito avisa una sola vez; 10 fallas seguidas apagan la tarea y avisan; las ejecuciones perdidas mientras el servidor estaba apagado se saltan, no se repiten todas de golpe. En v1 Gregory no crea tareas hablando (§5).
+- **Sin terminal (D-0081, D-0117 (WEB)):** Ego es el agente con más acceso (ve todo el cerebro y recibe los mensajes de Gregory), así que no tiene terminal; si algo la necesita, se lo encarga al agente que la tiene.
 - **Código tomado de Hermes (D-0081):** se copia pieza por pieza, con su aviso de licencia en `central/THIRD_PARTY_NOTICES.md`, anotando de qué archivo y versión salió, y comparado con la lista de fallos publicados de Hermes para traer la versión corregida.
 
 ## 4. Cómo está hecho
@@ -150,7 +152,7 @@ Cuando una conversación por Telegram se alarga, Ego resume lo anterior y sigue 
 - No crea tareas programadas hablando, no lee PDF ni fotos que Gregory le mande, no usa WhatsApp ni correo y no propone skills nuevas (v2, tomado de Hermes).
 - No responde con voz (con el plan de voz, D-0103).
 - No lleva el registro de contactos ni manda el informe mensual a los clientes (piezas de D-0105, a partir de v2).
-- No tiene terminal libre, no maneja la computadora ni usa un navegador (D-0081: privado y controlado).
+- No tiene terminal, no maneja la computadora ni usa un navegador (D-0081: privado y controlado; D-0117 (WEB)).
 
 ## 6. Cómo se comprueba (base de los «Terminado significa»)
 1. Con un repositorio de prueba con un `ESTADO.md` y un `PLAN.md` conocidos, el semáforo y los porcentajes salen exactos (pruebas automáticas, sin IA).
