@@ -13,6 +13,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0009 · 2026-10-30 · resuelto
+- **Síntoma**: la ficha de Ego llevó solo skills de ECC y de una parte de headcount. Gregory preguntó si de verdad se habían analizado todas.
+- **Contexto**: especialidades propias de Ego, en la nube.
+- **Causa raíz**: se reusó la asignación de D-0049 y se revisó solo el departamento de oficina del director de headcount, sin mirar los otros quince ni las skills de Hermes Agent, que es el modelo de Ego (D-0081).
+- **Arreglo**: se revisaron las 680 skills de las tres fuentes y entraron 21, cada una atada a una especialidad (D-0101).
+- **Lección**: antes de asignarle skills a un agente, revisar todas las fuentes de Gedo Mazo (ECC, headcount, Hermes y las que se sumen) contra cada función del puesto, y decir cuáles se miraron y quedaron fuera.
+
 ### E-0008 · 2026-10-29 · resuelto
 - **Síntoma**: se propuso «Mei Mei» para el Guardia de operación y, minutos después, para el Contador; Gregory preguntó si no se había usado ya.
 - **Contexto**: nombres de los agentes de Seguridad y de Finanzas en la misma sesión.

@@ -401,3 +401,11 @@ Recomendación: AZUL para clientes de RD y PayPal para los de afuera. Se decide 
 ## D-0100 · 2026-10-30 · Fichas de Construcción, Seguridad y Desmonte aprobadas; guion de Hinata cerrado por ahora
 Gregory revisó las fichas de Kakashi, los 15 ANBU, Gojo, Maki, Tengen, Ging, Dwun y Razor ([documento](https://claude.ai/artifact/JTXs6yTspxPTQni8Hym6P6)) y las dio por buenas sin cambios. Con esto, **las fichas de los 41 agentes están aprobadas «por ahora»**, pendientes de la revisión con Yan (D-0076). Gregory también cerró «por ahora» el guion de Hinata (D-0098). Siguen abiertos en ese documento la palabra «almacenar», qué dice Hinata de noche, el portafolio, Auto Reel y el permiso de J-ROD. En el organigrama solo falta definir las especialidades propias de Ego.
 
+## D-0101 · 2026-10-30 · Especialidades propias y personalidad de Ego
+Gregory aprobó «por ahora» la ficha de Ego ([Ficha de Ego: especialidades propias](https://claude.ai/artifact/G2Gs4mwZFZephgCjgUhF5v)):
+- **Siete especialidades propias:** despachador de encargos, lote y bandeja, árbitro entre áreas (presenta las dos posturas y no decide), abogado del diablo antes de decisiones grandes, guardián de la meta (la única cosa que más frena), memoria de Gregory y respuestas con fuente. Ninguna le da poder para aprobar en nombre de Gregory.
+- **Personalidad:** de Sukuna, lo que sirve al puesto: seguro y directo, no adula, dice lo incómodo, sin teatro.
+- **Skills:** Gregory preguntó si se habían revisado todas las skills disponibles. No se había hecho: solo se usaron las de ECC asignadas en D-0049 y la oficina del director de headcount. Se revisaron entonces las 680 skills de ECC (314), headcount (172) y Hermes Agent (194). Entran 21: nueve de ECC, siete de headcount y cinco de Hermes (`one-three-one-rule`, `weekly-review-planning`, `document-to-action-items`, `decision-questionnaire`, `grounded-citations`). La lista completa, y las que se miraron y quedaron fuera con su porqué, están en el documento. Las skills de Hermes entran igual que las de ECC (MIT, copiadas y adaptadas, por SkillSpector).
+- Sigue abierto si el abogado del diablo actúa solo o solo cuando se le pide. La recomendación es que actúe solo en las decisiones de nivel 1 que cuesten dinero o comprometan a ALOIO.
+Con esto queda definido el organigrama completo de la etapa cero (D-0048).
+
