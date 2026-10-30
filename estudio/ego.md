@@ -13,6 +13,7 @@ El agente de Gregory: su personaje (muñeco) en la oficina 3D y su contacto por 
 - **Coordina entre departamentos:** el trabajo que pasa de un área a otra pasa por Ego.
 - **Aprende de Gregory (D-0047):** cómo habla y cómo trabaja; guarda lo que él dice y propone los patrones que nota para que los confirme; él puede ver, corregir y borrar esa memoria (`tablero/ego/aprendizajes.md`).
 - **Especialidades:** todas las de la empresa, más otras propias por elegir. Se cargan solo cuando hacen falta, desde la biblioteca única **Gedo Mazo** (`gedo-mazo/`, D-0053) que comparten agentes, jefes y Ego.
+- **Skills ya elegidas para Ego:** de ECC, `operator-approval-loop`, `council`, `growth-log`, `knowledge-ops`, `unified-notifications-ops` y `cost-aware-llm-pipeline`, con base `chief-of-staff` y `conversation-analyzer` (D-0049); de headcount, las de **oficina del director** (D-0096), adaptadas y después de pasar por SkillSpector.
 
 ## La estructura de agentes
 - **Gregory y Ego:** ven toda la empresa.

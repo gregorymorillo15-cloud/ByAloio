@@ -28,7 +28,7 @@ Todo lo aprobado «por ahora» se revisará más adelante con el socio, Yan Hern
 
 ## Pendientes que salieron de las fichas
 - Voz y llamadas de Hinata, Nobara y los demás agentes con contacto humano: propuesta en [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2), por aprobar.
-- Pasar a las fichas ya aprobadas las skills nuevas: de headcount (D-0096) para Nanami, Mei Mei, Kurapika, Cheadle, Sakura, Gon, Shoko, Jiraiya, Nobara y Ego; Diagram Design (D-0095) para Sakura, Killua, Sai y Komugi; el poder de freno en la ficha de Kurapika.
+- ~~Pasar a las fichas ya aprobadas las skills de headcount y Diagram Design, el poder de freno de Kurapika y la tabla de tareas~~: hecho el 2026-10-29 (noche) en los cuatro documentos y en `estudio/ego.md`. También quedaron en las fichas los nombres de los agentes (D-0065, D-0089).
 - Skills propias por escribir: bitacora-aloio, registro-de-hallazgos, informe-de-auditoria-aloio, vigilancia-de-llaves, registro-de-accesos, desmonte-en-limpio y las de República Dominicana (DGII, e-CF, ONAPI, Cámara de Comercio, TSS; investigación a cargo de Gregory).
 - Guion de Recepción; sitio web de ALOIO y número de WhatsApp Business.
 - Plantillas del informe de diagnóstico y de la propuesta (urgente por la meta del 25 de noviembre).
