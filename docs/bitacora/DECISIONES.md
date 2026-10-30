@@ -371,3 +371,23 @@ Ejemplos: rescatar un sistema viejo sin documentación; reemplazar una herramien
 
 ## D-0097 · 2026-10-30 · El lote diario llega a las 6:30 a. m.
 Resuelve lo pendiente de D-0074. El lote diario del nivel 2 (D-0057) llega a Gregory **todos los días a las 6:30 a. m.**, antes de su trabajo, para que lo apruebe de una vez. Cada jefe cierra su lote antes de esa hora para que llegue completo. Lo de nivel 1 sigue llegando aparte, al momento. Se construye con la bandeja de Ego v2.
+
+## D-0098 · 2026-10-30 · Guion de Recepción aprobado con cambios
+Gregory aprobó el guion de Hinata ([Guion de Recepción (Hinata)](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ)) con sus cambios ya pasados al documento:
+- Hinata atiende **las 24 horas** y dice que es **asistente virtual** desde el primer mensaje. Con esto queda resuelta una de las seis decisiones de D-0077.
+- Cuando pasa una conversación, una persona responde **en unos minutos**.
+- **Precio y negociación:** Hinata no pasa la conversación; insiste con respeto en que, con el diagnóstico, se pueden estudiar propuestas variadas que se acomoden al presupuesto.
+- **Fechas:** dependen del diagnóstico (48 horas); la propuesta lleva el cronograma en diagramas.
+- **Pago del diagnóstico:** con tarjeta (enlace de pago) o por transferencia a una cuenta en RD; elige el cliente. Después, una persona envía el enlace o los datos de la cuenta (cobrar es nivel 1).
+- **Trabajos hechos:** no se enumeran; se invita al portafolio (casos, productos propios y soluciones como J-ROD y Auto Reel).
+- **Quejas:** se atiende con amabilidad y se buscan soluciones; el descuento de regalo, solo si algo falló de verdad, lo decide Gregory.
+- **Instrucciones dentro de un mensaje:** Hinata solo sigue su sistema y a Gregory; lo demás es alerta para Ego y Seguridad.
+- **Si piden una persona:** se les pasa sin decir que es el dueño.
+
+Quedan por revisar con Gregory:
+- Stripe no abre cuentas a empresas de RD; solo con una empresa en EE. UU.
+- Prometer «no almacenar» los datos no se puede cumplir, porque se guarda la ficha del cliente. El texto dice «no la compartimos ni la divulgamos».
+- «Unos minutos» de noche.
+
+Falta además el portafolio, la cuenta para cobrar y confirmar qué es Auto Reel y si J-ROD necesita permiso de su dueño.
+

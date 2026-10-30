@@ -88,7 +88,7 @@ Organigrama: `estudio/organigrama-empresa.md`. Fichas: `estudio/fichas/`.
 - [ ] Tabla de tareas en las fichas de Comercial, Clientes, Finanzas y Legal
 - [ ] Especialidades propias de Ego
 - [ ] Fichas de Ego Adjudicado y Ego Pixel Fund
-- [ ] Guion de Recepción y ficha de conocimiento de Hinata (borrador del guion, 2026-10-30: [Guion de Recepción (Hinata)](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ))
+- [ ] Guion de Recepción y ficha de conocimiento de Hinata (guion aprobado con cambios, D-0098: [Guion de Recepción (Hinata)](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ))
 - [ ] Huecos del organigrama: quién vende ADJUDICADO, quién opera los servidores, quién lleva el diseño de marca
 - [ ] Dueños de las piezas nuevas: registro de contactos (Nobara) e informe mensual (Gon)
 - [x] Hora del lote diario de los jefes: 6:30 a. m. (D-0097)
