@@ -91,7 +91,7 @@ Salieron de la sesión de seguridad, desmonte y repositorios (D-0085 a D-0096). 
 
 ## Ego v1
 
-### Fase 0 · Base del código
+### Fase 0 · Base del código · cerrada el 2026-10-30
 Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empezar la fase).
 - [x] Estructura de `central/` (paquete `ego`, `tests/`, `pyproject.toml` con Python 3.12 y `uv`), con versiones fijas.
 - [x] Revisión de fallos conocidos de cada biblioteca antes de instalarla, explicada a Gregory en llano (D-0113).
