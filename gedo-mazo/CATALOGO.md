@@ -1,0 +1,68 @@
+Gedo Mazo es la biblioteca única de agentes y skills de ALOIO STUDIOS (D-0030, D-0053): lo que saben todos nuestros agentes vive aquí.
+
+# Catálogo de Gedo Mazo
+
+La central la lee directamente; los repositorios de los proyectos reciben copia solo de lo que usan, mediante el kit del método. La cuida Komugi (Memoria del cerebro); la puerta es Netero (D-0074).
+
+## Cómo está ordenada
+- `skills/<departamento>/<skill>/SKILL.md`: cada skill, con nombre `departamento:skill` (D-0096).
+- `agentes/constructor/` y `agentes/empresa/<departamento>/`: las instrucciones de cada agente.
+- `escaneos/<departamento>/<skill>.md`: el informe de SkillSpector con el que entró cada skill (D-0094).
+- `ORIGEN.md`: de dónde sale cada skill, su licencia y si se puede copiar o solo citar.
+- `licencias/`: el aviso de licencia de cada fuente, copiado tal cual (lo exige la licencia MIT).
+- `reserva.md`: skills conocidas que todavía no entran, con su motivo.
+
+Departamentos (carpeta): `ego`, `comercial-y-marca`, `clientes-y-entrega`, `construccion`, `finanzas`, `legal-y-registro`, `estudio-y-metodo`, `seguridad-y-auditoria`, `desmonte`.
+
+## Cómo entra una skill (la aduana)
+1. **Escaneo:** Netero la pasa por SkillSpector antes de copiarla (revisión fija, sin IA, D-0109) y guarda el informe en `escaneos/`.
+2. **Lectura de cada hallazgo:** el puntaje solo no decide, porque la revisión fija da falsas alarmas (D-0109). Cada hallazgo se explica en el informe como real o falsa alarma, con su motivo.
+3. **Riesgo alto o señales de intención maliciosa:** lo revisa Gojo antes de llegar a Gregory; nada entra con riesgo alto sin su revisión y la aprobación de Gregory (D-0094).
+4. **Copia y adaptación:** se copia (nunca se instala como plugin), se traduce al español y se adapta al método ALOIO y a República Dominicana.
+5. **Encabezado obligatorio** de cada `SKILL.md` (D-0096):
+   - `name`: `departamento:skill`.
+   - `origen`: fuente de `ORIGEN.md` y la versión o el commit copiado.
+   - `licencia`: la de la fuente.
+   - `fuentes`: lo que la respalda.
+   - `limites`: qué no hace y cuándo hace falta un profesional humano.
+   - `escaneo`: ruta del informe en `escaneos/` y fecha.
+   Cada valor va **entre comillas**: si una frase lleva dos puntos sin comillas, el encabezado queda roto y SkillSpector no revisa el texto (E-0011).
+6. **Segundo escaneo:** la versión ya adaptada se vuelve a escanear, y tiene que salir revisada al 100 % («cobertura»); si no, no entra. Se anota en su informe.
+7. **Registro:** se agrega a la tabla de abajo. Tengen repite el escaneo cada mes.
+
+## Skills que ya entraron
+
+| Skill | Para quién | Fuente | Escaneo | Fecha |
+| --- | --- | --- | --- | --- |
+| `ego:chief-of-staff` | Ego v1 | ECC (base) | `escaneos/ego/chief-of-staff.md`, riesgo 0 | 2026-10-30 |
+| `ego:conversation-analyzer` | Ego v1 | ECC (base) | `escaneos/ego/conversation-analyzer.md`, riesgo 0 | 2026-10-30 |
+| `ego:knowledge-ops` | Ego v1 | ECC | `escaneos/ego/knowledge-ops.md`, riesgo 6 (falsa alarma) | 2026-10-30 |
+| `ego:cost-aware-llm-pipeline` | Ego v1 | ECC | `escaneos/ego/cost-aware-llm-pipeline.md`, riesgo 0 | 2026-10-30 |
+| `ego:operating-cadence` | Ego v1 | headcount | `escaneos/ego/operating-cadence.md`, riesgo 7 (falsa alarma) | 2026-10-30 |
+| `ego:completion-verification` | Ego v1 | headcount | `escaneos/ego/completion-verification.md`, riesgo 0 | 2026-10-30 |
+| `ego:grounded-citations` | Ego v1 | Hermes Agent | `escaneos/ego/grounded-citations.md`, riesgo 21 (tres falsas alarmas; su programa no se copió) | 2026-10-30 |
+| `ego:one-three-one-rule` | Ego v1 | Hermes Agent | `escaneos/ego/one-three-one-rule.md`, riesgo 0 | 2026-10-30 |
+| `ego:weekly-review-planning` | Ego v1 | Hermes Agent | `escaneos/ego/weekly-review-planning.md`, riesgo 7 (falsa alarma) | 2026-10-30 |
+
+Gregory aprobó la forma de adaptarlas al ver `ego:chief-of-staff` (2026-10-30).
+
+## Por entrar
+
+### Escaneadas el 2026-10-30, por adaptar (86)
+Cada una tiene su informe en `escaneos/<departamento>/`. Ninguna es maliciosa. 68 no tienen avisos de nivel alto; **18 sí, todos falsas alarmas**, revisados y **aprobados por Gregory el 2026-10-30 (D-0110)**: `agent-evaluator`, `api-design`, `codebase-onboarding`, `coding-standards`, `decision-questionnaire`, `diagram-design`, `docker-patterns`, `fastapi-patterns`, `git-workflow`, `growth-log`, `inherit-legacy-style`, `prisma-patterns`, `safety-guard`, `santa-method`, `search-first`, `security-audit`, `security-review` y `tdd-workflow`.
+
+- **Ego, para v2 y v3 (13):** las otras doce de D-0101 (`operator-approval-loop`, `unified-notifications-ops`, `council`, `growth-log`, `enterprise-agent-ops`, `chief-executive`, `ceo-advisor`, `business-growth-consultant`, `portfolio-governance`, `dependency-and-risk-management`, `document-to-action-items`, `decision-questionnaire`) y el agente base `loop-operator` (D-0049).
+- **Construcción (68):** 17 agentes base de ECC y 51 skills, según `estudio/investigaciones/2026-10-28-ecc.md` (D-0049).
+- **Estudio y método (3):** el agente `agent-evaluator` (base de todos los jefes), el agente `doc-updater` (Komugi) y `diagram-design` (compartida con Sakura, Killua, ANBU 2 y 15 y Sai, D-0095).
+- **Comercial y marca (1):** el agente `marketing-agent` (Sai).
+- **Seguridad y auditoría (1):** `security-audit` de Cloudflare (Maki, D-0086).
+
+Al adaptarlas, además de traducir: fijar la versión de cada herramienta que se ejecute con `npx` (12 piezas, aviso RP1), no copiar programas que no se usen y quitar todo lo que se conecte a terceros sin necesidad.
+
+### Faltan datos
+- **Las 127 skills sumadas el 2026-10-30 para los jefes (+42), los ANBU (+34) y los otros 18 agentes (+51) (D-0102):** la lista exacta está solo en tres documentos de Claude que desde la PC no se pueden abrir. FALTA: que Gregory los comparta o que se copien al repositorio.
+- **Lean REA (D-0092):** `a16z/lean-rea` ya no existe. Hay un `aicodeking/leanrea` con otro dueño; no se usa sin la aprobación de Gregory (circularon copias falsas de REA con virus).
+
+### Después
+- Las skills propias: `estudio-y-metodo:bitacora-aloio` (ANBU 15), `seguridad-y-auditoria:registro-de-hallazgos` e `informe-de-auditoria-aloio` (Gojo), `vigilancia-de-llaves` y `registro-de-accesos` (Tengen), `desmonte:desmonte-en-limpio` (Ging y Dwun).
+- Las de República Dominicana para Ijichi, Beans y Mei Mei, con la investigación de Gregory.

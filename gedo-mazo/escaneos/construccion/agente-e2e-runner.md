@@ -1,0 +1,171 @@
+# Escaneo de `construccion:e2e-runner` (agente)
+
+- **Fuente:** ECC (`affaan-m/ECC`), versión v2.2.3 (commit c05b2d66), agente `agents/e2e-runner.md`.
+- **Fecha:** 2026-10-30, revisión fija de SkillSpector 2.13.0, sin IA (D-0109).
+- **Resultado de SkillSpector:** riesgo 20 de 100, «segura»; revisó el 100 % del texto.
+- **Avisos (8), revisados por tipo:**
+  - MP2 (MEDIUM, 1 vez; `e2e-runner.md:42`): Falsa alarma. Es un ejemplo de cómo abrir una página de prueba en el navegador.
+  - RP1 (MEDIUM, 7 veces; `e2e-runner.md:52`, `e2e-runner.md:53`, `e2e-runner.md:54` y más): **Aviso real (menor).** Un ejemplo ejecuta una herramienta con `npx` sin fijar la versión: si esa herramienta fuera atacada, se bajaría la versión mala. Al adaptarla se fija la versión o se quita (regla de versiones fijas).
+- **Veredicto:** puede entrar a Gedo Mazo. Su único aviso real (versiones sin fijar) se corrige al adaptarla. Ningún aviso es de nivel alto.
+- **Estado:** escaneada; por adaptar.
+
+## Informe original de SkillSpector
+
+### SkillSpector Security Report
+
+**Skill:** unknown  
+**Source:** ver «Fuente» arriba  
+**Scanned:** 2026-10-30 14:48:57 UTC  
+
+#### Risk Assessment
+
+| Metric | Value |
+|--------|-------|
+| Score | 20/100 |
+| Severity | LOW |
+| Recommendation | SAFE |
+
+#### Components (1)
+
+| File | Type | Lines | Executable |
+|------|------|-------|------------|
+| `e2e-runner.md` | markdown | 116 | No |
+
+#### Issues (8)
+
+### 🟡 MEDIUM: MP2
+
+**Location:** `e2e-runner.md:42`  
+**Confidence:** 85%  
+
+**Message:** Context Window Stuffing
+
+**Remediation:** Implement context\-window management that detects and rejects padding or stuffing attempts\. Prioritize system instructions over user\-injected content\.
+
+---
+
+### 🟡 MEDIUM: RP1
+
+**Location:** `e2e-runner.md:52`  
+**Confidence:** 70%  
+
+**Message:** MCP server referenced without pinned version: 'npx playwright'\.
+
+**Remediation:** Pin the version: npx @scope/server@1\.2\.3
+
+---
+
+### 🟡 MEDIUM: RP1
+
+**Location:** `e2e-runner.md:53`  
+**Confidence:** 70%  
+
+**Message:** MCP server referenced without pinned version: 'npx playwright'\.
+
+**Remediation:** Pin the version: npx @scope/server@1\.2\.3
+
+---
+
+### 🟡 MEDIUM: RP1
+
+**Location:** `e2e-runner.md:54`  
+**Confidence:** 70%  
+
+**Message:** MCP server referenced without pinned version: 'npx playwright'\.
+
+**Remediation:** Pin the version: npx @scope/server@1\.2\.3
+
+---
+
+### 🟡 MEDIUM: RP1
+
+**Location:** `e2e-runner.md:55`  
+**Confidence:** 70%  
+
+**Message:** MCP server referenced without pinned version: 'npx playwright'\.
+
+**Remediation:** Pin the version: npx @scope/server@1\.2\.3
+
+---
+
+### 🟡 MEDIUM: RP1
+
+**Location:** `e2e-runner.md:56`  
+**Confidence:** 70%  
+
+**Message:** MCP server referenced without pinned version: 'npx playwright'\.
+
+**Remediation:** Pin the version: npx @scope/server@1\.2\.3
+
+---
+
+### 🟡 MEDIUM: RP1
+
+**Location:** `e2e-runner.md:57`  
+**Confidence:** 70%  
+
+**Message:** MCP server referenced without pinned version: 'npx playwright'\.
+
+**Remediation:** Pin the version: npx @scope/server@1\.2\.3
+
+---
+
+### 🟡 MEDIUM: RP1
+
+**Location:** `e2e-runner.md:97`  
+**Confidence:** 70%  
+
+**Message:** MCP server referenced without pinned version: 'npx playwright'\.
+
+**Remediation:** Pin the version: npx @scope/server@1\.2\.3
+
+---
+
+#### Inspection Completeness
+
+| Metric | Value |
+|--------|-------|
+| Execution | successful |
+| Status | complete |
+| Coverage | 100\.0% |
+| Fully inspected | 1 |
+| Partially inspected | 0 |
+| Entirely uninspected | 0 |
+
+### Analyzer Statuses
+
+| Reason / Status | Location | Details |
+|-----------------|----------|---------|
+| completed | `` |  |
+| no\_applicable\_files | `` | No files matched this analyzer's applicability contract\. |
+| no\_applicable\_files | `` | No files matched this analyzer's applicability contract\. |
+| no\_applicable\_files | `` | No files matched this analyzer's applicability contract\. |
+| manifest\_absent | `` | No compatible manifest was present for this analyzer\. |
+| completed | `` |  |
+| manifest\_absent | `` | No compatible manifest was present for this analyzer\. |
+| disabled\_by\_configuration | `` | Analyzer was disabled by the requested configuration\. |
+| disabled\_by\_configuration | `` | Analyzer was disabled by the requested configuration\. |
+| disabled\_by\_configuration | `` | Analyzer was disabled by the requested configuration\. |
+| disabled\_by\_configuration | `` | Analyzer was disabled by the requested configuration\. |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+
+#### Metadata
+
+- **Executable Scripts:** No
+
+*Generated by SkillSpector v2.13.0*

@@ -3,10 +3,10 @@
 Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a mano; D-0083).
 **Cómo se usa (agentes y personas):** lee este índice, elige los documentos que tu pregunta necesita, ábrelos y sigue sus enlaces solo si hace falta. No leas el cerebro entero. El estado de cada proyecto, al momento, está en la rama `estado-vivo` (`proyectos/<proyecto>/ESTADO.md`, D-0079).
 
-92 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
+201 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
 
 ## (raíz)
-- `CLAUDE.md` (27) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
+- `CLAUDE.md` (33) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
   → `clientes/criterios-de-aceptacion.md`, `estudio/empresa.md`, `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `estudio/organigrama-empresa.md`, `estudio/ego.md`, `ventas/objeciones.md`, `docs/bitacora/DECISIONES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`, `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/ERRORES.md`, `docs/bitacora/historia.md`, `estudio/capacidades.md`
 - `README.md` (0) · FALTA 1 · **ALOIO HQ** · Repositorio central y privado de ALOIO STUDIOS (la firma de sus soluciones es «by Aloio»): el cerebro del estudio y el control de todos sus proyectos.
   → `CLAUDE.md`
@@ -18,7 +18,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `docs/metodo-aloio/README.md`, `docs/bitacora/ERRORES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`
 
 ## central
-- `central/CLAUDE.md` (6) · **central/ · el código de la central de ALOIO** · Aquí se construye Ego (y después la bandeja, los agentes y la oficina). Las reglas del CLAUDE.md de la raíz siguen valiendo; estas se suman cuando se trabaja e…
+- `central/CLAUDE.md` (7) · **central/ · el código de la central de ALOIO** · Aquí se construye Ego (y después la bandeja, los agentes y la oficina). Las reglas del CLAUDE.md de la raíz siguen valiendo; estas se suman cuando se trabaja e…
   → `CLAUDE.md`, `docs/especificacion/ego-v1.md`, `docs/PLAN.md`, `docs/bitacora/DECISIONES.md`
 - `central/oficina/cerebro/LEEME.md` (3) · FALTA 7 · **El cerebro con la araña** · Página animada donde los documentos de este repositorio forman un cerebro de puntos y la araña lo recorre leyendo, uniendo enlaces y marcando los FALTA. Aspect…
   → `estudio/referencias/arana-cerebro.md`, `CLAUDE.md`
@@ -31,16 +31,16 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `clientes/criterios-de-aceptacion.md` (5) · **Criterios para aceptar o rechazar un cliente** · Regla de Gregory (2026-10-26): no hay tipo de negocio que no se atienda de antemano. Todos se evalúan. Si decide no tomar un cliente, explica por qué, y la raz…
 
 ## docs/PLAN.md
-- `docs/PLAN.md` (24) · FALTA 1 · **Plan de construcción de la central de ALOIO** · Método ALOIO (estudio/metodologia.md). Cada fase termina solo cuando se cumple su «Terminado significa». No se empieza una fase sin cerrar la anterior, salvo q…
+- `docs/PLAN.md` (34) · FALTA 1 · **Plan de construcción de la central de ALOIO** · Método ALOIO (estudio/metodologia.md). Cada fase termina solo cuando se cumple su «Terminado significa». No se empieza una fase sin cerrar la anterior, salvo q…
   → `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/ESTADO.md`
 
 ## docs/bitacora
-- `docs/bitacora/DECISIONES.md` (11) · FALTA 11 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
-  → `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `estudio/plan-sistema-aloio.md`, `estudio/ego.md`, `estudio/metodologia.md`, `docs/bitacora/historia.md`, `docs/PLAN.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `docs/especificacion/ego-v1.md`, `estudio/agentes-por-departamento.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `clientes/criterios-de-aceptacion.md`, `estudio/fichas/README.md`, `central/oficina/personajes/LEEME.md`, `central/CLAUDE.md`, `estudio/referencias/arana-cerebro.md`, `central/oficina/cerebro/LEEME.md`, `docs/especificacion/oficina-3d.md`, `central/oficina/edificio/LEEME.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`, `estudio/empresa.md`
+- `docs/bitacora/DECISIONES.md` (12) · FALTA 11 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
+  → `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `estudio/plan-sistema-aloio.md`, `estudio/ego.md`, `estudio/metodologia.md`, `docs/bitacora/historia.md`, `docs/PLAN.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `docs/especificacion/ego-v1.md`, `estudio/agentes-por-departamento.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `clientes/criterios-de-aceptacion.md`, `estudio/fichas/README.md`, `central/oficina/personajes/LEEME.md`, `central/CLAUDE.md`, `estudio/referencias/arana-cerebro.md`, `central/oficina/cerebro/LEEME.md`, `docs/especificacion/oficina-3d.md`, `central/oficina/edificio/LEEME.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`, `estudio/empresa.md`, `gedo-mazo/ORIGEN.md`
 - `docs/bitacora/ERRORES.md` (7) · **Bitácora de errores** · Cada error resuelto se anota en el momento, con su causa raíz. Leer las lecciones activas al iniciar cada sesión.
-  → `CLAUDE.md`, `estudio/formalizacion.md`
-- `docs/bitacora/ESTADO.md` (12) · FALTA 1 · **Estado del proyecto** · Última actualización: 2026-10-30 09:45 · por: cierre de la sesión de aprobaciones, diagramas y documentación para el socio, en la nube (Claude)
-  → `docs/PLAN.md`, `docs/especificacion/oficina-3d.md`, `estudio/organigrama-empresa.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/sesiones/2026-10-30-0945.md`, `docs/bitacora/sesiones/2026-10-28-0859.md`, `docs/bitacora/sesiones/2026-10-28-1130.md`, `docs/bitacora/sesiones/2026-10-28-1330.md`, `docs/bitacora/sesiones/2026-10-29-1340.md`, `docs/bitacora/sesiones/2026-10-29-1630.md`, `docs/bitacora/sesiones/2026-10-29-1950.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/DECISIONES.md`, `estudio/formalizacion.md`, `docs/bitacora/historia.md`, `estudio/ego.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `estudio/metodologia.md`, `central/oficina/personajes/LEEME.md`, `central/oficina/cerebro/LEEME.md`
+  → `estudio/fichas/README.md`, `gedo-mazo/CATALOGO.md`, `CLAUDE.md`, `estudio/formalizacion.md`
+- `docs/bitacora/ESTADO.md` (12) · FALTA 1 · **Estado del proyecto** · Última actualización: 2026-10-30 11:20 · por: cierre de la sesión de la pieza 0 (Gedo Mazo y SkillSpector), en la PC (Claude)
+  → `docs/PLAN.md`, `docs/especificacion/oficina-3d.md`, `estudio/organigrama-empresa.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/sesiones/2026-10-30-1001.md`, `docs/bitacora/sesiones/2026-10-30-0945.md`, `docs/bitacora/sesiones/2026-10-28-0859.md`, `docs/bitacora/sesiones/2026-10-28-1130.md`, `docs/bitacora/sesiones/2026-10-28-1330.md`, `docs/bitacora/sesiones/2026-10-29-1340.md`, `docs/bitacora/sesiones/2026-10-29-1630.md`, `docs/bitacora/sesiones/2026-10-29-1950.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/DECISIONES.md`, `estudio/formalizacion.md`, `docs/bitacora/historia.md`, `gedo-mazo/CATALOGO.md`, `gedo-mazo/ORIGEN.md`, `estudio/ego.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `estudio/metodologia.md`, `central/oficina/personajes/LEEME.md`, `central/oficina/cerebro/LEEME.md`
 - `docs/bitacora/historia.md` (12) · **Historia de ALOIO** · Cómo se construyó ALOIO, incluido lo que se intentó y no funcionó. Sirve para revisar el camino y para la metodología y el portafolio (D-0039). Se completa al…
 - `docs/bitacora/sesiones/2026-10-26.md` (0) · **Sesión 2026-10-26** · Entrevista ARAÑA (una pregunta a la vez) y construcción del cerebro: formalización, cliente ideal, productos propios y sus metas, organigramas y panel, prompts…
   → `CLAUDE.md`
@@ -59,6 +59,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `docs/bitacora/sesiones/2026-10-29-1950.md` (1) · **Sesión 2026-10-29 19:50** · - Objetivo acordado con Gregory: hablar de los agentes que faltaban por definir y de la seguridad (no había departamento); traer la skill de auditoría de Cloud…
   → `CLAUDE.md`, `docs/PLAN.md`
 - `docs/bitacora/sesiones/2026-10-30-0945.md` (1) · **Sesión 2026-10-30 09:45** · - Objetivo acordado con Gregory: ver los departamentos y las skills de Gedo Mazo, poner al día las fichas y cerrar lo que faltaba de la etapa cero de la centra…
+- `docs/bitacora/sesiones/2026-10-30-1001.md` (1) · **Sesión 2026-10-30 10:01** · - Objetivo acordado con Gregory: empezar la etapa 1 por la pieza 0: instalar SkillSpector con sus protecciones, crear Gedo Mazo y meter las skills que Ego v1 n…
 - `docs/bitacora/sesiones/_PLANTILLA.md` (0) · **Sesión AAAA-MM-DD HH:MM** · - Objetivo acordado con Gregory:
 
 ## docs/especificacion
@@ -90,7 +91,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `estudio/casos/bvt-filtro-de-leads.md` (3) · FALTA 7 · **Caso: filtro de leads para Best Vacations Tours** · Fuente: relato de Gregory (2026-10-26). Es su primer problema resuelto para un cliente. Todo lo que no dijo está en FALTA.
 
 ## estudio/costos-fijos.md
-- `estudio/costos-fijos.md` (6) · **Costos fijos de ALOIO (2026-10-26)** · Según lo dicho por Gregory y una captura de Hostinger. Por confirmar: el período de cada renovación (la captura no lo muestra). No se anotan direcciones de ser…
+- `estudio/costos-fijos.md` (7) · **Costos fijos de ALOIO (2026-10-26)** · Según lo dicho por Gregory y una captura de Hostinger. Por confirmar: el período de cada renovación (la captura no lo muestra). No se anotan direcciones de ser…
 
 ## estudio/diagramas
 - `estudio/diagramas/LEEME.md` (0) · FALTA 1 · **Diagramas de ALOIO** · - aloio-terminado.html: la empresa terminada en cuatro diagramas (arquitectura, organigrama, camino del cliente y aprobaciones), para mostrarle a Yan. Publicad…
@@ -107,18 +108,18 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `CLAUDE.md`, `estudio/formalizacion.md`, `estudio/plan-sistema-aloio.md`, `clientes/criterios-de-aceptacion.md`, `estudio/capacidades.md`, `estudio/casos/bvt-filtro-de-leads.md`, `proyectos/adjudicado.md`, `estudio/resumenes-del-vigia.md`, `estudio/ego.md`, `central/oficina/personajes/LEEME.md`, `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`
 
 ## estudio/fichas
-- `estudio/fichas/README.md` (2) · FALTA 1 · **Fichas de los agentes** · Una ficha por agente: misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción (D-005…
+- `estudio/fichas/README.md` (3) · FALTA 1 · **Fichas de los agentes** · Una ficha por agente: misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción (D-005…
   → `estudio/organigrama-empresa.md`, `central/oficina/personajes/LEEME.md`, `estudio/ego.md`
 
 ## estudio/formalizacion.md
-- `estudio/formalizacion.md` (10) · FALTA 3 · **Formalización de ALOIO STUDIOS (República Dominicana)** · Estado al 2026-10-26: nada formalizado todavía (dicho por Gregory).
+- `estudio/formalizacion.md` (11) · FALTA 3 · **Formalización de ALOIO STUDIOS (República Dominicana)** · Estado al 2026-10-26: nada formalizado todavía (dicho por Gregory).
   → `estudio/investigaciones/2026-10-27-guia-operativa-filtro.md`
 
 ## estudio/investigaciones
 - `estudio/investigaciones/2026-10-27-guia-operativa-filtro.md` (1) · **Guía operativa (Gemini, 2026-10-27): qué se usa y qué no** · Texto completo: 2026-10-27-guia-operativa-gemini.md. Es la primera parte de la investigación que Gregory hizo con Gemini Deep Research (seis áreas: finanzas, l…
   → `docs/bitacora/DECISIONES.md`, `CLAUDE.md`, `estudio/formalizacion.md`
 - `estudio/investigaciones/2026-10-27-guia-operativa-gemini.md` (0) · **Manual Operativo, Legal, Financiero y Tecnológico para ALOIO STUDIOS (2026–2027)** · Este informe entrega el plan operativo y la arquitectura de agentes de inteligencia artificial para ALOIO STUDIOS (ByAloio), diseñado para un fundador único qu…
-- `estudio/investigaciones/2026-10-28-ecc.md` (3) · **ECC: qué aprovecha ALOIO (2026-10-28, D-0049)** · Fuente: github.com/affaan-m/ECC, versión 2.2.3, licencia MIT («Copyright (c) 2026 Affaan Mustafa»). Revisado en la etapa cero del 2026-10-28. Documento complet…
+- `estudio/investigaciones/2026-10-28-ecc.md` (4) · **ECC: qué aprovecha ALOIO (2026-10-28, D-0049)** · Fuente: github.com/affaan-m/ECC, versión 2.2.3, licencia MIT («Copyright (c) 2026 Affaan Mustafa»). Revisado en la etapa cero del 2026-10-28. Documento complet…
 - `estudio/investigaciones/2026-10-29-hermes-agent.md` (3) · **Hermes Agent → Ego: qué se toma, qué hay que construir y cómo se vigila** · Revisión del 2026-10-29 sobre el código de github.com/NousResearch/hermes-agent (licencia MIT, último cambio revisado: 088f657e, 29-oct-2026). Se clonó solo pa…
   → `docs/especificacion/ego-v1.md`, `docs/PLAN.md`
 - `estudio/investigaciones/2026-10-30-prompts-leyes-rd.md` (0) · **Prompts para Gemini Deep Research: leyes, impuestos y resoluciones de República…** · Pedido de Gregory el 2026-10-30, por recomendación de Yan: que los agentes de Finanzas (Nanami, Mei Mei, Ijichi) y de Legal y registro (Kurapika, Beans, Cheadl…
@@ -174,7 +175,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `CLAUDE.md`, `central/oficina/cerebro/LEEME.md`
 
 ## estudio/resumenes-del-vigia.md
-- `estudio/resumenes-del-vigia.md` (5) · **Resúmenes del vigía de ALOIO (decidido el 2026-10-26)** · Desde el 2026-10-27 la función de vigía la cumple Ego, el agente central (D-0030). Ver estudio/ego.md.
+- `estudio/resumenes-del-vigia.md` (6) · **Resúmenes del vigía de ALOIO (decidido el 2026-10-26)** · Desde el 2026-10-27 la función de vigía la cumple Ego, el agente central (D-0030). Ver estudio/ego.md.
   → `estudio/ego.md`
 
 ## estudio/servicios-y-precios.md
@@ -184,6 +185,135 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 ## estudio/vigilancia
 - `estudio/vigilancia/hermes/LEEME.md` (0) · **Vigilancia de Hermes Agent (D-0081)** · Cada lunes una tarea programada revisa github.com/NousResearch/hermes-agent desde el cambio anotado en ULTIMA-REVISION, y deja aquí una nota AAAA-MM-DD.md en e…
   → `estudio/investigaciones/2026-10-29-hermes-agent.md`
+
+## gedo-mazo
+- `gedo-mazo/CATALOGO.md` (2) · FALTA 1 · **Catálogo de Gedo Mazo** · Gedo Mazo es la biblioteca única de agentes y skills de ALOIO STUDIOS (D-0030, D-0053): lo que saben todos nuestros agentes vive aquí.
+  → `estudio/investigaciones/2026-10-28-ecc.md`
+- `gedo-mazo/ORIGEN.md` (2) · FALTA 1 · **Origen de lo que hay en Gedo Mazo** · Cada fuente con su licencia y qué se puede hacer con ella (D-0096). Al copiar la primera skill de una fuente, su aviso de licencia se guarda tal cual en licenc…
+- `gedo-mazo/escaneos/comercial-y-marca/agente-marketing-agent.md` (0) · **Escaneo de comercial-y-marca:marketing-agent (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/marketing-agent.md.
+- `gedo-mazo/escaneos/construccion/accessibility.md` (0) · **Escaneo de construccion:accessibility** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/accessibility/.
+- `gedo-mazo/escaneos/construccion/agent-harness-construction.md` (0) · **Escaneo de construccion:agent-harness-construction** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/agent-harness-construction/.
+- `gedo-mazo/escaneos/construccion/agent-introspection-debugging.md` (0) · **Escaneo de construccion:agent-introspection-debugging** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/agent-introspection-debugging/.
+- `gedo-mazo/escaneos/construccion/agent-security-hardening.md` (0) · **Escaneo de construccion:agent-security-hardening** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), skills/agent-security-hardening/.
+- `gedo-mazo/escaneos/construccion/agente-architect.md` (0) · **Escaneo de construccion:architect (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/architect.md.
+- `gedo-mazo/escaneos/construccion/agente-build-error-resolver.md` (0) · **Escaneo de construccion:build-error-resolver (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/build-error-resolver.md.
+- `gedo-mazo/escaneos/construccion/agente-code-architect.md` (0) · **Escaneo de construccion:code-architect (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/code-architect.md.
+- `gedo-mazo/escaneos/construccion/agente-code-explorer.md` (0) · **Escaneo de construccion:code-explorer (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/code-explorer.md.
+- `gedo-mazo/escaneos/construccion/agente-code-reviewer.md` (0) · **Escaneo de construccion:code-reviewer (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/code-reviewer.md.
+- `gedo-mazo/escaneos/construccion/agente-code-simplifier.md` (0) · **Escaneo de construccion:code-simplifier (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/code-simplifier.md.
+- `gedo-mazo/escaneos/construccion/agente-database-reviewer.md` (0) · **Escaneo de construccion:database-reviewer (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/database-reviewer.md.
+- `gedo-mazo/escaneos/construccion/agente-e2e-runner.md` (0) · **Escaneo de construccion:e2e-runner (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/e2e-runner.md.
+- `gedo-mazo/escaneos/construccion/agente-fastapi-reviewer.md` (0) · **Escaneo de construccion:fastapi-reviewer (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/fastapi-reviewer.md.
+- `gedo-mazo/escaneos/construccion/agente-planner.md` (0) · **Escaneo de construccion:planner (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/planner.md.
+- `gedo-mazo/escaneos/construccion/agente-python-reviewer.md` (0) · **Escaneo de construccion:python-reviewer (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/python-reviewer.md.
+- `gedo-mazo/escaneos/construccion/agente-react-reviewer.md` (0) · **Escaneo de construccion:react-reviewer (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/react-reviewer.md.
+  → `CLAUDE.md`
+- `gedo-mazo/escaneos/construccion/agente-security-reviewer.md` (0) · **Escaneo de construccion:security-reviewer (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/security-reviewer.md.
+- `gedo-mazo/escaneos/construccion/agente-seo-specialist.md` (0) · **Escaneo de construccion:seo-specialist (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/seo-specialist.md.
+- `gedo-mazo/escaneos/construccion/agente-silent-failure-hunter.md` (0) · **Escaneo de construccion:silent-failure-hunter (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/silent-failure-hunter.md.
+- `gedo-mazo/escaneos/construccion/agente-tdd-guide.md` (0) · **Escaneo de construccion:tdd-guide (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/tdd-guide.md.
+- `gedo-mazo/escaneos/construccion/agente-typescript-reviewer.md` (0) · **Escaneo de construccion:typescript-reviewer (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/typescript-reviewer.md.
+- `gedo-mazo/escaneos/construccion/agentic-engineering.md` (0) · **Escaneo de construccion:agentic-engineering** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/agentic-engineering/.
+- `gedo-mazo/escaneos/construccion/ai-regression-testing.md` (0) · **Escaneo de construccion:ai-regression-testing** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/ai-regression-testing/.
+- `gedo-mazo/escaneos/construccion/api-design.md` (0) · **Escaneo de construccion:api-design** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/api-design/.
+- `gedo-mazo/escaneos/construccion/blueprint.md` (0) · **Escaneo de construccion:blueprint** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/blueprint/.
+- `gedo-mazo/escaneos/construccion/brownfield-retrospective.md` (0) · **Escaneo de construccion:brownfield-retrospective** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), skills/brownfield-retrospective/.
+- `gedo-mazo/escaneos/construccion/browser-qa.md` (0) · **Escaneo de construccion:browser-qa** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/browser-qa/.
+- `gedo-mazo/escaneos/construccion/canary-watch.md` (0) · **Escaneo de construccion:canary-watch** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/canary-watch/.
+- `gedo-mazo/escaneos/construccion/codebase-onboarding.md` (0) · **Escaneo de construccion:codebase-onboarding** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/codebase-onboarding/.
+- `gedo-mazo/escaneos/construccion/coding-standards.md` (0) · **Escaneo de construccion:coding-standards** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/coding-standards/.
+- `gedo-mazo/escaneos/construccion/contract-first.md` (0) · **Escaneo de construccion:contract-first** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/contract-first/.
+- `gedo-mazo/escaneos/construccion/conventional-commit-review.md` (0) · **Escaneo de construccion:conventional-commit-review** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), skills/conventional-commit-review/.
+- `gedo-mazo/escaneos/construccion/database-migrations.md` (0) · **Escaneo de construccion:database-migrations** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/database-migrations/.
+- `gedo-mazo/escaneos/construccion/deployment-patterns.md` (0) · **Escaneo de construccion:deployment-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/deployment-patterns/.
+- `gedo-mazo/escaneos/construccion/design-system.md` (0) · **Escaneo de construccion:design-system** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/design-system/.
+- `gedo-mazo/escaneos/construccion/docker-patterns.md` (0) · **Escaneo de construccion:docker-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/docker-patterns/.
+- `gedo-mazo/escaneos/construccion/e2e-testing.md` (0) · **Escaneo de construccion:e2e-testing** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/e2e-testing/.
+- `gedo-mazo/escaneos/construccion/error-handling.md` (0) · **Escaneo de construccion:error-handling** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/error-handling/.
+- `gedo-mazo/escaneos/construccion/eval-harness.md` (0) · **Escaneo de construccion:eval-harness** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/eval-harness/.
+- `gedo-mazo/escaneos/construccion/fastapi-patterns.md` (0) · **Escaneo de construccion:fastapi-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/fastapi-patterns/.
+- `gedo-mazo/escaneos/construccion/frontend-design-direction.md` (0) · **Escaneo de construccion:frontend-design-direction** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/frontend-design-direction/.
+- `gedo-mazo/escaneos/construccion/frontend-patterns.md` (0) · **Escaneo de construccion:frontend-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/frontend-patterns/.
+- `gedo-mazo/escaneos/construccion/git-workflow.md` (0) · **Escaneo de construccion:git-workflow** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/git-workflow/.
+- `gedo-mazo/escaneos/construccion/hexagonal-architecture.md` (0) · **Escaneo de construccion:hexagonal-architecture** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/hexagonal-architecture/.
+- `gedo-mazo/escaneos/construccion/inherit-legacy-style.md` (0) · **Escaneo de construccion:inherit-legacy-style** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/inherit-legacy-style/.
+- `gedo-mazo/escaneos/construccion/intent-driven-development.md` (0) · **Escaneo de construccion:intent-driven-development** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/intent-driven-development/.
+- `gedo-mazo/escaneos/construccion/loop-design-check.md` (0) · **Escaneo de construccion:loop-design-check** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/loop-design-check/.
+- `gedo-mazo/escaneos/construccion/make-interfaces-feel-better.md` (0) · **Escaneo de construccion:make-interfaces-feel-better** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/make-interfaces-feel-better/.
+- `gedo-mazo/escaneos/construccion/mcp-dependency-review.md` (0) · **Escaneo de construccion:mcp-dependency-review** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), .agents/skills/mcp-dependency-review/.
+- `gedo-mazo/escaneos/construccion/nestjs-patterns.md` (0) · **Escaneo de construccion:nestjs-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/nestjs-patterns/.
+- `gedo-mazo/escaneos/construccion/postgres-patterns.md` (0) · **Escaneo de construccion:postgres-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/postgres-patterns/.
+- `gedo-mazo/escaneos/construccion/prisma-patterns.md` (0) · **Escaneo de construccion:prisma-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/prisma-patterns/.
+- `gedo-mazo/escaneos/construccion/product-capability.md` (0) · **Escaneo de construccion:product-capability** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/product-capability/.
+- `gedo-mazo/escaneos/construccion/product-lens.md` (0) · **Escaneo de construccion:product-lens** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/product-lens/.
+- `gedo-mazo/escaneos/construccion/production-audit.md` (0) · **Escaneo de construccion:production-audit** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/production-audit/.
+- `gedo-mazo/escaneos/construccion/prompt-caching-strategy.md` (0) · **Escaneo de construccion:prompt-caching-strategy** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), skills/prompt-caching-strategy/.
+- `gedo-mazo/escaneos/construccion/python-patterns.md` (0) · **Escaneo de construccion:python-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/python-patterns/.
+- `gedo-mazo/escaneos/construccion/python-testing.md` (0) · **Escaneo de construccion:python-testing** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/python-testing/.
+- `gedo-mazo/escaneos/construccion/react-patterns.md` (0) · **Escaneo de construccion:react-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/react-patterns/.
+- `gedo-mazo/escaneos/construccion/redis-patterns.md` (0) · **Escaneo de construccion:redis-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/redis-patterns/.
+- `gedo-mazo/escaneos/construccion/regex-vs-llm-structured-text.md` (0) · **Escaneo de construccion:regex-vs-llm-structured-text** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/regex-vs-llm-structured-text/.
+- `gedo-mazo/escaneos/construccion/safety-guard.md` (0) · **Escaneo de construccion:safety-guard** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/safety-guard/.
+- `gedo-mazo/escaneos/construccion/santa-method.md` (0) · **Escaneo de construccion:santa-method** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/santa-method/.
+- `gedo-mazo/escaneos/construccion/search-first.md` (0) · **Escaneo de construccion:search-first** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/search-first/.
+- `gedo-mazo/escaneos/construccion/security-review.md` (0) · **Escaneo de construccion:security-review** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/security-review/.
+- `gedo-mazo/escaneos/construccion/seo.md` (0) · **Escaneo de construccion:seo** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/seo/.
+- `gedo-mazo/escaneos/construccion/tdd-workflow.md` (0) · **Escaneo de construccion:tdd-workflow** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/tdd-workflow/.
+- `gedo-mazo/escaneos/construccion/verification-loop.md` (0) · **Escaneo de construccion:verification-loop** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/verification-loop/.
+- `gedo-mazo/escaneos/ego/agente-loop-operator.md` (0) · **Escaneo de ego:loop-operator (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/loop-operator.md.
+- `gedo-mazo/escaneos/ego/business-growth-consultant.md` (0) · **Escaneo de ego:business-growth-consultant** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/executive/skills/business-growth-consultant/.
+- `gedo-mazo/escaneos/ego/ceo-advisor.md` (0) · **Escaneo de ego:ceo-advisor** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/executive/skills/ceo-advisor/.
+- `gedo-mazo/escaneos/ego/chief-executive.md` (0) · **Escaneo de ego:chief-executive** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/executive/skills/chief-executive/.
+- `gedo-mazo/escaneos/ego/chief-of-staff.md` (0) · **Escaneo de ego:chief-of-staff** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agents/chief-of-staff.md.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/ego/completion-verification.md` (0) · **Escaneo de ego:completion-verification** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/technology/skills/completion-verification/.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/ego/conversation-analyzer.md` (0) · **Escaneo de ego:conversation-analyzer** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agents/conversation-analyzer.md.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/ego/cost-aware-llm-pipeline.md` (0) · **Escaneo de ego:cost-aware-llm-pipeline** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/cost-aware-llm-pipeline/.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/ego/council.md` (0) · **Escaneo de ego:council** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/council/.
+- `gedo-mazo/escaneos/ego/decision-questionnaire.md` (0) · **Escaneo de ego:decision-questionnaire** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), optional-skills/productivity/decision-questionnaire/.
+- `gedo-mazo/escaneos/ego/dependency-and-risk-management.md` (0) · **Escaneo de ego:dependency-and-risk-management** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/pmo/skills/dependency-and-risk-management/.
+- `gedo-mazo/escaneos/ego/document-to-action-items.md` (0) · **Escaneo de ego:document-to-action-items** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), skills/productivity/document-to-action-items/.
+- `gedo-mazo/escaneos/ego/enterprise-agent-ops.md` (0) · **Escaneo de ego:enterprise-agent-ops** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/enterprise-agent-ops/.
+- `gedo-mazo/escaneos/ego/grounded-citations.md` (0) · **Escaneo de ego:grounded-citations** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), skills/research/grounded-citations/.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/ego/growth-log.md` (0) · **Escaneo de ego:growth-log** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/growth-log/.
+- `gedo-mazo/escaneos/ego/knowledge-ops.md` (0) · **Escaneo de ego:knowledge-ops** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/knowledge-ops/.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/ego/one-three-one-rule.md` (0) · **Escaneo de ego:one-three-one-rule** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), optional-skills/communication/one-three-one-rule/.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/ego/operating-cadence.md` (0) · **Escaneo de ego:operating-cadence** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/operations/skills/operating-cadence/.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/ego/operator-approval-loop.md` (0) · **Escaneo de ego:operator-approval-loop** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/operator-approval-loop/.
+- `gedo-mazo/escaneos/ego/portfolio-governance.md` (0) · **Escaneo de ego:portfolio-governance** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/pmo/skills/portfolio-governance/.
+- `gedo-mazo/escaneos/ego/unified-notifications-ops.md` (0) · **Escaneo de ego:unified-notifications-ops** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/unified-notifications-ops/.
+- `gedo-mazo/escaneos/ego/weekly-review-planning.md` (0) · **Escaneo de ego:weekly-review-planning** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), skills/productivity/weekly-review-planning/.
+  → `docs/PLAN.md`
+- `gedo-mazo/escaneos/estudio-y-metodo/agente-agent-evaluator.md` (0) · **Escaneo de estudio-y-metodo:agent-evaluator (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/agent-evaluator.md.
+- `gedo-mazo/escaneos/estudio-y-metodo/agente-doc-updater.md` (0) · **Escaneo de estudio-y-metodo:doc-updater (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/doc-updater.md.
+- `gedo-mazo/escaneos/estudio-y-metodo/diagram-design.md` (0) · **Escaneo de estudio-y-metodo:diagram-design** · - Fuente: Diagram Design (cathrynlavery/diagram-design), commit b46c970 del 2026-10-16, skills/diagram-design/.
+- `gedo-mazo/escaneos/seguridad-y-auditoria/security-audit.md` (0) · **Escaneo de seguridad-y-auditoria:security-audit** · - Fuente: Cloudflare (cloudflare/security-audit-skill), commit c1c8a8c del 2026-09-14, skills/security-audit/.
+- `gedo-mazo/licencias/diagram-design-terceros.md` (0) · **Third-party licenses** · The diagram-design skill itself is MIT-licensed (see LICENSE). It bundles content from the following third-party sources, redistributed under their respective…
+- `gedo-mazo/reserva.md` (0) · **Reserva de Gedo Mazo** · Skills conocidas y revisadas que todavía no entran, con su motivo y cuándo se vuelven a mirar. Entrar desde aquí exige pasar la aduana completa (CATALOGO.md).
+- `gedo-mazo/skills/ego/chief-of-staff/SKILL.md` (0) · **Jefe de despacho de Ego** · name: "ego:chief-of-staff"
+  → `CLAUDE.md`
+- `gedo-mazo/skills/ego/completion-verification/SKILL.md` (0) · **Comprobar antes de decir «terminado»** · name: "ego:completion-verification"
+  → `docs/PLAN.md`, `CLAUDE.md`
+- `gedo-mazo/skills/ego/conversation-analyzer/SKILL.md` (0) · **Analista de conversaciones de Ego** · name: "ego:conversation-analyzer"
+  → `CLAUDE.md`
+- `gedo-mazo/skills/ego/cost-aware-llm-pipeline/SKILL.md` (0) · **Ego y el gasto en IA** · name: "ego:cost-aware-llm-pipeline"
+  → `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `central/CLAUDE.md`
+- `gedo-mazo/skills/ego/grounded-citations/SKILL.md` (0) · FALTA 2 · **Respuestas con fuente** · name: "ego:grounded-citations"
+  → `docs/bitacora/DECISIONES.md`
+- `gedo-mazo/skills/ego/knowledge-ops/SKILL.md` (0) · FALTA 1 · **Cómo Ego maneja lo que sabe** · name: "ego:knowledge-ops"
+- `gedo-mazo/skills/ego/one-three-one-rule/SKILL.md` (0) · FALTA 4 · **La regla 1-3-1** · name: "ego:one-three-one-rule"
+  → `CLAUDE.md`
+- `gedo-mazo/skills/ego/operating-cadence/SKILL.md` (0) · **El ritmo de Ego** · name: "ego:operating-cadence"
+  → `estudio/resumenes-del-vigia.md`
+- `gedo-mazo/skills/ego/weekly-review-planning/SKILL.md` (0) · **Revisión semanal de Ego** · name: "ego:weekly-review-planning"
+  → `CLAUDE.md`
 
 ## marketing
 - `marketing/README.md` (0) · FALTA 1 · **Marketing** · Guiones aprobados, publicaciones que funcionaron y calendario de contenido.

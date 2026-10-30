@@ -53,9 +53,9 @@ Qué trae cada entrega de Ego y qué se necesita para empezarla. Una entrega emp
 Salieron de la sesión de seguridad, desmonte y repositorios (D-0085 a D-0096). Instalar cualquier herramienta es nivel 1: se revisan sus fallos conocidos, se explican a Gregory y se instala solo desde el repositorio oficial y nunca de forma global.
 
 ### Gedo Mazo (pieza 0, al empezar, junto con la fase 0 de Ego v1)
-- [ ] Instalar SkillSpector desde `github.com/NVIDIA/SkillSpector` (no está en PyPI) y probarlo con una skill de ejemplo.
-- [ ] Crear `gedo-mazo/` (D-0053) con nombres `departamento:skill`, `CATALOGO.md`, `ORIGEN.md` (cada fuente con su licencia: copiar o solo citar) y `reserva.md` (D-0096).
-- [ ] Escanear con SkillSpector, copiar, traducir y adaptar: lo elegido de ECC (D-0049), security-audit de Cloudflare (D-0086), Lean REA (D-0092), Diagram Design con los colores de ALOIO (D-0095) y las skills elegidas de headcount (D-0096). Nada entra con riesgo alto sin la revisión de Gojo y la aprobación de Gregory.
+- [x] Instalar SkillSpector desde `github.com/NVIDIA/SkillSpector` (no está en PyPI) y probarlo con una skill de ejemplo. Hecho el 2026-10-30 (D-0109): la skill trampa sale con riesgo 100.
+- [x] Crear `gedo-mazo/` (D-0053) con nombres `departamento:skill`, `CATALOGO.md`, `ORIGEN.md` (cada fuente con su licencia: copiar o solo citar) y `reserva.md` (D-0096). Hecho el 2026-10-30.
+- [ ] Escanear con SkillSpector, copiar, traducir y adaptar: lo elegido de ECC (D-0049), security-audit de Cloudflare (D-0086), Lean REA (D-0092), Diagram Design con los colores de ALOIO (D-0095) y las skills elegidas de headcount (D-0096). Nada entra con riesgo alto sin la revisión de Gojo y la aprobación de Gregory. **Avance 2026-10-30 (D-0110):** las nueve de Ego v1 adaptadas y escaneadas dos veces; 86 piezas más escaneadas (las 18 con avisos altos, aprobadas), por adaptar; faltan las 127 de D-0102 (E-0012) y Lean REA (ya no existe en `a16z`).
 - [ ] Revisión automática del catálogo en GitHub (que cada skill tenga origen, licencia, fuentes y límites, y que no haya nombres repetidos); la cuida Komugi.
 - [ ] Escribir las skills propias: bitacora-aloio (ANBU 15), registro-de-hallazgos e informe-de-auditoria-aloio (Gojo), vigilancia-de-llaves y registro-de-accesos (Tengen), desmonte-en-limpio (Ging y Dwun).
 - [ ] Skills de República Dominicana para Ijichi, Beans y Mei Mei, con la investigación que traerá Gregory.

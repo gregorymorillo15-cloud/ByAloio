@@ -13,6 +13,27 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0012 · 2026-10-30 · abierto
+- **Síntoma**: al llenar Gedo Mazo no se pudo saber qué 127 skills se aprobaron el 2026-10-30 para los jefes, los ANBU y los otros 18 agentes (D-0102), ni las fichas completas de los agentes.
+- **Contexto**: pieza 0, en la PC de Gregory.
+- **Causa raíz**: esas listas y las fichas se escribieron solo en documentos de Claude hechos desde la nube; al repositorio llegaron únicamente los enlaces, y desde la PC esos documentos no se pueden abrir.
+- **Arreglo**: pendiente. Gregory comparte los documentos o se copian al repositorio (`gedo-mazo/agentes/empresa/<departamento>/`, como ya decía `estudio/fichas/README.md`).
+- **Lección**: lo aprobado se guarda en el repositorio, no solo como enlace a un documento externo.
+
+### E-0011 · 2026-10-30 · resuelto
+- **Síntoma**: las nueve skills de Ego ya adaptadas salieron de SkillSpector con riesgo 0, pero revisadas al 0 %: el escaneo no había leído nada.
+- **Contexto**: pieza 0, segundo escaneo de las skills traducidas para Gedo Mazo.
+- **Causa raíz**: el encabezado de cada `SKILL.md` tenía frases con dos puntos sin comillas, y eso lo rompe; SkillSpector no pudo leerlo y no lo dijo como fallo, solo como «parcial».
+- **Arreglo**: cada valor del encabezado va entre comillas; el segundo escaneo salió revisado al 100 % y sin avisos. La aduana de `gedo-mazo/CATALOGO.md` exige ahora el segundo escaneo con cobertura del 100 %.
+- **Lección**: un puntaje bajo no basta: mirar también cuánto revisó el escaneo («cobertura») antes de creerle.
+
+### E-0010 · 2026-10-30 · resuelto
+- **Síntoma**: en la PC de Gregory, cada arranque avisaba que el índice del cerebro no estaba al día; al rehacerlo salía idéntico.
+- **Contexto**: inicio de sesión en Windows (Git guarda los archivos con saltos de línea CRLF).
+- **Causa raíz**: `scripts/indice-cerebro.js --revisar` comparaba el texto exacto: el índice nuevo tenía saltos LF y el guardado, CRLF.
+- **Arreglo**: la revisión ignora esa diferencia de saltos de línea; el aviso desapareció.
+- **Lección**: lo que compara archivos debe probarse también en la PC de Gregory (Windows), no solo en la nube.
+
 ### E-0009 · 2026-10-30 · resuelto
 - **Síntoma**: la ficha de Ego llevó solo skills de ECC y de una parte de headcount. Gregory preguntó si de verdad se habían analizado todas.
 - **Contexto**: especialidades propias de Ego, en la nube.

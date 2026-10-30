@@ -57,7 +57,9 @@ for (const g of Object.keys(grupos).sort()) {
 const destino = path.join(raiz, "INDICE.md");
 if (process.argv.includes("--revisar")) {
   const actual = fs.existsSync(destino) ? fs.readFileSync(destino, "utf8") : "";
-  if (actual === out) console.log("Índice del cerebro: al día.");
+  // En Windows, Git guarda el archivo con saltos de línea CRLF: no cuenta como cambio.
+  const sinCR = (t) => t.replace(/\r\n/g, "\n");
+  if (sinCR(actual) === sinCR(out)) console.log("Índice del cerebro: al día.");
   else { console.log("AVISO: el índice del cerebro no está al día. Rehacerlo: node scripts/indice-cerebro.js"); process.exitCode = 1; }
 } else {
   fs.writeFileSync(destino, out);

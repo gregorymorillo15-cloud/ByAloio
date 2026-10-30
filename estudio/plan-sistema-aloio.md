@@ -35,7 +35,7 @@ Actualizado el 2026-10-30 con todo lo decidido hasta D-0107. Reemplaza al «plan
 
 **Etapa 1: construcción (desde el 2026-10-30)**
 - [x] Poner al día la especificación de Ego v1 (D-0081, D-0082, D-0083, D-0051, camino 1 de D-0054, D-0101) y escribir el plan por entregas; Gregory lo aprueba (capa 3). Escritos el 2026-10-30 (versión 2 de la especificación y «Plan por entregas» en `docs/PLAN.md`); aprobados por ahora (D-0108).
-- [ ] Pieza 0: Gedo Mazo con SkillSpector (capa 2).
+- [ ] Pieza 0: Gedo Mazo con SkillSpector (capa 2). En curso: SkillSpector instalado, carpeta creada, las nueve skills de Ego v1 dentro (D-0109, D-0110); falta la revisión automática en GitHub, adaptar el resto y medir el contexto con Ego.
 - [ ] Construir Ego v1 (`docs/PLAN.md`), y después las entregas v2 a v4 (capa 3).
 
 ## Capa 0 · Formalización
@@ -95,7 +95,7 @@ Organigrama: `estudio/organigrama-empresa.md`. Fichas: `estudio/fichas/`.
 - [ ] Huecos del organigrama: quién vende ADJUDICADO, quién opera los servidores, quién lleva el diseño de marca
 - [x] Dueños de las piezas nuevas: registro de contactos (Nobara) e informe mensual (Gon) (D-0105)
 - [x] Hora del lote diario de los jefes: 6:30 a. m. (D-0097)
-- [ ] Crear la carpeta `gedo-mazo/` con lo elegido de ECC, Cloudflare, Lean REA, Diagram Design y headcount, todo pasado por SkillSpector (D-0049, D-0053, D-0094); tareas en `docs/PLAN.md`
+- [ ] Crear la carpeta `gedo-mazo/` con lo elegido de ECC, Cloudflare, Lean REA, Diagram Design y headcount, todo pasado por SkillSpector (D-0049, D-0053, D-0094); tareas en `docs/PLAN.md`. **Avance 2026-10-30:** carpeta creada, SkillSpector instalado, nueve skills de Ego v1 dentro y 86 piezas escaneadas (D-0109, D-0110).
 - [ ] Revisar con Yan lo aprobado «por ahora» (D-0076)
 
 ## Capa 3 · La central: Ego y la oficina

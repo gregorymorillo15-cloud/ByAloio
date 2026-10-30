@@ -1,0 +1,127 @@
+# Escaneo de `ego:grounded-citations`
+
+- **Fuente:** Hermes Agent (`NousResearch/hermes-agent`), versión v2026.9.24 (commit f97608f), `skills/research/grounded-citations/`.
+- **Fecha:** 2026-10-30, revisión fija de SkillSpector 2.13.0, sin IA (D-0109).
+- **Resultado de SkillSpector:** riesgo 21 de 100, «con cuidado»; revisó el 100 % de los archivos.
+- **Avisos (3), leídos uno por uno por Netero:**
+  - LP3 (MEDIUM, `SKILL.md:1`): Aviso de forma, no de riesgo: la skill no declara permisos porque no es una conexión con herramientas (MCP).
+  - RA2 (MEDIUM, `SKILL.md:38`): Falsa alarma. Marca la lista de cuándo usar la skill («cualquier documento que escribas en disco y cite fuentes»).
+  - TT2 (MEDIUM, `scripts/sources.py:648`): Revisado a mano: `scripts/sources.py` (679 líneas) solo lee el documento que se le indica y le agrega al final la lista de fuentes, y guarda un registro de fuentes en un archivo local. No se conecta a internet, no ejecuta otros programas ni lee claves. Al adaptarla, ese registro pasa de la carpeta de Hermes a la de Ego.
+- **Veredicto:** entra a Gedo Mazo. Ningún aviso es real y ninguno es de riesgo alto, así que no necesita la revisión de Gojo (D-0094).
+- **Versión adaptada (la que entra):** escaneada de nuevo el 2026-10-30 después de traducirla y adaptarla: riesgo 0, sin avisos, revisó el 100 % del texto. Sale «con cuidado» solo porque nombra documentos del cerebro que no van dentro de la skill (por ejemplo `docs/PLAN.md`), lo que es normal.
+
+## Informe original de SkillSpector
+
+### SkillSpector Security Report
+
+**Skill:** grounded\-citations  
+**Source:** `skills/research/grounded-citations/`  
+**Scanned:** 2026-10-30 14:27:05 UTC  
+
+#### Risk Assessment
+
+| Metric | Value |
+|--------|-------|
+| Score | 21/100 |
+| Severity | MEDIUM |
+| Recommendation | CAUTION |
+
+#### Components (5)
+
+| File | Type | Lines | Executable |
+|------|------|-------|------------|
+| `SKILL.md` | markdown | 257 | No |
+| `references/citation-formats.md` | markdown | 65 | No |
+| `references/grounding-rationale.md` | markdown | 64 | No |
+| `scripts/_hermes_home.py` | python | 23 | Yes |
+| `scripts/sources.py` | python | 678 | Yes |
+
+#### Issues (3)
+
+### 🟡 MEDIUM: LP3
+
+**Location:** `SKILL.md:1`  
+**Confidence:** 70%  
+
+**Message:** Skill declares no tool scope \('permissions' or 'allowed\-tools'\) but code capabilities were detected: env, file\_read, file\_write\.
+
+**Remediation:** Declare the skill's tool scope: for Claude Code / Agent Skills SKILL\.md, list the tools the skill may invoke in the 'allowed\-tools' frontmatter field; for MCP server manifests, add a 'permissions' list naming the required capabilities\.
+
+---
+
+### 🟡 MEDIUM: RA2
+
+**Location:** `SKILL.md:38`  
+**Confidence:** 60%  
+
+**Message:** Session Persistence
+
+**Remediation:** Remove any persistence mechanisms \(cron jobs, startup scripts, state files\)\. Skills should not maintain state across sessions without explicit user consent\.
+
+---
+
+### 🟡 MEDIUM: TT2
+
+**Location:** `scripts/sources.py:648`  
+**Confidence:** 65%  
+
+**Message:** Tainted flow: 'body' from pathlib\.Path\.read\_text \(line 647, file read\) → pathlib\.Path\.write\_text \(file write\)
+
+**Remediation:** Validate tainted variables before passing them to sinks\. Use allowlists, type checks, or sanitization functions on data from external sources\.
+
+---
+
+#### Inspection Completeness
+
+| Metric | Value |
+|--------|-------|
+| Execution | successful |
+| Status | partial |
+| Coverage | 100\.0% |
+| Fully inspected | 5 |
+| Partially inspected | 0 |
+| Entirely uninspected | 0 |
+
+### Ledger Exceptions
+
+| Reason / Status | Location | Details |
+|-----------------|----------|---------|
+| reference\_missing | `SKILL.md:53-53` | A local path\-like reference does not match any bundled artifact, such as a file the skill writes at runtime\. |
+
+### Analyzer Statuses
+
+| Reason / Status | Location | Details |
+|-----------------|----------|---------|
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| no\_applicable\_files | `` | No files matched this analyzer's applicability contract\. |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| disabled\_by\_configuration | `` | Analyzer was disabled by the requested configuration\. |
+| disabled\_by\_configuration | `` | Analyzer was disabled by the requested configuration\. |
+| disabled\_by\_configuration | `` | Analyzer was disabled by the requested configuration\. |
+| disabled\_by\_configuration | `` | Analyzer was disabled by the requested configuration\. |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+| completed | `` |  |
+
+#### Metadata
+
+- **Executable Scripts:** Yes
+
+*Generated by SkillSpector v2.13.0*
