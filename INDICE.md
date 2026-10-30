@@ -3,7 +3,7 @@
 Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a mano; D-0083).
 **Cómo se usa (agentes y personas):** lee este índice, elige los documentos que tu pregunta necesita, ábrelos y sigue sus enlaces solo si hace falta. No leas el cerebro entero. El estado de cada proyecto, al momento, está en la rama `estado-vivo` (`proyectos/<proyecto>/ESTADO.md`, D-0079).
 
-236 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
+232 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
 
 ## (raíz)
 - `CLAUDE.md` (34) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
@@ -17,13 +17,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `.claude/commands/iniciar-sesion.md` (0) · **iniciar-sesion** · description: Inicia una sesión de trabajo con el método ALOIO
   → `docs/metodo-aloio/README.md`, `docs/bitacora/ERRORES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`
 
-## .superpowers
-- `.superpowers/sdd/2026-10-30-fase-0/progress.md` (0) · FALTA 1 · **SDD ledger — plan: docs/planes/2026-10-30-fase-0.md** · Setup: Ruling: se trabaja en la rama personajes-oficina sin worktree — es la rama de trabajo del cerebro en la PC (Gregory pidió no unirla a main) y central/ e…
-- `.superpowers/sdd/2026-10-30-fase-0/task-1-brief.md` (0) · **task-1-brief**
-
 ## central
-- `central/.pytest_cache/README.md` (0) · **pytest cache directory** · This directory contains data from the pytest's cache plugin,
-- `central/.venv/Lib/site-packages/mypy/typeshed/stdlib/_typeshed/README.md` (0) · **Utility types for typeshed** · This package and its submodules contain various common types used by
 - `central/CLAUDE.md` (8) · **central/ · el código de la central de ALOIO** · Aquí se construye Ego (y después la bandeja, los agentes y la oficina). Las reglas del CLAUDE.md de la raíz siguen valiendo; estas se suman cuando se trabaja e…
   → `CLAUDE.md`, `docs/especificacion/ego-v1.md`, `docs/PLAN.md`, `docs/bitacora/DECISIONES.md`
 - `central/THIRD_PARTY_NOTICES.md` (4) · **Avisos de licencia de terceros** · Código de otros proyectos copiado dentro de central/, con su licencia, el archivo y la versión de donde salió (especificación §3, D-0081).
