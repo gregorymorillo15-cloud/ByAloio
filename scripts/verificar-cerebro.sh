@@ -4,7 +4,7 @@
 #  2. El índice del cerebro (INDICE.md) refleja todos los documentos.
 #  3. No hay cambios del cerebro sin guardar o sin subir.
 #  4. Gedo Mazo pasa su revisión: cada skill con origen, licencia, fuentes, límites y escaneo, sin nombres repetidos.
-#  5. El código de Ego (central/) pasa sus pruebas, ruff y mypy (D-0112).
+#  5. El código de Ego (central/) pasa sus pruebas, ruff y mypy (D-0113).
 # Solo avisa; no cambia nada.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

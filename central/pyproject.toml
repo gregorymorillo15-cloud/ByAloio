@@ -9,7 +9,7 @@ dependencies = []
 dev = ["pytest==9.1.1", "ruff==0.17.0", "mypy==2.4.0"]
 
 [tool.uv]
-# D-0112: nothing published in the last two weeks. Move only after a new vulnerability review.
+# D-0113: nothing published in the last two weeks. Move only after a new vulnerability review.
 exclude-newer = "2026-10-16T00:00:00Z"
 # Ego is an app, not a library: no build step and no build backend to install.
 package = false

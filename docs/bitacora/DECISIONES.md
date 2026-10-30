@@ -487,7 +487,15 @@ Gregory: «perfecto» (a la forma de adaptar, vista en `ego:chief-of-staff`) y �
 - **Para después:** adaptar las 86 piezas escaneadas por tandas, según quién las use primero (primero las de Construcción para la fase 0 de Ego); las 127 skills de D-0102 (E-0012) y Lean REA, que ya no existe en `a16z` (no se usa `aicodeking/leanrea` sin aprobación).
 - **Provisional:** sí, como todo lo aprobado «por ahora».
 
-## D-0111 · 2026-10-30 · La revisión automática de Gedo Mazo corre en cada sesión, no en GitHub
+## D-0111 · 2026-10-30 · Skills de República Dominicana: el oficio sale de los repositorios y el país, de las investigaciones
+Gregory: una cosa es la habilidad del contador (matrices, cálculos, contabilidad) y otra el conocimiento de las leyes de un país; la base son las habilidades que ya existen en los repositorios, aunque estén pensadas para otro país, y lo investigado es el conocimiento de RD con el que se adaptan. Aprobado.
+- **Cómo se arma cada skill de RD:** una skill de oficio (de headcount, ECC o Hermes) más una capa de conocimiento de RD escrita con `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `2026-10-30-formatos-dgii-tss-filtro.md`, `estudio/formalizacion.md` y lo que ya tiene ADJUDICADO (validación del RNC, motor de la factura electrónica, compras del Estado).
+- **Entran como oficio de base** (además de las ya asignadas en D-0102): `tax` de headcount para Ijichi (antes descartada por ser de EE. UU.), `payroll-operations` y `employment-compliance` de headcount para la nómina cuando haya empleados, `chief-financial-officer`, `excel-author` y `3-statement-model` de Hermes para Mei Mei y Nanami, y `scientific-db-uspto-database` de ECC como método de búsqueda de marcas para Beans.
+- **Licencias:** `excel-author` y `3-statement-model` son Apache 2.0, no MIT: se pueden copiar guardando su aviso de licencia.
+- **Las capas de RD** (borradores en `gedo-mazo/borradores/rd/`): `finanzas:impuestos-rd`, `finanzas:calendario-fiscal-rd`, `finanzas:formatos-dgii`, `finanzas:vigilancia-normativa-rd`, `finanzas:registro-contable-rd`, `finanzas:nomina-rd`, `legal-y-registro:formalizar-srl-rd` y `legal-y-registro:contratos-rd`. Cada una dice qué skill de oficio usa debajo.
+- Todas pasan por SkillSpector antes de entrar (D-0094); lo que depende del contador o del abogado queda como FALTA. Provisional, como todo lo aprobado «por ahora» (D-0076).
+
+## D-0112 · 2026-10-30 · La revisión automática de Gedo Mazo corre en cada sesión, no en GitHub
 Gregory: «no me gustan esos riesgos» y «hagámoslo como recomiendas».
 - **Qué se hizo:** `scripts/revisar-gedo-mazo.js`, con 19 pruebas, comprueba que cada skill tenga origen, licencia, fuentes, límites y escaneo entre comillas, que se llame como su carpeta, que exista su informe y que esté una sola vez en el catálogo.
 - **Dónde corre:** dentro de `scripts/verificar-cerebro.sh`, al iniciar y al cerrar cada sesión, en la PC o en la nube.
@@ -495,9 +503,9 @@ Gregory: «no me gustan esos riesgos» y «hagámoslo como recomiendas».
 - **Para después:** las revisiones en GitHub se vuelven a decidir al armar la base del código de Ego (fase 0), con sus riesgos explicados.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
 
-## D-0112 · 2026-10-30 · Fase 0 de Ego: herramientas de revisión, revisiones en la PC y llaves en dos tiempos
+## D-0113 · 2026-10-30 · Fase 0 de Ego: herramientas de revisión, revisiones en la PC y llaves en dos tiempos
 Gregory: «Sí» a las tres recomendaciones.
 - **Herramientas de construcción, solo en la PC** (nunca en el servidor): pytest 9.1.1, ruff 0.17.0 y mypy 2.4.0, con versiones fijas y la regla de no instalar nada publicado hace menos de dos semanas (`exclude-newer` de uv). Fallos revisados en OSV el 2026-10-30: pytest tuvo CVE-2025-71176 (carpetas temporales), arreglado en 9.0.3; de sus diez piezas, solo Pygments tuvo fallos (cuelgues con textos preparados), arreglados en 2.20.0. Ego no instala nada en la fase 0: usa lo que trae Python (configuración, SQLite y su búsqueda por palabras).
-- **Revisiones:** las pruebas, ruff y mypy de `central/` corren en la PC en cada sesión, dentro de `scripts/verificar-cerebro.sh`, igual que Gedo Mazo (D-0111). GitHub se vuelve a decidir en la fase 6, cuando Ego vaya al servidor.
+- **Revisiones:** las pruebas, ruff y mypy de `central/` corren en la PC en cada sesión, dentro de `scripts/verificar-cerebro.sh`, igual que Gedo Mazo (D-0112). GitHub se vuelve a decidir en la fase 6, cuando Ego vaya al servidor.
 - **Llaves (D-0108):** en la fase 0 se hace el código que las recibe (la carpeta de llaves de `systemd-creds` o, en la PC, variables de entorno); la parte del servidor se arma en la fase 6, con Gregory paso a paso.
 - **Provisional:** sí, como todo lo aprobado «por ahora».

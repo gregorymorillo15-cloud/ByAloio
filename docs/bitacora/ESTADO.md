@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-10-30 14:05 · por: cierre de la sesión de la tarde en la nube (fichas y skills al repositorio, segunda investigación de RD)_
+_Última actualización: 2026-10-30 17:15 · por: cierre de la sesión de las skills de RD, en la nube (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -29,6 +29,7 @@ _Última actualización: 2026-10-30 14:05 · por: cierre de la sesión de la tar
 
 ## Qué se hizo desde la última revisión
 - Sesión del 2026-10-30 (pieza 0: SkillSpector y Gedo Mazo, en la PC): ver `docs/bitacora/sesiones/2026-10-30-1001.md`.
+- Sesión del 2026-10-30, final de la tarde (skills de RD sobre skills de oficio, D-0111 y E-0013, ocho borradores): ver `docs/bitacora/sesiones/2026-10-30-1715.md`.
 - Sesión del 2026-10-30 en la tarde (fichas y skills aprobadas copiadas al repositorio, segunda investigación de RD, en la nube): ver `docs/bitacora/sesiones/2026-10-30-1405.md`.
 - Sesión del 2026-10-30 (Ego v1 versión 2 y plan por entregas aprobados, cerebro copiado en la PC, investigación legal de RD, en la nube): ver `docs/bitacora/sesiones/2026-10-30-1055.md`.
 - Sesión del 2026-10-29 noche al 2026-10-30 (aprobaciones, revisión de las 680 skills, diagramas y PDF para Yan, cierre de la etapa cero, en la nube): ver `docs/bitacora/sesiones/2026-10-30-0945.md`.
@@ -50,7 +51,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
    - b. **Fase 0 de Ego v1** (`docs/PLAN.md`): escribir su plan detallado, revisar los fallos conocidos de cada biblioteca antes de instalarla y explicárselos a Gregory, y armar la base de `central/`. Para las claves con `systemd-creds` hacen falta los datos del servidor.
    - c. **Adaptar por tandas las 86 piezas escaneadas**, empezando por las de Construcción que se usan en la fase 0 (Python, pruebas, seguridad, Git y revisión de código, unas 16). Fijar la versión de cada herramienta que se ejecute con `npx` (12 piezas).
    - d. Para cerrar la pieza 0 falta además medir cuánto contexto gasta el piloto en `central/`, que necesita a Ego funcionando.
-2b. **Skills de República Dominicana:** las dos investigaciones llegaron y están filtradas (`estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md` y `2026-10-30-formatos-dgii-tss-filtro.md`): formatos 606 a 609 e IR-17, salario mínimo y TSS, plazos y feriados 2026-2027, y cómo adaptar headcount. Falta: comprobar cada campo en las guías oficiales de la DGII al escribir la skill, los costos de constitución, las respuestas del contador y el abogado, y los datos de ALOIO que aún no existen (domicilio, RNC, clase de riesgo en la TSS, proveedor de factura electrónica). Ya se pueden escribir en Gedo Mazo las de Mei Mei, Ijichi, Beans y Cheadle, con FALTA donde corresponda.
+2b. **Skills de República Dominicana:** las dos investigaciones llegaron y están filtradas (`estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md` y `2026-10-30-formatos-dgii-tss-filtro.md`): formatos 606 a 609 e IR-17, salario mínimo y TSS, plazos y feriados 2026-2027, y cómo adaptar headcount. Falta: comprobar cada campo en las guías oficiales de la DGII al escribir la skill, los costos de constitución, las respuestas del contador y el abogado, y los datos de ALOIO que aún no existen (domicilio, RNC, clase de riesgo en la TSS, proveedor de factura electrónica). **Borradores escritos el 2026-10-30 (D-0111):** ocho capas de RD en `gedo-mazo/borradores/rd/`, cada una sobre su skill de oficio de headcount, ECC o Hermes; falta pasarlas por SkillSpector en la PC, copiar y adaptar las skills de oficio que nombran (incluidas `tax`, `payroll-operations`, `employment-compliance`, `excel-author` y `3-statement-model`) y la aprobación de Gregory.
 2b-bis. **Repositorios de agentes administrativos:** investigación a cargo de Gregory (headcount ya es uno).
 2c. **Seguridad, sin esperar a Ego:** llave propia de Claude para Maki con tope (D-0091); Maki y Gojo revisan los 24 hallazgos de ADJUDICADO; guardar el informe de Lee Bryan en `clientes/`.
 4. **Urgente de negocio:** meta del primer cliente antes del 25-nov-2026. Lo que más urge: plantillas del informe de diagnóstico y de la propuesta. Gregory decide cuándo se trabaja.
