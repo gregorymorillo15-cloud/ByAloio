@@ -4,6 +4,7 @@
 #  2. El índice del cerebro (INDICE.md) refleja todos los documentos.
 #  3. No hay cambios del cerebro sin guardar o sin subir.
 #  4. Gedo Mazo pasa su revisión: cada skill con origen, licencia, fuentes, límites y escaneo, sin nombres repetidos.
+#  5. El código de Ego (central/) pasa sus pruebas, ruff y mypy (D-0112).
 # Solo avisa; no cambia nada.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,6 +27,19 @@ done
 
 if command -v node >/dev/null 2>&1; then node "$ROOT/scripts/indice-cerebro.js" --revisar >/dev/null || { echo "AVISO: el índice del cerebro no está al día: node scripts/indice-cerebro.js"; avisos=1; }; fi
 if command -v node >/dev/null 2>&1; then gedo="$(node "$ROOT/scripts/revisar-gedo-mazo.js")" || { echo "$gedo"; avisos=1; }; fi
+
+if [ -f "$ROOT/central/pyproject.toml" ]; then
+  if command -v uv >/dev/null 2>&1; then
+    fallas=""
+    (cd "$ROOT/central" && uv run --frozen pytest -q >/dev/null 2>&1) || fallas="$fallas pruebas"
+    (cd "$ROOT/central" && uv run --frozen ruff check . >/dev/null 2>&1) || fallas="$fallas ruff"
+    (cd "$ROOT/central" && uv run --frozen ruff format --check . >/dev/null 2>&1) || fallas="$fallas formato"
+    (cd "$ROOT/central" && uv run --frozen mypy . >/dev/null 2>&1) || fallas="$fallas mypy"
+    [ -n "$fallas" ] && { echo "AVISO: el código de Ego no pasa sus revisiones:$fallas. Ver desde central/: uv run pytest, ruff y mypy."; avisos=1; }
+  else
+    echo "AVISO: no está uv en esta máquina; no se revisó el código de Ego (central/)."
+  fi
+fi
 
 [ -n "$(git -C "$ROOT" status --porcelain 2>/dev/null)" ] && { echo "AVISO: el cerebro tiene cambios sin guardar."; avisos=1; }
 sin_subir="$(git -C "$ROOT" rev-list --count @{u}..HEAD 2>/dev/null || echo 0)"

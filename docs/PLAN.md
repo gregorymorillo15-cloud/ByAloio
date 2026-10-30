@@ -93,15 +93,15 @@ Salieron de la sesión de seguridad, desmonte y repositorios (D-0085 a D-0096). 
 
 ### Fase 0 · Base del código
 Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empezar la fase).
-- [ ] Estructura de `central/` (paquete `ego`, `tests/`, `pyproject.toml` con Python 3.12 y `uv`), con versiones fijas.
-- [ ] Revisión de fallos conocidos de cada biblioteca antes de instalarla, explicada a Gregory en llano.
-- [ ] Configuración en archivo (repositorios y apodos, horarios, exclusiones del modo pruebas, umbrales del semáforo, tope de gasto, modelos de IA) validada al arrancar.
-- [ ] Claves cifradas en el servidor con `systemd-creds` (D-0108): confirmar el sistema del servidor, revisar los fallos conocidos y explicárselos a Gregory; Ego las recibe al arrancar, nunca en archivos de texto; `.env.example` solo con los nombres, sin valores.
-- [ ] Base SQLite con sus tablas (lecturas, semáforo, gasto, avisos, conversaciones, aprendizajes, camino de cada respuesta) y su búsqueda por palabras.
-- [ ] Archivo de personalidad de Ego (`central/ego/personalidad.md`, especificación §2.11) y `central/THIRD_PARTY_NOTICES.md` para el código tomado de Hermes.
-- [ ] Revisiones automáticas en GitHub para `central/` (pruebas, `ruff`, `mypy`) y control de que no haya claves ni direcciones de servidores.
+- [x] Estructura de `central/` (paquete `ego`, `tests/`, `pyproject.toml` con Python 3.12 y `uv`), con versiones fijas.
+- [x] Revisión de fallos conocidos de cada biblioteca antes de instalarla, explicada a Gregory en llano (D-0112).
+- [x] Configuración en archivo (repositorios y apodos, horarios, exclusiones del modo pruebas, umbrales del semáforo, tope de gasto, modelos de IA) validada al arrancar.
+- [ ] Claves cifradas en el servidor con `systemd-creds` (D-0108). **Fase 0 (hecho):** el código las recibe de la carpeta de `systemd-creds` o, en la PC, de variables de entorno, sin mostrarlas nunca. **La parte del servidor pasa a la fase 6 (D-0112):** confirmar el sistema del servidor, revisar los fallos conocidos y explicárselos a Gregory; Ego las recibe al arrancar, nunca en archivos de texto; `.env.example` solo con los nombres, sin valores.
+- [x] Base SQLite con sus tablas (lecturas, semáforo, gasto, avisos, conversaciones, aprendizajes, camino de cada respuesta) y su búsqueda por palabras.
+- [x] Archivo de personalidad de Ego (`central/ego/personalidad.md`, especificación §2.11) y `central/THIRD_PARTY_NOTICES.md` para el código tomado de Hermes.
+- [x] Revisiones de `central/` (pruebas, `ruff`, `mypy`) en la PC en cada sesión, dentro de `scripts/verificar-cerebro.sh`, y control de que no haya claves ni direcciones de servidores (prueba automática). En GitHub, no por ahora (D-0112); se decide de nuevo en la fase 6.
 
-**Terminado significa**: `uv run pytest`, `ruff` y `mypy` pasan en la PC y en GitHub; Ego arranca con una configuración de ejemplo y se niega a arrancar si falta un dato obligatorio, diciéndolo en español.
+**Terminado significa** (ajustado por D-0112): `uv run pytest`, `ruff` y `mypy` pasan en la PC; Ego arranca con una configuración de ejemplo y se niega a arrancar si falta un dato obligatorio, diciéndolo en español.
 
 ### Fase 1 · Lectura del cerebro y de los proyectos
 **Antes:** Gregory crea la llave de GitHub de Ego (el agente lo guía; especificación §3).
