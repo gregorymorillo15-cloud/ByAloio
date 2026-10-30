@@ -409,3 +409,34 @@ Gregory aprobó «por ahora» la ficha de Ego ([Ficha de Ego: especialidades pro
 - Sigue abierto si el abogado del diablo actúa solo o solo cuando se le pide. La recomendación es que actúe solo en las decisiones de nivel 1 que cuesten dinero o comprometan a ALOIO.
 Con esto queda definido el organigrama completo de la etapa cero (D-0048).
 
+## D-0102 · 2026-10-30 · Fichas y skills de todos los agentes aprobadas
+Gregory aprobó «por ahora» las fichas con las skills nuevas de todos los agentes, Ego incluido: [Ego](https://claude.ai/artifact/G2Gs4mwZFZephgCjgUhF5v) (21 skills), [jefes](https://claude.ai/artifact/M9NJMp4FDeda7z98zFaTRC) (+42), [Construcción](https://claude.ai/artifact/HjwPrQrKmw4Pyp1YJNNqax) (+34) y [los otros 18 agentes](https://claude.ai/artifact/HKBx6sGs8y73ZDwYeGVgVi) (+51). Salen de revisar las 680 skills de ECC, headcount y Hermes Agent (D-0101). Todas pasan por SkillSpector antes de entrar a Gedo Mazo. Para el abogado del diablo de Ego queda la recomendación: actúa solo en las decisiones de nivel 1 que cuesten dinero o comprometan a ALOIO, y también cuando Gregory se lo pida. Siguen pendientes de la revisión con Yan (D-0076).
+
+## D-0103 · 2026-10-30 · Voz de los agentes y horario de los traspasos
+Decisiones de Gregory en [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2). Completa D-0077 y cambia una parte de D-0098:
+- **Aprobado el diseño:** Voicebox para diseñar las voces, Pipecat para conversar en vivo y servicios rápidos para el oído y la voz.
+- **Se empieza por la fase 2:** que los agentes escuchen notas de voz.
+- **Nobara habla en vivo**, con un guion aprobado y nunca precios de proyectos, igual que Hinata.
+- **Los agentes dicen que son asistentes virtuales solo si se lo preguntan**, para que sorprenda. Si lo preguntan, nunca lo niegan. Cambia D-0098, que decía «desde el saludo».
+- **Tope de gasto de la voz:** 20 USD al mes, aparte de los 50 USD de Ego. Al llegar al tope, Hinata contesta solo por escrito.
+- **Horario:** Hinata atiende 24/7. Los avisos al celular de Gregory pueden llegar a cualquier hora, pero pasarle un cliente solo se hace de 8:00 a. m. a 10:00 p. m. Fuera de ese horario, Hinata dice que le escriben «a primera hora de la mañana».
+- **Ego Adjudicado no lleva voz:** es solo un chat en una burbuja dentro de la app de ADJUDICADO.
+
+## D-0104 · 2026-10-30 · «Comenta y recibe» de Instagram
+Decisiones de Gregory en [Instagram: comenta la palabra y te llega la guía](https://claude.ai/artifact/4rgbc3cTZ9Fix5TzaAGzCn):
+- **OpenReply en el servidor mediano**, con Inrō gratis solo como respaldo si la app de Meta se traba.
+- **Siempre se pide que la persona nos siga** antes de la guía.
+- **La comunidad vive en Instagram**, y además se crean canales de WhatsApp.
+- **Las palabras deben ser cortas:** «OFICINA» es larga; mejor «IA» o «EGO».
+- **No se piden correo ni teléfono a cambio de la guía.** Solo se pide seguir la cuenta.
+
+## D-0105 · 2026-10-30 · Espectro completo aprobado según las recomendaciones
+Gregory aprobó [El espectro completo de ALOIO](https://claude.ai/artifact/EE78V3yAiUF4TsgDccemTi) según sus recomendaciones:
+- **Seis paquetes:** Factura que sale sola, Filtro de clientes, Recepcionista con voz, Comenta y recibe, Videos que se hacen solos y Asistente con el saber de tu empresa. Todos empiezan con el diagnóstico de 50 USD y llevan informe mensual. Los precios siguen pendientes hasta registrar la empresa.
+- **Seis piezas nuevas para la central:** registro único de contactos (a cargo de Nobara), agenda y cobro del diagnóstico, informe mensual de resultados (a cargo de Gon), portal del cliente, base de conocimiento por cliente y costo por cliente.
+- **Orden de trabajo:**
+  1. **Vender, esta semana:** plantillas de diagnóstico y propuesta; la factura electrónica como primer paquete (vence el 15-nov-2026 para pequeños, micros y no clasificados); hablar con tres contadores; conectar a Sterling García.
+  2. **Atraer, las próximas dos semanas:** OpenReply con una guía de palabra corta (D-0104), el perfil de Google de ALOIO y una página de preguntas frecuentes para aparecer en ChatGPT.
+  3. **Retener, en la etapa cero:** el registro de contactos y el informe mensual entran al organigrama y al plan de Ego.
+- La voz de Hinata, el asistente con el saber de la empresa, el portal del cliente y la oficina en vivo siguen en el plan, después del primer cliente pagado.
+

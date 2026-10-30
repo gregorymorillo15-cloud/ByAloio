@@ -55,17 +55,17 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Ninguno para empezar la fase 0. Las fases 1, 3, 4 y 6 de Ego necesitan algo de Gregory (llave de GitHub, bot de Telegram, clave de omniroute, servidor); está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- **Revisar las skills de todos los agentes** (2026-10-30, revisión de las 680 skills de ECC, headcount y Hermes): [Ego](https://claude.ai/artifact/G2Gs4mwZFZephgCjgUhF5v) (aprobado por ahora, D-0101; falta decidir si el abogado del diablo actúa solo), [jefes: +42](https://claude.ai/artifact/M9NJMp4FDeda7z98zFaTRC), [Construcción: +34](https://claude.ai/artifact/HjwPrQrKmw4Pyp1YJNNqax) y [los otros 18 agentes: +51](https://claude.ai/artifact/HKBx6sGs8y73ZDwYeGVgVi). Al aprobarlas: pasarlas a las fichas y al catálogo de Gedo Mazo.
+- Resuelto el 2026-10-30: fichas y skills de todos los agentes (D-0102), voz y horario de traspasos (D-0103), Instagram (D-0104) y espectro completo (D-0105).
+- Guion de Hinata: la frase sobre los datos («no la compartimos ni la divulgamos» en vez de «no almacenar»), qué es Auto Reel y si J-ROD necesita permiso de su dueño ([guion](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ)).
+- Plataforma de enlace de pago: AZUL, PayPal o las dos, al abrir la cuenta para cobrar (D-0099).
+- La palabra de la primera guía de Instagram: IA o EGO (D-0104).
 - Al registrar la SRL: incluir la actividad económica de desarrollo y venta de aplicaciones informáticas, requisito para ser PSFE más adelante (D-0078).
-- **Análisis del espectro completo** (2026-10-29): [El espectro completo de ALOIO](https://claude.ai/artifact/EE78V3yAiUF4TsgDccemTi). Huecos en atraer, vender y retener; oportunidad del e-CF (vence el 15-nov-2026 para pequeños, micros y no clasificados; ADJUDICADO ya emite por PSFE); seis paquetes; seis piezas nuevas para la central (registro único de contactos, agenda y cobro, informe mensual, portal del cliente, base de conocimiento por cliente, costo por cliente). Propuesta, nada decidido.
-- **Instagram, comenta y recibe** (2026-10-29): propuesta en [Instagram: comenta la palabra y te llega la guía](https://claude.ai/artifact/4rgbc3cTZ9Fix5TzaAGzCn). Recomendación actualizada tras revisar OpenReply (github.com/diwenne/openreply, MIT): montarlo en el servidor mediano (copia en nuestro GitHub, piezas con fallos actualizadas, panel en español), con Inrō gratis solo como respaldo; Hinata atiende los mensajes después de Ego v1. Cinco decisiones al final.
-- **Voz y llamadas de los agentes que hablan con personas** (2026-10-29): propuesta en [Agentes que hablan con personas](https://claude.ai/artifact/WnEUTAyaUVspSj6KAeh7a2). Voicebox (ya instalado en ADJUDICADO) para diseñar las voces; Pipecat para conversar en vivo; WhatsApp por la API y línea de Twilio en RD. Seis decisiones al final del documento; el plan en general le gusta (D-0077).
 - Tope mensual de la llave de Maki y frecuencia de las auditorías (D-0091).
 - Precio y alcance de los servicios de auditoría y de desmonte (D-0087, D-0093).
 - Probar el cerebro operable en su PC y decir qué cambiar (D-0068).
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
-- Si Yan aporta capital o trabajo a la SRL.
-- Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y paquetes.
+- Si Yan aporta capital o trabajo a la SRL; revisar con Yan lo aprobado «por ahora» (D-0076).
+- Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y precios de los paquetes.
 
 ## Riesgos y errores abiertos
 - Clave de Pixabay expuesta en un chat: regenerarla.

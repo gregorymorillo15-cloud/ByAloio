@@ -30,3 +30,5 @@ Total: Ego, 8 departamentos y 41 agentes. Se construyen por entregas: Ego v1 pri
 Niveles de aprobación y lista de lo delicado: D-0057. Fichas de cada agente: `estudio/fichas/`. Lo que saben vive en Gedo Mazo (D-0053), y toda skill entra pasando por SkillSpector (D-0094).
 
 Hoy todas las áreas las cubre Gregory con ayuda de la IA. Cuando se contrate a alguien para un departamento, esa persona toma el Telegram de su jefe y aprueba el nivel 2 de su área.
+
+**Piezas nuevas con dueño (D-0105):** registro único de contactos, a cargo de Nobara; informe mensual de resultados para cada cliente, a cargo de Gon (lo envía Ego). Fichas y skills de todos los agentes aprobadas por ahora (D-0102).

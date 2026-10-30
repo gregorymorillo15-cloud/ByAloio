@@ -24,13 +24,13 @@ Actualizado el 2026-10-29 con todo lo decidido hasta D-0096. Reemplaza al «plan
 
 **Antes del 25 de noviembre**
 - [ ] Primer cliente pagado (capa 6).
-- [ ] Decidir y montar el «comenta y recibe» de Instagram con la guía OFICINA (capa 5).
+- [ ] Montar el «comenta y recibe» de Instagram con OpenReply y una palabra corta, IA o EGO (decidido en D-0104) (capa 5).
 - [ ] Perfil de Google de ALOIO y preguntas frecuentes, para aparecer en ChatGPT (capa 5).
 
 **Etapa cero (sigue en paralelo)**
 - [ ] (Fichas aprobadas, D-0100; skills y tareas pasadas el 2026-10-29) Falta: pasar a las fichas aprobadas las skills de headcount y Diagram Design y la tabla de tareas; especialidades de Ego y guion de Recepción (capa 2).
 - [ ] Investigación de Gregory: skills de República Dominicana y repositorios de agentes administrativos (capa 2).
-- [ ] Decisiones pendientes de voz, Instagram y espectro completo (capas 4, 5 y 6).
+- [x] Decisiones de voz, Instagram y espectro completo (D-0103, D-0104, D-0105).
 
 **Después de cerrar la etapa cero**
 - [ ] Construir Ego v1 (`docs/PLAN.md`), y después las entregas v2 a v4 (capa 3).
@@ -90,7 +90,7 @@ Organigrama: `estudio/organigrama-empresa.md`. Fichas: `estudio/fichas/`.
 - [ ] Fichas de Ego Adjudicado y Ego Pixel Fund
 - [ ] Guion de Recepción y ficha de conocimiento de Hinata (guion aprobado con cambios, D-0098: [Guion de Recepción (Hinata)](https://claude.ai/artifact/FaHGCxFdeaXQbAk1WLaTEQ))
 - [ ] Huecos del organigrama: quién vende ADJUDICADO, quién opera los servidores, quién lleva el diseño de marca
-- [ ] Dueños de las piezas nuevas: registro de contactos (Nobara) e informe mensual (Gon)
+- [x] Dueños de las piezas nuevas: registro de contactos (Nobara) e informe mensual (Gon) (D-0105)
 - [x] Hora del lote diario de los jefes: 6:30 a. m. (D-0097)
 - [ ] Crear la carpeta `gedo-mazo/` con lo elegido de ECC, Cloudflare, Lean REA, Diagram Design y headcount, todo pasado por SkillSpector (D-0049, D-0053, D-0094); tareas en `docs/PLAN.md`
 - [ ] Revisar con Yan lo aprobado «por ahora» (D-0076)
