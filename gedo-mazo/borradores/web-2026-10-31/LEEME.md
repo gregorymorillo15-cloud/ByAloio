@@ -24,6 +24,7 @@ Escritos el 2026-10-31 desde la nube, a pedido de Gregory («quiero que todas es
 - `ego/incidentes-y-escalamientos/`
 - `ego/tareas-programadas-con-limites/`
 - `construccion/caja-con-terminal/`
+- `estudio-y-metodo/ciclo-de-aprendizaje/` (se sumó con D-0124 (WEB): son 13)
 
 `reporte-sin-adivinar` incluye las dos ideas nuevas de D-0122 (WEB).
 
