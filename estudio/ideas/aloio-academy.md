@@ -33,6 +33,7 @@ Un proyecto propio en el que lleva tiempo pensando, sin nada redactado todavía.
 ## Piezas encontradas (fuentes)
 | Fecha | Qué | Fuente y licencia | Pieza | Dónde se revisó |
 | --- | --- | --- | --- | --- |
+| 2026-10-31 | Orkas: agentes con skills para video (narración, presentadores IA, subtítulos, recrear un video de referencia), voz, diapositivas e imágenes, más un investigador con fuentes | `Orkas-AI/Orkas`, MIT (revisar cada skill) | 2, 4 (otra fuente) | Web, 2026-10-31 |
 | 2026-10-31 | DeepTutor: tutor personal que se adapta al alumno (investigación con fuentes, libros «vivos» que se arman y actualizan, preguntas y exámenes, camino de dominio, lecciones en video narradas, resumen en audio, lectura de videos de YouTube) | `HKUDS/DeepTutor`, Apache 2.0, Python, v1.7.0 del 2026-10-28 | 2, 3, 4, 7 (salvo pagos), memoria del alumno, tutor por mensajería | Web, 2026-10-31 |
 | 2026-10-31 | OpenMAIC: clases interactivas con profesor y compañeros IA | `THU-MAIC/OpenMAIC`, MIT | 3, 4, alumnos (7, parcial), lectura de documentos | Web, 2026-10-31 (reserva) |
 | 2026-10-30 | Lightpanda: leer la web barato y con guiones sin IA | `lightpanda-io/browser`, AGPL-3.0 (solo como programa aparte) | 1 | D-0121 (WEB) |
