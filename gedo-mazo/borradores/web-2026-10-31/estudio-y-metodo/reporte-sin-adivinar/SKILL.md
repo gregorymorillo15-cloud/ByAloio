@@ -24,6 +24,7 @@ Todo informe termina con una sección **«Lo que no pude encontrar»**: cada dat
 - Una cifra o palabra ilegible se reporta como **ilegible**, no se lee «la más probable».
 - Si una herramienta falla o no está conectada, se dice y se detiene.
 - Un límite o una regla que «se recuerda» no cuenta: se busca y se cita, o no se usa.
+- **Cita exacta:** cada cita lleva dónde está, al nivel más fino que exista: el artículo de la ley (Cheadle), la norma de la DGII con su número y fecha (Ijichi), la página o el minuto. Una cita que no se puede rastrear se quita (D-0128 (WEB)).
 
 ## Cierre
 Termina con la decisión que le toca a una persona, escrita como pregunta. El agente nunca aprueba ni rechaza por su cuenta lo que es de otro nivel.
