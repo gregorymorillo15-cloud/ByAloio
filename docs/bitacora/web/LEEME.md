@@ -17,5 +17,6 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-10-31-actualizacion-general.md` (rama `ampliar-agentes`; borradores en `gedo-mazo/borradores/web-2026-10-31/`) | D-0122 (WEB) | No |
 | `decisiones-2026-10-31-falsas-alarmas.md` (rama `ampliar-agentes`) | D-0123 (WEB) | No |
 | `decisiones-2026-10-31-ciclo-de-aprendizaje.md` (rama `ampliar-agentes`) | D-0124 (WEB) | No |
+| `decisiones-2026-10-31-ideas-a-futuro.md` (rama `ampliar-agentes`; sección nueva en `estudio/ideas/`) | D-0125 (WEB) | No |
 
 Las decisiones de la web anteriores a esta regla (D-0028 a D-0096) ya están en `DECISIONES.md` sin la marca.

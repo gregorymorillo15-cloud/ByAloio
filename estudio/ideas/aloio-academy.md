@@ -1,0 +1,49 @@
+# Idea a futuro: ALOIO Academy
+
+_Guardada el 2026-10-31 (D-0125 (WEB)). Nombre: «ALOIO Academy», supuesto por la web a partir del dictado («Al Hoyo», «Aloy», «Loyo»); Gregory lo confirma o lo cambia._
+
+## La idea (Gregory, 2026-10-31)
+Un proyecto propio en el que lleva tiempo pensando, sin nada redactado todavía. Una **academia viva** que evoluciona, **totalmente impulsada por IA**: estudia las nuevas tendencias, crea lecciones con ellas y arma currículums completos, tipo universidad, con diplomados. Ejemplo de Gregory: si mañana sale un modelo de IA totalmente nuevo (por ejemplo, que calcule con luz en vez de con un procesador), la academia, sola y con sus agentes, investiga todo lo que sale sobre él y prepara lecciones bien estructuradas para enseñar su lógica. Es una **universidad activa de agentes**: los profesores son agentes que elaboran clases continuamente en distintos formatos. También serviría a la comunidad.
+
+## Piezas necesarias
+
+### Imprescindibles
+| # | Pieza | Estado | Qué hay |
+| --- | --- | --- | --- |
+| 1 | Vigilar novedades y distinguir una tendencia real del ruido | encontrada | Kite y su vigilancia (D-0081); `lectura-web-ligera` con Lightpanda (D-0121 (WEB)); el ciclo de aprendizaje aplicado a temas (D-0124 (WEB)) |
+| 2 | Investigar a fondo, con fuentes citadas | encontrada | Kite con `deep-research` y `grounded-citations` (Gedo Mazo); `busqueda-en-tres-pasos` (D-0120 (WEB)) |
+| 3 | Armar currículums completos (cursos, rutas, diplomados) | encontrada | OpenMAIC: agente que planifica currículos de varias lecciones (en reserva) |
+| 4 | Producir clases en varios formatos (diapositivas, voz, video, pizarra, preguntas) | encontrada | OpenMAIC (clases interactivas, exportación a PowerPoint o HTML); voces de agentes con Voicebox y Pipecat (D-0077); Reels Studio (motor propio de video); Diagram Design (D-0095) |
+| 5 | Revisión de exactitud antes de publicar | encontrada (falta definir quién revisa los temas grandes) | `reporte-sin-adivinar` y la revisión desde cero de los jefes (D-0034); sugerencia: un experto humano para los temas grandes |
+| 6 | Profesores como agentes con identidad propia | encontrada | `equipo-desde-archivo` (D-0119 (WEB)); personajes 3D del método de la oficina (D-0059 a D-0066) |
+| 7 | Plataforma para alumnos (cuentas, avance, pagos) | falta | OpenMAIC guarda el avance de cada alumno, pero no cuentas ni pagos; enlace de pago en RD sin decidir (D-0099) |
+| 8 | Validez de los títulos («diplomado», «universidad») en RD | falta | Pregunta legal: con qué entidad y requisitos; Kurapika y Beans |
+| 9 | Derechos de las fuentes: explicar con palabras propias, sin copiar cursos ni artículos | lista (como regla) | Regla de licencias de Desmonte (D-0092); caso `devops-exercises` (fuera por licencia, 2026-10-31); Cheadle revisa |
+
+### Deseables
+| Pieza | Estado | Qué hay |
+| --- | --- | --- |
+| Aulas en 3D donde se vea a los profesores | encontrada | El método de la oficina en 3D (Blender y los paquetes de Envato, D-0062); OpenMausBot y la oficina en vivo como referencia |
+| Memoria de cada alumno (qué vio, qué le costó) | encontrada | `memoria-de-agente` (D-0122 (WEB)) |
+| Que la academia aprenda de sus propios errores | encontrada | `ciclo-de-aprendizaje` (D-0124 (WEB)) |
+| Comunidad (foros, preguntas entre alumnos) | falta | — |
+| Lectura de documentos, audio y video para crear lecciones | encontrada | OpenMAIC (extrae texto de documentos, audio y video) |
+
+## Piezas encontradas (fuentes)
+| Fecha | Qué | Fuente y licencia | Pieza | Dónde se revisó |
+| --- | --- | --- | --- | --- |
+| 2026-10-31 | OpenMAIC: clases interactivas con profesor y compañeros IA | `THU-MAIC/OpenMAIC`, MIT | 3, 4, alumnos (7, parcial), lectura de documentos | Web, 2026-10-31 (reserva) |
+| 2026-10-30 | Lightpanda: leer la web barato y con guiones sin IA | `lightpanda-io/browser`, AGPL-3.0 (solo como programa aparte) | 1 | D-0121 (WEB) |
+| 2026-10-30 | Búsqueda en tres pasos y recuerdos con número y tipo | `thedotmack/claude-mem` (idea), Apache 2.0 | 2 | D-0120 (WEB) |
+| 2026-10-30 | Equipo de agentes desde un archivo, incidentes al jefe | `milind-soni/OpenMausBot` (idea), Apache 2.0 | 6 | D-0119 (WEB) |
+| 2026-10-29 | Voces de agentes y conversación en vivo | Voicebox, Pipecat (propuesta de D-0077) | 4 | D-0077 |
+| 2026-10-31 | Reporte sin adivinar y ciclo de aprendizaje | Propias de ALOIO | 5, deseables | D-0122 (WEB), D-0124 (WEB) |
+
+## Preguntas abiertas y riesgos
+- **Exactitud en lo muy nuevo:** pocas fuentes y mucha exageración cuando algo acaba de salir; una lección equivocada daña la confianza. Necesita la pieza 5 bien definida.
+- **Títulos:** si «diplomado» o «universidad» se pueden usar y con qué institución (pieza 8).
+- **Costo de IA por curso** y quién lo paga: suscripción, cursos de pago o gratis para la comunidad. FALTA.
+- **Público:** ¿para quién primero (comunidad general, empresas, clientes de ALOIO, usuarios de ADJUDICADO)? FALTA.
+
+## Umbral de aviso
+Ego avisa a Gregory cuando las piezas 1 a 9 estén **listas o encontradas** y la pieza 8 (títulos) tenga respuesta. Hoy: **6 de 9 encontradas, 1 lista como regla, 2 en falta (7 y 8); ninguna probada para la academia.**

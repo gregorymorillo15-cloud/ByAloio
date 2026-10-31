@@ -18,6 +18,7 @@ Qué skill nueva recibe cada agente y qué mejora en lo que ya tenía diseñado.
 | `estudio-y-metodo:equipo-desde-archivo` | OpenMausBot | D-0119 (WEB) p4 y p6 |
 | `construccion:caja-con-terminal` | OpenBot | D-0117 (WEB) |
 | `estudio-y-metodo:lectura-web-ligera` | Lightpanda | D-0121 (WEB) |
+| `estudio-y-metodo:radar-de-ideas` | Propia | D-0125 (WEB): dueño Kite; también Neji y todo agente que lea algo de afuera; Komugi cuida `estudio/ideas/`; Ego avisa |
 | `estudio-y-metodo:ciclo-de-aprendizaje` | Propia (une piezas ya aprobadas) | D-0124 (WEB): dueño Netero; ayudan Komugi, Tengen, Gojo y Kite; Jiraiya y Sai usan los ciclos cerrados como evidencia de venta |
 
 ## Para todos los agentes
