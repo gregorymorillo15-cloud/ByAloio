@@ -29,3 +29,5 @@ Escritos el 2026-10-31 desde la nube, a pedido de Gregory («quiero que todas es
 `reporte-sin-adivinar` incluye las dos ideas nuevas de D-0122 (WEB).
 
 **Qué recibe cada agente y qué mejora:** `asignacion-por-agente.md`.
+
+**Lo que quedó fuera o en espera** (para copiar a `gedo-mazo/reserva.md`): `reserva-web.md`.
