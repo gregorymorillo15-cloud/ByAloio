@@ -11,5 +11,6 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | Archivo | Decisiones | ¿Pasado a DECISIONES.md? |
 | --- | --- | --- |
 | `decisiones-2026-10-30-openbot.md` | D-0116 (WEB) a D-0118 (WEB) | No |
+| `decisiones-2026-10-30-openmausbot.md` (rama `ampliar-agentes`) | D-0119 (WEB) | No |
 
 Las decisiones de la web anteriores a esta regla (D-0028 a D-0096) ya están en `DECISIONES.md` sin la marca.
