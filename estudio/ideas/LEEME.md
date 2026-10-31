@@ -6,7 +6,7 @@ Ideas de Gregory que todavía no son proyecto: no tienen fecha ni plan, pero el 
 
 | Idea | Archivo | Desde | Piezas imprescindibles con algo encontrado | Estado |
 | --- | --- | --- | --- | --- |
-| ALOIO Academy | `aloio-academy.md` | 2026-10-31 | 7 de 9: 6 encontradas y 1 lista como regla (ninguna probada) | Juntando piezas |
+| ALOIO Academy | `aloio-academy.md` | 2026-10-31 | 8 de 9: 7 encontradas y 1 lista como regla (ninguna probada); falta la validez de los títulos | Juntando piezas |
 | Kage Bunshin (replicar el sistema de ALOIO en otras empresas) | `kage-bunshin.md` | 2026-10-30 | 2 de 5 (ninguna probada) | Juntando piezas |
 
 ## Cómo es cada ficha de idea
