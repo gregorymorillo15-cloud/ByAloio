@@ -21,6 +21,7 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-10-31-ideas-deeptutor-para-ego.md` (rama `ampliar-agentes`) | D-0126 (WEB) | No |
 | `decisiones-2026-10-31-orkas.md` (rama `ampliar-agentes`) | D-0127 (WEB) | No |
 | `decisiones-2026-10-31-ziwei.md` (rama `ampliar-agentes`; ficha nueva `proyectos/casbi.md`) | D-0128 (WEB) | No |
+| `decisiones-2026-10-31-ahorro-de-ia.md` (rama `ampliar-agentes`; incluye revisar el código ya programado) | D-0129 (WEB) | No |
 | `errores-2026-10-31.md` (rama `ampliar-agentes`; para `ERRORES.md`) | E-0016 (WEB) a E-0018 (WEB) | No |
 
 Cierre de la sesión web del 30 y 31 de octubre: `docs/bitacora/sesiones/2026-10-31-1050-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
