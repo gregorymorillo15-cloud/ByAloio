@@ -20,5 +20,8 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-10-31-ideas-a-futuro.md` (rama `ampliar-agentes`; sección nueva en `estudio/ideas/`) | D-0125 (WEB) | No |
 | `decisiones-2026-10-31-ideas-deeptutor-para-ego.md` (rama `ampliar-agentes`) | D-0126 (WEB) | No |
 | `decisiones-2026-10-31-orkas.md` (rama `ampliar-agentes`) | D-0127 (WEB) | No |
+| `errores-2026-10-31.md` (rama `ampliar-agentes`; para `ERRORES.md`) | E-0016 (WEB) a E-0018 (WEB) | No |
+
+Cierre de la sesión web del 30 y 31 de octubre: `docs/bitacora/sesiones/2026-10-31-1050-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 
 Las decisiones de la web anteriores a esta regla (D-0028 a D-0096) ya están en `DECISIONES.md` sin la marca.
