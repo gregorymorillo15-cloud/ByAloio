@@ -1,4 +1,4 @@
-# Decisiones de ALOIO del 1 de noviembre de 2026: Obscura, navegador para los agentes, y el modo sigiloso tarea por tarea (D-0142 (WEB))
+# Decisiones de ALOIO del 1 de noviembre de 2026: Obscura, navegador para los agentes, y el modo sigiloso tarea por tarea (D-0142 (WEB) y D-0143 (WEB))
 
 Tomada en claude.ai (WEB). Para copiar a `docs/bitacora/DECISIONES.md` según `docs/bitacora/web/LEEME.md`. Número elegido después de revisar el repositorio (última de VS Code D-0115, última de la web D-0141 (WEB), a las 03:26 del 2026-11-01). Rama `ampliar-agentes`.
 
@@ -38,3 +38,20 @@ El modo sigiloso (`--stealth`) hace que el sitio no detecte que es un robot (cam
 - `docs/PLAN.md`, fase 6 de Ego: la prueba de Obscura y Lightpanda con las cinco tareas antes de instalar uno.
 - Fichas: Neji, Nobara, Sakura, ANBU 14, Kite, Ijichi, Beans y Maki (Obscura como herramienta, igual que Lightpanda); Ging, Dwun y Razor (el modo sigiloso con las cuatro preguntas); Kurapika (revisa condiciones de uso de terceros); Tengen (comprobación de que no envía datos a terceros).
 - Reglas de la puerta única (D-0116 (WEB)): el modo sigiloso es una acción con su nivel según el punto 2, y su registro guarda las cuatro respuestas.
+
+## D-0143 (WEB) · 2026-11-01 · Cambia el punto 2 de D-0142 (WEB): el modo sigiloso de Obscura, siempre encendido
+Gregory (03:34): «Apruebo las pruebas, pero con el modo sigiloso haremos una excepción. Quiero que esté activado definitivamente. Sin permisos ni nada por el estilo.»
+
+1. **Las pruebas de las cinco tareas quedan aprobadas** (punto 1 de D-0142 (WEB)).
+2. **Obscura se usa siempre con `--stealth`.** Se quitan las cuatro preguntas y los niveles de aprobación del punto 2 de D-0142 (WEB): ningún agente pide permiso para usarlo. Las cinco tareas de la prueba se hacen con el modo sigiloso encendido.
+3. **Riesgos explicados a Gregory antes de decidir** (quedan escritos): un sitio que lo detecte puede bloquear la dirección desde la que se visita; algunos sitios lo prohíben en sus condiciones de uso; ALOIO vende seguridad y confianza.
+4. **Pendiente de confirmar por Gregory** (recomendación de la web, no decidida):
+   - **Salida separada:** que Obscura no navegue desde la dirección del servidor de ADJUDICADO y Pixel Fund, para que un bloqueo no los afecte.
+   - **Tres límites que se mantienen aunque el modo esté siempre encendido:** no entrar con cuentas ajenas, no saltar muros de pago y no resolver captchas. Pasar esas barreras ya no es solo navegar sin ser detectado: es entrar donde el dueño cerró el paso.
+   - **«Obedecer robots» encendido** (es independiente del modo sigiloso).
+   Mientras no se confirme, quedan como recomendación; el modo sigiloso se usa igual.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0143 (WEB) junto a D-0142 (WEB).
+- Fichas: quitar de Ging, Dwun, Razor y Kurapika la revisión de las cuatro preguntas; Obscura con `--stealth` como configuración fija.
+- Reglas de la puerta única: el modo sigiloso deja de ser una acción con aprobación.
