@@ -29,6 +29,6 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-10-31-cierre-de-revisiones.md` (rama `ampliar-agentes`; cierra la etapa de revisiones) | D-0135 (WEB) | No |
 | `errores-2026-10-31.md` (rama `ampliar-agentes`; para `ERRORES.md`) | E-0016 (WEB) a E-0019 (WEB) | No |
 
-Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md` y `docs/bitacora/sesiones/2026-10-31-1625-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
+Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md` y `docs/bitacora/sesiones/2026-10-31-2118-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 
 Las decisiones de la web anteriores a esta regla (D-0028 a D-0096) ya están en `DECISIONES.md` sin la marca.
