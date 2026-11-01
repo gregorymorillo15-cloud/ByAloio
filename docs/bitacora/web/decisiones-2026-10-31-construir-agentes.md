@@ -37,8 +37,8 @@ Una vez activo, **se queda activo**: no se apaga ni se guarda por falta de uso (
 
 **Para aplicar en VS Code:**
 - `docs/bitacora/DECISIONES.md`: copiar D-0136 (WEB).
-- Crear `estudio/fichas/estado-de-construccion.md` con la tabla de los agentes y su estado de hoy.
+- ~~Crear `estudio/fichas/estado-de-construccion.md`~~: hecho desde la web (D-0137 (WEB)).
 - `estudio/fichas/README.md`: enlazar el registro.
-- `/iniciar-sesion` y `estudio/metodologia.md`: la regla del punto 3 (buscar en las fichas quién hace la tarea y si está construido).
+- ~~`/iniciar-sesion`~~: hecho desde la web, paso 6b (D-0137 (WEB)). Falta `estudio/metodologia.md`: la regla del punto 3.
 - `docs/PLAN.md`: la receta del punto 4 como tarea fija de Construcción; en la entrega de Ego v2, que Ego haga la comparación al repartir encargos.
 - Ficha de Kakashi: aprueba la construcción de agentes (nivel 2) con la receta del punto 4.

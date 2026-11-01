@@ -9,6 +9,7 @@ Sigue el inicio de sesión del método ALOIO, paso a paso. Todo lo que me digas,
 4. Corre las pruebas rápidas del proyecto. Si algo falla, empieza por ahí.
 5. Lee las lecciones activas de `docs/bitacora/ERRORES.md`.
 6. Propónme el objetivo de esta sesión en 1 a 3 líneas, basado en «Próximos pasos» de `ESTADO.md`, y espera mi confirmación.
+6b. **Qué agentes hacen falta (D-0136 (WEB) del cerebro).** Para el objetivo propuesto, mira en el cerebro ByAloio (GitHub) qué agentes hacen esas tareas, según las fichas de `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`, y su estado en `estudio/fichas/estado-de-construccion.md`. Si alguno está «en papel», ponlo en el objetivo como primer paso, con la receta fija de D-0136 (WEB), punto 4. No me lo preguntes como decisión; solo pregúntame si la tarea no está en ninguna ficha, si construirlo pide algo que la ficha no tiene o si SkillSpector da riesgo alto.
 7. Anota la hora de inicio para el diario.
 
 $ARGUMENTS
