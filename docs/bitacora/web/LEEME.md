@@ -24,6 +24,7 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-10-31-ahorro-de-ia.md` (rama `ampliar-agentes`; incluye revisar el código ya programado) | D-0129 (WEB) | No |
 | `decisiones-2026-10-31-mattpocock-skills.md` (rama `ampliar-agentes`) | D-0130 (WEB) | No |
 | `decisiones-2026-10-31-freqtrade.md` (rama `ampliar-agentes`; pendiente de confirmar; incluye cambios para `egos-pixel-fund`) | D-0131 (WEB) | No |
+| `decisiones-2026-10-31-domvicio-y-openviking.md` (rama `ampliar-agentes`; ficha nueva `estudio/ideas/domvicio.md`) | D-0132 (WEB) y D-0133 (WEB) | No |
 | `errores-2026-10-31.md` (rama `ampliar-agentes`; para `ERRORES.md`) | E-0016 (WEB) a E-0019 (WEB) | No |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md` y `docs/bitacora/sesiones/2026-10-31-1625-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
