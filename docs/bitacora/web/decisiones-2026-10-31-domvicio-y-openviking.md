@@ -24,7 +24,7 @@ Repositorio `github.com/volcengine/OpenViking`, de Volcano Engine (ByteDance), �
    - **Dónde:** Komugi genera la frase y el resumen de cada documento al actualizar `INDICE.md` (D-0083); Ego los usa al buscar en el cerebro. Completa la búsqueda en tres pasos de D-0120 (WEB), que es para recuerdos; esta es para documentos.
    - **Mejora:** gasta menos IA y responde más rápido, porque casi nunca abre un documento entero.
 2. **Buscar dentro de una carpeta, no en todo el cerebro.** Cada búsqueda puede limitarse a una carpeta (un cliente, un proyecto, `estudio/ideas/`).
-   - **Dónde:** Ego, cuando la pregunta es de un cliente o un proyecto («¿qué le prometimos a Best Vacations?» busca solo en `clientes/best-vacations/`); Shoko y Gon con el historial de cada cliente; Kite en `estudio/ideas/` para el radar (D-0125 (WEB)).
+   - **Dónde:** Ego, cuando la pregunta es de un cliente o un proyecto («¿qué le prometimos a Best Vacations?» busca solo en la carpeta de ese cliente); Shoko y Gon con el historial de cada cliente; Kite en `estudio/ideas/` para el radar (D-0125 (WEB)).
    - **Mejora:** menos resultados que no vienen al caso y menos riesgo de mezclar datos de un cliente con otro.
 3. **Memoria de experiencias:** al terminar una tarea con varios pasos (o al arreglar una falla), el agente guarda en una línea qué hizo, qué falló y cómo se arregló, con la firma del error. Antes de una tarea parecida, la busca y la usa como consejo, sin pasar por encima de lo que diga Gregory ni de lo que muestren las herramientas en ese momento.
    - **Dónde:** Construcción (Kakashi y su equipo) antes de tocar código o servidores; Ego al planear encargos. Encaja con `ERRORES.md` y con el tipo «error arreglado» de D-0120 (WEB), punto 3.
