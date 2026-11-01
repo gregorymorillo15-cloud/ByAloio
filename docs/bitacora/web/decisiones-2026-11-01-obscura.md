@@ -46,7 +46,7 @@ Gregory (03:34): «Apruebo las pruebas, pero con el modo sigiloso haremos una ex
 2. **Obscura se usa siempre con `--stealth`.** Se quitan las cuatro preguntas y los niveles de aprobación del punto 2 de D-0142 (WEB): ningún agente pide permiso para usarlo. Las cinco tareas de la prueba se hacen con el modo sigiloso encendido.
 3. **Riesgos explicados a Gregory antes de decidir** (quedan escritos): un sitio que lo detecte puede bloquear la dirección desde la que se visita; algunos sitios lo prohíben en sus condiciones de uso; ALOIO vende seguridad y confianza.
 4. **Pendiente de confirmar por Gregory** (recomendación de la web, no decidida):
-   - **Salida separada:** que Obscura no navegue desde la dirección del servidor de ADJUDICADO y Pixel Fund, para que un bloqueo no los afecte.
+   - ~~**Salida separada**~~: **aprobada por Gregory (03:39)**, ver punto 6.
    - **Tres límites que se mantienen aunque el modo esté siempre encendido:** no entrar con cuentas ajenas, no saltar muros de pago y no resolver captchas. Pasar esas barreras ya no es solo navegar sin ser detectado: es entrar donde el dueño cerró el paso.
    Mientras no se confirmen, quedan como recomendación; el modo sigiloso se usa igual.
 5. **Reglas para robots: confirmado por Gregory (03:37)**: «respetemos las reglas para robots, pero siempre informando si eso detuvo alguna investigación o algo que necesitábamos de la búsqueda, proponiendo alternativas».
@@ -54,6 +54,10 @@ Gregory (03:34): «Apruebo las pruebas, pero con el modo sigiloso haremos una ex
    - **Si las reglas del sitio impiden leer algo que la tarea necesitaba, el agente lo informa** en su entrega: qué sitio, qué parte quedó fuera y para qué hacía falta. Nunca lo calla ni entrega el trabajo como si estuviera completo.
    - **Y propone alternativas**, por ejemplo: la misma información en otra fuente (un directorio, la página oficial de redes, Google), la API oficial del sitio si tiene una, pedírsela al dueño o al cliente, o que Gregory la revise él mismo en su navegador. Ignorar las reglas no es una alternativa.
    - Esos avisos van en el resumen del día de Ego, para que Gregory vea qué se quedó sin leer.
+6. **Salida separada: aprobada por Gregory (03:39).** Obscura no navega desde la dirección (IP) del servidor de ADJUDICADO y Pixel Fund, para que un bloqueo no los afecte. Cómo hacerlo (**forma por elegir**):
+   - **Recomendada: un servidor pequeño aparte, solo para Obscura** (por ejemplo el KVM 1 de Hostinger: 1 procesador, 4 GB, 50 GB; según la página de Hostinger, 6,49 USD al mes con plazo de 24 meses y renovación a 11,99 USD; precio a confirmar al contratar). Tiene su propia dirección; además aísla a Obscura, que ejecuta el código de páginas desconocidas, lejos de los datos de ADJUDICADO y del fondo (encaja con la caja aislada de D-0117 (WEB)). Contratarlo es gasto nuevo: nivel 1.
+   - **Alternativa: un proxy de centro de datos** con la opción `--proxy` de Obscura. Más barato y sin servidor nuevo, pero la empresa del proxy ve el tráfico, y Obscura sigue corriendo en el servidor de ADJUDICADO. **No se usan proxies «residenciales»** (suelen salir de computadoras o teléfonos de personas).
+   - **Descartada: la PC de Gregory.** Bloquearían la internet de su casa y solo funcionaría con la PC encendida.
 
 **Para aplicar en VS Code:**
 - `docs/bitacora/DECISIONES.md`: copiar D-0143 (WEB) junto a D-0142 (WEB).
