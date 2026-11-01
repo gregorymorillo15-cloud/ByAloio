@@ -10,7 +10,7 @@ Gregory: «Otra idea que he tenido siempre es Domvicio. Una plataforma de apuest
 3. **Primera pieza encontrada: Claude Code Game Studios** (`github.com/Donchitos/Claude-Code-Game-Studios`, MIT). Es una plantilla que convierte Claude Code en un estudio de videojuegos: 49 agentes en tres niveles, 74 skills por fase, 15 hooks y 62 plantillas, con un ajuste de cuánta documentación se exige. Sirve como método para construir los juegos. **No trae apuestas, pagos ni mesas en tiempo real.** No se instala ahora; cuando Domvicio arranque, pasa por SkillSpector (D-0094) y se revisa cómo convive con el método ALOIO (D-0049).
 4. **Primera pregunta a responder, antes de construir:** el permiso legal para apuestas en República Dominicana (Kurapika y Cheadle). Puede bloquear la idea o cambiarla a una versión sin dinero real.
 
-## D-0133 (WEB) · 2026-10-31 · OpenViking: no se adopta; tres ideas para la memoria de Ego y para Komugi
+## D-0133 (WEB) · 2026-10-31 · OpenViking: no se adopta; tres ajustes pequeños a lo que ya existe
 Repositorio `github.com/volcengine/OpenViking`, de Volcano Engine (ByteDance), último commit `012e1f0` del 2026-10-31, unas 41.000 estrellas. Es una **base de contexto para agentes**: guarda en un sistema de archivos propio (`viking://`) los documentos, los recuerdos y las skills de un agente, y el agente los recorre con `ls`, `tree`, `read` y `grep`. Trae complemento de memoria para Claude Code (recuerda antes de cada mensaje y guarda después de cada turno), servidor, bot, aplicación de escritorio y SDK en Python, Rust, Go y TypeScript.
 
 **No se adopta, por cuatro razones:**
@@ -19,22 +19,29 @@ Repositorio `github.com/volcengine/OpenViking`, de Volcano Engine (ByteDance), �
 3. **Necesita dos modelos de IA más** (uno de embeddings y otro que lea imágenes) para funcionar: más gasto y más piezas, contra el tope de Ego (D-0042) y D-0129 (WEB).
 4. **Su instalación recomendada es un `curl … | bash`** que guarda una clave en la carpeta del usuario, y el complemento para Claude Code se mete en cada mensaje y cada turno, igual que Claude-Mem (D-0120 (WEB)). Revisión de seguridad: no se ejecutó nada; solo se leyó el código.
 
-**Se toman tres ideas (solo la idea), para la memoria de Ego v1 y para Komugi:**
-1. **Tres niveles de lectura para cada documento del cerebro:** una frase (qué es), un resumen (lo principal) y el documento completo. Ego y los agentes leen primero la frase, después el resumen y abren el completo solo si hace falta.
-   - **Dónde:** Komugi genera la frase y el resumen de cada documento al actualizar `INDICE.md` (D-0083); Ego los usa al buscar en el cerebro. Completa la búsqueda en tres pasos de D-0120 (WEB), que es para recuerdos; esta es para documentos.
-   - **Mejora:** gasta menos IA y responde más rápido, porque casi nunca abre un documento entero.
-2. **Buscar dentro de una carpeta, no en todo el cerebro.** Cada búsqueda puede limitarse a una carpeta (un cliente, un proyecto, `estudio/ideas/`).
-   - **Dónde:** Ego, cuando la pregunta es de un cliente o un proyecto («¿qué le prometimos a Best Vacations?» busca solo en la carpeta de ese cliente); Shoko y Gon con el historial de cada cliente; Kite en `estudio/ideas/` para el radar (D-0125 (WEB)).
-   - **Mejora:** menos resultados que no vienen al caso y menos riesgo de mezclar datos de un cliente con otro.
-3. **Memoria de experiencias:** al terminar una tarea con varios pasos (o al arreglar una falla), el agente guarda en una línea qué hizo, qué falló y cómo se arregló, con la firma del error. Antes de una tarea parecida, la busca y la usa como consejo, sin pasar por encima de lo que diga Gregory ni de lo que muestren las herramientas en ese momento.
-   - **Dónde:** Construcción (Kakashi y su equipo) antes de tocar código o servidores; Ego al planear encargos. Encaja con `ERRORES.md` y con el tipo «error arreglado» de D-0120 (WEB), punto 3.
-   - **Mejora:** no se repite el mismo error ni la misma investigación dos veces.
+**Se toman tres ideas (solo la idea). Tamaño real, revisado con Gregory el mismo día: OpenViking no trae nada grande; dos de las tres ideas ya existen en parte. Son ajustes pequeños, no un sistema nuevo.**
+
+1. **Agregar los títulos de cada documento a `INDICE.md`.** El primer nivel (una línea por documento) **ya existe** en el índice (D-0083). Lo que falta es un nivel en medio: la lista de títulos de cada documento, para abrir solo la parte que hace falta.
+   - **Hoy:** para algo de `DECISIONES.md`, Ego abre el documento entero.
+   - **Con el ajuste:** Ego ve en el índice que lo de pagos es D-0099 y abre solo esa parte.
+   - **Cómo:** con código, en el mismo `scripts/indice-cerebro.js`, **sin IA**. Solo para documentos largos (decisiones, especificaciones, fichas, planes).
+   - **Mejora:** ahorro real en los documentos que más se leen. Prioridad media.
+2. **Buscar dentro de una carpeta.** La búsqueda de Ego en SQLite acepta limitarse a una carpeta (un cliente, un proyecto, `estudio/ideas/`).
+   - **Hoy:** busca en todo el cerebro; con dos archivos en `clientes/` no se nota.
+   - **Con el ajuste:** «¿qué le prometimos a Best Vacations?» busca solo en lo de ese cliente.
+   - **Mejora:** sobre todo de **seguridad**: con varios clientes, evita mezclar datos de uno al preparar algo para otro. Cuesta casi nada en SQLite. **Es la más valiosa: dejarla prevista en Ego v1**, aunque hoy se note poco.
+   - **Dónde:** Ego; Shoko y Gon con el historial de cada cliente; Kite en `estudio/ideas/` para el radar (D-0125 (WEB)).
+3. **Consultar `ERRORES.md` antes de actuar.** La memoria de errores **ya existe**: `ERRORES.md` guarda cada error con su causa y su solución. Lo que falta es usarlo antes de actuar, no solo al iniciar la sesión.
+   - **Cómo:** **solo una regla**, sin sistema nuevo: «antes de tocar un servidor, un despliegue o algo que ya falló, busca en `ERRORES.md`».
+   - **Dónde:** fichas de Construcción (Kakashi y su equipo).
+   - **Mejora:** no se repite un error ya resuelto.
 
 **¿Sirve a una idea a futuro?** (D-0125 (WEB)): no directamente. Se revisó contra ALOIO Academy, Kage Bunshin y Domvicio; ninguna tiene una pieza que OpenViking cubra mejor que lo que ya hay.
 
 **Para aplicar en VS Code:**
 - `docs/bitacora/DECISIONES.md`: copiar D-0132 (WEB) y D-0133 (WEB).
-- Especificación de Ego v1, memoria: agregar las ideas 1 y 2 junto con las de D-0120 (WEB).
-- Fichas: Komugi (idea 1), Shoko, Gon y Kite (idea 2), Kakashi y Construcción (idea 3).
+- Especificación de Ego v1, §2.9 (búsqueda): agregar la búsqueda limitada a una carpeta (idea 2).
+- `scripts/indice-cerebro.js`: agregar la lista de títulos de los documentos largos (idea 1), sin IA, con su prueba. Komugi lo cuida.
+- Fichas: Shoko, Gon y Kite (idea 2); Kakashi y su equipo de Construcción, la regla de consultar `ERRORES.md` antes de actuar (idea 3).
 - Ficha de Ging: OpenViking queda como caso de Desmonte **cerrado por licencia** (AGPL más prohibición expresa de reescribir y traducir).
 - `ESTADO.md`: anotar Domvicio en las ideas a futuro y la pregunta legal pendiente.
