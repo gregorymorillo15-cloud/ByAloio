@@ -9,7 +9,7 @@ Gregory: «No guardaremos los agentes, porque ya decidimos que se construyen cua
 Las 41 fichas y sus skills ya están aprobadas (D-0058, D-0074, D-0075, D-0085, D-0092, D-0100, D-0102). Construir un agente es **cumplir** esa aprobación, no tomar una nueva. Por eso no sube a Gregory como pregunta: **lo aprueba Kakashi (nivel 2) y a Gregory le llega solo el aviso** en el lote del día: «se construyó X para la tarea Y».
 
 ### 2. Un registro de qué agentes están construidos
-Archivo nuevo `estudio/fichas/estado-de-construccion.md`: una fila por agente (Ego, los 8 jefes y los 41), con su estado:
+Archivo nuevo `estudio/fichas/estado-de-construccion.md`: una fila por agente (Ego y los 41: los 8 jefes y sus 33 agentes), con su estado:
 - **en papel:** ficha aprobada, todavía sin construir;
 - **activo:** construido, con fecha, tarea que lo pidió y commit.
 
