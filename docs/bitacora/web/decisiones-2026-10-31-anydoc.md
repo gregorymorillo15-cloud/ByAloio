@@ -34,4 +34,4 @@ Gregory abrió esta revisión después de D-0135 (WEB). Entra porque se aplica d
 - Gedo Mazo: crear `estudio-y-metodo:leer-documentos` por la aduana (`ORIGEN.md`, `licencias/`, escaneo en `escaneos/`).
 - Especificación de Ego v1, lectura del cerebro y de los proyectos (fase 1): los documentos que no son Markdown se leen convertidos.
 - Fichas: Sakura, Shikamaru, Kite y Komugi; regla común de Construcción para los ANBU.
-- En `adjudicado` (lo aplica su agente al traer lo nuevo): anotar en su `DECISIONES.md` la prueba de los 3 pliegos como tarea en `docs/PLAN.md`, con la revisión de fallos conocidos de `@firecrawl/anydoc` antes de instalarlo.
+- En `adjudicado`: ya quedó la nota `docs/bitacora/del-cerebro/2026-10-31-anydoc.md` (commit `bdf15e3` en `main`, solo ese archivo nuevo). Su agente, al traer lo nuevo, debe anotar en su `DECISIONES.md` la prueba de los 3 pliegos como tarea en `docs/PLAN.md`, con la revisión de fallos conocidos de `@firecrawl/anydoc` antes de instalarlo.
