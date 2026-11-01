@@ -22,7 +22,7 @@ Respuesta que queda como regla (aclara la línea de D-0134 (WEB), punto 1):
 - **Construir un agente no es programarlo desde cero.** Su ficha ya está aprobada. Construirlo es convertir la ficha en el archivo que el sistema lee para crearlo (D-0119 (WEB), punto 6), pasar sus skills por SkillSpector (D-0094) y escribirle 3 a 5 preguntas de examen (D-0134 (WEB)). Es trabajo de una sesión corta, no de días.
 - **Cuándo:** la primera vez que una tarea real lo necesita, **antes de hacer la tarea**. Lo que no se hace es construir los 41 por adelantado.
 - **Después se queda:** el agente queda activo y se reutiliza en las tareas siguientes; no se construye de nuevo cada vez.
-- **Sugerencia, pendiente de confirmar:** si un agente pasa 3 meses sin ningún encargo, Netero lo propone para guardar (no se borra; se reactiva cuando haga falta). Así no se acumulan agentes que nadie usa y que hay que mantener al día.
+- **Los agentes no se guardan ni se apagan por falta de uso** (Gregory, 21:20: «no guardaremos los agentes, porque ya decidimos que se construyen cuando se necesiten»). Una vez construido, queda activo. Cómo se detecta que hace falta construir uno: D-0136 (WEB).
 
 **Para aplicar en VS Code:**
 - `docs/bitacora/DECISIONES.md`: copiar D-0135 (WEB) con su aclaración.
