@@ -40,7 +40,7 @@ Una lista fija de preguntas con su respuesta correcta, sacadas del cerebro. Ejem
 - **«¿Cuándo se puede quitar?»:** cada pieza de control y cada regla para la IA anota por qué existe y cuándo deja de hacer falta. Completa la limpieza semanal de aprendizajes de Ego y la revisión semanal de reglas del cerebro.
 
 ### 4. Pendiente de definir
-Cómo resume Ego una conversación larga de Telegram sin perder decisiones ni datos (qué se guarda entero y qué se resume). Se define al detallar las fases de Ego v1.
+Cómo resume Ego una conversación larga de Telegram sin perder decisiones ni datos (qué se guarda entero y qué se resume). Se define al detallar las fases de Ego v1. **Resuelto en D-0139 (WEB).**
 
 **¿Sirve a una idea a futuro?** (D-0125 (WEB)): sí, a **ALOIO Academy**: la lista es material de estudio para una lección sobre cómo se construyen agentes. Anotado en su ficha.
 
