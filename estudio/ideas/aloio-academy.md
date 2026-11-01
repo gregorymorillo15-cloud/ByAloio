@@ -41,6 +41,7 @@ Un proyecto propio en el que lleva tiempo pensando, sin nada redactado todavía.
 | 2026-10-30 | Búsqueda en tres pasos y recuerdos con número y tipo | `thedotmack/claude-mem` (idea), Apache 2.0 | 2 | D-0120 (WEB) |
 | 2026-10-30 | Equipo de agentes desde un archivo, incidentes al jefe | `milind-soni/OpenMausBot` (idea), Apache 2.0 | 6 | D-0119 (WEB) |
 | 2026-10-29 | Voces de agentes y conversación en vivo | Voicebox, Pipecat (propuesta de D-0077) | 4 | D-0077 |
+| 2026-10-31 | Lista de lecturas sobre cómo se construyen agentes (artículos de Anthropic, OpenAI, Google, Martin Fowler y otros) y plantillas: material para una lección | `ai-boost/awesome-harness-engineering`, CC0 | contenido de lecciones (deseable) | D-0134 (WEB) |
 | 2026-10-31 | Reporte sin adivinar y ciclo de aprendizaje | Propias de ALOIO | 5, deseables | D-0122 (WEB), D-0124 (WEB) |
 
 ## Preguntas abiertas y riesgos
