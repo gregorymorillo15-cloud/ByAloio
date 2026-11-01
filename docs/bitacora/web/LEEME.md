@@ -33,6 +33,7 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-10-31-deepseek-harness.md` (rama `ampliar-agentes`; cierra el punto 4 de D-0134 (WEB)) | D-0139 (WEB) | No |
 | `decisiones-2026-10-31-multiagente-y-blog-anthropic.md` (rama `ampliar-agentes`; tarea semanal del blog de Anthropic ya creada) | D-0140 (WEB) | No |
 | `decisiones-2026-11-01-agents-md.md` (rama `ampliar-agentes`; archivos ya creados en el cerebro y en los cuatro proyectos) | D-0141 (WEB) | No |
+| `decisiones-2026-11-01-obscura.md` (rama `ampliar-agentes`; modo sigiloso decidido tarea por tarea) | D-0142 (WEB) | No |
 | `errores-2026-10-31.md` (rama `ampliar-agentes`; para `ERRORES.md`) | E-0016 (WEB) a E-0019 (WEB) | No |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md` y `docs/bitacora/sesiones/2026-10-31-2118-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).

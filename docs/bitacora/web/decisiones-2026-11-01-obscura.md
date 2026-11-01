@@ -1,0 +1,40 @@
+# Decisiones de ALOIO del 1 de noviembre de 2026: Obscura, navegador para los agentes, y el modo sigiloso tarea por tarea (D-0142 (WEB))
+
+Tomada en claude.ai (WEB). Para copiar a `docs/bitacora/DECISIONES.md` según `docs/bitacora/web/LEEME.md`. Número elegido después de revisar el repositorio (última de VS Code D-0115, última de la web D-0141 (WEB), a las 03:26 del 2026-11-01). Rama `ampliar-agentes`.
+
+## D-0142 (WEB) · 2026-11-01 · Obscura pasa a primera opción frente a Lightpanda; el modo sigiloso se decide en cada tarea
+Gregory: «Me parece bien» (primera opción, con prueba), y sobre el modo sigiloso: «la solución no es apagarlo sino preguntarse al momento de usarlo si para la tarea en cuestión vale la pena encenderlo, por anuncios y por el tipo de investigación, porque puede que sea para Desmonte, por ejemplo».
+
+**Qué es:** `github.com/h4ckf0r0day/obscura`, licencia **Apache 2.0**, último commit `8534b40` del 2026-10-31. Navegador sin pantalla en Rust para agentes y para leer páginas: ejecuta JavaScript con V8, se maneja con Playwright, Puppeteer, el protocolo de Chrome (CDP) o MCP, y entrega HTML, texto, Markdown, enlaces, capturas y PDF. Según su página: unos 30 MB de memoria (Chrome, más de 200) y 85 ms por página. Tiene versiones para Windows.
+
+### 1. Primera opción frente a Lightpanda (D-0121 (WEB))
+Hace lo mismo que Lightpanda y gana en tres cosas: **licencia Apache 2.0** (Lightpanda es AGPL; aquí se puede usar e incluso tomar código con nota de origen); **corre en Windows** (Lightpanda no); y **saca capturas y PDF reales** (Lightpanda solo texto), útil para Sakura en el diagnóstico.
+- **Se decide con una prueba** cuando Ego vaya al servidor (fase 6, D-0113): los dos con las mismas cinco tareas de D-0121 (WEB) (página de un posible cliente, SEO para el diagnóstico, vigilancia de Hermes, cambios en la DGII u ONAPI, recorrido de una auditoría con permiso). Se queda el que mejor resulte. Ninguno está instalado: cambiar no cuesta nada.
+- **Valen las mismas condiciones de D-0121 (WEB):** versión fija, abierto solo para el propio servidor, sesión aislada por agente, cada visita por la puerta única con registro (D-0116 (WEB), D-0117 (WEB)), revisión de fallos conocidos antes de instalar (nivel 1) y comprobación de Tengen de que no envía datos a terceros (en su documentación no se vio envío de datos; se confirma al instalar).
+- **«Obedecer robots» (`--obey-robots`) siempre encendido** fuera del modo sigiloso: viene apagado de fábrica.
+
+### 2. Modo sigiloso: se decide en cada tarea
+El modo sigiloso (`--stealth`) hace que el sitio no detecte que es un robot (cambia la huella del navegador, se presenta como Chrome real, oculta que lo maneja un programa) y **bloquea unos 3.500 rastreadores y anuncios**; las dos cosas vienen juntas. **No es lo mismo que el modo incógnito**: el incógnito protege al que navega; el sigiloso le oculta al sitio qué es el visitante.
+
+**Regla (de Gregory): no está prohibido ni encendido siempre; antes de usarlo en una tarea, el agente se pregunta si vale la pena.** Cuatro preguntas, y la respuesta queda en el registro de la puerta única:
+1. **¿De quién es el sitio?** Nuestro, de un cliente con permiso escrito, o de un tercero.
+2. **¿Qué se gana?** Menos anuncios y rastreadores (página más limpia, menos datos que filtrar), poder ver el sitio como lo ve una persona, o estudiar algo que de otra forma no se puede (por ejemplo, Desmonte estudiando el comportamiento de una función pública para diseñar algo propio, D-0093).
+3. **¿Lo prohíben sus condiciones de uso?** Si es de un tercero, se mira antes.
+4. **¿Qué se arriesga si nos detectan y bloquean?** Un bloqueo a la dirección del servidor afectaría a ADJUDICADO y a Pixel Fund, que viven ahí.
+
+**Quién aprueba:**
+- **Sitio nuestro, o del cliente con permiso escrito** (auditoría de Maki, pruebas de las defensas de ADJUDICADO): lo aprueba el jefe del área (nivel 2).
+- **Sitio de un tercero** (Desmonte, investigación de mercado): **nivel 1**, Gregory aprueba, con la revisión de Kurapika de las condiciones del sitio, como ya pide Desmonte (D-0093).
+
+**Límites que no cambian, aunque se apruebe:**
+- No se usa para entrar con cuentas ajenas, saltar un muro de pago ni resolver captchas.
+- Con un tercero, desde una salida separada (otra dirección o una caja aislada), **nunca desde el servidor de ADJUDICADO y Pixel Fund**.
+- Si el sitio bloquea o pide parar, se para.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): no directamente. Sirve a Desmonte (Ging, Dwun y Razor) y a la auditoría de seguridad para clientes.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0142 (WEB) y anotar en D-0121 (WEB) que Obscura pasa a primera opción, a decidir con la prueba.
+- `docs/PLAN.md`, fase 6 de Ego: la prueba de Obscura y Lightpanda con las cinco tareas antes de instalar uno.
+- Fichas: Neji, Nobara, Sakura, ANBU 14, Kite, Ijichi, Beans y Maki (Obscura como herramienta, igual que Lightpanda); Ging, Dwun y Razor (el modo sigiloso con las cuatro preguntas); Kurapika (revisa condiciones de uso de terceros); Tengen (comprobación de que no envía datos a terceros).
+- Reglas de la puerta única (D-0116 (WEB)): el modo sigiloso es una acción con su nivel según el punto 2, y su registro guarda las cuatro respuestas.
