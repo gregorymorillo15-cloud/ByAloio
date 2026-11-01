@@ -48,10 +48,16 @@ Gregory (03:34): «Apruebo las pruebas, pero con el modo sigiloso haremos una ex
 4. **Pendiente de confirmar por Gregory** (recomendación de la web, no decidida):
    - **Salida separada:** que Obscura no navegue desde la dirección del servidor de ADJUDICADO y Pixel Fund, para que un bloqueo no los afecte.
    - **Tres límites que se mantienen aunque el modo esté siempre encendido:** no entrar con cuentas ajenas, no saltar muros de pago y no resolver captchas. Pasar esas barreras ya no es solo navegar sin ser detectado: es entrar donde el dueño cerró el paso.
-   - **«Obedecer robots» encendido** (es independiente del modo sigiloso).
-   Mientras no se confirme, quedan como recomendación; el modo sigiloso se usa igual.
+   Mientras no se confirmen, quedan como recomendación; el modo sigiloso se usa igual.
+5. **Reglas para robots: confirmado por Gregory (03:37)**: «respetemos las reglas para robots, pero siempre informando si eso detuvo alguna investigación o algo que necesitábamos de la búsqueda, proponiendo alternativas».
+   - Obscura corre siempre con `--obey-robots` (es independiente del modo sigiloso).
+   - **Si las reglas del sitio impiden leer algo que la tarea necesitaba, el agente lo informa** en su entrega: qué sitio, qué parte quedó fuera y para qué hacía falta. Nunca lo calla ni entrega el trabajo como si estuviera completo.
+   - **Y propone alternativas**, por ejemplo: la misma información en otra fuente (un directorio, la página oficial de redes, Google), la API oficial del sitio si tiene una, pedírsela al dueño o al cliente, o que Gregory la revise él mismo en su navegador. Ignorar las reglas no es una alternativa.
+   - Esos avisos van en el resumen del día de Ego, para que Gregory vea qué se quedó sin leer.
 
 **Para aplicar en VS Code:**
 - `docs/bitacora/DECISIONES.md`: copiar D-0143 (WEB) junto a D-0142 (WEB).
 - Fichas: quitar de Ging, Dwun, Razor y Kurapika la revisión de las cuatro preguntas; Obscura con `--stealth` como configuración fija.
 - Reglas de la puerta única: el modo sigiloso deja de ser una acción con aprobación.
+- Fichas de los agentes que usan Obscura (Neji, Nobara, Sakura, ANBU 14, Kite, Ijichi, Beans, Maki, Ging, Dwun y Razor): la regla del punto 5 (informar lo que las reglas para robots dejaron fuera y proponer alternativas).
+- Especificación de Ego: los avisos del punto 5 en el resumen diario.
