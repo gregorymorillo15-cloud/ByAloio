@@ -1,13 +1,13 @@
 # Lo que cambia en el plan: todo lo decidido en la web, junto y ordenado
 
-_Preparado en claude.ai (WEB) el 2026-11-02 a pedido de Gregory. Junta en un solo lugar las listas «Para aplicar en VS Code» de las decisiones D-0116 (WEB) a D-0147 (WEB) y los errores E-0016 (WEB) a E-0019 (WEB) (29 archivos en `docs/bitacora/web/`). No reemplaza a esos archivos: cada línea cita su decisión, y el detalle está allí._
+_Preparado en claude.ai (WEB) el 2026-11-02 a pedido de Gregory. Junta en un solo lugar las listas «Para aplicar en VS Code» de las decisiones D-0116 (WEB) a D-0148 (WEB) y los errores E-0016 (WEB) a E-0019 (WEB) (30 archivos en `docs/bitacora/web/`). No reemplaza a esos archivos: cada línea cita su decisión, y el detalle está allí._
 
 **Cómo se usa (agente de VS Code):** aplicar en el orden de las secciones. Marcar `[x]` cada línea al aplicarla y, al final, marcar «Sí» en la tabla de `docs/bitacora/web/LEEME.md`. Lo que ya se hizo desde la web está marcado como hecho. Si una línea choca con algo que se cambió en la PC, preguntarle a Gregory antes.
 
 ---
 
 ## 0. Primero (antes de programar nada)
-- [ ] Copiar a `docs/bitacora/DECISIONES.md` las decisiones D-0116 (WEB) a D-0147 (WEB), con su «(WEB)» y su número (regla en `docs/bitacora/web/LEEME.md`). D-0134 (WEB), punto 4, queda resuelto por D-0139 (WEB).
+- [ ] Copiar a `docs/bitacora/DECISIONES.md` las decisiones D-0116 (WEB) a D-0148 (WEB), con su «(WEB)» y su número (regla en `docs/bitacora/web/LEEME.md`). D-0134 (WEB), punto 4, queda resuelto por D-0139 (WEB).
 - [ ] Copiar a `docs/bitacora/ERRORES.md` los errores E-0016 (WEB) a E-0019 (WEB) de `errores-2026-10-31.md`.
 - [ ] `CLAUDE.md` del cerebro, sección 7 y reglas:
   - «(10-31) Terminó la etapa de agregar revisiones; ahora construir la primera versión y probarla con trabajo real» (D-0135 (WEB)).
@@ -106,11 +106,12 @@ _Preparado en claude.ai (WEB) el 2026-11-02 a pedido de Gregory. Junta en un sol
 - [ ] `estudio/servicios-y-precios.md`: el ciclo de aprendizaje como diferenciador (D-0124 (WEB)); páginas hechas con datos y plantillas con reglas (D-0128 (WEB)); auditoría de agentes de IA (D-0144 (WEB)); preparación ISO (D-0145 (WEB)). Precios: FALTA.
 - [ ] `estudio/costos-fijos.md`: el servidor de Obscura cuando se contrate (D-0143 (WEB)).
 - [ ] Revisar si CASBI tiene repositorio y si debe entrar al cerebro en vivo (D-0128 (WEB)).
+- [ ] `gedo-mazo/reserva.md`: Soup, en espera hasta que se retome la idea de modelos propios (D-0148 (WEB)). No cambia `docs/PLAN.md` ni la especificación de Ego.
 
 ## 5. Ya hecho desde la web (solo comprobar)
 - `estudio/fichas/estado-de-construccion.md`; pasos 3b y 6b de `/iniciar-sesion` (cerebro y plantilla del kit) (D-0137 (WEB)).
 - `AGENTS.md` y `GEMINI.md` en el cerebro, la plantilla y los cuatro proyectos (D-0141 (WEB)).
-- `estudio/cumplimiento-iso.md` (con la lista de políticas), la plantilla `cumplimiento-iso.md` y las ideas nuevas en `estudio/ideas/` (D-0132, D-0144, D-0145, D-0147 (WEB)).
+- `estudio/cumplimiento-iso.md` (con la lista de políticas), la plantilla `cumplimiento-iso.md` y las ideas nuevas en `estudio/ideas/` (D-0132, D-0144, D-0145, D-0147 (WEB)), incluida `modelos-propios.md` (D-0148 (WEB)).
 - Tarea programada semanal del blog de Anthropic (D-0140 (WEB)).
 
 ## 6. En los otros proyectos (los aplica el agente de cada uno)

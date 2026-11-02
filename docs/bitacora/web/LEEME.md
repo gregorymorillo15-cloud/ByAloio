@@ -40,6 +40,7 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-11-01-iso.md` (rama `ampliar-agentes`; mapa nuevo `estudio/cumplimiento-iso.md`, plantilla del método e idea de preparación ISO) | D-0145 (WEB) | No |
 | `decisiones-2026-11-02-graphify.md` (rama `ampliar-agentes`; nota en `adjudicado`) | D-0146 (WEB) | No |
 | `decisiones-2026-11-02-politicas.md` (rama `ampliar-agentes`; lista de políticas en `estudio/cumplimiento-iso.md`) | D-0147 (WEB) | No |
+| `decisiones-2026-11-02-soup.md` (rama `ampliar-agentes`; idea nueva `estudio/ideas/modelos-propios.md`) | D-0148 (WEB) | No |
 | `errores-2026-10-31.md` (rama `ampliar-agentes`; para `ERRORES.md`) | E-0016 (WEB) a E-0019 (WEB) | No |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md` y `docs/bitacora/sesiones/2026-10-31-2118-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).

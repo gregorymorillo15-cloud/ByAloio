@@ -11,6 +11,7 @@ Ideas de Gregory que todavía no son proyecto: no tienen fecha ni plan, pero el 
 | Domvicio (apuestas con juegos tradicionales dominicanos de mesa) | `domvicio.md` | 2026-10-31 | 1 de 7 (ninguna probada); falta lo legal, que puede bloquearla | Juntando piezas |
 | Auditoría de agentes de IA para empresas (servicio) | `auditoria-de-agentes-de-ia.md` | 2026-11-01 | 3 de 5 (ninguna probada); faltan contrato, manejo de datos y precio | Juntando piezas |
 | Preparación ISO para clientes (servicio) | `preparacion-iso-para-clientes.md` | 2026-11-01 | 3 de 5 (1 lista, 2 encontradas); faltan la credencial de Gregory y precio y contrato | Juntando piezas |
+| Modelos de IA propios (entrenados por ALOIO) | `modelos-propios.md` | 2026-11-02 | 3 de 5 (ninguna probada); faltan los datos y el permiso de los clientes | Juntando piezas |
 
 ## Cómo es cada ficha de idea
 1. **La idea en palabras de Gregory** (sin agregar nada que él no dijo).
