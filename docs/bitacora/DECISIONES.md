@@ -1687,3 +1687,11 @@ Gregory: «sí es bueno trabajar en ramas aparte, pero una vez probado que funci
 - **Hoy:** los cambios de los pasos 1 y 2 de la fase 2 se hicieron en `main` antes de esta decisión; están probados (348 pruebas pasan) y no se mueven.
 - **Kit v4 (hecho el mismo día, a pedido de Gregory):** método (`estudio/metodologia.md` §4), comandos de plantilla del kit y guía `estudio/metodo-aloio/regularizar/v4.md`. **Pendiente:** dejarla como `REGULARIZAR-METODO-ALOIO.md` en los cuatro proyectos a la vez (D-0154), con la confirmación de Gregory antes de cada subida.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0160 · 2026-11-02 · El historial guarda todo lo de trabajo y todo lo que ayude a conocer a Gregory
+Gregory, al revisar su exportación de claude.ai: «todo lo de trabajo, y además de eso todo lo que ayude a conocerme; es posible que lo de CERTV sirva para entender mi experiencia». **Cambia D-0080:** ya no se toma solo lo de ALOIO desde el 2026-10-25, sino todas las conversaciones con mensajes, de cualquier fecha, más los proyectos de claude.ai (con sus documentos), las memorias y las conversaciones de diseño.
+- **Cómo:** `scripts/historial-cerebro.py <carpeta de la exportación> <aloio-historial>/byaloio --todo --guardar` (en la PC, desde `central/` con `uv run python -I`); deja `conversaciones/`, `proyectos/`, `memorias/` y `disenos/`, con la misma limpieza de antes (claves, servidores, correos, teléfonos, sin imágenes ni adjuntos). Sin `--todo` sigue la regla de D-0080.
+- **Hoy:** dos cuentas de claude.ai: 28 conversaciones (abril a noviembre), 5 proyectos, la memoria y 3 diseños; segunda revisión sin claves, cédulas, tarjetas ni contraseñas.
+- **La exportación cruda** se queda solo en la PC, en `CLAUDE HISTORIA PEROSNAL/` (excluida de Git en la PC); nunca se sube.
+- **Fuera por ahora:** el canal de la nube de la segunda cuenta es de Pixel Fund («Pixel Art Investment Found IA», desde el 2026-10-21), no del cerebro. Gemini y ChatGPT llegan después, cada uno con su formato.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
