@@ -1694,6 +1694,7 @@ Gregory, al revisar su exportación de claude.ai: «todo lo de trabajo, y ademá
 - **Hoy:** dos cuentas de claude.ai: 28 conversaciones (abril a noviembre), 5 proyectos, la memoria y 3 diseños; segunda revisión sin claves, cédulas, tarjetas ni contraseñas.
 - **La exportación cruda** se queda solo en la PC, en `CLAUDE HISTORIA PEROSNAL/` (excluida de Git en la PC); nunca se sube.
 - **Fuera por ahora:** el canal de la nube de la cuenta 1 (la de menos conversaciones) es de Pixel Fund («Pixel Art Investment Found IA», desde el 2026-10-21), no del cerebro. Gemini y ChatGPT llegan después, cada uno con su formato.
+- **Gemini (2026-11-02, mismo criterio, con el «sí» de Gregory para subirlo):** `historial-cerebro.py --gemini` sobre Google Takeout dejó en `aloio-historial/byaloio/gemini/` 32 Gems, 3 conversaciones de Gemini en Workspace, 7 cuadernos de NotebookLM y 46 proyectos de Flow (solo el texto pedido); fuera, los 50 documentos subidos (queda su nombre) y las imágenes y videos. Faltan los chats normales de Gemini, que Takeout da aparte en «Mi actividad» (E-0038); Gregory los pide.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
 
 ## D-0161 · 2026-11-02 · Formatos que Ego lee, escritos donde los agentes trabajan (paso 3 de la fase 2)
