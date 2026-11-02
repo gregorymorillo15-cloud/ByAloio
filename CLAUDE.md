@@ -94,6 +94,7 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (11-02) Cuando se acumulan decisiones de la web, el agente de VS Code pone al día el plan con una guía junta (paso 3b de `/iniciar-sesion`).
 - (11-02) Una sola rama de trabajo, `main`, «para no estar cambiando tanto» (D-0154); lo que mejora el método va a todos los proyectos a la vez.
 - (11-02) Su terminal de VS Code es PowerShell: las órdenes para su PC van en PowerShell (E-0024).
+- (11-02) En los detalles técnicos que no cambian el negocio puede pedir «elige tú tu recomendación»: se elige según el cerebro, queda como decisión provisional y se le dice qué se eligió (D-0157, D-0158).
 
 ## 8. Dónde está la información
 `INDICE.md` es el mapa completo (se rehace solo). Lo más usado:

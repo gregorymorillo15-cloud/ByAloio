@@ -1,14 +1,14 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-02 · por: cierre de la sesión de los ANBU de la fase 2, en la PC (Claude)_
+_Última actualización: 2026-11-02 · por: cierre de la sesión que dejó lista la fase 2 de Ego, en la PC (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
 - **Tipo:** interno de la empresa
 - **Agente del proyecto:** Ego (el central), en construcción (fases 0 y 1 cerradas)
 - **Fase del ciclo ALOIO (0 a 8):** **etapa 1, construcción** (D-0107). La etapa cero de la central se cerró el 2026-10-30: organigrama, fichas, skills y espectro de servicios aprobados por ahora
-- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; lo siguiente es la fase 2 (cálculos)
-- **Semáforo:** verde (avance: ANBU 1, 4, 5, 9 y 15 construidos el 2026-11-02 para la fase 2 de Ego; nueve skills nuevas en Gedo Mazo)
+- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; **plan detallado de la fase 2 (cálculos) aprobado el 2026-11-02 (D-0158)**: lo siguiente es programarla
+- **Semáforo:** verde (avance: fase 2 de Ego lista para programar: datos en D-0157 y D-0158, los cinco ANBU activos, `coverage` instalado, plan aprobado)
 - **Foco (D-0135 (WEB)):** terminó la etapa de agregar revisiones de repositorios, skills y herramientas. Ahora se construye Ego v1 y se prueba con el trabajo real: Best Vacations Tours (su aplicación), J-ROD (la ampliación de Basket Stats) y ADJUDICADO (cuando lleguen las pruebas de empresas reales).
 
 ## Qué funciona hoy
@@ -35,6 +35,7 @@ _Última actualización: 2026-11-02 · por: cierre de la sesión de los ANBU de 
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- Sesión del 2026-11-02, mediodía (siete datos de la fase 2, exámenes de ANBU 1, 5 y 9, `coverage` instalado y plan de la fase 2 aprobado, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1127.md`.
 - Sesión del 2026-11-02, final de la mañana (ANBU 1, 4, 5, 9 y 15 construidos para la fase 2 de Ego, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1053.md`.
 - Sesión del 2026-11-02, media mañana (Komugi construido y activo, D-0156, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1010.md`.
 - Sesión del 2026-11-02, media mañana (fase 1 de Ego cerrada con la llave de GitHub y la lectura real, en la PC): ver `docs/bitacora/sesiones/2026-11-02-0941.md`.
@@ -63,7 +64,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1g. **Avisar a la web** que el cerebro vive en `main` (D-0154) y **comprobar el medidor de contexto** (marcó 94 % y 100 % al final de la sesión del 2026-11-02; ver si el número es real).
 1f. **Hecho el 2026-11-02: Komugi activo** (D-0151, D-0156). Pendiente: adaptar `diagram-design` cuando un agente tenga que dibujar un mapa; que Gregory diga si se suma al plan maestro la línea de D-0154 que propuso Komugi en su examen.
 2. **Etapa 1 (D-0107, D-0108):** especificación de Ego v1 y plan por entregas aprobados por ahora. **Pieza 0 en curso (D-0109, D-0110); fase 0 de Ego cerrada (D-0113).** Lo siguiente, en orden:
-   - a. **Fase 2 de Ego v1 (cálculos):** ANBU 1, 4, 5, 9 y 15 construidos el 2026-11-02. Antes de programarla, en orden: (1) hecho el 2026-11-02: ANBU 1, 5 y 9 aprobados en su examen; los cinco ANBU de la fase 2, activos; (2) los siete datos, resueltos en D-0157 (`coverage` 7.16.2 instalado el 2026-11-02 con el «sí» de Gregory; cobertura de hoy: 96 %); (3) el plan detallado con ANBU 1, que debe incluir el hueco que encontró ANBU 9 en `central/ego/guard.py` (no rechaza `:` dentro de un nombre ni los nombres reservados de Windows; no es crítico). `safety-guard` (ANBU 9) queda para la puerta única de Ego v2: sola no frena nada (sin ganchos, D-0049).
+   - a. **Fase 2 de Ego v1 (cálculos):** **lista para programar** (2026-11-02): los cinco ANBU activos; datos en D-0157 y D-0158; `coverage` 7.16.2 instalado (cobertura de hoy: 96 %); plan aprobado en `docs/planes/2026-11-02-fase-2.md` (11 pasos). Siguiente: programarla empezando por los pasos 1 (cobertura en la revisión de cada sesión) y 2 (el hueco que encontró ANBU 9 en `central/ego/guard.py`: no rechaza `:` dentro de un nombre ni los nombres reservados de Windows; no es crítico). Pendiente de Gregory: responder la propuesta del paso 3 (documentos del cerebro y del kit que pide D-0157); no frena la construcción. `safety-guard` (ANBU 9) queda para la puerta única de Ego v2: sola no frena nada (sin ganchos, D-0049).
    - b. **Gedo Mazo:** escanear con SkillSpector las 104 skills aprobadas que faltan (lista en `gedo-mazo/CATALOGO.md`) y los ocho borradores de RD. Al entrar a `skills/`, `scripts/revisar-gedo-mazo.js` les exige encabezado completo y su fila en el catálogo. Hecho el 2026-10-30: la revisión automática del catálogo (corre en cada sesión, D-0112).
    - c. **Adaptar por tandas las 86 piezas escaneadas**, empezando por las de Construcción que se usan en la fase 0 (Python, pruebas, seguridad, Git y revisión de código, unas 16). Fijar la versión de cada herramienta que se ejecute con `npx` (12 piezas).
    - d. Para cerrar la pieza 0 falta además medir cuánto contexto gasta el piloto en `central/`, que necesita a Ego funcionando.
@@ -117,6 +118,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Consultas al abogado: estatutos de la SRL y límites laborales del panel.
 
 ## Pruebas
+- 2026-11-02, mediodía: `central/` pasa entera con cobertura de 96 % (`uv run coverage run --source=ego -m pytest` y `uv run coverage report`); ruff y mypy limpios; scripts del cerebro, 26 de 26.
 - 2026-11-02, ANBU de la fase 2: `central/` pasa entera (320), ruff y mypy limpios, scripts 26 de 26, Gedo Mazo «todo en orden»; nueve skills con segundo escaneo riesgo 0 y 100 %.
 - 2026-11-02, lectura real de la fase 1 de Ego: `--leer` con la llave leyó el cerebro (316 documentos, 29 avisos de órdenes escondidas, todos falsas alarmas comprobadas), `aloio-historial` y los cuatro proyectos; `--buscar "Hinata"` encontró su guion, el organigrama y sus fichas. Pruebas de `central/` y del cerebro (26 de 26) pasan.
 - 2026-10-30, fase 1 de Ego: `uv run pytest` en `central/` pasa (320 pruebas); `ruff` y `mypy` limpios; revisión de cada tarea y revisión final con el cerebro real sin red. Falta la lectura real con la llave.
