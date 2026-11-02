@@ -1646,3 +1646,9 @@ Gregory creó la llave de GitHub de Ego y se hizo la lectura real: la fase 1 de 
 - **Sin vencimiento**, en vez de los 90 días del plan: Gregory: «dejémosla sin vencimiento, es más cómodo para mí». Se le explicó el riesgo una vez (si se filtra, sirve hasta que se borre a mano) y se respeta (sección 7, 11-01). Lo que la limita: solo lee y solo entra a esos seis repositorios.
 - **Cuidados:** no pegarla en chats ni archivos; si se sospecha que se filtró, borrarla en GitHub (Settings → Developer settings → Fine-grained tokens) y crear otra. Se revisa al pasar Ego al servidor (fase 6), cuando irá en la bóveda.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0156 · 2026-11-02 · `config-gc` entra a Gedo Mazo cambiada, para Komugi
+Al construir a Komugi (D-0151, receta de D-0136 (WEB)), SkillSpector dio a la original de `config-gc` (ECC) once avisos de nivel alto porque entra a la carpeta de configuración de Claude de la PC para limpiarla. No es maliciosa: no envía nada afuera, pide un sí por cada cosa y manda lo limpiado a una papelera. Gregory eligió «Entra, pero cambiada» (recomendado).
+- **Cómo entra:** `estudio-y-metodo:config-gc` solo revisa el cerebro y Gedo Mazo; no entra a la carpeta de Claude de la PC ni a otros repositorios; no borra, no mueve ni renombra: propone en un informe en `tablero/` y cada cosa la aprueba Gregory (nivel 1). Segundo escaneo: riesgo 0, revisión al 100 % (`gedo-mazo/escaneos/estudio-y-metodo/config-gc.md`).
+- **Pendiente:** la revisión con IA de SkillSpector para avisos altos (D-0123 (WEB), punto 4) no se corrió porque su llave y su tope siguen en FALTA; Gojo está en papel.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

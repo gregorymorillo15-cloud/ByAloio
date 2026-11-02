@@ -46,7 +46,7 @@ Fichas completas: `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`.
 | Cheadle · Contratos | Agente | Legal y registro | en papel | | | |
 | Netero | Jefe de Estudio y método | Estudio y método | en papel | | | |
 | Kite · Investigador, I+D | Agente | Estudio y método | en papel | | | |
-| Komugi · Memoria del cerebro | Agente | Estudio y método | en papel | | | |
+| Komugi · Memoria del cerebro | Agente | Estudio y método | activo | 2026-11-02 | Construcción pedida por Gregory (D-0151); seis skills adaptadas, `diagram-design` por adaptar | (este commit) |
 | Gojo | Jefe de Seguridad y auditoría | Seguridad y auditoría | en papel | | | |
 | Maki · Auditor | Agente | Seguridad y auditoría | en papel | | | |
 | Tengen · Guardia de operación | Agente | Seguridad y auditoría | en papel | | | |
