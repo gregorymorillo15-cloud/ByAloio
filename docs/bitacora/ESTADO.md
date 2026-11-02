@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-02 09:35 · por: sesión del traspaso de las decisiones de la web, en la PC (Claude)_
+_Última actualización: 2026-11-02 09:45 · por: cierre de la sesión del traspaso de la web, en la PC (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -35,6 +35,7 @@ _Última actualización: 2026-11-02 09:35 · por: sesión del traspaso de las de
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- Sesión del 2026-11-02, mañana (decisiones de la web pasadas al registro, método v3 con medidor de contexto en los cuatro proyectos, una sola rama `main`, en la PC): ver `docs/bitacora/sesiones/2026-11-02-0913.md`.
 - Sesión del 2026-10-30, noche, al 2026-11-02 (fase 1 de Ego construida, método v2, decisiones de OpenBot pasadas, en la PC): ver `docs/bitacora/sesiones/2026-10-30-1746.md`.
 - Sesión del 2026-10-30, noche (fase 0 de Ego cerrada, revisión de Gedo Mazo en cada sesión, plantillas pospuestas, en la PC): ver `docs/bitacora/sesiones/2026-10-30-1745.md`.
 - Sesión del 2026-10-30 (pieza 0: SkillSpector y Gedo Mazo, en la PC): ver `docs/bitacora/sesiones/2026-10-30-1001.md`.
@@ -56,6 +57,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1c. **Seguridad:** resuelto el 2026-10-30: Pixel Fund quitó la dirección de su servidor de su bitácora; como todos los repositorios de Gregory son privados (y lo seguirán siendo), no se borra del historial de cambios.
 1d. **Índice del cerebro y verificación (D-0083):** `INDICE.md` (se rehace con `node scripts/indice-cerebro.js`) y `scripts/verificar-cerebro.sh` al iniciar cada sesión. Mantener: al cerrar sesión, rehacer el índice.
 1e. **Decisiones de la web (2026-11-02):** pasadas a `DECISIONES.md` y aplicada la parte «Primero» de `docs/bitacora/web/lo-que-cambia-en-el-plan.md`. Faltan sus secciones 1 a 6 (plan, especificación de Ego, fichas, otros documentos y otros proyectos), en su orden.
+1g. **Avisar a la web** que el cerebro vive en `main` (D-0154) y **comprobar el medidor de contexto** (marcó 94 % y 100 % al final de la sesión del 2026-11-02; ver si el número es real).
 1f. **Komugi (D-0151):** construirlo con la receta de D-0136 (WEB): escanear con SkillSpector `rules-distill`, `skill-stocktake`, `config-gc` y `context-and-decisions`, adaptar sus siete skills, examen y marcarlo «activo».
 2. **Etapa 1 (D-0107, D-0108):** especificación de Ego v1 y plan por entregas aprobados por ahora. **Pieza 0 en curso (D-0109, D-0110); fase 0 de Ego cerrada (D-0113).** Lo siguiente, en orden:
    - a. **Cerrar la fase 1 de Ego v1:** crear con Gregory la llave de GitHub de Ego (de grano fino, 90 días, solo lectura de Contents y Actions en ByAloio, los cuatro proyectos y `aloio-historial`; GitHub le pide su teléfono) y hacer la lectura real (`--leer` y `--buscar "Hinata"`). Avisarle antes: saldrán unos 28 avisos de órdenes escondidas que son falsas alarmas (15 en el propio plan de la fase 1) y unos 20 archivos saltados del historial. Anotar la fecha de vencimiento de la llave aquí. Después, fase 2 (cálculos).
