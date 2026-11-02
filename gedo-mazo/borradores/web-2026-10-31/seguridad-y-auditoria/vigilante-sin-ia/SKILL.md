@@ -1,7 +1,7 @@
 ---
 name: "seguridad-y-auditoria:vigilante-sin-ia"
 description: "Cómo vigila Tengen la salud de la central con un programa sin IA: lee los registros en modo solo lectura, agrupa los errores repetidos y escribe un informe en su propia carpeta. Usar para los escaneos programados de la central y cuando Ego no responde."
-origen: "Idea propia de ALOIO tomada de OpenMausBot (milind-soni/OpenMausBot, docs/sentinel.md; D-0119 (WEB) punto 2). No se copió código."
+origen: "Idea propia de ALOIO tomada de OpenMausBot (milind-soni/OpenMausBot, docs/sentinel.md; D-0149 (WEB) punto 2). No se copió código."
 licencia: "Propia de ALOIO STUDIOS. Idea de OpenMausBot (Apache 2.0, fuera de enterprise/), solo citada."
 fuentes: "docs/bitacora/web/decisiones-2026-10-30-openmausbot.md; D-0085 (Tengen); D-0042 (tope de Ego)"
 limites: "Detecta lo que deja rastro en los registros; no entiende causas. La lectura de la causa la hace Gojo o el jefe del área. El programa lo construye Construcción en Python y Maki lo audita."

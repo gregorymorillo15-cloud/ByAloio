@@ -1,7 +1,7 @@
 ---
 name: "estudio-y-metodo:busqueda-en-tres-pasos"
 description: "Cómo busca un agente en su memoria, en conversaciones pasadas o en el cerebro sin cargar todo: lista corta, contexto alrededor y detalle solo de lo elegido. Usar siempre que haya que recordar algo de antes: un cliente que vuelve, un error que ya pasó, qué se prometió."
-origen: "Idea propia de ALOIO tomada de Claude-Mem (thedotmack/claude-mem v15.7.0, flujo search, timeline, get_observations; D-0120 (WEB) idea 1). No se copió código."
+origen: "Idea propia de ALOIO tomada de Claude-Mem (thedotmack/claude-mem v15.7.0, flujo search, timeline, get_observations; D-0150 (WEB) idea 1). No se copió código."
 licencia: "Propia de ALOIO STUDIOS. Idea de Claude-Mem (Apache 2.0, núcleo abierto), solo citada."
 fuentes: "docs/bitacora/web/decisiones-2026-10-30-claude-mem.md; D-0081 (búsqueda en conversaciones de Ego); D-0083 (responder desde el cerebro con INDICE.md)"
 limites: "El ahorro de unas diez veces lo dice el autor de Claude-Mem; en ALOIO se mide con el registro de gasto de Ego, no se da por hecho. Si los tres pasos no encuentran nada, el agente dice que no lo encontró; no rellena."

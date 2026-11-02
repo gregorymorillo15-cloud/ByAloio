@@ -1,7 +1,7 @@
 ---
 name: "ego:incidentes-y-escalamientos"
 description: "Qué pasa cuando el trabajo de un agente falla, se queda quieto o espera algo que solo una persona puede dar: el aviso llega primero a su jefe, que reintenta, corrige o sube a Ego, y Ego le dice a Gregory en una o dos frases qué falta. Usar en Ego y en los ocho jefes."
-origen: "Idea propia de ALOIO tomada de OpenMausBot (milind-soni/OpenMausBot, docs/team-incidents.md y docs/team-escalations.md; D-0119 (WEB) puntos 1 y 7). No se copió código."
+origen: "Idea propia de ALOIO tomada de OpenMausBot (milind-soni/OpenMausBot, docs/team-incidents.md y docs/team-escalations.md; D-0149 (WEB) puntos 1 y 7). No se copió código."
 licencia: "Propia de ALOIO STUDIOS. Idea de OpenMausBot (Apache 2.0, fuera de enterprise/), solo citada."
 fuentes: "docs/bitacora/web/decisiones-2026-10-30-openmausbot.md; D-0033; D-0034; D-0057; D-0074"
 limites: "El jefe nunca resuelve lo que solo Gregory puede dar (una clave, un permiso, una aprobación de nivel 1): lo nombra y se detiene. Los 20 minutos de quietud son el valor de OpenMausBot; en ALOIO se ajustan con el uso."

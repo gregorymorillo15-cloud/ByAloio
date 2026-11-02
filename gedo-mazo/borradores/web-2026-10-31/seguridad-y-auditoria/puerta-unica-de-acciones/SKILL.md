@@ -1,7 +1,7 @@
 ---
 name: "seguridad-y-auditoria:puerta-unica-de-acciones"
 description: "Cómo pasa toda acción de un agente por una sola puerta que aplica las reglas, deja registro antes de actuar y respeta la aprobación sellada de Gregory; y qué puede y qué no puede hacer Ego sobre los demás agentes. Usar al diseñar, construir o auditar cualquier acción con efecto."
-origen: "Idea propia de ALOIO tomada de OpenBot (CopilotKit/OpenBot, docs/architecture.md y server/src/approvals/; D-0116 (WEB) puntos 1 a 5 y 9) y de OpenMausBot (milind-soni/OpenMausBot, docs/mcp-server.md; D-0119 (WEB) punto 5). No se copió código."
+origen: "Idea propia de ALOIO tomada de OpenBot (CopilotKit/OpenBot, docs/architecture.md y server/src/approvals/; D-0116 (WEB) puntos 1 a 5 y 9) y de OpenMausBot (milind-soni/OpenMausBot, docs/mcp-server.md; D-0149 (WEB) punto 5). No se copió código."
 licencia: "Propia de ALOIO STUDIOS. Ideas de OpenBot (MIT) y OpenMausBot (Apache 2.0, fuera de enterprise/), solo citadas."
 fuentes: "docs/bitacora/web/decisiones-2026-10-30-openbot.md; docs/bitacora/web/decisiones-2026-10-30-openmausbot.md; D-0051; D-0057"
 limites: "Es el diseño de la puerta, no la puerta: el programa lo construye Construcción en la entrega en que Ego empiece a aprobar o ejecutar (D-0051) y lo audita Maki. Hasta entonces, las reglas de D-0057 se cumplen por instrucción."

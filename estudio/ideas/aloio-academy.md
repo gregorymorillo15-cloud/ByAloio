@@ -11,11 +11,11 @@ Un proyecto propio en el que lleva tiempo pensando, sin nada redactado todavía.
 | # | Pieza | Estado | Qué hay |
 | --- | --- | --- | --- |
 | 1 | Vigilar novedades y distinguir una tendencia real del ruido | encontrada | Kite y su vigilancia (D-0081); `lectura-web-ligera` con Lightpanda (D-0121 (WEB)); el ciclo de aprendizaje aplicado a temas (D-0124 (WEB)) |
-| 2 | Investigar a fondo, con fuentes citadas | encontrada | Kite con `deep-research` y `grounded-citations` (Gedo Mazo); `busqueda-en-tres-pasos` (D-0120 (WEB)) |
+| 2 | Investigar a fondo, con fuentes citadas | encontrada | Kite con `deep-research` y `grounded-citations` (Gedo Mazo); `busqueda-en-tres-pasos` (D-0150 (WEB)) |
 | 3 | Armar currículums completos (cursos, rutas, diplomados) | encontrada | OpenMAIC: agente que planifica currículos de varias lecciones (en reserva) |
 | 4 | Producir clases en varios formatos (diapositivas, voz, video, pizarra, preguntas) | encontrada | OpenMAIC (clases interactivas, exportación a PowerPoint o HTML); voces de agentes con Voicebox y Pipecat (D-0077); Reels Studio (motor propio de video); Diagram Design (D-0095) |
 | 5 | Revisión de exactitud antes de publicar | encontrada (falta definir quién revisa los temas grandes) | `reporte-sin-adivinar` y la revisión desde cero de los jefes (D-0034); sugerencia: un experto humano para los temas grandes |
-| 6 | Profesores como agentes con identidad propia | encontrada | `equipo-desde-archivo` (D-0119 (WEB)); personajes 3D del método de la oficina (D-0059 a D-0066) |
+| 6 | Profesores como agentes con identidad propia | encontrada | `equipo-desde-archivo` (D-0149 (WEB)); personajes 3D del método de la oficina (D-0059 a D-0066) |
 | 7 | Plataforma para alumnos (cuentas, avance, pagos) | encontrada (salvo los pagos) | DeepTutor: cuentas de alumno y de tutor (padre o encargado), varios usuarios aislados, avance, tablero de tareas, práctica diaria y banco de preguntas. OpenMAIC guarda el avance de cada alumno. Pagos: enlace de pago en RD sin decidir (D-0099) |
 | 8 | Validez de los títulos («diplomado», «universidad») en RD | falta | Pregunta legal: con qué entidad y requisitos; Kurapika y Beans |
 | 9 | Derechos de las fuentes: explicar con palabras propias, sin copiar cursos ni artículos | lista (como regla) | Regla de licencias de Desmonte (D-0092); caso `devops-exercises` (fuera por licencia, 2026-10-31); Cheadle revisa |
@@ -38,8 +38,8 @@ Un proyecto propio en el que lleva tiempo pensando, sin nada redactado todavía.
 | 2026-10-31 | `teach`: enseñar en varias sesiones con el motivo del alumno, lecciones en HTML, fuentes de confianza y registros de lo aprendido | `mattpocock/skills`, MIT | 3, memoria de cada alumno (deseable) | D-0130 (WEB) (reserva) |
 | 2026-10-31 | OpenMAIC: clases interactivas con profesor y compañeros IA | `THU-MAIC/OpenMAIC`, MIT | 3, 4, alumnos (7, parcial), lectura de documentos | Web, 2026-10-31 (reserva) |
 | 2026-10-30 | Lightpanda: leer la web barato y con guiones sin IA | `lightpanda-io/browser`, AGPL-3.0 (solo como programa aparte) | 1 | D-0121 (WEB) |
-| 2026-10-30 | Búsqueda en tres pasos y recuerdos con número y tipo | `thedotmack/claude-mem` (idea), Apache 2.0 | 2 | D-0120 (WEB) |
-| 2026-10-30 | Equipo de agentes desde un archivo, incidentes al jefe | `milind-soni/OpenMausBot` (idea), Apache 2.0 | 6 | D-0119 (WEB) |
+| 2026-10-30 | Búsqueda en tres pasos y recuerdos con número y tipo | `thedotmack/claude-mem` (idea), Apache 2.0 | 2 | D-0150 (WEB) |
+| 2026-10-30 | Equipo de agentes desde un archivo, incidentes al jefe | `milind-soni/OpenMausBot` (idea), Apache 2.0 | 6 | D-0149 (WEB) |
 | 2026-10-29 | Voces de agentes y conversación en vivo | Voicebox, Pipecat (propuesta de D-0077) | 4 | D-0077 |
 | 2026-10-31 | Lista de lecturas sobre cómo se construyen agentes (artículos de Anthropic, OpenAI, Google, Martin Fowler y otros) y plantillas: material para una lección | `ai-boost/awesome-harness-engineering`, CC0 | contenido de lecciones (deseable) | D-0134 (WEB) |
 | 2026-10-31 | Reporte sin adivinar y ciclo de aprendizaje | Propias de ALOIO | 5, deseables | D-0122 (WEB), D-0124 (WEB) |

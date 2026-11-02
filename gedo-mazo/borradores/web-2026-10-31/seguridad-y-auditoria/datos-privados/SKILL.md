@@ -1,7 +1,7 @@
 ---
 name: "seguridad-y-auditoria:datos-privados"
 description: "Cómo trata un agente lo privado: lo marcado con la etiqueta de privado se usa en el momento y nunca se guarda; las claves nunca entran a la conversación ni a los registros. Usar cuando Gregory, un cliente o un documento traen claves, cuentas, montos o datos personales."
-origen: "Idea propia de ALOIO tomada de Claude-Mem (thedotmack/claude-mem v15.7.0, etiqueta <private>; D-0120 (WEB) idea 2) y de OpenBot (CopilotKit/OpenBot, revisado el 2026-10-30; D-0116 (WEB) punto 7). No se copió código."
+origen: "Idea propia de ALOIO tomada de Claude-Mem (thedotmack/claude-mem v15.7.0, etiqueta <private>; D-0150 (WEB) idea 2) y de OpenBot (CopilotKit/OpenBot, revisado el 2026-10-30; D-0116 (WEB) punto 7). No se copió código."
 licencia: "Propia de ALOIO STUDIOS. Ideas de Claude-Mem (Apache 2.0) y OpenBot (MIT), solo citadas."
 fuentes: "docs/bitacora/web/decisiones-2026-10-30-claude-mem.md; docs/bitacora/web/decisiones-2026-10-30-openbot.md; D-0047; D-0057 (datos de clientes); D-0108 (bóveda de llaves)"
 limites: "La etiqueta protege la memoria del agente, no el proveedor de IA: lo privado igual viaja a la IA en el momento, por eso solo a una IA que no entrene con los datos (D-0082). No reemplaza la bóveda de llaves: una clave que se usa seguido va a la bóveda, no a un mensaje."

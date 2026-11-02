@@ -18,7 +18,7 @@ _Creado el 2026-11-01. Lo cuidan **Kurapika** (políticas y privacidad), **Gojo*
 | Liderazgo y roles | Gregory decide; niveles de aprobación; Gojo y Kurapika pueden frenar | D-0057, D-0096, `estudio/organigrama-empresa.md` |
 | Control de acceso y claves | Claves cifradas (`systemd-creds`), puerta única, aprobación sellada, verificación en dos pasos en Telegram, prueba automática contra claves en el repositorio | D-0108, D-0116 (WEB), D-0117 (WEB), `central/tests` |
 | Registro de actividad | Camino de cada respuesta; registro de acciones con «quién lo inició» | D-0067, D-0116 (WEB) |
-| Incidentes | Tengen y Gojo; escalamientos al jefe y a Ego | D-0085, D-0119 (WEB) |
+| Incidentes | Tengen y Gojo; escalamientos al jefe y a Ego | D-0085, D-0149 (WEB) |
 | Respaldos | El vigía avisa si un respaldo falla | `estudio/resumenes-del-vigia.md` |
 | Proveedores y software de terceros | Fallos conocidos antes de instalar, revisión de licencias, SkillSpector, IA que no entrena con los datos | Regla de oro, D-0092, D-0094, D-0082 |
 | Desarrollo seguro | TDD, revisiones, auditorías de seguridad | Método ALOIO, fichas de Construcción y Seguridad |

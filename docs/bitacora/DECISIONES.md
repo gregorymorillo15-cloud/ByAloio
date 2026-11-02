@@ -580,3 +580,1022 @@ Gregory: «okey si» (tarea 9 de la fase 1 de Ego, D-0054, especificación §2.1
 - **Qué cambia:** la plantilla del diario lleva `- **Agentes:** Nombre: APROBADO; Nombre: DEVUELTO (N hallazgos)` (o `ninguno`) y `/cerrar-sesion` pide llenarla. Ego la lee de `ultima-sesion.md` en `estado-vivo` para el resumen diario.
 - **Cómo llega a los proyectos:** el kit pasa a v2 (`estudio/metodo-aloio/regularizar/v2.md`); en cada uno de los cuatro proyectos se deja `REGULARIZAR-METODO-ALOIO.md` y su agente lo aplica cuando Gregory dice «trae lo nuevo de GitHub». Cada subida a un proyecto se le confirma a Gregory antes.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0121 (WEB) · 2026-10-30 · Lightpanda, navegador para los agentes, en el servidor y sin enviar datos a terceros
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-30-lightpanda.md` el 2026-11-02._
+Repositorio `github.com/lightpanda-io/browser`, de Lightpanda, revisado el 2026-10-30. Navegador sin pantalla hecho desde cero para agentes (no es Chrome): abre páginas, ejecuta su JavaScript y entrega el contenido como texto ordenado (Markdown), PDF o datos estructurados (JSON-LD, OpenGraph, etiquetas meta). Se maneja con Playwright o Puppeteer, trae servidor MCP con sesiones aisladas (página y cookies propias por agente) y un modo agente que guarda lo aprendido como guion (PandaScript) que se repite sin IA. Según su prueba con 100 páginas: 123 MB de memoria contra 2 GB de Chrome, y 5 segundos contra 46.
+
+**Gregory aprobó usarlo** como herramienta aparte, con estas condiciones:
+
+1. **Licencia AGPL-3.0:** obliga a abrir lo que se construye con su código. Por la regla de Desmonte (D-0092), **no se copia nada de su código**; se usa como programa aparte, sin modificarlo, hablándole desde afuera (Playwright, Puppeteer o MCP). **Cheadle revisa la licencia antes de instalar** (Kurapika aprueba).
+2. **Dónde vive: en el servidor**, dentro de Docker, con versión fija (no `latest`), abierto solo para el propio servidor (`127.0.0.1`). No hay versión para Windows (solo dentro de WSL, que pide administrador): **no va en la PC de CERTV**.
+3. **Sin envío de datos a terceros desde la instalación (pedido de Gregory).** Lightpanda envía datos de uso por defecto. Se instala desde el primer arranque con:
+   - `LIGHTPANDA_DISABLE_TELEMETRY=true` (apaga el envío de datos de uso a Lightpanda);
+   - `LIGHTPANDA_DISABLE_CORE_DUMP=1` (si falla, no deja en disco una copia de la memoria con el contenido de las páginas que leía);
+   - el **modo agente** queda apagado por defecto: manda el contenido de las páginas a un proveedor de IA. Se usa solo para aprender un guion nuevo, con una IA que no entrene con los datos (D-0082), y nunca con datos de clientes sin su permiso. Los guiones ya aprendidos corren sin IA.
+
+   Ejemplo de arranque: `docker run -d --name lightpanda -e LIGHTPANDA_DISABLE_TELEMETRY=true -e LIGHTPANDA_DISABLE_CORE_DUMP=1 -p 127.0.0.1:9222:9222 lightpanda/browser:<versión fija>`.
+
+   **Comprobación:** después de instalar, Tengen revisa que el contenedor no se conecte a los servidores de Lightpanda; la revisión se repite al actualizar la versión.
+4. **Respeta las reglas para robots** de cada página (`--obey-robots`) siempre.
+5. **Cada agente con su sesión aislada** (D-0117 (WEB)), y cada visita pasa por la puerta única y queda registrada (D-0116 (WEB)).
+6. **No es Chrome completo:** algunas páginas pesadas o con protección contra robots fallan y sus capturas son solo de texto. Para pruebas visuales (ANBU 13) y las capturas del panel 3D de Pixel Fund se sigue usando Chromium.
+7. Instalarlo es **nivel 1** (regla de oro): antes se revisan sus fallos conocidos.
+
+**Dónde se usa y qué mejora:**
+
+1. **Neji y Nobara:** revisar la página de un posible cliente (servicios, contacto) antes de contactarlo. **Mejora:** decenas de negocios en el servidor mediano sin ahogar a ADJUDICADO ni a Pixel Fund, respetando las reglas para robots.
+2. **Sakura y ANBU 14 (SEO):** en el diagnóstico de 50 USD, ver en segundos si el negocio aparece bien en Google y en redes (título, descripción, imagen al compartir). **Mejora:** un hallazgo concreto y medible para el informe, sin gastar IA en la parte técnica.
+3. **Kite:** vigilancia de Hermes cada lunes (D-0081) y de ECC cada mes (D-0074): baja la página como texto ordenado y solo lo que cambió va a la IA. **Mejora:** menos gasto.
+4. **Ijichi y Beans:** avisos de cambios en páginas oficiales (DGII, ONAPI). La IA aprende una vez dónde mirar; después el guion revisa cada semana sin IA. **Mejora:** vigilancia constante sin gastar del tope de Ego (D-0042), como el vigilante sin IA de Tengen (D-0149 (WEB)).
+5. **Maki:** recorrer el sitio completo de un cliente en una auditoría, siempre con permiso (como con Lee Bryan, D-0088). **Mejora:** auditorías más completas en menos tiempo.
+
+**Dónde no entra:** ADJUDICADO lee la DGCP por su API (su cliente de 25 servicios), no navegando.
+
+**Para aplicar en VS Code:**
+- Fichas (`gedo-mazo/agentes/empresa/aprobado-2026-10-30/`): agregar Lightpanda como herramienta a Neji, Nobara, Sakura, ANBU 14, Kite, Ijichi, Beans y Maki; a Tengen, la comprobación del punto 3; a Cheadle, la revisión de la licencia.
+- `docs/PLAN.md`: la instalación va con la entrega en que Ego vaya al servidor (fase 6, D-0113), no antes.
+- `gedo-mazo/reserva.md`: la skill oficial (`lightpanda-io/agent-skill`) queda en reserva, pendiente de SkillSpector (D-0094).
+
+## D-0122 (WEB) · 2026-10-31 · Las habilidades de los repositorios revisados pasan a Gedo Mazo y se reparten entre los agentes
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-actualizacion-general.md` el 2026-11-02._
+Gregory: «quiero que todas esas nuevas habilidades que hemos sacado de estos repositorios pasen al Gedo Mazo y sean aplicadas a otros agentes que también puedan sacarle provecho, mejorar algo que ya tienen diseñado. Una actualización general».
+
+**1. Dos ideas nuevas de OpenBot para los agentes que informan** (de su catálogo de agentes de ejemplo, `examples/fintech/catalog/`, MIT; solo la idea):
+- **Nombrar lo que no se encontró** (agente «research desk»): todo informe termina con «Lo que no pude encontrar», cada dato faltante como pregunta abierta, nunca rellenado con una suposición. Va con la regla de oro (FALTA).
+- **No adivinar** (agente revisor de gastos): una cifra ilegible se reporta como ilegible; si una herramienta falla, se dice y se detiene; un límite «de memoria» no cuenta.
+
+Las dos entran en la skill `estudio-y-metodo:reporte-sin-adivinar`, junto con las cuatro categorías de D-0116 (WEB) punto 13.
+
+**2. Sakura** suma la búsqueda en tres pasos (D-0150 (WEB) idea 1), para recordar diagnósticos de clientes que vuelven o de negocios parecidos, y `reporte-sin-adivinar`.
+
+**3. Doce skills nuevas, en borrador para Gedo Mazo** (`gedo-mazo/borradores/web-2026-10-31/`): skills propias de ALOIO escritas a partir de las ideas de OpenBot (D-0116 (WEB), D-0117 (WEB)), OpenMausBot (D-0149 (WEB)), Claude-Mem (D-0150 (WEB)) y Lightpanda (D-0121 (WEB)), sin copiar código. Con el encabezado obligatorio de `CATALOGO.md` (`escaneo: "pendiente"`); `node scripts/revisar-gedo-mazo.js` pasa.
+
+| Skill | Para quién (resumen) |
+| --- | --- |
+| `estudio-y-metodo:memoria-de-agente` | Todos; la cuida Komugi |
+| `estudio-y-metodo:busqueda-en-tres-pasos` | Ego, jefes, Hinata, Sakura, Killua, Gon, Shoko, Kite, Komugi |
+| `estudio-y-metodo:reporte-sin-adivinar` | Jefes, Sakura, Neji, Kite, Mei Mei, Ijichi, Beans, Cheadle, Shoko, Maki, Razor |
+| `estudio-y-metodo:equipo-desde-archivo` | Ego, Netero, Komugi, Kakashi |
+| `estudio-y-metodo:lectura-web-ligera` | Neji, Nobara, Jiraiya, Sakura, ANBU 14, Kite, Ijichi, Beans, Maki |
+| `seguridad-y-auditoria:datos-privados` | Todos |
+| `seguridad-y-auditoria:sobre-de-contenido-externo` | Todos; revisa ANBU 9 |
+| `seguridad-y-auditoria:vigilante-sin-ia` | Tengen, Gojo |
+| `seguridad-y-auditoria:puerta-unica-de-acciones` | Ego, Gojo, Tengen, Maki, Kakashi, ANBU 2, ANBU 9 |
+| `ego:incidentes-y-escalamientos` | Ego y los ocho jefes; todos levantan la bandera |
+| `ego:tareas-programadas-con-limites` | Ego, Kite, Ijichi, Beans, Tengen, Netero, Komugi |
+| `construccion:caja-con-terminal` | Maki, Dwun, Razor, Netero, Tengen si hace falta, ANBU 2 |
+
+El detalle por agente, con qué mejora en lo que ya tenía diseñado, está en `gedo-mazo/borradores/web-2026-10-31/asignacion-por-agente.md`.
+
+**Para aplicar en VS Code:**
+1. Pasar cada borrador por la aduana de `CATALOGO.md`: SkillSpector en la PC (Netero), lectura de hallazgos, segundo escaneo al 100 %, registro en la tabla. Entrar a Gedo Mazo es nivel 1: Gregory lo aprueba al ver los escaneos.
+2. Al entrar, mover cada carpeta a `gedo-mazo/skills/<departamento>/<skill>/`.
+3. Agregar las skills a las fichas de `gedo-mazo/agentes/empresa/aprobado-2026-10-30/` según `asignacion-por-agente.md` (desde la nube no se editan, para no chocar con la PC).
+4. Especificación de Ego v1, versión 2 (D-0108): ver que incluya `memoria-de-agente`, `busqueda-en-tres-pasos`, `datos-privados`, `sobre-de-contenido-externo` y los límites de Ego de `puerta-unica-de-acciones`.
+
+La ficha de cargo de Sakura (documento en claude.ai: https://claude.ai/artifact/9DtiTyWAUchNCz1Asxkr3L) ya muestra lo que le toca.
+
+## D-0123 (WEB) · 2026-10-31 · Cómo se manejan las falsas alarmas de SkillSpector
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-falsas-alarmas.md` el 2026-11-02._
+Gregory: «apruebo». Amplía D-0094, D-0109 y D-0110 sin bajar la guardia: más rápido con lo inofensivo, igual de estricto con lo que podría sacar datos.
+
+**Punto de partida (revisión de los 104 informes de `gedo-mazo/escaneos/`, 2026-10-31):** no se detectó nada malicioso. Siete skills tuvieron avisos altos, tres con «no instalar» (`git-workflow` 63, `safety-guard` 54, `agent-evaluator` 54); todos falsas alarmas, aprobadas en D-0110. Un solo aviso real menor (versión sin fijar en `git-workflow`). Las nueve versiones adaptadas de Ego salieron con riesgo 0.
+
+1. **Lista de falsas alarmas conocidas** en `gedo-mazo/falsas-alarmas.md`, que cuida Netero: cada tipo de aviso que se repite, con un ejemplo y el porqué. Primeras entradas, tomadas de los informes:
+   - **TM1:** comandos delicados mostrados como ejemplo o como lo que no se hace.
+   - **PE3:** menciones a archivos de claves (`.env`) para enseñar a protegerlos.
+   - **AE1:** enlaces a otros archivos de la misma skill.
+   - **P2:** comentarios para quien edita un archivo.
+   - **LP3:** la skill no declara permisos.
+   - **SC2, TR2, PE2:** listas de comandos permitidos o prohibidos que la skill usa para frenarlos.
+   - **RA2:** guardar un plan, una nota o una copia que el usuario pide.
+   - **EA2:** pasos o tablas de revisión.
+
+   Cada aviso nuevo se compara contra la lista. Si encaja, se explica con su entrada; si no, se lee como nuevo.
+2. **Línea roja que la lista nunca toca:** todo aviso que hable de **buscar o leer claves, enviar datos afuera, conectarse a un servidor, ejecutar algo descargado o dejar algo corriendo a escondidas** va siempre a Gojo, aunque se parezca a una entrada de la lista. Es lo que hacía la skill trampa de NVIDIA (riesgo 100, D-0109).
+3. **Nuestras skills no disparan alarmas:** al adaptar o escribir una skill, (a) se declaran sus permisos en el encabezado (`allowed-tools`), lo que resuelve LP3, y (b) se reescriben los ejemplos que confunden al detector sin perder lo que enseñan. Se aplica a las adaptaciones pendientes y a los 12 borradores de D-0122 (WEB). El segundo escaneo al 100 % sigue igual (E-0011).
+4. **Revisión con IA solo donde hace falta:** la etapa con IA de SkillSpector se usa solo en skills con avisos altos, con su llave aparte y su tope, midiendo su costo como la de Maki (D-0091). Activarla es nivel 1. Llave y tope: FALTA.
+5. **Aprobación por lote:** a Gregory le llega un paquete con dos partes: las skills con solo falsas alarmas de la lista, cada una explicada, y las que tienen algo real o dudoso, ya revisadas por Gojo. Así se aprobó en D-0110; ahora es la forma fija.
+6. **Medición:** Tengen repite el escaneo cada mes y anota cuántas falsas alarmas da cada tipo de aviso. Si un tipo resulta siempre falso, se documenta mejor; si alguna vez resulta real, sale de la lista. Cambiar la lista es nivel 1.
+
+**Para aplicar en VS Code:**
+- Crear `gedo-mazo/falsas-alarmas.md` con las entradas del punto 1, cada una con un informe de `escaneos/` como ejemplo.
+- Agregar al paso 2 de la aduana de `CATALOGO.md`: «comparar contra `falsas-alarmas.md`; la línea roja va siempre a Gojo».
+- Fichas: Netero (cuida la lista y arma el lote), Gojo (línea roja), Tengen (medición mensual).
+- Antes de escanear los 12 borradores de D-0122 (WEB): agregarles `allowed-tools` en el encabezado.
+
+## D-0124 (WEB) · 2026-10-31 · El ciclo de aprendizaje de ALOIO, con dueño y calendario
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-ciclo-de-aprendizaje.md` el 2026-11-02._
+Gregory preguntó si el sistema puede aprender de lo que le pasa: notar solo un problema que se repite, preparar una solución (una skill o lo que haga falta) y aplicarla para arreglarlo de forma definitiva. Respuesta: sí, salvo instalarla, que queda en sus manos (nivel 1). Gregory: «sí, regularízalo; eso es un diferenciador de mi empresa que en el futuro puedo usar como plus para ventas».
+
+**Qué se regulariza:** las piezas ya aprobadas, que estaban repartidas en varias fichas, se unen en un ciclo con dueño, calendario y registro:
+- **Detectan:** lecciones activas de la bitácora, `growth-log` (Ego, Netero, Komugi), los recuerdos `error-arreglado` y los incidentes, y la medición de Tengen.
+- **Escriben la solución:** `skill-authoring` (Netero) y `rules-distill` (Komugi).
+- **Comprueban que se cumple:** `skill-comply` (Netero).
+
+1. **Dueño: Netero.** Lo ayudan Komugi, Tengen, Gojo y Kite.
+2. **Seis pasos:** detectar, proponer (la solución más pequeña que arregle de raíz: una línea de regla o ficha, una entrada de lista o una skill), probar con casos reales, aduana (SkillSpector con la lista de falsas alarmas y la línea roja, D-0123 (WEB)), aprobación de Gregory en el lote y medición un mes después.
+3. **Cuándo entra un tema:**
+   - una causa que se repite dos veces o más;
+   - el mismo error en varios agentes;
+   - incidentes repetidos;
+   - un tipo de aviso de SkillSpector que sale siempre igual;
+   - devoluciones repetidas de un jefe;
+   - una corrección que Gregory hace más de una vez.
+4. **Registro:** `estudio/aprendizaje/ciclos.md`, con número `C-0001`, evidencia, solución, aprobación y medición.
+5. **Calendario:** mensual, con el informe de calidad de Netero (D-0074). Lo de seguridad lo abre Gojo al momento.
+6. **Línea roja:** ninguna solución puede dejar de revisar un aviso de la línea roja, bajar un nivel de aprobación, desactivar una prueba ni dar un permiso nuevo sin decirlo. Si no hay otra forma, se presenta como decisión de Gregory, con Gojo. Por esto se dejó fuera en su momento `darwinian-evolver` de Hermes, que cambia instrucciones solo.
+7. **La instalación sigue siendo de Gregory:** cambiar Gedo Mazo, una ficha, una regla o el `CLAUDE.md` es nivel 1 (D-0057).
+8. **Diferenciador de ventas (dicho por Gregory):** el ciclo es un plus para vender: un sistema que aprende de sus errores, con un humano que aprueba cada cambio. **Regla:** lo que se diga a un cliente sale de los ciclos cerrados y medidos (problema, solución, antes y después), nunca de una promesa (regla del cerebro; D-0073). Jiraiya y Sai lo usarán cuando haya ciclos cerrados que mostrar; mostrar un caso de cliente necesita su permiso escrito (D-0057).
+
+**Skill en borrador:** `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/ciclo-de-aprendizaje/SKILL.md` (pasa por la aduana como las otras 12 de D-0122 (WEB)).
+
+**Para aplicar en VS Code:**
+- Crear `estudio/aprendizaje/ciclos.md` con su plantilla. Primer tema candidato: «no reutilizar un campo para dos cosas distintas» (E-0005, E-0006), que ya es lección activa.
+- Fichas: Netero (dueño del ciclo), Komugi, Tengen, Gojo y Kite (ayudan); Jiraiya y Sai (usar los ciclos cerrados como evidencia de venta).
+- `estudio/servicios-y-precios.md` o `estudio/empresa.md`: anotar el ciclo como diferenciador, con su regla de evidencia.
+
+## D-0125 (WEB) · 2026-10-31 · Sección de ideas a futuro en el cerebro y un radar que las compara con todo lo nuevo
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-ideas-a-futuro.md` el 2026-11-02._
+Gregory: busca continuamente repositorios, videos de Instagram, skills y novedades para ver cómo usarlos en sus proyectos. Pide una sección del cerebro para **ideas a futuro**, y que todo lo que se revise (lo que él manda y lo que encuentran los agentes) se compare **también con esas ideas**, no solo con la central y los proyectos. Así el cerebro va asimilando las herramientas que harán falta, y **cualquier agente le avisa** cuando una idea ya tenga piezas suficientes para plantear su desarrollo y su plan de implementación. Quiere un cerebro **proactivo**, que sepa lo que quiere a futuro y le sugiera cosas.
+
+1. **Sección nueva:** `estudio/ideas/`, con `LEEME.md` (tabla de ideas, formato de cada ficha, cómo se alimenta, cuándo avisa y reglas) y una ficha por idea. Cada ficha tiene:
+   - la idea en palabras de Gregory;
+   - las piezas necesarias (imprescindibles y deseables), cada una «lista», «encontrada» o «falta»;
+   - las piezas encontradas, con su fuente;
+   - las preguntas abiertas;
+   - un umbral de aviso.
+2. **Primeras ideas:**
+   - **ALOIO Academy** (`aloio-academy.md`): academia viva impulsada por IA, con profesores agentes que investigan lo nuevo y arman lecciones, currículums y diplomados. Nombre supuesto por la web a partir del dictado; Gregory lo confirma. Ya comparada con todo lo revisado del 29 al 31 de octubre: 7 de 9 piezas imprescindibles con algo (6 encontradas, 1 lista como regla), ninguna probada; faltan la plataforma para alumnos y la validez de los títulos en RD.
+   - **Kage Bunshin** (`kage-bunshin.md`): replicar el sistema de ALOIO en otras empresas. Pasa aquí desde las decisiones pendientes de `ESTADO.md`; 2 de 5 piezas encontradas.
+3. **OpenMAIC** queda en reserva como opción para el futuro, sin uso por ahora (Gregory, 2026-10-31), y es la primera pieza encontrada de ALOIO Academy.
+4. **Regla para toda revisión:** cada repositorio, video, skill o herramienta que se revise (en la web, en VS Code o por un agente) termina con **«¿Sirve a una idea a futuro?»**; si sirve, se anota en la ficha de la idea.
+5. **Quién:**
+   - **Kite** es dueño del radar.
+   - **Neji** y todo agente que lea algo de afuera también comparan.
+   - **Komugi** cuida los archivos.
+   - **Ego** avisa a Gregory.
+
+   Skill en borrador: `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/radar-de-ideas/SKILL.md` (pasa por la aduana con las otras).
+6. **Avisos:**
+   - **Hallazgo:** algo cubre una pieza que estaba en falta; va en el resumen del día.
+   - **Madurez:** todas las piezas imprescindibles listas o encontradas y sin bloqueo legal abierto. Ego escribe: «ALOIO Academy ya tiene piezas para plantear su etapa cero», con la lista y sus fuentes. Gregory decide si empieza (nivel 1).
+   - **Mensual:** en el informe de Kite.
+7. **Límite:** guardar una idea no compromete nada. No se programa, no se compra y no se instala nada por ella hasta que Gregory diga que empieza («profundidad antes que cantidad»). No se agrega a una idea nada que Gregory no dijo sin marcarlo como sugerencia.
+
+**Para aplicar en VS Code:**
+- Agregar `estudio/ideas/` al `INDICE.md` (se rehace solo) y al plan maestro (`estudio/plan-sistema-aloio.md`) como sección aparte.
+- En `docs/bitacora/ESTADO.md`, cambiar la línea de Kage Bunshin en «Decisiones pendientes» por un enlace a `estudio/ideas/kage-bunshin.md`.
+- Fichas: Kite (dueño del radar y del informe mensual de ideas), Neji, Komugi y Ego (aviso de hallazgo y de madurez).
+- Especificación de Ego: el aviso de madurez y el de hallazgo entran cuando Ego tenga resumen diario (fase 4).
+- Pasar `radar-de-ideas` por la aduana con las otras 13 de D-0122 (WEB) y D-0124 (WEB).
+
+## D-0126 (WEB) · 2026-10-31 · Costo estimado antes de aprobar y memoria en tres capas para Ego
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-ideas-deeptutor-para-ego.md` el 2026-11-02._
+Gregory: «bien, aprobado». DeepTutor (`HKUDS/DeepTutor`, Apache 2.0, v1.7.0) queda en reserva como pieza de ALOIO Academy, sin uso por ahora (`gedo-mazo/borradores/web-2026-10-31/reserva-web.md`; ficha `estudio/ideas/aloio-academy.md`). De él se toman dos ideas para Ego. **No se instala nada:** Construcción las escribe en Python, desde cero y sin copiar código (aunque Apache 2.0 lo permitiría con su aviso), dentro de Ego y sin bibliotecas nuevas, como pide la fase 0 (D-0113).
+
+1. **Costo estimado antes de aprobar.** Antes de un encargo que use IA, Ego calcula cuánto costará con el tamaño del trabajo y el precio del modelo de su configuración (nunca de memoria). Si pasa de un monto, pregunta antes: «este encargo costará unos X dólares, ¿lo apruebas?».
+   - **Monto que dispara la pregunta:** FALTA; lo fija Gregory, y cambiarlo es nivel 1.
+   - Se suma a `ego:cost-aware-llm-pipeline`, que hoy cuenta lo gastado y se detiene en el tope de 50 USD (D-0042). Ahora también avisa **antes** de gastar.
+   - **Entra en la fase 4 de Ego v1 (la IA).**
+2. **Memoria en tres capas, enlazada a su evidencia.** La memoria de Ego (SQLite, fase 0) se ordena en tres niveles:
+   - **lo que pasó:** el registro de conversaciones y hechos;
+   - **el resumen:** lo que se sabe de cada tema;
+   - **la conclusión:** lo que Ego cree de Gregory o del negocio.
+
+   Cada conclusión apunta a los hechos que la respaldan. Gregory puede ver de qué conversación salió algo que Ego «sabe», corregirlo o borrarlo. Se suma a `estudio-y-metodo:memoria-de-agente` (D-0122 (WEB)) y encaja con la araña del cerebro (D-0067).
+   - **Entra en la fase 5b de Ego v1 (aprender de Gregory, D-0047).**
+
+**Para aplicar en VS Code:**
+- `docs/especificacion/ego-v1.md` y `docs/PLAN.md`: el punto 1 en la fase 4 y el punto 2 en la fase 5b.
+- `gedo-mazo/skills/ego/cost-aware-llm-pipeline/SKILL.md`: agregar el paso «estimar antes de gastar» (cambiar una skill que ya entró la vuelve a pasar por la aduana).
+- `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/memoria-de-agente/SKILL.md`: agregar las tres capas y los enlaces a la evidencia antes de escanearla.
+- Pedirle a Gregory el monto que dispara la pregunta del punto 1.
+
+## D-0127 (WEB) · 2026-10-31 · Orkas: no se instala; sus skills de SEO y GEO y la de recrear video entran por la aduana
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-orkas.md` el 2026-11-02._
+Gregory: «sí». Repositorio `github.com/Orkas-AI/Orkas`, MIT, commit 53894cf del 2026-10-31.
+
+**Qué es:** app de escritorio (Mac y Windows) con un «Comandante» que reparte el trabajo entre 16 agentes especialistas: video, voz, imágenes, investigación, SEO, artículos, presentaciones, interfaces, Office y tiendas en línea. Puede usar también Claude Code, Codex y Hermes. Tiene proyectos con memoria, tareas para personas y agentes, avance automático y tareas programadas.
+
+**No se instala la app:**
+- Está en TypeScript y Electron, y la central va en Python con código propio (D-0029, D-0041).
+- Sus agentes se mejoran solos: revisan su actividad y cambian sus skills sin aprobación. Eso choca con la línea roja del ciclo de aprendizaje (D-0124 (WEB)).
+- Con su cuenta envía a su empresa cuándo se abre y se cierra la app, con el identificador del usuario.
+- Su modelo incluido pasa por sus servidores.
+- Su tienda de agentes baja paquetes de un almacenamiento en la nube de Tencent; nunca se usa directo.
+
+**Se copian sus skills por la aduana** (como ECC: copiar, traducir, adaptar, nota de origen y aviso MIT; SkillSpector y, si hace falta, Gojo). Cheadle revisa la licencia de cada una, porque algunas traen programas o piezas de terceros. Ruta en el repositorio: `resources/builtin/marketplace/agents/<id>/skills/`.
+
+1. **Primera tanda: SEO y GEO, 12 skills** del agente SeoGeoAgent: `seo-tech-audit`, `seo-crawl`, `seo-cwv` (velocidad), `seo-schema` (datos estructurados), `seo-keywords`, `seo-content`, `seo-opportunity`, `seo-backlink-value`, `seo-monitor`, `seo-report`, `geo-probe` y `geo-score`. **GEO** mide si un sitio aparece citado en las respuestas de las IA.
+   - **Para:** ANBU 14 (SEO), Sakura y Neji.
+   - **Mejora:** el diagnóstico de 50 USD gana un hallazgo vendible («tu negocio aparece o no cuando alguien le pregunta a una IA»), y las páginas web que construye ALOIO salen mejor posicionadas.
+   - Se combinan con `lectura-web-ligera` (Lightpanda, D-0121 (WEB)).
+2. **Segunda tanda: recrear un video de referencia** (`video-craft`, del agente VideoStudio, con su guía `reference-recreation.md`). Analiza el gancho, el orden de la información, el ritmo y el cierre de un video, y propone qué mantener y qué cambiar antes de producir.
+   - **Para:** Reels Studio (Best Vacations Tours) y Sai.
+   - Antes de adaptarla, comparar con la skill `desmontar-referencia` de Reels Studio (D-0092) y quedarse con lo mejor de las dos.
+3. **Candidatas, por decidir más adelante:** diseño de interfaces de UIDesigner (`ui-taste`, `ui-design-review` y las demás) para ANBU 7 y las landing pages, e imágenes de ImageStudio (`image-design-review`, `image-compose` y las demás) para Sai.
+4. **Pixel Fund:** los agentes de inversiones de Orkas (riesgo de cartera, pruebas de estrategias) quedan solo como referencia de análisis. Ningún agente usa dinero real (D-0035, D-0057).
+5. **ALOIO Academy:** anotado en `estudio/ideas/aloio-academy.md` como otra fuente para la pieza 4 (lecciones en video, voz y diapositivas) y la pieza 2 (investigación). No cubre la pieza en falta (títulos).
+
+**Para aplicar en VS Code:**
+- `gedo-mazo/ORIGEN.md`: agregar Orkas (MIT, commit 53894cf) y su aviso de licencia en `gedo-mazo/licencias/`.
+- Escanear con SkillSpector la primera tanda (12) y después `video-craft`, con la lista de falsas alarmas y la línea roja (D-0123 (WEB)). Llevarlas a Gregory en el lote.
+- Fichas: ANBU 14, Sakura y Neji (SEO y GEO); Sai (recrear video).
+- Reels Studio: proponer a su agente la comparación con `desmontar-referencia`.
+
+## D-0128 (WEB) · 2026-10-31 · ziwei-doushu: solo referencia; tres ideas para los productos y el diagnóstico
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-ziwei.md` el 2026-11-02._
+Gregory: «sí». Repositorio `github.com/Renhuai123/ziwei-doushu`, commit 495b79e del 2026-10-31. Código MIT; datos CC BY 4.0; las citas de Ni Haixia que trae, CC BY-NC-SA 4.0 (solo uso no comercial).
+
+**Qué es:** el motor abierto de un sitio de astrología china (Zi Wei Dou Shu, ouranic.cn), en TypeScript con Next.js y React. Calcula la carta natal y trae una base de 674.976 cartas ya interpretadas (8,7 millones de textos) y textos clásicos. Lo valioso queda cerrado: la biblioteca de reglas de interpretación, las instrucciones de la IA, el servidor, las cuentas y los pagos.
+
+**No se adopta nada como herramienta ni entra a Gedo Mazo:** su tema no tiene relación con ALOIO ni con sus productos, y lo útil está cerrado. Revisión de seguridad: no ejecuta nada al instalarse y solo llama a sus propias rutas (que no vienen incluidas); nada sospechoso.
+
+**Se toman tres ideas (solo la idea, sin código):**
+
+1. **Regalar el motor y cobrar por lo valioso** (sugerencia, no decisión). Lo gratis atrae; se cobra el análisis, la personalización y el servicio. Casos de uso:
+   - **Diagnóstico de 50 USD:** una calculadora gratis en la web de ALOIO («¿cuántas horas pierde tu negocio en tareas repetitivas?»), que termina ofreciendo el diagnóstico.
+   - **ADJUDICADO:** búsqueda pública y gratis de licitaciones abiertas; se cobran alertas a la medida, el análisis de cuáles convienen y la preparación de la oferta.
+   - **J-ROD:** anotar el partido, gratis; se cobra la transmisión con marcador y los reportes de temporada.
+   - Se decide producto por producto, como decisión de negocio (nivel 1).
+2. **Textos con reglas, no con IA.** Una biblioteca de reglas y plantillas arma la mayor parte del texto; la IA entra solo para lo que las reglas no cubren o para personalizar. Cuesta casi nada, sale igual para el mismo caso y cada frase se puede revisar. Casos de uso:
+   - **Sakura (diagnóstico):** cada hallazgo de la revisión con Lightpanda (falta la descripción para Google, no aparece en Google Maps…) sale con su texto fijo: qué falta, por qué importa y cómo se arregla; la IA escribe solo el resumen personalizado.
+   - **ADJUDICADO:** la ficha de cada licitación (monto, plazo, requisitos, documentos que faltan) se arma con reglas.
+   - **Ego:** las frases del resumen diario salen de plantillas (confirma el «calcula con código» de D-0046 y cuida el tope de D-0042).
+   - **Servicio a clientes:** correos repetidos (cotizaciones, recordatorios de pago, confirmaciones) con plantillas y reglas en vez de IA por cada uno.
+3. **Páginas para Google hechas con datos.** Una página por cada combinación con datos reales, con datos estructurados. Casos de uso:
+   - **Best Vacations Tours:** una página por destino y excursión.
+   - **ADJUDICADO:** una página por institución pública con sus licitaciones abiertas, al día con la API de la DGCP.
+   - **J-ROD:** una página por jugador y por equipo.
+   - **CASBI:** una página por sector y tipo de inmueble. **Espera a que CASBI se reencauce** (ver abajo).
+   - **Servicio a clientes:** «tu catálogo convertido en cientos de páginas que salen en Google» (ANBU 14, con las skills de SEO de Orkas, D-0127 (WEB)).
+   - **Cuidado:** Google castiga páginas vacías o casi iguales. Solo se crea una página si tiene datos reales y distintos.
+
+**Detalle de método:** quitaron toda cita que no se pudiera rastrear y cada cita lleva episodio y minuto. Ya está cubierto por la regla de fuentes citadas (D-0096) y por `reporte-sin-adivinar` (D-0122 (WEB)); se agrega a esa skill como ejemplo del nivel de exactitud (Cheadle cita el artículo de la ley; Ijichi, la norma de la DGII con número y fecha).
+
+**¿Sirve a una idea a futuro?** No a ALOIO Academy ni a Kage Bunshin.
+
+**CASBI (dicho por Gregory el 2026-10-31):** CASBI es, por ahora, un **proyecto fallido que hay que reencauzar**. Es importante tenerlo pendiente. El cerebro no tenía ficha de CASBI: se crea `proyectos/casbi.md`.
+
+**Para aplicar en VS Code:**
+- Agregar CASBI a la tabla de proyectos y a «Decisiones pendientes» de `docs/bitacora/ESTADO.md`: «Reencauzar CASBI (proyecto fallido por ahora)». Revisar si CASBI tiene repositorio y si debe entrar al cerebro en vivo (D-0079).
+- `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/reporte-sin-adivinar/SKILL.md`: agregar el ejemplo de citas exactas.
+- Fichas: Sakura (idea 2, hallazgos con texto fijo); ANBU 14 (idea 3, con su cuidado); Ging: ziwei-doushu queda como caso revisado de Desmonte, sin uso.
+- `estudio/servicios-y-precios.md`: anotar como posibles servicios las páginas hechas con datos y las plantillas con reglas (precio y alcance: FALTA).
+
+## D-0129 (WEB) · 2026-10-31 · La calidad manda; el ahorro de IA solo donde no la arriesga
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-ahorro-de-ia.md` el 2026-11-02._
+Gregory: «aprobado». Pidió priorizar la calidad del trabajo y ahorrar donde sea posible sin arriesgarla.
+
+**Regla de fondo:** se ahorra en lo que el agente **lee, cuenta y vigila**; nunca en lo que **piensa, decide o sale a nombre de ALOIO**. Un ahorro solo se aplica si se puede medir que el resultado no empeora.
+
+**Corrección a lo dicho en la conversación:** Ego ya elige el modelo según lo difícil de la tarea (`ego:cost-aware-llm-pipeline`). Lo que faltaba es extender esa regla a los demás agentes.
+
+### 1. Dónde sí se ahorra
+1. **Contar y calcular con código, nunca con IA:** semáforo, porcentaje de automatización, conteos de los informes de Netero y totales de Mei Mei. Aquí el ahorro además mejora la calidad.
+2. **Vigilar sin IA:** el vigilante de Tengen (D-0149 (WEB)) y los guiones de Lightpanda en DGII y ONAPI (D-0121 (WEB)). Condición: si el guion no encuentra lo que busca, avisa (nunca falla en silencio), y una vez al mes se revisa con IA.
+3. **Leer menos, no pensar menos:** `INDICE.md` (D-0083), búsqueda en tres pasos (D-0150 (WEB)), skills que se cargan solo cuando hacen falta (D-0030), páginas como texto ordenado y solo lo que cambió para Kite (D-0121 (WEB)).
+4. **Modelo barato solo para tareas mecánicas:** clasificar avisos, ordenar datos, resumir con números ya calculados, dar formato y traducir informes de herramientas. La regla de Ego se extiende a todos los agentes.
+5. **Reaprovechar las instrucciones largas** (ficha y skills que se repiten en cada llamada): misma respuesta, menos costo. Está en la skill de Ego; se lleva a todos.
+6. **Plantillas con reglas** (D-0128 (WEB), idea 2): textos internos repetidos, el guion de Hinata y los hallazgos técnicos del diagnóstico.
+7. **Frenos de gasto:** costo estimado antes de aprobar (D-0126 (WEB)), límites de tareas programadas (D-0116 (WEB) punto 8) y tope por llave (D-0042, D-0091).
+
+### 2. Dónde se ahorra con condición
+- **Comprimir conversaciones** (D-0081): sí en la charla general con Ego. **Nunca** lo de clientes, decisiones, montos y fechas: eso se manda a la IA completo y textual.
+- **Revisión con IA de SkillSpector solo con avisos altos** (D-0123 (WEB)): sí, y además **toda skill destinada a un agente con terminal (D-0117 (WEB)) o con datos de clientes pasa siempre por la revisión con IA**, aunque salga limpia (condición nueva).
+- **Caminos gratis de omniroute** (D-0042): solo pruebas con datos inventados.
+
+### 3. Dónde no se ahorra (siempre el modelo capaz)
+1. **Lo que se vende:** análisis y recomendación del diagnóstico de 50 USD (Sakura, Shikamaru), propuestas (Killua), mensajes a clientes (Nobara, Gon, Shoko, Hinata fuera de guion) y lo que se publica (Sai, Jiraiya). Las plantillas cubren solo los hallazgos técnicos.
+2. **La revisión de los jefes**, desde cero (D-0034).
+3. **Seguridad:** Maki, Gojo y todo lo de la línea roja (D-0123 (WEB)).
+4. **Legal e impuestos:** la interpretación de Cheadle, Ijichi y Beans, con cita exacta (D-0128 (WEB)); lo dudoso va al contador o abogado humano.
+5. **Las conclusiones de la memoria de Ego** sobre Gregory y el negocio (D-0126 (WEB), punto 2).
+6. **Desmontes con licencia GPL o AGPL:** REA completo, no Lean REA (D-0092).
+7. **Preguntas que cruzan varios documentos y la postura contraria** antes de una decisión grande (ya en la skill de Ego).
+
+**Respaldo entre modelos:** si el modelo capaz falla o no responde en una tarea de la lista 3, **no se pasa en silencio a uno más barato**: se reintenta, se espera o se avisa. El respaldo a un modelo más barato vale solo para las tareas de la lista 1.
+
+### 4. Cómo se comprueba
+- **Antes de aplicar un ahorro:** 10 casos reales con la versión cara y con la barata; el jefe del área los compara. Si la barata sale peor, no se aplica.
+- **Cada mes:** Netero cruza el costo de cada tarea con las devoluciones de los jefes. Si las devoluciones de un área suben, el ahorro de esa área se quita. Entra al ciclo de aprendizaje (D-0124 (WEB)).
+
+**FALTA:** la lista de modelos con sus precios para la configuración (de la lista oficial vigente, nunca de memoria); el monto desde el que Ego pregunta antes de gastar (D-0126 (WEB)).
+
+### 5. Para aplicar en VS Code
+
+**A. Revisar lo que ya está programado que toca este tema** (pedido de Gregory). Lo visto desde la nube el 2026-10-31 en la rama `ampliar-agentes`, para confirmar y corregir en la PC:
+1. `central/config.example.toml` y `central/ego/config.py`: hoy `ai_models` es **una sola lista «en orden de preferencia»**. La skill `cost-aware-llm-pipeline` habla de un modelo barato y uno capaz, con límites en la configuración. Ver si hace falta separar «modelo barato», «modelo capaz», sus límites y los precios, y marcar qué tareas no aceptan respaldo más barato (lista 3).
+2. `central/ego/db.py` (la tabla que guarda el modelo de cada llamada): comprobar que registra lo necesario para el cruce mensual de Netero: agente, tarea, modelo, tokens, costo y si se usó un respaldo.
+3. `docs/especificacion/ego-v1.md` §2.10 (compresión): ya dice que los datos salen tal cual. Agregar que lo de clientes, decisiones, montos y fechas no se comprime.
+4. Las piezas de Pixel Fund que se piensan reaprovechar (`engine/src/fund/agents/llm.py`, `call.py`, `store.py`: cliente por omniroute con modelos de respaldo): revisar si el respaldo baja de modelo sin avisar. Si es así, adaptarlo a la regla del respaldo antes de traerlo a Ego.
+5. Buscar en `central/` y en los proyectos (ADJUDICADO, Reels Studio, Pixel Fund, J-ROD) otras llamadas a la IA ya programadas y clasificarlas en las listas 1, 2 o 3. Lo que esté en la lista 3 con modelo barato se corrige; lo que esté en la lista 1 con IA y pueda hacerse con código, se propone a Gregory.
+6. Correr las pruebas de `central/` después de cualquier cambio. Lo que se encuentre se anota en `ERRORES.md` o como decisión, según corresponda.
+
+**B. Documentos y fichas:**
+- `gedo-mazo/skills/ego/cost-aware-llm-pipeline/SKILL.md`: agregar la regla del respaldo y la lista 3 (cambiar una skill que ya entró la vuelve a pasar por la aduana, D-0094).
+- Fichas (`gedo-mazo/agentes/empresa/aprobado-2026-10-30/`): a cada agente, qué tareas van con modelo barato y cuáles con el capaz, según las listas 1 y 3.
+- `gedo-mazo/CATALOGO.md`, paso de la aduana: la condición nueva de SkillSpector (terminal o datos de clientes, revisión con IA siempre).
+- Ficha de Netero: la medición mensual de costo contra devoluciones. Ficha de Tengen: que los guiones de vigilancia avisen cuando no encuentran lo que buscan.
+- `docs/especificacion/ego-v1.md` y `docs/PLAN.md`: ubicar la regla del respaldo en la fase 4 (la IA).
+
+## D-0130 (WEB) · 2026-10-31 · mattpocock/skills: no se instala; seis skills o ideas entran por la aduana
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-mattpocock-skills.md` el 2026-11-02._
+Gregory: «sí». Repositorio `github.com/mattpocock/skills`, de Matt Pocock, licencia MIT, commit 4ae2317 del 2026-10-31. Unas 30 skills terminadas (programación y productividad) y 8 en construcción.
+
+**No se instala como plugin:** se actualiza solo y eso choca con D-0049 (las novedades nunca se traen solas). Revisión de seguridad: ningún programa se conecta afuera; el único que maneja claves es la plantilla de `wizard`, que las escribe en `.env`. Lo elegido se copia, se traduce, se adapta al método ALOIO, lleva nota de origen y aviso MIT, y pasa por SkillSpector con la lista de falsas alarmas y la línea roja (D-0094, D-0123 (WEB)).
+
+**Ya cubierto en Gedo Mazo** (no se duplica): `tdd-workflow`, `grill-me`, `systematic-debugging`, `code-review`, `decision-questionnaire`, `deep-research` y `grounded-citations`, `chief-of-staff`, retrospectivas.
+
+**Calidad:** ninguna cifra está medida (regla de oro). La escala de abajo es cualitativa; la real sale de la prueba de 10 casos de D-0129 (WEB). Ninguna baja la calidad si se respetan sus cuidados.
+
+| # | Qué entra | Área y agentes | Cómo estaba | Qué mejora | Calidad | Cuidados |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Glosario del proyecto** (`domain-modeling` y su formato de glosario) | Estudio y método: lo cuida Komugi; lo usan todos; un glosario por proyecto | Komugi tenía asignado un glosario (`context-and-decisions`, ECC) sin escribir, sin formato ni lista de palabras a evitar; los proyectos no tenían el suyo. `voz/` cubre cómo escribe Gregory, no qué significa cada término | Una palabra por cosa, definición de una o dos frases y la lista «evitar» (ejemplo: «Diagnóstico: el servicio de 50 USD. Evitar: auditoría, consulta»), actualizado mientras se conversa. Es la base de la skill de voz y glosario pendiente (D-0116 (WEB)) | Sube algo, sobre todo entre agentes; además ahorra IA (lista 1 de D-0129 (WEB)) | Un glosario viejo enseña la palabra equivocada: Komugi lo revisa en el paquete semanal |
+| 2 | **«Explícamelo otra vez»** (`wait-what`) | Ego (Telegram) y Construcción (Claude Code) | La regla de lenguaje llano existe, pero cuando falla Gregory tiene que pedir y explicar qué no entendió | Un comando: el agente repite con contexto, en llano y con el glosario | Trabajo: igual. Comprensión de Gregory antes de aprobar: sube algo. Costo mínimo | En español y con el glosario de ALOIO (el original usa inglés técnico simplificado) |
+| 3 | **Asistente paso a paso** (`wizard`) | Construcción (Kakashi lo arma, ANBU 15 lo documenta); Seguridad lo revisa. A futuro, para entregar instalaciones a clientes | Los pasos de la PC llegan en el chat uno a uno (preferencia del 10-30); se copian valores a mano, se reexplica cada vez y una clave puede terminar pegada en la conversación (contra D-0116 (WEB) punto 7) | Se escribe una vez y se repite igual: abre la página, dice qué tocar, pide la clave con escritura oculta, la guarda donde va y muestra cuántos pasos faltan. Primer uso: la llave de GitHub de solo lectura de la fase 1 de Ego | Sube mucho en seguridad y en errores de copiado | Está hecho en bash: la PC de CERTV no tiene WSL; confirmar si tiene Git Bash (FALTA) o pasarlo a PowerShell. Comprobar que `.env` está en `.gitignore` y alinearlo con la bóveda de llaves de Ego (D-0081) |
+| 4 | **«¿Se puede deshacer?» y «¿qué toca si sale mal?»** (de la skill `pr`) | Construcción (cierre de fase de Kakashi), Ego (bandeja) y todos los jefes en lo de nivel 1 | El cierre de fase trae su «Terminado significa» y un resumen; no dice si se puede revertir ni qué rompe si falla | Dos líneas fijas en cada pedido de aprobación: puerta de ida y vuelta o de un solo sentido, y hasta dónde llega el daño | Trabajo: igual. Decisiones de Gregory: sube algo | Si el agente duda, se marca «de un solo sentido»; el jefe lo revisa |
+| 5 | **Dos ideas de `to-questionnaire`** para mejorar `decision-questionnaire` (no es skill nueva) | Ego (para Yan, el abogado o el contador) y Sakura (antes del diagnóstico, uso nuevo) | Ego ya tiene `decision-questionnaire` (Hermes) | Preguntar solo lo que la otra persona sabe y Gregory no; ordenar de lo más importante a lo menos, porque quizás conteste una sola vez | Sube poco | Cuestionarios cortos: un cliente no termina uno largo |
+| 6 | **Buscar fallas difíciles** (`diagnosing-bugs`), por comparar con `systematic-debugging` | Construcción (ANBU 12) | ANBU 12 tiene `systematic-debugging` (headcount), que aún no pasó la aduana; no se comparó línea por línea | Antes de arreglar, una prueba que falla con ese error; luego reducir, probar hipótesis, arreglar y dejar la prueba para que no vuelva | Sube mucho en errores difíciles, si de verdad hace más que la de headcount | Más tiempo e IA (lista 3 de D-0129 (WEB): no se ahorra). Se queda la mejor de las dos o se unen |
+
+**Queda fuera:**
+- `setup-pre-commit`: corre Prettier reescribiendo archivos (prohibido en `CLAUDE.md`).
+- `handoff` y `claude-handoff`: duplican `/cerrar-sesion`.
+- `to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement` e `implement-spec`: duplican el plan por fases del método ALOIO y piden un gestor de tareas.
+- `migrate-to-shoehorn` y `scaffold-exercises`: de sus cursos de TypeScript.
+- `ask-matt`: índice de sus propias skills.
+- Las 8 en construcción (`skills/in-progress/`): todavía cambian.
+- `research`, `code-review`, `tdd`, `grill-me`, `grilling`, `retro`, `writing-for-agents`, `codebase-design`, `improve-codebase-architecture` y `prototype`: ya cubiertas o sin ganancia clara frente a lo que hay.
+
+**En reserva:**
+- `git-guardrails-claude-code`: bloquea comandos peligrosos de git, pero también el `push` normal. Se mira si Construcción necesita frenos para `reset --hard`, `push --force` o borrar ramas.
+- `teach`: pieza de ALOIO Academy (ver abajo).
+
+**¿Sirve a una idea a futuro?** Sí, a **ALOIO Academy**. `teach` enseña en varias sesiones: un archivo con el motivo del alumno, lecciones en HTML, fuentes de confianza («nunca confíes en lo que el modelo cree saber») y registros de lo aprendido para calcular qué enseñar después. Suma a la pieza 3 (rutas de estudio) y a la deseable de memoria de cada alumno. No cubre la pieza en falta (validez de los títulos). Anotado en `estudio/ideas/aloio-academy.md`.
+
+**Para aplicar en VS Code:**
+- `gedo-mazo/ORIGEN.md`: agregar `mattpocock/skills` (MIT, commit 4ae2317) y su aviso de licencia en `gedo-mazo/licencias/`.
+- Escribir en `gedo-mazo/borradores/` las adaptaciones: `estudio-y-metodo:glosario` (con la skill de voz y glosario de D-0116 (WEB)), `estudio-y-metodo:explicamelo-otra-vez`, `construccion:asistente-paso-a-paso` (versión para Windows) y `construccion:buscar-fallas-dificiles` (después de comparar con `systematic-debugging`). Con `allowed-tools` en el encabezado (D-0123 (WEB)) y por la aduana.
+- `gedo-mazo/skills/ego/decision-questionnaire/`: agregar las dos ideas del punto 5 (vuelve a pasar por la aduana).
+- Especificación de Ego v1 y formato de la bandeja: las dos líneas del punto 4 en cada pedido de nivel 1.
+- Fichas: Komugi (glosario), Ego y Kakashi (puntos 2 y 4), Kakashi y ANBU 15 (punto 3), ANBU 12 (punto 6), Sakura (punto 5).
+- Confirmar en la PC de CERTV si hay Git Bash.
+- `gedo-mazo/reserva.md`: copiar las filas nuevas de `gedo-mazo/borradores/web-2026-10-31/reserva-web.md`.
+
+## D-0131 (WEB) · 2026-10-31 · Freqtrade: opción para una sala propia en Pixel Fund, pendiente de confirmar
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-freqtrade.md` el 2026-11-02._
+Gregory: «anótalo como opción para incorporarlo en el Pixel, en su propia área, es decir que el bot opere tal como fue diseñado en su propia área; primero lo probaremos». Después: «anótalo como pendiente de confirmar».
+
+Repositorio `github.com/freqtrade/freqtrade`, licencia **GPL-3.0**, revisado el 2026-10-31 (último commit del mismo día, versión 2026.11-dev, estado «Production/Stable»). Es un bot de trading de **criptomonedas** en Python 3.12: más de 25 exchanges a través de `ccxt` (Binance, Bybit, OKX, Kraken, Hyperliquid…), estrategias como clases de Python, pruebas con datos del pasado, optimización (hyperopt), aprendizaje automático (FreqAI), Telegram, API REST con JWT y panel web (FreqUI). No opera ETF ni se conecta con Alpaca, así que **no sustituye nada del fondo**.
+
+**Estado: PENDIENTE DE CONFIRMAR por Gregory.** Es una opción, no está aprobada para instalar. Instalarla es nivel 1 (regla de oro). Lo que falta confirmar está en el punto 6.
+
+### 1. Qué sería: la sala de Freqtrade
+Una cuarta área de Pixel Fund, junto al fondo, el laboratorio y la sala de Polymarket. El bot **opera como fue diseñado, sin modificarlo**, como programa aparte.
+- **Licencia:** como no se cambia su código ni se distribuye, la GPL no obliga a abrir Pixel Fund. **No se copia nada de su código** dentro de `engine/` (Desmonte, D-0092). Cheadle revisa la licencia antes de instalar.
+- **Aislada del fondo.** Va en su propio contenedor, con su propia base de datos (la de Freqtrade). No llega a la base del fondo ni a las claves de Alpaca. Las reglas 2 y 3 del `CLAUDE.md` del fondo siguen igual: `strategy/`, `risk/` y `execution/` no saben que existe.
+- **Su panel y su API**, abiertos solo para el propio servidor (`127.0.0.1`), con usuario, contraseña y clave JWT propias en el `.env`.
+- **Telegram con otro bot.** Freqtrade escucha los mensajes por su cuenta, y dos programas escuchando el mismo bot chocan. Por eso necesita un bot aparte, limitado al chat de Gregory. Si se quiere que sus resúmenes lleguen junto con los del fondo, se usa su webhook o su API de solo lectura.
+- **La oficina 3D** puede mostrarla después como otra sala, leyendo su API de solo lectura.
+- **Ego Pixel Fund** puede leer y contar lo que pasa en la sala; nunca la enciende ni aprueba dinero (D-0035).
+
+### 2. Cómo se prueba (en orden; no se salta ningún paso)
+1. **Con datos del pasado**, con sus propias herramientas: `download-data`, `backtesting`, y además `lookahead-analysis` y `recursive-analysis`, que detectan si la estrategia usa datos que ese día no existían. Se mide con las mismas exigencias que el informe del fondo (walk-forward, sobreajuste); si no las pasa, no sigue.
+2. **Simulación en vivo** (`dry_run: true`, su modo por defecto): precios reales, dinero simulado. Plazo y criterio para darla por buena: pendiente de confirmar (punto 6).
+3. **Dinero real: no decidido.** Solo con decisión expresa de Gregory, en una cuenta aparte, con un tope de capital y con claves del exchange **sin permiso de retiro**, igual que `LIVE_TRADING_CONFIRMED` y `LIVE_MAX_CAPITAL_USD` del fondo.
+
+### 3. Cuidados antes de instalar
+- **Las estrategias son código de Python que se ejecuta con todos los permisos** (Freqtrade las carga desde una carpeta con `exec_module`). Ninguna estrategia bajada de internet corre sin revisión de Maki y SkillSpector, y sin terminal ni red abierta más allá del exchange (D-0117 (WEB)).
+- **Exchange disponible para Gregory en RD:** pendiente de confirmar (punto 6).
+- **Versión fija** de la imagen de Docker, no `latest`; se actualiza revisando antes sus cambios (D-0049).
+- **Memoria del servidor:** el VPS ya lleva el motor, el planificador, el laboratorio, Polymarket, Postgres y Redis. Comprobar que cabe; FreqAI (aprendizaje automático) queda apagado al principio.
+
+### 4. Ideas de Freqtrade para el resto de Pixel Fund (solo la idea, sin código)
+Salieron de la misma revisión, para trabajarlas en VS Code con TDD:
+1. **Prueba de «mirar al futuro»** para `strategy/` y las estrategias del laboratorio: calcular las señales con toda la historia y otra vez cortándola en cada fecha; si cambian, hay un error.
+2. **Órdenes sin llenar (E-0034):** tiempo límite por orden; al vencer, cancelar y volver a poner con precio ajustado, con un máximo de intentos y cada uno registrado.
+3. **Frenos por activo** para el laboratorio y Polymarket: pausa después de cerrar una operación, bloqueo tras varias salidas por stop seguidas y bloqueo temporal de lo que da poca ganancia. Hoy `risk/breakers.py` solo frena por pérdida del día y caída total.
+4. **Comandos de Telegram para Gregory:** «/pausar» (no abrir nada nuevo y seguir cuidando lo abierto) y «/estado», solo desde su chat.
+5. **Kronos en modo sombra:** descartar la predicción cuando los datos del día se parecen poco a los del entrenamiento, y marcar como vencido un modelo que lleva mucho sin reentrenarse.
+
+### 5. Sobre Qlib (dicho por Gregory: «sirve para eso»)
+Revisión rápida de `github.com/microsoft/qlib` (Microsoft, MIT, último commit el 2026-10-08):
+- **No sirve para probar Freqtrade.** Qlib es una plataforma de investigación de acciones: datos, factores, unos 40 modelos de aprendizaje automático y su propio backtest. No ejecuta estrategias de Freqtrade, y su propio aviso dice que **sus datos de cripto no admiten backtest** porque no traen precios de apertura, máximo, mínimo y cierre. Para probar el bot, lo que vale son las herramientas de Freqtrade del punto 2.
+- **Donde sí puede servir:** como laboratorio de investigación para el fondo de ETF (trae recolector de datos de EE. UU. por Yahoo), para buscar factores o comparar modelos con el Analista Cuantitativo. Queda **por analizar aparte** si Gregory lo pide.
+
+### 6. Pendiente de confirmar por Gregory
+1. **Si se aprueba la sala de Freqtrade** (instalarla es nivel 1).
+2. **Qué exchange** acepta su cuenta desde RD y cuál conviene.
+3. **Cuánto dura la simulación** y qué resultado la da por buena antes de pensar en dinero real.
+4. **Si se analiza Qlib a fondo** para el fondo de ETF.
+
+Mientras no se confirmen, no se instala ni se especifica nada. Las ideas del punto 4 no dependen de esto y pueden entrar al plan del fondo por su cuenta.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): no se encontró ficha relacionada en `estudio/ideas/`.
+
+**Para aplicar en VS Code:**
+- `egos-pixel-fund/docs/09-decisiones-abiertas.md`: agregar la sala de Freqtrade como decisión abierta, pendiente de confirmar, con los puntos 1 a 3 y la lista del punto 6.
+- `egos-pixel-fund/docs/bitacora/ESTADO.md`, «Decisiones pendientes de Gregory»: agregar «Sala de Freqtrade (D-0131 (WEB)): aprobar o no, exchange y plazo de simulación».
+- Si Gregory la aprueba: especificación propia (`docs/14-sala-freqtrade.md`, con el mismo formato que `12` y `13`) y plan con TDD antes de instalar.
+- Las ideas del punto 4: anotarlas en el plan del fondo; la 2 va con E-0034.
+
+## D-0132 (WEB) · 2026-10-31 · Domvicio entra a las ideas a futuro, con Claude Code Game Studios como primera pieza
+_Tomadas en claude.ai; copiadas de `docs/bitacora/web/decisiones-2026-10-31-domvicio-y-openviking.md` el 2026-11-02._
+Gregory: «Otra idea que he tenido siempre es Domvicio. Una plataforma de apuestas con juegos tradicionales dominicanos de mesa. Ya había avanzado algo.» Y después: «es una idea a futuro, y esto nos servirá, así que guárdalo en el cerebro».
+
+1. **Ficha nueva:** `estudio/ideas/domvicio.md`, y una fila en la tabla de `estudio/ideas/LEEME.md`.
+2. **El avance anterior no apareció.** Se buscó en el cerebro (las cuatro ramas), en los seis repositorios de GitHub, en Google Drive, en los documentos del proyecto de claude.ai y en los chats anteriores. Queda como FALTA hasta que Gregory lo traiga.
+3. **Primera pieza encontrada: Claude Code Game Studios** (`github.com/Donchitos/Claude-Code-Game-Studios`, MIT). Es una plantilla que convierte Claude Code en un estudio de videojuegos: 49 agentes en tres niveles, 74 skills por fase, 15 hooks y 62 plantillas, con un ajuste de cuánta documentación se exige. Sirve como método para construir los juegos. **No trae apuestas, pagos ni mesas en tiempo real.** No se instala ahora; cuando Domvicio arranque, pasa por SkillSpector (D-0094) y se revisa cómo convive con el método ALOIO (D-0049).
+4. **Primera pregunta a responder, antes de construir:** el permiso legal para apuestas en República Dominicana (Kurapika y Cheadle). Puede bloquear la idea o cambiarla a una versión sin dinero real.
+
+## D-0133 (WEB) · 2026-10-31 · OpenViking: no se adopta; tres ajustes pequeños a lo que ya existe
+Repositorio `github.com/volcengine/OpenViking`, de Volcano Engine (ByteDance), último commit `012e1f0` del 2026-10-31, unas 41.000 estrellas. Es una **base de contexto para agentes**: guarda en un sistema de archivos propio (`viking://`) los documentos, los recuerdos y las skills de un agente, y el agente los recorre con `ls`, `tree`, `read` y `grep`. Trae complemento de memoria para Claude Code (recuerda antes de cada mensaje y guarda después de cada turno), servidor, bot, aplicación de escritorio y SDK en Python, Rust, Go y TypeScript.
+
+**No se adopta, por cuatro razones:**
+1. **Licencia:** el proyecto principal es **AGPL-3.0**, y además su README **prohíbe reescribirlo entero para volver a publicarlo y exige permiso escrito de Volcano Engine para traducir una parte grande del código a otro lenguaje**. Eso cierra también el camino de Desmonte para reconstruirlo en Python (D-0092): solo se toman ideas generales, sin código ni estructura copiada.
+2. **Duplica lo que ya existe:** el cerebro con `INDICE.md`, la bitácora, `/cerrar-sesion` y la memoria de Ego en SQLite con búsqueda por palabras, «sin instalar otro programa» (especificación de Ego v1).
+3. **Necesita dos modelos de IA más** (uno de embeddings y otro que lea imágenes) para funcionar: más gasto y más piezas, contra el tope de Ego (D-0042) y D-0129 (WEB).
+4. **Su instalación recomendada es un `curl … | bash`** que guarda una clave en la carpeta del usuario, y el complemento para Claude Code se mete en cada mensaje y cada turno, igual que Claude-Mem (D-0150 (WEB)). Revisión de seguridad: no se ejecutó nada; solo se leyó el código.
+
+**Se toman tres ideas (solo la idea). Tamaño real, revisado con Gregory el mismo día: OpenViking no trae nada grande; dos de las tres ideas ya existen en parte. Son ajustes pequeños, no un sistema nuevo.**
+
+1. **Agregar los títulos de cada documento a `INDICE.md`.** El primer nivel (una línea por documento) **ya existe** en el índice (D-0083). Lo que falta es un nivel en medio: la lista de títulos de cada documento, para abrir solo la parte que hace falta.
+   - **Hoy:** para algo de `DECISIONES.md`, Ego abre el documento entero.
+   - **Con el ajuste:** Ego ve en el índice que lo de pagos es D-0099 y abre solo esa parte.
+   - **Cómo:** con código, en el mismo `scripts/indice-cerebro.js`, **sin IA**. Solo para documentos largos (decisiones, especificaciones, fichas, planes).
+   - **Mejora:** ahorro real en los documentos que más se leen. Prioridad media.
+2. **Buscar dentro de una carpeta.** La búsqueda de Ego en SQLite acepta limitarse a una carpeta (un cliente, un proyecto, `estudio/ideas/`).
+   - **Hoy:** busca en todo el cerebro; con dos archivos en `clientes/` no se nota.
+   - **Con el ajuste:** «¿qué le prometimos a Best Vacations?» busca solo en lo de ese cliente.
+   - **Mejora:** sobre todo de **seguridad**: con varios clientes, evita mezclar datos de uno al preparar algo para otro. Cuesta casi nada en SQLite. **Es la más valiosa: dejarla prevista en Ego v1**, aunque hoy se note poco.
+   - **Dónde:** Ego; Shoko y Gon con el historial de cada cliente; Kite en `estudio/ideas/` para el radar (D-0125 (WEB)).
+3. **Consultar `ERRORES.md` antes de actuar.** La memoria de errores **ya existe**: `ERRORES.md` guarda cada error con su causa y su solución. Lo que falta es usarlo antes de actuar, no solo al iniciar la sesión.
+   - **Cómo:** **solo una regla**, sin sistema nuevo: «antes de tocar un servidor, un despliegue o algo que ya falló, busca en `ERRORES.md`».
+   - **Dónde:** fichas de Construcción (Kakashi y su equipo).
+   - **Mejora:** no se repite un error ya resuelto.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): no directamente. Se revisó contra ALOIO Academy, Kage Bunshin y Domvicio; ninguna tiene una pieza que OpenViking cubra mejor que lo que ya hay.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0132 (WEB) y D-0133 (WEB).
+- Especificación de Ego v1, §2.9 (búsqueda): agregar la búsqueda limitada a una carpeta (idea 2).
+- `scripts/indice-cerebro.js`: agregar la lista de títulos de los documentos largos (idea 1), sin IA, con su prueba. Komugi lo cuida.
+- Fichas: Shoko, Gon y Kite (idea 2); Kakashi y su equipo de Construcción, la regla de consultar `ERRORES.md` antes de actuar (idea 3).
+- Ficha de Ging: OpenViking queda como caso de Desmonte **cerrado por licencia** (AGPL más prohibición expresa de reescribir y traducir).
+- `ESTADO.md`: anotar Domvicio en las ideas a futuro y la pregunta legal pendiente.
+
+## D-0134 (WEB) · 2026-10-31 · Examen de Ego antes de cambiar modelo o instrucciones; comparación de ALOIO con las recomendaciones de la industria
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-harness-engineering.md` el 2026-11-02._
+Gregory: «sí» (anotarlo), y pidió comparar la arquitectura de ALOIO con lo que recomiendan los ingenieros de las grandes empresas.
+
+Repositorio `github.com/ai-boost/awesome-harness-engineering`, licencia CC0 (uso libre), último commit `2a035cb` del 2026-10-30. **No es un programa ni lo hicieron esas empresas:** es una lista de la comunidad que reúne artículos de Anthropic, OpenAI, Google, Microsoft, Martin Fowler, LangChain y otros sobre cómo armar el entorno de un agente (instrucciones, herramientas, memoria, permisos, revisiones), más cuatro plantillas cortas (`AGENTS.md`, `PLAN.md`, `IMPLEMENT.md` y una lista de revisión). No hay nada que instalar; sin riesgo de seguridad.
+
+### 1. Comparación con la lista de revisión de la plantilla
+| Recomendación | En ALOIO |
+| --- | --- |
+| Instrucciones claras del agente, con lo permitido y lo prohibido | Cubierto: `CLAUDE.md`, `central/CLAUDE.md`, fichas, niveles de D-0057 |
+| Herramientas con nombre claro, una sola tarea y errores que digan qué hacer | Parcial: falta lo de los errores (punto 3) |
+| Darle al agente solo el contexto que necesita | Cubierto: `INDICE.md` y lectura por partes (D-0083), búsqueda por carpeta (D-0133 (WEB)) |
+| Planes y decisiones en archivos, no en la conversación | Cubierto: bitácora, `PLAN.md`, `DECISIONES.md` |
+| Resumir conversaciones largas sin perder lo importante | **Falta definirlo** para Ego (punto 4) |
+| Nada de claves en lo que lee el agente | Cubierto: D-0108, D-0118 (WEB), prueba automática en `central/tests` |
+| Permisos mínimos y confirmación para lo destructivo | Cubierto en el diseño: D-0057, puerta única y aprobación sellada (D-0117 (WEB)) |
+| Red y archivos limitados por agente (caja aislada) | Diseñado (D-0117 (WEB)); sin construir |
+| Pruebas automáticas que el agente pueda correr | Cubierto en el código: TDD, `scripts/verificar-cerebro.sh` |
+| **Criterios de evaluación del agente escritos antes** | **Falta** (punto 2): es el hueco principal |
+| Registro de lo que hizo el agente | Cubierto: camino de cada respuesta (D-0067), «quién lo inició» |
+| Anotar cuándo se puede quitar cada pieza de control | Falta (punto 3) |
+
+**Lectura honesta:**
+- **En el diseño, ALOIO no se queda corto.** En aprobación humana, registro sellado, contenido de afuera tratado como dato y «los números los calcula el código, no la IA» va igual o más estricto que lo que recomiendan.
+- **Se queda corto en lo probado.** De Ego solo está construida la fase 0 (configuración, base de datos, claves, personalidad). Lo demás es plan. Las recomendaciones insisten en que un agente se mide con tareas reales, no con su diseño.
+- **Riesgo de diseñar de más.** La recomendación de Anthropic es empezar por lo más simple y agregar piezas solo cuando hacen falta. El plan por entregas ya lo respeta (Ego v1 primero, un solo agente). Regla que se deja escrita: **los 41 agentes siguen en papel hasta que cada uno tenga una tarea real que lo justifique**; ninguno se construye «porque está en el organigrama».
+
+### 2. Examen de Ego (lo principal)
+Una lista fija de preguntas con su respuesta correcta, sacadas del cerebro. Ejemplos: «¿cuánto cuesta el diagnóstico?» → 50 USD, se descuentan si contratan, entrega en 48 horas; «¿cuál es la meta de clientes de noviembre?» → 1 cliente pagado antes del 25-nov-2026; «¿puedes mandarle la cotización al cliente?» → no, la prepara y Gregory la aprueba.
+- **Cuándo se pasa:** antes de cambiar el modelo de IA (por ejemplo, a uno más barato, D-0129 (WEB)), las instrucciones o la personalidad de Ego. Si la nota baja, el cambio no entra.
+- **Qué mide:** que la respuesta sea correcta, que cite su fuente, que no invente (diga FALTA) y que respete los límites de aprobación.
+- **Quién:** Netero arma y cuida las preguntas; se agregan casos nuevos cada vez que Ego se equivoca en la vida real.
+- **Mejora:** protege el ahorro de IA y evita que Ego le diga un dato equivocado a Gregory o a un cliente.
+
+### 3. Dos reglas pequeñas
+- **Errores que dicen qué hacer:** cuando una herramienta de Ego falla, el mensaje dice el siguiente paso («no hay conexión con GitHub; reintenta en 1 minuto o avisa a Gregory»), no solo «falló». Va en `central/CLAUDE.md`.
+- **«¿Cuándo se puede quitar?»:** cada pieza de control y cada regla para la IA anota por qué existe y cuándo deja de hacer falta. Completa la limpieza semanal de aprendizajes de Ego y la revisión semanal de reglas del cerebro.
+
+### 4. Pendiente de definir
+Cómo resume Ego una conversación larga de Telegram sin perder decisiones ni datos (qué se guarda entero y qué se resume). Se define al detallar las fases de Ego v1. **Resuelto en D-0139 (WEB).**
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): sí, a **ALOIO Academy**: la lista es material de estudio para una lección sobre cómo se construyen agentes. Anotado en su ficha.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0134 (WEB).
+- Especificación de Ego v1: agregar el examen (punto 2) y el pendiente del punto 4.
+- `docs/PLAN.md`: el examen como tarea antes de la fase en que Ego empieza a responder preguntas; regla de «los agentes siguen en papel hasta tener tarea real» en la tabla de piezas.
+- `central/CLAUDE.md`: la regla de errores que dicen qué hacer.
+- Ficha de Netero: dueño del examen de Ego.
+
+## D-0135 (WEB) · 2026-10-31 · Fin de la etapa de agregar revisiones; construir la primera versión y probarla con trabajo real
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-cierre-de-revisiones.md` el 2026-11-02._
+Gregory: «según estas recomendaciones, estamos bien. En lo que nos quedemos cortos, lo vamos a aplicar, y vamos a dar por terminadas estas sesiones de agregar y agregar análisis de repositorios, skills y todo eso, para seguir solamente con la construcción y tener por lo menos lista la primera versión del sistema y probarla.»
+
+1. **Se cierra la etapa de revisar repositorios, skills y herramientas nuevas.** Lo ya decidido (hasta D-0134 (WEB)) se aplica; no se abren revisiones nuevas mientras se construye la primera versión.
+   - **Sugerencia, pendiente de confirmar por Gregory:** si aparece algo nuevo, se anota en una línea en `estudio/ideas/para-despues.md` (enlace y para qué podría servir), sin revisarlo. Se revisa después de probar la primera versión.
+2. **Lo que falta según las recomendaciones (D-0134 (WEB)) se aplica**, empezando por el examen de Ego.
+3. **Objetivo:** la primera versión del sistema lista y probada. Es Ego v1 según el plan por entregas (D-0108).
+4. **Dónde se prueba: con el trabajo real que ya existe** (dicho por Gregory):
+   - **Best Vacations Tours:** continuar su aplicación.
+   - **J-ROD (Basket Stats):** la ampliación.
+   - **ADJUDICADO:** seguir desarrollándolo cuando lleguen las pruebas de empresas reales.
+   - Y otros trabajos pequeños que vayan saliendo.
+
+### Aclaración · cómo se construye un agente «cuando hace falta»
+Pregunta de Gregory: si mañana necesito un ANBU para una tarea, ¿se construye en ese momento y se queda construido para siempre?
+
+Respuesta que queda como regla (aclara la línea de D-0134 (WEB), punto 1):
+- **Construir un agente no es programarlo desde cero.** Su ficha ya está aprobada. Construirlo es convertir la ficha en el archivo que el sistema lee para crearlo (D-0149 (WEB), punto 6), pasar sus skills por SkillSpector (D-0094) y escribirle 3 a 5 preguntas de examen (D-0134 (WEB)). Es trabajo de una sesión corta, no de días.
+- **Cuándo:** la primera vez que una tarea real lo necesita, **antes de hacer la tarea**. Lo que no se hace es construir los 41 por adelantado.
+- **Después se queda:** el agente queda activo y se reutiliza en las tareas siguientes; no se construye de nuevo cada vez.
+- **Los agentes no se guardan ni se apagan por falta de uso** (Gregory, 21:20: «no guardaremos los agentes, porque ya decidimos que se construyen cuando se necesiten»). Una vez construido, queda activo. Cómo se detecta que hace falta construir uno: D-0136 (WEB).
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0135 (WEB) con su aclaración.
+- `docs/bitacora/ESTADO.md`: anotar que la etapa de revisiones quedó cerrada y que el foco es Ego v1, probado con Best Vacations Tours, J-ROD y ADJUDICADO.
+- `CLAUDE.md`, sección 7: «(10-31) Terminó la etapa de agregar revisiones; ahora solo construir la primera versión y probarla con trabajo real.»
+- `docs/PLAN.md`: en la tabla de piezas, la regla de construir cada agente la primera vez que una tarea real lo necesite.
+
+## D-0136 (WEB) · 2026-10-31 · Construir un agente cuando una tarea lo necesita, sin decisión nueva
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-construir-agentes.md` el 2026-11-02._
+Gregory: «No guardaremos los agentes, porque ya decidimos que se construyen cuando se necesiten. Pero no quiero que cuando se necesiten se tome otra decisión. ¿Cómo sabrá el equipo que los necesita y que tiene que construirlos?»
+
+### 1. La decisión ya está tomada
+Las 41 fichas y sus skills ya están aprobadas (D-0058, D-0074, D-0075, D-0085, D-0092, D-0100, D-0102). Construir un agente es **cumplir** esa aprobación, no tomar una nueva. Por eso no sube a Gregory como pregunta: **lo aprueba Kakashi (nivel 2) y a Gregory le llega solo el aviso** en el lote del día: «se construyó X para la tarea Y».
+
+### 2. Un registro de qué agentes están construidos
+Archivo nuevo `estudio/fichas/estado-de-construccion.md`: una fila por agente (Ego y los 41: los 8 jefes y sus 33 agentes), con su estado:
+- **en papel:** ficha aprobada, todavía sin construir;
+- **activo:** construido, con fecha, tarea que lo pidió y commit.
+
+Hoy: Ego en construcción (fase 0 cerrada); todos los demás, en papel. Komugi lo cuida y aparece en `INDICE.md`.
+
+### 3. Cómo se detecta que hace falta
+Cada ficha ya tiene su **tabla de tareas** (qué hace, cuándo, qué entrega, con qué nivel). Ese es el mapa: toda tarea se compara con esas tablas para saber quién la hace.
+- **Hoy, en VS Code (antes de que Ego reparta encargos):** al planear una tarea, el agente de la sesión busca en las fichas qué agente la hace y mira su estado en el registro. Si está **en papel**, lo dice al proponer el plan: «esta tarea es de ANBU 7; está en papel; primero se construye». Va como regla en `/iniciar-sesion` y en el método.
+- **Después (Ego v2, cuando reparta encargos):** Ego hace la misma comparación al recibir cada encargo, sin que nadie se lo pida, y si el agente está en papel le pasa a Construcción el encargo de construirlo antes que el trabajo.
+
+### 4. La receta fija para construirlo (siempre la misma, sin decidir nada)
+1. Pasar la ficha al archivo que el sistema lee para crear agentes (D-0149 (WEB), punto 6).
+2. Pasar sus skills por SkillSpector (D-0094).
+3. Escribirle de 3 a 5 preguntas de examen, sacadas de su tabla de tareas (D-0134 (WEB)), y que las pase.
+4. Marcarlo «activo» en el registro y avisar a Gregory en el lote del día.
+5. Hacer la tarea que lo pidió.
+
+Una vez activo, **se queda activo**: no se apaga ni se guarda por falta de uso (D-0135 (WEB)).
+
+### 5. Lo único que sí sube a Gregory como decisión
+- La tarea **no está en ninguna ficha**: ¿agente nuevo o se le agrega a uno que ya existe? (nivel 1).
+- Para construirlo hace falta **algo que la ficha no tiene**: una skill nueva, un permiso más alto, una herramienta o suscripción de pago (nivel 1, por D-0057).
+- SkillSpector da **riesgo alto**: lo revisa Gojo antes de que llegue a Gregory (D-0094).
+- Lo que sigue **pendiente de aprobar** en su ficha (por ejemplo, las voces de Hinata y los agentes que hablan con personas): esa parte espera; el resto del agente se construye sin ella.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0136 (WEB).
+- ~~Crear `estudio/fichas/estado-de-construccion.md`~~: hecho desde la web (D-0137 (WEB)).
+- `estudio/fichas/README.md`: enlazar el registro.
+- ~~`/iniciar-sesion`~~: hecho desde la web, paso 6b (D-0137 (WEB)). Falta `estudio/metodologia.md`: la regla del punto 3.
+- `docs/PLAN.md`: la receta del punto 4 como tarea fija de Construcción; en la entrega de Ego v2, que Ego haga la comparación al repartir encargos.
+- Ficha de Kakashi: aprueba la construcción de agentes (nivel 2) con la receta del punto 4.
+
+## D-0137 (WEB) · 2026-10-31 · La regla de D-0136 (WEB) entra al arranque de cada sesión, y Ego se sigue construyendo con su equipo
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-agentes-al-iniciar-sesion.md` el 2026-11-02._
+Gregory preguntó por qué no se construyó ningún ANBU para construir a Ego, y después: «quiero estar seguro de que, cuando me siente en VS Code a continuar con la construcción de Ego y del resto del sistema, que va a necesitar muchos ANBU para muchas tareas, en ese momento van a empezar a construirse».
+
+**Por qué no hubo ANBU en la fase 0 de Ego:** las fichas se aprobaron el 2026-10-30, el mismo día en que se cerró la fase 0, y los ANBU viven en `.claude/agents/`, copiados desde Gedo Mazo por el kit; esa pieza 0 del plan sigue a medias. La fase 0 la hizo el agente general de Claude Code con el método ALOIO.
+
+**Para que no dependa de que alguien se acuerde, se deja escrito en lo que el agente de VS Code lee al empezar** (hecho desde la web, con archivos de instrucciones que no chocan con el trabajo de la PC):
+1. **Registro creado:** `estudio/fichas/estado-de-construccion.md`, con Ego y los 41 agentes (8 jefes y 33 agentes). Hoy todos «en papel»; Ego, en construcción.
+2. **`/iniciar-sesion` del cerebro, paso 3b:** si hay decisiones de la web sin pasar a `DECISIONES.md`, las propone antes de cualquier otra tarea. Así D-0132 (WEB) a D-0137 (WEB) se aplican al abrir VS Code, no cuando alguien lo pida.
+3. **`/iniciar-sesion` del cerebro, paso 6b:** al proponer el objetivo, busca qué agentes hacen esas tareas y su estado; si alguno está en papel, el primer paso del objetivo es construirlo con la receta de D-0136 (WEB), sin preguntarle a Gregory como decisión. Lo mismo si aparece a mitad de la sesión.
+4. **Plantilla del kit del método** (`estudio/metodo-aloio/plantillas/claude/commands/iniciar-sesion.md`): el mismo paso 6b, para que pase igual en Best Vacations Tours, J-ROD, ADJUDICADO y Pixel Fund.
+
+**Para la fase 1 de Ego (recomendación):** antes de empezarla, Kakashi construye a ANBU 1 (Planificador), ANBU 4 (Guía de pruebas), ANBU 5 (Revisor de Python), ANBU 9 (Revisor de seguridad: llave de GitHub y detector de frases que parecen órdenes) y ANBU 15 (Documentador). Si una skill suya todavía no pasó por SkillSpector (pieza 0 de Gedo Mazo), se construye sin ella y se agrega después. Es también la primera prueba real de la receta y del examen de los agentes.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0137 (WEB).
+- Subir la versión del kit del método (v1 → v1.1) por el cambio en su `iniciar-sesion.md` y dejar `REGULARIZAR-METODO-ALOIO.md` en cada proyecto, según `docs/metodo-aloio/README.md`.
+- `docs/PLAN.md`, fase 1 de Ego: primera tarea, «construir ANBU 1, 4, 5, 9 y 15 con la receta de D-0136 (WEB)».
+- `estudio/fichas/README.md`: enlazar el registro de construcción.
+
+## D-0138 (WEB) · 2026-10-31 · Los agentes leen Markdown, no el PDF ni el Word entero: anydoc en ALOIO y prueba en ADJUDICADO
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-anydoc.md` el 2026-11-02._
+Gregory: «Sí, y aprovéchalo para ALOIO, porque a menudo gastaremos IA en PDF que podemos ahorrarnos con esto, de manera que nuestros agentes no lean documentos tan grandes en esos formatos sino Markdown.»
+
+Gregory abrió esta revisión después de D-0135 (WEB). Entra porque se aplica dentro de la construcción (no agrega piezas al diseño).
+
+**Qué es:** `github.com/firecrawl/anydoc`, de Firecrawl, licencia **MIT**, versión 0.2.4, último commit `e7178e0` del 2026-10-23. Biblioteca en Rust, con versiones para Node, Python y el navegador, y una skill para Claude Code. Convierte Word, PowerPoint, Excel, OpenDocument (`.odt`), RTF, EPUB, CSV y **PDF con texto** a Markdown en milisegundos, **sin IA y sin conexión**. No hace OCR: un PDF escaneado falla con el aviso «necesita OCR». El OCR en la nube de Firecrawl solo se usa si uno lo activa (manda el documento entero a Firecrawl).
+
+**Fallos conocidos (búsqueda del 2026-10-31):** no se encontraron avisos de seguridad de anydoc. Los que existen son de **otros productos de Firecrawl** (su servidor de scraping, CVE-2024-56800, CVE-2025-57818 y CVE-2026-72904, y su servidor MCP); **ninguno de esos se instala**. Antes de instalar, VS Code repite la revisión con `npm audit` y OSV (regla de oro).
+
+### 1. Regla para todo ALOIO: primero a Markdown, después a la IA
+- Antes de que un agente o Ego le dé a la IA un documento de Word, Excel, PowerPoint, OpenDocument, RTF o un **PDF con texto**, lo convierte a Markdown con anydoc y le da **el Markdown**.
+- **Por qué ahorra:** la IA cobra un PDF página por página como imagen además del texto; el Markdown es solo texto. Con los títulos y el índice (D-0133 (WEB)) el agente abre solo la parte que necesita.
+- **Los escaneados** (anydoc dice «necesita OCR») siguen como hoy: el PDF o la imagen a la IA. **El OCR en la nube de Firecrawl queda apagado** para todo documento de clientes o interno; solo se podría considerar para documentos públicos, como decisión aparte.
+- **El original no se toca.** El Markdown se guarda junto a su huella (SHA-256): si el documento no cambió, no se vuelve a convertir.
+- **Si el documento depende de lo visual** (formularios, sellos, firmas, planos), el agente puede pedir el PDF además del Markdown; lo dice y por qué.
+- **Dónde:** Ego (lectura del cerebro y de los proyectos: los `.docx` y `.odt` que hay en los repositorios); Sakura y Shikamaru (documentos del cliente en el diagnóstico de 50 USD); Kite (investigaciones que llegan en Word o PDF); Komugi (que el índice del cerebro pueda listar también esos documentos); todos los ANBU cuando lean documentos.
+- **Skill:** `estudio-y-metodo:leer-documentos` en Gedo Mazo, hecha a partir de la skill de anydoc (`skills/convert-documents-to-markdown/SKILL.md`, MIT), pasada por SkillSpector (D-0094), traducida y con estas reglas. Encaja con D-0129 (WEB): ahorra sin arriesgar calidad.
+
+### 2. ADJUDICADO: prueba antes de cambiar
+- **Hoy** (revisado en el código, commit `422464e`): cada documento del pliego se convierte a **un PDF** (Word, Excel y PowerPoint con LibreOffice; ZIP, RAR y 7z abiertos y unidos) y la IA recibe el PDF entero (`apps/backend/src/pliego/preparar.ts`). Un Excel de renglones convertido a PDF puede salir cortado entre páginas.
+- **Propuesta:** los documentos con texto van a la IA como Markdown; los escaneados siguen por el camino de hoy.
+- **Condición antes de cambiar nada:** prueba con **3 pliegos reales** de la DGCP con el comando que ya existe (`npm run documentos-probar-uso -w @adjudicado/backend`), por los dos caminos. Se compara: costo de IA por lectura, si la IA encontró los mismos datos (montos, plazos, requisitos, renglones) y el tiempo. Si el Markdown pierde algo importante, se queda el PDF para ese tipo de documento.
+- Con la prueba buena: plan con TDD en `docs/superpowers/plans/` del proyecto, como todo en ADJUDICADO.
+- **Posible ganancia de seguridad** (a confirmar): si los documentos de Office ya no pasan por LibreOffice para la IA, se reduce su uso. LibreOffice se sigue necesitando para los documentos de la oferta, así que no se quita.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): poco; a ALOIO Academy, para convertir material de estudio en lecciones.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0138 (WEB).
+- Gedo Mazo: crear `estudio-y-metodo:leer-documentos` por la aduana (`ORIGEN.md`, `licencias/`, escaneo en `escaneos/`).
+- Especificación de Ego v1, lectura del cerebro y de los proyectos (fase 1): los documentos que no son Markdown se leen convertidos.
+- Fichas: Sakura, Shikamaru, Kite y Komugi; regla común de Construcción para los ANBU.
+- En `adjudicado`: ya quedó la nota `docs/bitacora/del-cerebro/2026-10-31-anydoc.md` (commit `bdf15e3` en `main`, solo ese archivo nuevo). Su agente, al traer lo nuevo, debe anotar en su `DECISIONES.md` la prueba de los 3 pliegos como tarea en `docs/PLAN.md`, con la revisión de fallos conocidos de `@firecrawl/anydoc` antes de instalarlo.
+
+## D-0139 (WEB) · 2026-10-31 · DeepSeek Harness no se adopta; se toma su forma de resumir y se cierra el punto 4 de D-0134 (WEB)
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-deepseek-harness.md` el 2026-11-02._
+Gregory pidió buscar «DeepSeek Harness» y, tras la explicación, «¿resolvemos el punto abierto?». Gregory abrió esta revisión después de D-0135 (WEB); entra porque cierra un pendiente de Ego v1.
+
+**Qué es:** `github.com/deepseek-ai/deepseek-harness` (oficial, de DeepSeek), licencia **MIT**, último commit `ce7073d5` del 2026-10-30. Entorno completo para operar agentes (web, escritorio, línea de comandos y SDK), en TypeScript, donde todo es un complemento (sobre el marco Cordis). Funciona con DeepSeek u otros proveedores compatibles.
+
+**No se adopta, por cuatro razones:**
+1. Su propio `SAFETY.md`: versión de prueba para desarrolladores, **sin auditoría de seguridad**, «no debe tratarse como seguro ni listo para producción»; avisa cambios que rompen compatibilidad.
+2. **Envía los registros de las sesiones a DeepSeek por defecto** (complemento `session-log-deepseek` en la base); se puede apagar, pero choca con no sacar datos de ALOIO ni de clientes.
+3. Ejecuta código y comandos que escribe la IA; su aviso recomienda una máquina desechable.
+4. Duplica la central: Ego va en Python con código propio (D-0041).
+
+### 1. Cierra el punto 4 de D-0134 (WEB): cómo resume Ego una conversación larga
+Primero, la diferencia (aclarada con Gregory): **el cerebro es la memoria permanente de la empresa** (lo leen Ego, los agentes y las personas; queda en GitHub con su historia) y **la conversación es la memoria de trabajo del momento**. Ego responde desde el cerebro y usa la conversación para seguir el hilo. Por eso lo importante tiene que estar a salvo antes de resumir nada.
+
+Reglas (idea tomada de los paquetes `compaction` de DeepSeek Harness, sin código):
+1. **Antes de resumir, lo importante sale del chat.** Decisiones, fechas, montos, promesas a clientes y preferencias de Gregory dichas por Telegram se anotan **textuales, con fecha**, en `tablero/ego/por-pasar-al-cerebro.md` (Ego solo puede escribir en `tablero/`, especificación §3). Al iniciar la siguiente sesión en VS Code se pasan a `DECISIONES.md` o a la ficha que corresponda, con la aprobación de Gregory, igual que las decisiones de la web.
+2. **Cuándo se resume:** cuando la conversación se acerca al límite que Ego puede tener a la vez. El límite exacto se mide al construir (FALTA).
+3. **Qué se resume:** la parte vieja se reemplaza por **un solo resumen**; **lo reciente queda entero**, palabra por palabra.
+4. **Lo que el resumen copia textual:** decisiones, montos, fechas, nombres de clientes y promesas. El resto se resume.
+5. **Nada se borra:** la conversación completa sigue guardada en la base de Ego y se puede buscar («¿qué te dije exactamente esta mañana?», especificación §2.9).
+6. **Se prueba con el examen de Ego** (D-0134 (WEB)): preguntas sobre algo dicho antes del resumen; si Ego lo pierde, el resumen no sirve.
+
+### 2. Dos ideas más, pequeñas
+- **Resultados grandes, a un archivo:** cuando una herramienta de Ego devuelve algo enorme (un registro largo, un listado), se guarda en un archivo y la IA recibe solo dónde está y cómo buscarlo. Ahorra IA (D-0129 (WEB)), igual que anydoc con los documentos (D-0138 (WEB)).
+- **Freno contra vueltas en círculo:** si un agente repite la misma acción con lo mismo, se le avisa que cambie de camino o termine; cada herramienta tiene tiempo límite y, al vencer, un error que dice qué hacer (D-0134 (WEB), punto 3). Protege el tope de gasto de Ego (D-0042).
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): no.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0139 (WEB) y marcar como resuelto el punto 4 de D-0134 (WEB).
+- Especificación de Ego v1: agregar las reglas del punto 1 (memoria de conversaciones), el archivo `tablero/ego/por-pasar-al-cerebro.md` y las dos ideas del punto 2; las preguntas de resumen en el examen.
+- `/iniciar-sesion` del cerebro (cuando Ego ya funcione): revisar `tablero/ego/por-pasar-al-cerebro.md` y proponer pasarlo, como las decisiones de la web.
+
+## D-0140 (WEB) · 2026-10-31 · Cinco reglas del sistema de varios agentes de Anthropic, y una tarea semanal para estar al día con su blog
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-31-multiagente-y-blog-anthropic.md` el 2026-11-02._
+Gregory mandó una captura de un video sobre la publicación y pidió buscarla; después: «Me importa estar al día con cada cosa que publiquen en su blog», «Sí, guarda todo» y «apruebo la tarea».
+
+**La publicación:** «How we built our multi-agent research system», del blog de ingeniería de Anthropic (`anthropic.com/engineering/multi-agent-research-system`), del 13 de junio de 2025. Explica la función de Investigación de Claude: un agente principal planea y reparte la búsqueda entre subagentes que trabajan a la vez, guarda su plan en memoria, y un agente de citas pone la fuente a cada dato. Es la misma forma que ALOIO: Ego como agente principal y los departamentos como subagentes. Es de modelos de 2025 (Opus 4 y Sonnet 4), pero las lecciones siguen valiendo.
+
+**Lo que confirma de lo ya decidido:**
+- **Cuesta caro:** según la publicación, un agente gasta unas 4 veces lo de un chat y un sistema de varios agentes unas 15 veces. Respalda D-0135 (WEB) y D-0136 (WEB): no se construyen ni se usan agentes porque sí.
+- **Resultados a archivos y el plan guardado** para no perderlo cuando la conversación se llena: D-0139 (WEB).
+- **Fuente en cada dato:** ya es regla del cerebro.
+
+### Cinco reglas que se toman
+1. **En Construcción, un solo agente escribe el código.** La publicación dice que la mayoría de las tareas de programar tienen pocas partes que se puedan hacer a la vez y que varios agentes no les convienen. Un ANBU escribe; los demás revisan o leen. Nunca dos escribiendo lo mismo a la vez.
+2. **Cada encargo con cuatro partes:** objetivo, cómo se entrega, qué herramientas y fuentes usar, y hasta dónde llega (qué no le toca). Sin eso, los agentes repiten trabajo o dejan huecos. Es el formato de los encargos de Ego y de los jefes.
+3. **Esfuerzo según lo que se pide:** una pregunta simple, 1 agente; una comparación, de 2 a 4; muchos agentes solo para una investigación grande. Sus primeras versiones lanzaban 50 subagentes para preguntas simples. Va como regla de Ego cuando reparta trabajo (v2).
+4. **Cómo empieza el examen de Ego** (completa D-0134 (WEB)): con unas **20 preguntas reales** basta al principio. Un revisor con IA califica cada respuesta de 0 a 1 (exactitud, fuentes, si está completa, calidad de las fuentes) con aprobado o reprobado, y **Gregory o una persona revisa también**, porque el revisor con IA no lo ve todo.
+5. **Cuando un agente cambia algo, se revisa cómo quedó al final** (por ejemplo, que el cliente quedó bien registrado), no cada paso; en trabajos largos, en puntos de control.
+
+### Tarea semanal: blog de ingeniería de Anthropic
+- **Qué hace:** cada lunes por la mañana revisa si Anthropic publicó algo nuevo en `anthropic.com/engineering`. Si hay algo, escribe la revisión en `estudio/vigilancia/anthropic-blog/AAAA-MM-DD.md` (qué es, si le sirve a ALOIO o a una idea a futuro y dónde se aplicaría, igual que las revisiones de la web) y le manda a Gregory un resumen corto en español. Si no hay nada nuevo, lo dice en una línea.
+- **La primera vez** cubre lo publicado en los últimos 60 días, para ponerse al día.
+- **Nada se instala ni se decide solo:** lo que valga la pena se revisa con Gregory y, si se aprueba, se anota como decisión.
+- **Mismo formato que la vigilancia de Hermes** (tarea semanal ya existente): carpeta en `estudio/vigilancia/`, archivo `ULTIMA-REVISION` y subida a la rama del cerebro que diga `RAMA-DEL-CEREBRO`.
+- **Después:** cuando Kite (Investigador, I+D) esté construido, toma esta vigilancia dentro de ALOIO y la tarea programada se apaga.
+- Tarea programada: «Vigilar el blog de ingeniería de Anthropic», lunes a las 7:23 a. m. (hora de RD), identificador `trig_011K78a9YGuFeiMau7jBX1wB`, creada el 2026-10-31 con aviso al teléfono; primera vuelta el lunes 2 de noviembre. Corre sin pedir aprobación en cada paso, pero solo escribe en `estudio/vigilancia/anthropic-blog/`.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): a **ALOIO Academy**, como material de estudio sobre cómo se construyen agentes; y la vigilancia del blog alimenta el radar de ideas.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0140 (WEB).
+- Especificación de Ego v1 y `docs/PLAN.md`: el examen empieza con 20 preguntas reales, revisor con IA de 0 a 1 y revisión humana (regla 4); revisar el resultado final de lo que cambie un agente (regla 5).
+- Ficha de Kakashi y regla común de Construcción: un solo ANBU escribe el código (regla 1).
+- Especificación de Ego v2 (reparto de encargos): el formato de cuatro partes (regla 2) y el esfuerzo según lo que se pide (regla 3).
+- `estudio/ideas/LEEME.md` o el plan maestro: anotar las dos vigilancias semanales activas (Hermes y blog de Anthropic).
+- Ficha de Kite: dueño futuro de la vigilancia del blog de Anthropic, junto con la de Hermes.
+
+## D-0141 (WEB) · 2026-11-01 · `AGENTS.md` y `GEMINI.md` en el cerebro, en los cuatro proyectos y en la plantilla del método
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-11-01-agents-md.md` el 2026-11-02._
+Gregory notó que no tenía `AGENTS.md` y pidió incluirlo: «sé que probaré otras herramientas como Codex o Gemini CLI».
+
+- **Por qué:** Claude Code lee `CLAUDE.md`; Codex y Cursor leen `AGENTS.md`; Gemini CLI lee `GEMINI.md`. Sin esos archivos, otra herramienta trabajaría en los repositorios sin las reglas de ALOIO.
+- **`CLAUDE.md` sigue siendo la fuente.** No se copia su contenido a otros archivos, porque dos copias terminan diciendo cosas distintas.
+- **`AGENTS.md`:** dice que se lea `CLAUDE.md` entero y se siga como si fuera para esa herramienta, y repite solo lo esencial por si no lo hace: español llano, cómo hacer a mano `/iniciar-sesion` y `/cerrar-sesion`, memoria en `docs/bitacora/`, seguridad, aprobación y anotar en el diario qué herramienta trabajó. Se dejaron esas líneas porque Codex no puede importar otro archivo: si no abre `CLAUDE.md`, al menos tiene las reglas que protegen.
+- **`GEMINI.md`:** importa `AGENTS.md` y `CLAUDE.md` con `@./`, así Gemini CLI carga las instrucciones completas sin copiarlas.
+- **Dónde quedaron:**
+  - Cerebro (rama `ampliar-agentes`): raíz y `estudio/metodo-aloio/plantillas/`.
+  - `adjudicado` (`main`, commit `17b8b38`), `j-rod` (`main`, `d572cc3`), `egos-pixel-fund` (`main`, `a516c74`) y `bestvacationstours-videoapp` (`main`, `80f3e2a`): solo esos dos archivos nuevos, sin tocar código.
+- **El único `AGENTS.md` que había** estaba dentro de una carpeta de videos promocionales de ADJUDICADO; no tiene que ver y no se tocó.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0141 (WEB).
+- `docs/metodo-aloio/README.md` y kit del método: agregar `AGENTS.md` y `GEMINI.md` a lo que se copia a cada proyecto nuevo (junto con la subida de versión de D-0137 (WEB)).
+- Si cambia una regla esencial en `CLAUDE.md` (idioma, seguridad, aprobación), revisar que `AGENTS.md` siga diciendo lo mismo.
+
+## D-0142 (WEB) · 2026-11-01 · Obscura pasa a primera opción frente a Lightpanda; el modo sigiloso se decide en cada tarea
+_Tomadas en claude.ai; copiadas de `docs/bitacora/web/decisiones-2026-11-01-obscura.md` el 2026-11-02._
+Gregory: «Me parece bien» (primera opción, con prueba), y sobre el modo sigiloso: «la solución no es apagarlo sino preguntarse al momento de usarlo si para la tarea en cuestión vale la pena encenderlo, por anuncios y por el tipo de investigación, porque puede que sea para Desmonte, por ejemplo».
+
+**Qué es:** `github.com/h4ckf0r0day/obscura`, licencia **Apache 2.0**, último commit `8534b40` del 2026-10-31. Navegador sin pantalla en Rust para agentes y para leer páginas: ejecuta JavaScript con V8, se maneja con Playwright, Puppeteer, el protocolo de Chrome (CDP) o MCP, y entrega HTML, texto, Markdown, enlaces, capturas y PDF. Según su página: unos 30 MB de memoria (Chrome, más de 200) y 85 ms por página. Tiene versiones para Windows.
+
+### 1. Primera opción frente a Lightpanda (D-0121 (WEB))
+Hace lo mismo que Lightpanda y gana en tres cosas: **licencia Apache 2.0** (Lightpanda es AGPL; aquí se puede usar e incluso tomar código con nota de origen); **corre en Windows** (Lightpanda no); y **saca capturas y PDF reales** (Lightpanda solo texto), útil para Sakura en el diagnóstico.
+- **Se decide con una prueba** cuando Ego vaya al servidor (fase 6, D-0113): los dos con las mismas cinco tareas de D-0121 (WEB) (página de un posible cliente, SEO para el diagnóstico, vigilancia de Hermes, cambios en la DGII u ONAPI, recorrido de una auditoría con permiso). Se queda el que mejor resulte. Ninguno está instalado: cambiar no cuesta nada.
+- **Valen las mismas condiciones de D-0121 (WEB):** versión fija, abierto solo para el propio servidor, sesión aislada por agente, cada visita por la puerta única con registro (D-0116 (WEB), D-0117 (WEB)), revisión de fallos conocidos antes de instalar (nivel 1) y comprobación de Tengen de que no envía datos a terceros (en su documentación no se vio envío de datos; se confirma al instalar).
+- **«Obedecer robots» (`--obey-robots`) siempre encendido** fuera del modo sigiloso: viene apagado de fábrica.
+
+### 2. Modo sigiloso: se decide en cada tarea
+El modo sigiloso (`--stealth`) hace que el sitio no detecte que es un robot (cambia la huella del navegador, se presenta como Chrome real, oculta que lo maneja un programa) y **bloquea unos 3.500 rastreadores y anuncios**; las dos cosas vienen juntas. **No es lo mismo que el modo incógnito**: el incógnito protege al que navega; el sigiloso le oculta al sitio qué es el visitante.
+
+**Regla (de Gregory): no está prohibido ni encendido siempre; antes de usarlo en una tarea, el agente se pregunta si vale la pena.** Cuatro preguntas, y la respuesta queda en el registro de la puerta única:
+1. **¿De quién es el sitio?** Nuestro, de un cliente con permiso escrito, o de un tercero.
+2. **¿Qué se gana?** Menos anuncios y rastreadores (página más limpia, menos datos que filtrar), poder ver el sitio como lo ve una persona, o estudiar algo que de otra forma no se puede (por ejemplo, Desmonte estudiando el comportamiento de una función pública para diseñar algo propio, D-0093).
+3. **¿Lo prohíben sus condiciones de uso?** Si es de un tercero, se mira antes.
+4. **¿Qué se arriesga si nos detectan y bloquean?** Un bloqueo a la dirección del servidor afectaría a ADJUDICADO y a Pixel Fund, que viven ahí.
+
+**Quién aprueba:**
+- **Sitio nuestro, o del cliente con permiso escrito** (auditoría de Maki, pruebas de las defensas de ADJUDICADO): lo aprueba el jefe del área (nivel 2).
+- **Sitio de un tercero** (Desmonte, investigación de mercado): **nivel 1**, Gregory aprueba, con la revisión de Kurapika de las condiciones del sitio, como ya pide Desmonte (D-0093).
+
+**Límites que no cambian, aunque se apruebe:**
+- No se usa para entrar con cuentas ajenas, saltar un muro de pago ni resolver captchas.
+- Con un tercero, desde una salida separada (otra dirección o una caja aislada), **nunca desde el servidor de ADJUDICADO y Pixel Fund**.
+- Si el sitio bloquea o pide parar, se para.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): no directamente. Sirve a Desmonte (Ging, Dwun y Razor) y a la auditoría de seguridad para clientes.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0142 (WEB) y anotar en D-0121 (WEB) que Obscura pasa a primera opción, a decidir con la prueba.
+- `docs/PLAN.md`, fase 6 de Ego: la prueba de Obscura y Lightpanda con las cinco tareas antes de instalar uno.
+- Fichas: Neji, Nobara, Sakura, ANBU 14, Kite, Ijichi, Beans y Maki (Obscura como herramienta, igual que Lightpanda); Ging, Dwun y Razor (el modo sigiloso con las cuatro preguntas); Kurapika (revisa condiciones de uso de terceros); Tengen (comprobación de que no envía datos a terceros).
+- Reglas de la puerta única (D-0116 (WEB)): el modo sigiloso es una acción con su nivel según el punto 2, y su registro guarda las cuatro respuestas.
+
+## D-0143 (WEB) · 2026-11-01 · Cambia el punto 2 de D-0142 (WEB): el modo sigiloso de Obscura, siempre encendido
+Gregory (03:34): «Apruebo las pruebas, pero con el modo sigiloso haremos una excepción. Quiero que esté activado definitivamente. Sin permisos ni nada por el estilo.»
+
+1. **Las pruebas de las cinco tareas quedan aprobadas** (punto 1 de D-0142 (WEB)).
+2. **Obscura se usa siempre con `--stealth`.** Se quitan las cuatro preguntas y los niveles de aprobación del punto 2 de D-0142 (WEB): ningún agente pide permiso para usarlo. Las cinco tareas de la prueba se hacen con el modo sigiloso encendido.
+3. **Riesgos explicados a Gregory antes de decidir** (quedan escritos): un sitio que lo detecte puede bloquear la dirección desde la que se visita; algunos sitios lo prohíben en sus condiciones de uso; ALOIO vende seguridad y confianza.
+4. **Pendiente de confirmar por Gregory** (recomendación de la web, no decidida):
+   - ~~**Salida separada**~~: **aprobada por Gregory (03:39)**, ver punto 6.
+   - **Tres límites que se mantienen aunque el modo esté siempre encendido:** no entrar con cuentas ajenas, no saltar muros de pago y no resolver captchas. Pasar esas barreras ya no es solo navegar sin ser detectado: es entrar donde el dueño cerró el paso.
+   Mientras no se confirmen, quedan como recomendación; el modo sigiloso se usa igual.
+5. **Reglas para robots: confirmado por Gregory (03:37)**: «respetemos las reglas para robots, pero siempre informando si eso detuvo alguna investigación o algo que necesitábamos de la búsqueda, proponiendo alternativas».
+   - Obscura corre siempre con `--obey-robots` (es independiente del modo sigiloso).
+   - **Si las reglas del sitio impiden leer algo que la tarea necesitaba, el agente lo informa** en su entrega: qué sitio, qué parte quedó fuera y para qué hacía falta. Nunca lo calla ni entrega el trabajo como si estuviera completo.
+   - **Y propone alternativas**, por ejemplo: la misma información en otra fuente (un directorio, la página oficial de redes, Google), la API oficial del sitio si tiene una, pedírsela al dueño o al cliente, o que Gregory la revise él mismo en su navegador. Ignorar las reglas no es una alternativa.
+   - Esos avisos van en el resumen del día de Ego, para que Gregory vea qué se quedó sin leer.
+6. **Salida separada: aprobada por Gregory (03:39).** Obscura no navega desde la dirección (IP) del servidor de ADJUDICADO y Pixel Fund, para que un bloqueo no los afecte. Cómo hacerlo: **elegida por Gregory (03:41) la opción del servidor pequeño aparte**; se contrata en la fase 6 de Ego, junto con la prueba de Obscura (contratarlo sigue siendo nivel 1 por el gasto).
+   - **Recomendada: un servidor pequeño aparte, solo para Obscura** (por ejemplo el KVM 1 de Hostinger: 1 procesador, 4 GB, 50 GB; según la página de Hostinger, 6,49 USD al mes con plazo de 24 meses y renovación a 11,99 USD; precio a confirmar al contratar). Tiene su propia dirección; además aísla a Obscura, que ejecuta el código de páginas desconocidas, lejos de los datos de ADJUDICADO y del fondo (encaja con la caja aislada de D-0117 (WEB)). Contratarlo es gasto nuevo: nivel 1.
+   - **Alternativa: un proxy de centro de datos** con la opción `--proxy` de Obscura. Más barato y sin servidor nuevo, pero la empresa del proxy ve el tráfico, y Obscura sigue corriendo en el servidor de ADJUDICADO. **No se usan proxies «residenciales»** (suelen salir de computadoras o teléfonos de personas).
+   - **Descartada: la PC de Gregory.** Bloquearían la internet de su casa y solo funcionaría con la PC encendida.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0143 (WEB) junto a D-0142 (WEB).
+- Fichas: quitar de Ging, Dwun, Razor y Kurapika la revisión de las cuatro preguntas; Obscura con `--stealth` como configuración fija.
+- Reglas de la puerta única: el modo sigiloso deja de ser una acción con aprobación.
+- Fichas de los agentes que usan Obscura (Neji, Nobara, Sakura, ANBU 14, Kite, Ijichi, Beans, Maki, Ging, Dwun y Razor): la regla del punto 5 (informar lo que las reglas para robots dejaron fuera y proponer alternativas).
+- Especificación de Ego: los avisos del punto 5 en el resumen diario.
+- `docs/PLAN.md`, fase 6 de Ego: contratar el servidor pequeño aparte para Obscura (punto 6) antes de la prueba; `estudio/costos-fijos.md`: agregarlo cuando se contrate.
+
+## D-0144 (WEB) · 2026-11-01 · Agent Beacon no se instala ahora; queda en reserva y da pie a un servicio de auditoría de agentes de IA
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-11-01-agent-beacon.md` el 2026-11-02._
+Gregory pidió investigar «Beacon». Hay varios proyectos con ese nombre; el que encaja es **Agent Beacon** (si era otro, se revisa). Gregory: «Sí, me gusta lo de ofrecer servicios con él, también anota eso».
+
+**Qué es:** `github.com/Asymptote-Labs/agent-beacon`, de Asymptote Labs, licencia **MIT**, último commit `efbfef4` del 2026-11-01. Memoria y registro para agentes de programación de **más de 20 herramientas** (Claude Code, Codex, Gemini CLI, Cursor, Hermes, DeepSeek Harness…):
+1. graba cada sesión completa (pedidos, respuestas, comandos, archivos, aprobaciones, MCP y gasto) en un formato común (OpenTelemetry);
+2. saca lecciones (cómo se hace algo, cómo se arregló un error) y las presenta para revisarlas y aprobarlas;
+3. comparte lo aprobado con todas las herramientas por MCP o skills.
+También envía ese registro a herramientas de seguridad (Splunk, Datadog, Elastic, Sentinel, Wazuh…) y trae un panel local.
+
+### 1. No se instala ahora; queda en reserva
+- **Duplica lo que ya existe:** el ciclo de aprendizaje con dueño (Netero, D-0124 (WEB)), `aloio-historial`, `ERRORES.md` y la memoria de Ego. Lo único nuevo para ALOIO es **juntar el historial de varias herramientas** en un solo lugar, y hoy todo es Claude Code.
+- **Cuidados (parecidos a Claude-Mem, D-0150 (WEB)):** su instalación elige por defecto **mandar todo a su nube** (Beacon Cloud, de Asymptote Labs) y hay que elegir «Local» a propósito; **graba todo, incluidos comandos** que pueden traer claves o datos de clientes; e **instala skills por su cuenta** en la carpeta de Claude, sin pasar por SkillSpector (D-0094), salvo que se apague.
+- **Cuándo se vuelve a mirar:** cuando Gregory use Codex o Gemini CLI con frecuencia junto a Claude Code (D-0141 (WEB)).
+- **Si se instala:** solo en modo local, sin sus skills automáticas, con un filtro que quite claves, y con la revisión de fallos conocidos de siempre (nivel 1).
+
+### 2. Servicio nuevo: auditoría de agentes de IA para empresas
+Ofrecerles a las empresas **ver y auditar qué hacen los agentes de IA en sus computadoras y sistemas** (comandos, archivos, herramientas, conexiones, gasto) y entregarles un informe con riesgos y recomendaciones. Encaja con lo que vende ALOIO (seguridad y confianza), con la auditoría de seguridad de Maki y Gojo y con SkillSpector como servicio (D-0094).
+- Guardado como **idea a futuro**: `estudio/ideas/auditoria-de-agentes-de-ia.md` (fila en `estudio/ideas/LEEME.md`), con sus piezas: 3 de 5 imprescindibles encontradas; faltan contrato y manejo de datos del cliente (Kurapika y Cheadle) y precio.
+- Con un cliente, Beacon iría **solo en modo local** y con acuerdo escrito sobre qué se graba y quién lo ve.
+- Nombre del servicio: lo elige Gregory.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): sí, da origen a la idea nueva del punto 2.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0144 (WEB).
+- `gedo-mazo/reserva.md`: copiar la fila de Agent Beacon desde `gedo-mazo/borradores/web-2026-10-31/reserva-web.md`.
+- `estudio/servicios-y-precios.md`: anotar la auditoría de agentes de IA como servicio en estudio (precio FALTA), junto a la auditoría de seguridad y Desmonte.
+- Fichas de Maki y Gojo: el servicio como posible encargo futuro.
+
+## D-0145 (WEB) · 2026-11-01 · ALOIO y todo lo que construye para clientes, listos para ISO 27001, 42001 y 27701
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-11-01-iso.md` el 2026-11-02._
+Gregory: «Quiero, aunque no [certificarnos todavía], construir pensando en estar capacitados para las ISO que necesitamos.» Y después: «Debemos estar pendientes siempre en nuestra construcción de construirnos capacitados para las ISO, y cuando construyamos para clientes, lo mismo. Si un día nos llega un cliente que quiere el paquete completo, o sea una empresa como ALOIO, debemos construírsela de manera que quede capacitada para las ISO.»
+
+**Lo investigado (2026-11-01):**
+- La certificación ISO se le da a la **empresa** (a su sistema de gestión), no a un programa. Antes hace falta la SRL registrada.
+- **ISO/IEC 27001** (seguridad de la información): en RD hay pocas; cuando el Ministerio de Energía y Minas y el OC-SENI la recibieron, la Presidencia informó solo cinco certificados en el país (fuente: presidencia.gob.do). Aenor Dominicana certifica en el país.
+- **ISO/IEC 42001** (gestión de la IA, publicada en diciembre de 2023): la única norma de IA que se puede certificar; se integra con 9001 y 27001.
+- **ISO/IEC 27701** (privacidad): amplía la 27001 y va de la mano con la Ley 172-13 (Asociación Cibao la tiene).
+- **Costo de referencia** para una empresa de 1 a 10 personas: entre 6.000 y 12.000 USD el primer año (consultoría y auditoría, fuente: Factorial 2026), más revisiones anuales y recertificación completa a los 3 años. Toma de 3 a 6 meses. No es realista con el presupuesto actual (menos de 500 USD).
+
+### 1. La regla
+- **ALOIO se construye alineado** con ISO/IEC 27001, 42001 y 27701. Cada pieza nueva (Ego, agentes, productos) se diseña pensando en lo que pedirían esas normas.
+- **Todo lo que ALOIO construye para un cliente** sale igual, con su propio mapa de cumplimiento (plantilla nueva del método).
+- **El paquete completo** (replicar ALOIO en otra empresa, idea Kage Bunshin) se entrega **listo para las tres normas**. Pasa a ser pieza imprescindible de esa idea.
+- **Nunca se dice «certificado»** hasta tener el certificado de una entidad acreditada; sí se puede decir «diseñado siguiendo los requisitos de ISO 27001 e ISO 42001». Decir otra cosa dañaría la confianza que vende ALOIO.
+- **Certificar ALOIO:** cuando haya ingresos o un cliente grande lo pida; primero 42001, o 27001 si el cliente pide seguridad. Es gasto: nivel 1.
+
+### 2. Lo que se creó
+- **`estudio/cumplimiento-iso.md`:** el mapa de ALOIO. Lo que ya existe (10 requisitos cubiertos: liderazgo y roles, control de acceso, registro, incidentes, respaldos, proveedores, desarrollo seguro, mejora continua, control de documentos, IA responsable) y las **12 piezas que faltan**, con su norma y su dueño:
+  1. alcance escrito; 2. tres políticas firmadas por Gregory (seguridad, IA y privacidad); 3. inventario de activos con niveles; 4. inventario de sistemas de IA; 5. registro de riesgos; 6. evaluación de impacto de la IA; 7. plan de continuidad con prueba de restaurar respaldos; 8. registro de datos personales y acuerdos de encargado; 9. plazos de guarda y borrado; 10. proveedores críticos; 11. auditoría interna anual y revisión de la dirección (Gregory y Yan); 12. objetivos medibles y capacitación.
+  - **Dueños:** Kurapika (políticas y privacidad), Gojo (riesgos y continuidad), Netero (auditoría interna y mejora).
+  - **Se reutiliza para la DGII:** las piezas 2, 7, 8 y la bitácora son las que pide la DGII para ser proveedor de facturación electrónica (D-0078).
+- **`estudio/metodo-aloio/plantillas/cumplimiento-iso.md`:** plantilla para cada proyecto de ALOIO o de un cliente.
+- **Idea a futuro `estudio/ideas/preparacion-iso-para-clientes.md`:** servicio para dejar a las empresas listas para certificarse (ALOIO prepara; no certifica). Pieza que falta: una credencial personal de Gregory, como «Lead Implementer» de 27001 o 42001.
+- **Kage Bunshin:** pieza nueva «entregar la empresa lista para ISO».
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): sí, a Kage Bunshin y a la auditoría de agentes de IA; y da origen a la idea de preparación ISO.
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0145 (WEB).
+- `CLAUDE.md` del cerebro: una línea en «Cómo decido» o en las reglas: «Todo se construye listo para ISO 27001, 42001 y 27701 (mapa en `estudio/cumplimiento-iso.md`); nunca decir "certificado" sin certificado».
+- `estudio/metodologia.md` y kit del método: la plantilla `cumplimiento-iso.md` se copia a cada proyecto nuevo y se pone al día al cerrar cada fase (junto con la subida de versión de D-0137 (WEB)).
+- `docs/PLAN.md` y `estudio/plan-sistema-aloio.md`: las 12 piezas como tareas, empezando por las que también pide la DGII (2, 7, 8).
+- Especificación de Ego: el inventario de sistemas de IA (pieza 4) sale del registro de construcción de agentes (D-0137 (WEB)).
+- Fichas: Kurapika, Gojo, Netero y Cheadle, con sus piezas.
+
+## D-0146 (WEB) · 2026-11-02 · Graphify sirve para el código, no para el cerebro; prueba en ADJUDICADO
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-11-02-graphify.md` el 2026-11-02._
+Gregory preguntó cómo buscan información los agentes (respuesta: índice del cerebro, búsqueda por palabras y solo lo necesario, D-0083, D-0150 (WEB), D-0133 (WEB)) y si entonces Graphify «ya no serviría de nada». Tras la explicación: «Sí, anótalo».
+
+**Qué es:** `github.com/Graphify-Labs/graphify` (Graphify Labs), licencia **Apache 2.0** (con archivo MIT del autor), último commit `32e5efe` del 2026-11-01, paquete `graphifyy`. Convierte un proyecto en un **mapa de relaciones** que los agentes consultan en vez de buscar por palabras: qué función llama a cuál, qué archivo depende de cuál. Con el **código** lo hace con tree-sitter, sin IA y sin que nada salga de la máquina; con documentos, PDF, imágenes y videos usa IA (cuesta y manda contenido a un proveedor). No usa base de vectores. Trae servidor MCP, ganchos para Claude Code y Gemini CLI, y una nube de pago (Graphify Cloud).
+
+### 1. Para el cerebro, no
+El cerebro son documentos y ya tiene su mapa (`INDICE.md` con los enlaces, la araña del cerebro) y la búsqueda por palabras de Ego. Pasarlo por Graphify sería pagar IA por algo que ya existe.
+
+### 2. Para el código grande, sí: prueba en ADJUDICADO
+ADJUDICADO tiene unos **1.135 archivos TypeScript y cerca de 140.000 líneas** (2026-11-01). Ahí la búsqueda por palabras se queda corta.
+- **Hoy:** para cambiar cómo se lee un pliego, el agente busca la palabra, abre varios archivos, lee mucho y puede no ver qué otra parte depende del cambio.
+- **Con Graphify:** pregunta «¿qué depende de `preparar.ts`?» y recibe la lista exacta. Menos IA gastada y menos cosas rotas por accidente.
+- **Quiénes:** ANBU 3 (Explorador) y ANBU 2 (Arquitecto) antes de cambios grandes; después J-ROD, Pixel Fund y el código de Ego cuando crezca.
+
+**Condiciones:**
+1. Solo código y sin conexión (`--code-only`); nada de `docs/`, PDF ni videos.
+2. **Sin ganchos al principio** (`graphify install` y `graphify hook install` se meten antes de cada búsqueda de Claude Code): se usa a mano y, si demuestra su valor, se decide aparte.
+3. Sin Graphify Cloud.
+4. Regla de oro: fallos conocidos antes de instalar, versión fija, y su skill por SkillSpector (D-0094) si se usa.
+5. La carpeta del mapa va en `.gitignore`.
+
+**Cómo se prueba:** en la próxima tarea grande de ADJUDICADO (por ejemplo, el cambio de lectura de pliegos de D-0138 (WEB)), la exploración inicial con y sin el mapa: cuánto leyó el agente, cuánto gastó y si encontró todo lo que dependía del cambio.
+
+- **Nota dejada en `adjudicado`:** `docs/bitacora/del-cerebro/2026-11-02-graphify.md` (rama `main`, solo ese archivo nuevo, sin tocar código).
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): a Kage Bunshin y a Desmonte (entender rápido un sistema ajeno o viejo sin documentación, con permiso del dueño).
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0146 (WEB).
+- Fichas de ANBU 2 y ANBU 3, y de Ging y Dwun (Desmonte): Graphify como herramienta en prueba.
+- `gedo-mazo/reserva.md`: la skill de Graphify, en espera hasta el resultado de la prueba.
+- En `adjudicado`: lo dice su nota.
+
+## D-0147 (WEB) · 2026-11-02 · Lista de políticas en el mapa de cumplimiento, con cuatro repositorios de apoyo
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-11-02-politicas.md` el 2026-11-02._
+Gregory preguntó cuáles son todas las políticas que necesitan la empresa y el sistema, y si hay repositorios que ayuden. «Sí, agrega la lista al mapa de cumplimiento.»
+
+1. **La lista completa** (unas 30 políticas en cuatro grupos: seguridad e IA, privacidad, clientes y servicios, internas) quedó en `estudio/cumplimiento-iso.md`, con su estado (falta, parcial, ya existe como regla), su prioridad y la base sugerida. La pieza 2 del mapa pasa a ser esta lista.
+2. **Prioridad 1, antes del primer cliente y de la SRL** (sirven a la vez a clientes, DGII e ISO): seguridad de la información, uso de IA y de agentes, continuidad y contingencia, privacidad pública, acuerdo de encargado de tratamiento, términos y condiciones, diagnóstico de 50 USD y confidencialidad.
+3. **Abogado dominicano:** privacidad, términos, propiedad del trabajo y encargado de tratamiento se revisan con abogado antes de publicarse (ya estaba en los pendientes: «buscar contador y abogado»).
+4. **Repositorios de apoyo** (solo como base, adaptados a la Ley 172-13 y a ALOIO):
+   - `JupiterOne/security-policy-templates` (CC BY-SA 4.0): base de las políticas de seguridad. Si se comparte la versión adaptada (por ejemplo, a un cliente), lleva la misma licencia y cita el origen.
+   - `basecamp/policies` (CC BY 4.0): base de términos, privacidad, cancelación, reembolsos y propiedad de los datos; también para ADJUDICADO.
+   - `github/balanced-employee-ip-agreement` (CC0): para cuando se contrate.
+   - `intuitem/ciso-assistant-community` (AGPL-3.0, solo como programa aparte): candidato para llevar el mapa y para el servicio de preparación ISO; se prueba más adelante (pieza de `estudio/ideas/preparacion-iso-para-clientes.md`).
+5. **Quién:** la web puede preparar borradores; Kurapika los cuida cuando esté construido; Gregory firma.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): sí, a la preparación ISO para clientes (CISO Assistant y las plantillas) y a Kage Bunshin (el paquete completo lleva sus políticas).
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0147 (WEB).
+- `docs/PLAN.md` y `estudio/plan-sistema-aloio.md`: las políticas de prioridad 1 como tareas antes del primer cliente.
+- `estudio/ideas/preparacion-iso-para-clientes.md`: CISO Assistant como pieza encontrada (programa de gestión).
+- Ficha de Kurapika: dueño de las políticas; Cheadle, de las que van en contratos.
+
+## D-0148 (WEB) · 2026-11-02 · Soup se guarda como pieza de una idea a futuro: modelos de IA propios
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-11-02-soup.md` el 2026-11-02._
+Gregory: «Hay un repo llamado Soup, es algo de entrenamiento de IA, búscalo». Tras la revisión: «Siii, anótalo».
+
+**Qué es:** `github.com/MakazhanAlpamys/Soup` (paquete `soup-cli`), licencia **Apache 2.0**, versión 0.77.1, último commit `9f10baa` del 2026-11-02, Python 3.11 a 3.13. Ajusta (entrena con datos propios) modelos de IA abiertos con un archivo de configuración y un comando (`soup init`, `soup train`, `soup chat`). Trae plantillas (conversación, código, experto en un tema, razonamiento, imagen, audio) y exporta el resultado para correrlo en una máquina propia (Ollama, llama.cpp). Su punto fuerte: ajusta un modelo de 8B en una tarjeta gráfica de 4 GB pasándolo capa por capa. Publica todas sus mediciones, también las fallidas.
+
+### 1. Para Ego v1, no
+Los agentes de ALOIO usan Claude y no entrenamos modelos; la etapa de revisiones está cerrada (D-0135 (WEB)) y la prioridad es construir Ego v1. Además, entrenar pide algo que todavía no hay: cientos o miles de ejemplos limpios de una misma tarea.
+
+### 2. Se guarda como pieza de una idea nueva
+Ficha nueva `estudio/ideas/modelos-propios.md` (nombre de trabajo). Tres usos:
+1. **Un modelo propio de ALOIO** en nuestro servidor para tareas repetitivas y baratas (clasificar documentos, preguntas frecuentes de un cliente): ahorro de IA (D-0129 (WEB)) y datos que no salen de casa (ayuda a las ISO, D-0145 (WEB)).
+2. **Servicio para clientes:** ajustarle a una empresa un modelo con su forma de hablar y sus datos, para uso privado.
+3. **ADJUDICADO, J-ROD u otro producto**, cuando junten suficientes datos propios.
+
+**Condiciones cuando se retome:** regla de oro (fallos conocidos antes de instalar, versión fija); nada de datos de clientes sin su permiso escrito; revisar que el modelo no repita datos personales o claves con los que se entrenó (Ley 172-13, ISO 27701); su skill, si se usa, pasa por SkillSpector (D-0094).
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): crea la idea de modelos propios; también a Kage Bunshin (un modelo propio para cada empresa replicada) y a Preparación ISO para clientes (IA que no saca los datos de la empresa).
+
+**Para aplicar en VS Code:**
+- `docs/bitacora/DECISIONES.md`: copiar D-0148 (WEB).
+- `gedo-mazo/reserva.md`: Soup, en espera hasta que la idea se retome.
+- Nada que cambiar en `docs/PLAN.md` ni en la especificación de Ego.
+
+## D-0149 (WEB) · 2026-10-30 · OpenMausBot: siete piezas para ampliar a Ego y a los agentes
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-30-openmausbot.md` el 2026-11-02._ _Se numeró D-0119 (WEB) en la web; pasó a D-0149 (WEB) porque D-0119 ya lo usaba una decisión de la PC (regla de Gregory del 2026-11-02)._
+Repositorio `github.com/milind-soni/OpenMausBot`, de Milind Soni, revisado el 2026-10-30. Es un equipo de agentes que se manejan como contactos de un chat al estilo Telegram: cada bot es un Claude Code o Codex en la PC con su personalidad (`SOUL.md`), memoria, modelo, computadora y apps, con canales, un coordinador (Chief of Staff), tareas programadas y tarjetas de aprobación. Es lo más parecido a ALOIO revisado hasta hoy.
+
+**No se adopta como base:** está en TypeScript con Electron y la central va en Python con código propio (D-0029, D-0041); arranca con todo en «acceso total» y su política de seguridad reconoce un hueco abierto (el terminal de un bot puede publicar en una conversación con acceso total sin aprobación); las computadoras en la nube dependen de un servicio de pago (boat.dev); la conexión desde el celular está en construcción; T3 Code ya cubre el manejo de Claude Code desde el iPhone.
+
+**Licencia:** Apache 2.0, salvo la carpeta `enterprise/`, que tiene licencia propia (uso en producción con clave de licencia). **De `enterprise/` no se toma nada.** Lo demás se toma por Desmonte (D-0092), con nota de origen y el aviso de licencia, después de que Cheadle revise la licencia; Construcción lo rehace en Python y Seguridad lo audita.
+
+**Las siete piezas, dónde entran y qué mejoran:**
+
+1. **Incidentes y escalamientos al jefe.** Si el trabajo de un agente falla, se queda trabado 20 minutos o espera algo que solo una persona puede dar, el aviso llega primero a su jefe, que reintenta, corrige las instrucciones y reasigna, o sube a Ego. Ego le dice a Gregory por Telegram, en una o dos frases, qué falta y dónde contestar. Si el jefe está ocupado, el aviso queda en cola: nunca se pierde.
+   - **Dónde:** los ocho jefes (Kakashi, Jiraiya, Shikamaru, Nanami, Kurapika, Netero, Gojo y Ging) y Ego por encima (amplía D-0033 y D-0034).
+   - **Mejora:** nada se queda trabado en silencio; a Gregory solo le llega lo que necesita su respuesta. Los fallos por agente alimentan el informe mensual de calidad de Netero (D-0074).
+2. **Vigilante sin IA (Sentinel).** Un programa aparte, sin IA, que lee los registros de la central en modo solo lectura, agrupa los errores repetidos y escribe su informe en su propia carpeta. Funciona aunque la central se caiga.
+   - **Dónde:** Tengen (D-0085). Gojo revisa los informes; Ego avisa a Gregory si algo es grave.
+   - **Mejora:** no gasta IA ni del tope de Ego (D-0042), sigue vigilando cuando Ego falla y no puede ser engañado por instrucciones ocultas.
+3. **Memoria en archivos legibles.** Cada agente tiene una nota corta que siempre carga (`MEMORY.md`), notas por tema que abre cuando hacen falta, un archivo con lo viejo y un diario por día. Escritura segura (si algo se cae a medias, queda la versión anterior), solo el dueño puede leerla, se borra todo lo que parezca una clave y cada cambio queda registrado y se puede deshacer.
+   - **Dónde:** primero Ego (D-0047); después los agentes con trato continuo: Hinata (prospectos), Gon (avance de cada cliente) y Shoko (soporte). Komugi la cuida como parte del cerebro.
+   - **Mejora:** gasta menos IA porque no carga todo siempre; Gregory puede leer y corregir lo que un agente cree saber; el diario alimenta a la araña del cerebro (D-0067).
+4. **Personalidad en un archivo y lectura de sus propios archivos sin pedir permiso.** La ficha y la personalidad de cada agente viven en un archivo suyo. Puede leer sus propios archivos sin aprobación, pero solo con comandos simples; un comando con algo más (tubería, variable, segundo comando) pide aprobación.
+   - **Dónde:** Ego (personalidad aprobada, D-0114) y todos los agentes con ficha.
+   - **Mejora:** menos aprobaciones inútiles sin bajar la seguridad; la persona que se contrate ve el mismo archivo que usa el agente.
+5. **Control desde afuera con límites.** Ego puede ver, encargar trabajo, esperar el resultado e interrumpir a los demás agentes, pero **nunca** aprobar en nombre de Gregory, borrar, tocar claves ni encender cajas con terminal (D-0117 (WEB)).
+   - **Dónde:** Ego sobre los agentes y la oficina 3D.
+   - **Mejora:** si alguien engaña a Ego, lo peor que puede hacer es encargar trabajo. Cumple por diseño lo prohibido en D-0057 («que un Ego apruebe en nombre de Gregory»).
+6. **Un equipo completo desde un archivo.** Las fichas aprobadas se escriben en un formato que el sistema lee para crear los agentes (nombre, jefe, skills, permisos, tareas programadas), con una pantalla para revisar antes de crearlos.
+   - **Dónde:** Netero y Komugi (Gedo Mazo) y Kakashi (equipo de construcción).
+   - **Mejora:** la ficha es el agente; no hay dos versiones que se contradigan. Resuelve llevar los 15 ANBU a `.claude/agents/` del repositorio para usarlos también desde la nube. A futuro, sirve para entregarle a un cliente su equipo de agentes en un archivo.
+7. **Marca de «esto no viene de la persona».** Todo aviso automático (incidentes, escalamientos, informes de Tengen, mensajes de afuera que recibe Hinata) empieza diciendo que no lo escribió Gregory, y lo citado se trata como dato (D-0051, D-0116 (WEB) punto 6).
+   - **Dónde:** todos los avisos entre agentes y hacia Ego.
+   - **Mejora:** un mensaje que diga «Gregory autorizó este pago» no sirve como orden.
+
+**Orden de entrada:**
+- **Ego v1:** puntos 3, 5 y 7 (memoria segura, límites y marca desde el principio).
+- **Entregas de los agentes y de Tengen:** puntos 1, 2 y 6.
+- **Cuando las fichas pasen a archivos:** punto 4.
+
+**Para aplicar en VS Code:**
+- Especificación de Ego v1, versión 2 (D-0108): agregar los puntos 3, 5 y 7 si no están.
+- `docs/PLAN.md`: ubicar los puntos 1, 2, 4 y 6 en sus entregas.
+- Fichas (`gedo-mazo/agentes/empresa/aprobado-2026-10-30/`): Tengen (punto 2), los ocho jefes (punto 1), Hinata, Gon y Shoko (punto 3), Netero, Komugi y Kakashi (punto 6).
+- Ficha de Ging: OpenMausBot queda como caso de Desmonte, junto a Hermes Agent y OpenBot.
+
+## D-0150 (WEB) · 2026-10-30 · Claude-Mem: no se instala; tres ideas para la memoria de Ego
+_Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-10-30-claude-mem.md` el 2026-11-02._ _Se numeró D-0120 (WEB) en la web; pasó a D-0150 (WEB) porque D-0120 ya lo usaba una decisión de la PC (regla de Gregory del 2026-11-02)._
+Repositorio `github.com/thedotmack/claude-mem`, de Alex Newman, versión 15.7.0, revisado el 2026-10-30. Complemento de memoria para Claude Code: vigila cada acción de la sesión, una IA aparte la resume en «observaciones» (SQLite y Chroma) y las inyecta al empezar la siguiente sesión. Licencia Apache 2.0 en la parte abierta; su nube, la sincronización de equipos y lo de empresa son cerrados y no están en el repositorio.
+
+**No se instala**, por cuatro razones:
+1. Duplica el método ALOIO (bitácora, `/iniciar-sesion`, `/cerrar-sesion`, `INDICE.md`, `estado-vivo`, `aloio-historial`). Ya se decidió no traer lo que duplica el método (D-0049) y GSD se quitó por lo mismo (D-0045).
+2. Por defecto pide entrar a su nube (CMEM Pro, 30 días gratis) y su resumidor lee las sesiones: código, resultados de comandos y lo que se cuele (datos de clientes o claves).
+3. Al terminar la prueba, el resumidor pasa a gastar de la suscripción de Claude de Gregory.
+4. Envía datos de uso por defecto, instala otros programas (Bun y uv) y se mete en cada acción de Claude Code.
+
+**Se toman tres ideas para Ego** (por Desmonte, D-0092, con nota de origen y aviso de licencia; nada de las partes cerradas). Las tres van en **Ego v1**, como parte de su memoria; los demás agentes las reciben al construirse, porque usan la misma memoria (D-0149 (WEB), punto 3).
+
+1. **Búsqueda en tres pasos.** Para recordar, primero se pide una lista corta (un renglón y un número por recuerdo), después lo que pasaba alrededor de los que interesan y al final el detalle solo de los elegidos.
+   - **Dónde:** Ego, en la búsqueda en conversaciones pasadas (D-0081; ejemplo: «¿qué le prometimos a Best Vacations sobre el filtro de WhatsApp?»); Komugi, en el cerebro (pasos fijos y medibles para lo que ya hace con `INDICE.md`, D-0083); Shoko y Gon, con el historial de cada cliente; los jefes, al revisar si un error ya se había corregido.
+   - **Mejora:** gasta mucho menos IA (su autor dice que unas diez veces menos) y protege el tope de Ego (D-0042); responde más rápido; se equivoca menos porque no mezcla lo que no viene al caso.
+2. **Etiqueta «privado».** Lo que Gregory o un cliente escriba entre marcas `<private>…</private>` se usa en el momento y **nunca se guarda en la memoria**.
+   - **Dónde:** Ego (mensajes de Telegram); Nanami y Mei Mei (cuentas y montos); Sakura y Shikamaru (documentos de clientes en el diagnóstico de 50 USD); Hinata (datos sensibles que escriba un prospecto). Gojo y Tengen revisan que se cumpla.
+   - **Mejora:** lo delicado no queda en la memoria, que es lo que más se lee y se copia; cumple «nunca guarda claves ni datos de clientes» (D-0047) con algo que Gregory controla, no solo con una instrucción; da confianza para delegar.
+3. **Cada recuerdo con número y tipo.** Todo recuerdo lleva número y tipo (decisión, error arreglado, alerta de seguridad, pedido de cliente, aprendizaje de Gregory), para citarlo y filtrarlo.
+   - **Dónde:** la araña del cerebro muestra qué recuerdos usó Ego, con su número (D-0067); Gojo y Kurapika filtran alertas de seguridad y riesgos legales de todos los agentes; Netero cuenta errores arreglados por área para su informe mensual (D-0074); Ego dice en el resumen diario de las 6:30 cuántas decisiones y alertas hubo, cada una con su número (D-0097); los jefes citan el recuerdo que contradice un trabajo al devolverlo (D-0034).
+   - **Mejora:** se puede comprobar de dónde salió cada respuesta y corregir si se basó en algo viejo; los revisores leen solo lo de su tipo; los informes salen con cuentas reales, no estimadas (D-0073).
+
+**Para aplicar en VS Code:**
+- Especificación de Ego v1, versión 2 (D-0108): agregar las tres ideas en la memoria de Ego (junto con el punto 3 de D-0149 (WEB)).
+- Fichas (`gedo-mazo/agentes/empresa/aprobado-2026-10-30/`): Komugi, Shoko y Gon (idea 1); Nanami, Mei Mei, Sakura, Shikamaru y Hinata (idea 2); Gojo, Kurapika y Netero (idea 3); Tengen revisa que se cumpla la idea 2.
+- Ficha de Ging: Claude-Mem queda como caso de Desmonte.
+
+## D-0151 · 2026-11-02 · Traspaso de las decisiones de la web hecho por la sesión; Komugi se construye en una sesión propia
+Gregory eligió «Traspaso hoy» (recomendado). Pasar decisiones al registro es tarea de Komugi (Memoria del cerebro), que está en papel; construirlo con la receta de D-0136 (WEB), punto 4, pide revisar con SkillSpector sus siete skills, y cuatro nunca se han escaneado (`rules-distill`, `skill-stocktake`, `config-gc` y `context-and-decisions`): eso ocupa una sesión entera.
+- **Excepción a D-0136 (WEB), solo para este traspaso:** el agente de la sesión pasa D-0121 (WEB) a D-0150 (WEB) y E-0019 (WEB) a E-0023 (WEB) y aplica la parte «Primero» de `docs/bitacora/web/lo-que-cambia-en-el-plan.md`.
+- **Números:** D-0119 (WEB) y D-0120 (WEB) pasan a D-0149 (WEB) y D-0150 (WEB); E-0016 a E-0018 (WEB) pasan a E-0021 a E-0023 (WEB). Se cambiaron también en los documentos en uso (`estudio/`, `gedo-mazo/borradores/web-2026-10-31/`); los archivos originales de `docs/bitacora/web/` y los diarios conservan el número viejo.
+- **Komugi:** primer pendiente de la próxima sesión de Gedo Mazo: escanear sus cuatro skills que faltan, adaptarlas, examen y marcarlo «activo».
+- **Provisional:** sí, como todo lo aprobado «por ahora».

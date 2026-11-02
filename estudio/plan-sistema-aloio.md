@@ -1,6 +1,6 @@
 # Plan maestro de ALOIO
 
-Actualizado el 2026-11-02 con todo lo decidido hasta D-0120 y D-0118 (WEB) (las de la web D-0119 (WEB) a D-0140 (WEB) aún no están en el repositorio, E-0018). Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
+Actualizado el 2026-11-02 con todo lo decidido hasta D-0120 y D-0118 (WEB) (las de la web D-0149 (WEB) a D-0140 (WEB) aún no están en el repositorio, E-0018). Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
 
 - Este archivo es **la fuente de verdad del avance**: una casilla `[x]` es algo hecho o decidido; `[ ]`, algo pendiente.
 - Lo que se va a programar tiene su **hoja de ruta** en `docs/PLAN.md` (de Gedo Mazo y Ego v1 a la oficina 3D, más las tareas nuevas para cuando empecemos a desarrollar) y cada pieza su plan por fases; la etapa cero se cerró el 2026-10-30 y ya se avanza en la construcción (D-0107).

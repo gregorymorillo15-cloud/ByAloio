@@ -7,8 +7,8 @@ Escritos el 2026-10-31 desde la nube, a pedido de Gregory («quiero que todas es
 | Repositorio | Licencia | Qué se tomó | Decisión |
 | --- | --- | --- | --- |
 | `CopilotKit/OpenBot` | MIT | Puerta única, aprobación sellada, sobre, claves fuera, tareas con límites, forma de reportar, caja con terminal | D-0116 (WEB), D-0117 (WEB) |
-| `milind-soni/OpenMausBot` | Apache 2.0 (nada de `enterprise/`) | Incidentes al jefe, vigilante sin IA, memoria en archivos, ficha como archivo, límites de Ego, marca «no de Gregory» | D-0119 (WEB) |
-| `thedotmack/claude-mem` | Apache 2.0 (núcleo abierto) | Búsqueda en tres pasos, etiqueta de privado, recuerdos con número y tipo | D-0120 (WEB) |
+| `milind-soni/OpenMausBot` | Apache 2.0 (nada de `enterprise/`) | Incidentes al jefe, vigilante sin IA, memoria en archivos, ficha como archivo, límites de Ego, marca «no de Gregory» | D-0149 (WEB) |
+| `thedotmack/claude-mem` | Apache 2.0 (núcleo abierto) | Búsqueda en tres pasos, etiqueta de privado, recuerdos con número y tipo | D-0150 (WEB) |
 | `lightpanda-io/browser` | AGPL-3.0 (solo se usa como programa aparte) | Lectura web ligera | D-0121 (WEB) |
 
 ## Las 12 skills

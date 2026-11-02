@@ -6,16 +6,16 @@ Qué skill nueva recibe cada agente y qué mejora en lo que ya tenía diseñado.
 
 | Skill | Viene de | Decisión |
 | --- | --- | --- |
-| `estudio-y-metodo:memoria-de-agente` | OpenMausBot, Claude-Mem | D-0119 (WEB) p3, D-0120 (WEB) i3 |
-| `estudio-y-metodo:busqueda-en-tres-pasos` | Claude-Mem | D-0120 (WEB) i1 |
-| `seguridad-y-auditoria:datos-privados` | Claude-Mem, OpenBot | D-0120 (WEB) i2, D-0116 (WEB) p7 |
-| `seguridad-y-auditoria:sobre-de-contenido-externo` | OpenBot, OpenMausBot | D-0116 (WEB) p6, D-0119 (WEB) p7 |
-| `ego:incidentes-y-escalamientos` | OpenMausBot | D-0119 (WEB) p1 |
-| `seguridad-y-auditoria:vigilante-sin-ia` | OpenMausBot | D-0119 (WEB) p2 |
-| `seguridad-y-auditoria:puerta-unica-de-acciones` | OpenBot, OpenMausBot | D-0116 (WEB) p1-5, 9, 11; D-0119 (WEB) p5 |
+| `estudio-y-metodo:memoria-de-agente` | OpenMausBot, Claude-Mem | D-0149 (WEB) p3, D-0150 (WEB) i3 |
+| `estudio-y-metodo:busqueda-en-tres-pasos` | Claude-Mem | D-0150 (WEB) i1 |
+| `seguridad-y-auditoria:datos-privados` | Claude-Mem, OpenBot | D-0150 (WEB) i2, D-0116 (WEB) p7 |
+| `seguridad-y-auditoria:sobre-de-contenido-externo` | OpenBot, OpenMausBot | D-0116 (WEB) p6, D-0149 (WEB) p7 |
+| `ego:incidentes-y-escalamientos` | OpenMausBot | D-0149 (WEB) p1 |
+| `seguridad-y-auditoria:vigilante-sin-ia` | OpenMausBot | D-0149 (WEB) p2 |
+| `seguridad-y-auditoria:puerta-unica-de-acciones` | OpenBot, OpenMausBot | D-0116 (WEB) p1-5, 9, 11; D-0149 (WEB) p5 |
 | `ego:tareas-programadas-con-limites` | OpenBot | D-0116 (WEB) p8 |
 | `estudio-y-metodo:reporte-sin-adivinar` | OpenBot | D-0116 (WEB) p13, D-0122 (WEB) |
-| `estudio-y-metodo:equipo-desde-archivo` | OpenMausBot | D-0119 (WEB) p4 y p6 |
+| `estudio-y-metodo:equipo-desde-archivo` | OpenMausBot | D-0149 (WEB) p4 y p6 |
 | `construccion:caja-con-terminal` | OpenBot | D-0117 (WEB) |
 | `estudio-y-metodo:lectura-web-ligera` | Lightpanda | D-0121 (WEB) |
 | `estudio-y-metodo:radar-de-ideas` | Propia | D-0125 (WEB): dueño Kite; también Neji y todo agente que lea algo de afuera; Komugi cuida `estudio/ideas/`; Ego avisa |

@@ -5,23 +5,61 @@ Cada error resuelto se anota en el momento, con su causa raíz. Leer las leccion
 ## Lecciones activas
 _Causas que se han repetido 2 o más veces._
 
-- **Un número de decisión se toma mirando lo que ya está en GitHub, y la decisión se sube en el momento** (E-0014, E-0016). Antes de anotar una decisión, traer lo nuevo de GitHub (también `docs/bitacora/web/`); después de anotarla, subirla enseguida, para que la otra sesión la vea.
-- **Lo aprobado en la web llega al repositorio el mismo día** (E-0012, E-0018). Cada decisión de claude.ai va como archivo a `docs/bitacora/web/`; si un documento cita una decisión que no está en el repositorio, el cerebro está incompleto y se corrige.
+- **Un número de decisión se toma mirando lo que ya está en GitHub, y la decisión se sube en el momento** (E-0014, E-0016, E-0021 (WEB)). Antes de anotar una decisión, traer lo nuevo de GitHub (también `docs/bitacora/web/`); después de anotarla, subirla enseguida, para que la otra sesión la vea.
+- **Lo aprobado en la web llega al repositorio el mismo día, y a la rama del cerebro** (E-0012, E-0018, E-0020 (WEB)). Cada decisión de claude.ai va como archivo a `docs/bitacora/web/`, en la rama que dice `RAMA-DEL-CEREBRO` de `estado-vivo`; si un documento cita una decisión que no está en el repositorio, el cerebro está incompleto y se corrige.
+- **Antes de decir que algo falta o de proponer, revisar todas las fuentes del cerebro y de Gedo Mazo** (E-0009, E-0019 (WEB)). Buscar en `INDICE.md` y en `gedo-mazo/` antes de escribir FALTA o «el cerebro no dice».
 - **No reutilizar un campo para dos cosas distintas** (E-0005, E-0006). En la página del cerebro, `p` es la posición en 3D y `ruta` es la ruta del documento. Antes de usar un campo, comprobar qué guarda de verdad.
 
 ## Errores abiertos
-
-- E-0018: las decisiones de la web D-0119 (WEB) a D-0140 (WEB), o las que existan entre ellas, no están en el repositorio.
 
 - La clave de Pixabay se pegó en un chat compartido: regenerarla y no pegar claves en chats (lección heredada de Reels Studio).
 
 ## Historial
 
-### E-0018 · 2026-11-02 · abierto
+### E-0023 (WEB) · 2026-10-31 · resuelto
+- **Origen**: copiado de `docs/bitacora/web/` el 2026-11-02; se numeró E-0018 (WEB) en la web y pasó a E-0023 (WEB) porque E-0018 ya lo usaba un error de la PC.
+- **Síntoma**: Gregory no veía en la ficha de cargo de Sakura las piezas nuevas que sí estaban.
+- **Causa raíz**: quedaron como última viñeta de una lista de permisos, en vez de en la tabla de habilidades.
+- **Arreglo**: sección propia «Nuevo, aprobado en la web» con una tabla.
+- **Lección**: lo nuevo que se le quiere mostrar a Gregory va en un lugar propio y visible, no al final de otra lista.
+
+### E-0022 (WEB) · 2026-10-31 · resuelto
+- **Origen**: copiado de `docs/bitacora/web/` el 2026-11-02; se numeró E-0017 (WEB) en la web y pasó a E-0022 (WEB) porque E-0017 ya lo usaba un error de la PC.
+- **Síntoma**: GitHub rechazó una subida de la rama `ampliar-agentes`.
+- **Contexto**: la copia de la nube se había puesto al día con una referencia vieja de la rama y no tenía el último cambio propio (la fila de OpenMAIC en la reserva).
+- **Causa raíz**: se reinició la copia local sobre una referencia sin traer antes lo último de GitHub.
+- **Arreglo**: se trajo lo último, se reaplicó el cambio encima y se subió; no se perdió nada.
+- **Lección**: traer de GitHub justo antes de reiniciar la copia sobre la rama.
+
+### E-0021 (WEB) · 2026-10-30 · resuelto
+- **Origen**: copiado de `docs/bitacora/web/` el 2026-11-02; se numeró E-0016 (WEB) en la web y pasó a E-0021 (WEB) porque E-0016 ya lo usaba un error de la PC.
+- **Síntoma**: la web iba a numerar D-0097 a D-0099 (OpenBot), pero en VS Code ya existían D-0097 a D-0115.
+- **Contexto**: sesión web y sesiones de la PC el mismo día.
+- **Causa raíz**: la misma de E-0014: cada sesión tomaba el siguiente número de su copia, sin mirar lo que la otra ya había usado.
+- **Arreglo**: renumeradas a D-0116 (WEB) a D-0118 (WEB). Regla nueva pedida por Gregory: las decisiones de la web llevan «(WEB)», se numeran después de revisar el repositorio y llegan como archivo nuevo a `docs/bitacora/web/`; VS Code revisa esa carpeta antes de numerar (sección 6 de `CLAUDE.md`).
+- **Lección**: **segunda vez que se repite la causa de E-0014: sube a «Lecciones activas»**: «Antes de dar un número de decisión, revisar el último número en el repositorio, en `DECISIONES.md` y en `docs/bitacora/web/`».
+
+### E-0020 (WEB) · 2026-11-02 · resuelto
+- **Origen**: copiado de `docs/bitacora/web/` el 2026-11-02.
+- **Síntoma**: VS Code no encontraba las decisiones de la web D-0149 (WEB) a D-0148 (WEB) (E-0018 de la PC): la nota del blog de Anthropic citaba D-0125, D-0135, D-0136 y D-0140 (WEB) y no estaban en `docs/bitacora/web/`.
+- **Contexto**: sesiones web del 30 de octubre al 2 de noviembre.
+- **Causa raíz**: la web sí subió sus archivos a GitHub, pero en la rama `ampliar-agentes`, no en la rama del cerebro (`personajes-oficina`, según `RAMA-DEL-CEREBRO` de `estado-vivo`), que es la que lee VS Code. Nadie comprobó que la rama de la web fuera la del cerebro.
+- **Arreglo**: el 2026-11-02 la web unió `ampliar-agentes` a `personajes-oficina`: 66 archivos nuevos (decisiones, errores, ideas a futuro, mapa ISO, registro de construcción, `AGENTS.md` y `GEMINI.md`, diarios) y los cambios pequeños sin choque (pasos 3b y 6b de `/iniciar-sesion`, una línea de `CLAUDE.md` y la sección de Freqtrade en `proyectos/egos.md`). En los choques se dejó lo de la PC (páginas del cerebro en `central/oficina/cerebro/`) o se juntaron ambas partes (tabla de `docs/bitacora/web/LEEME.md`); el índice se rehízo.
+- **Lección**: la web guarda siempre en la rama del cerebro que dice `RAMA-DEL-CEREBRO` (regla 2b de `docs/bitacora/web/LEEME.md`); al terminar, comprueba que el archivo se ve en esa rama.
+
+### E-0019 (WEB) · 2026-10-31 · resuelto
+- **Origen**: copiado de `docs/bitacora/web/` el 2026-11-02.
+- **Síntoma**: al explicar cómo bajar el gasto de IA, se le dijo a Gregory que el cerebro no decía qué modelo usa cada tarea (FALTA). Al revisarlo, Ego ya elige el modelo según lo difícil de la tarea (`ego:cost-aware-llm-pipeline`).
+- **Contexto**: respuesta sobre ahorro de IA, antes de D-0129 (WEB).
+- **Causa raíz**: se afirmó que algo faltaba sin buscarlo antes en el cerebro y en Gedo Mazo; se respondió con lo que ya estaba en la conversación.
+- **Arreglo**: se revisó la skill y se corrigió en la siguiente respuesta y en D-0129 (WEB) («lo que falta es extender la regla de Ego a los demás agentes»).
+- **Lección**: antes de escribir FALTA o «el cerebro no dice», buscarlo (`INDICE.md`, `gedo-mazo/`). Es de la misma familia que E-0009 (proponer sin revisar todas las fuentes): **segunda vez, propuesta para «Lecciones activas»**: «Antes de decir que algo falta o de proponer, revisar todas las fuentes del cerebro y de Gedo Mazo».
+
+### E-0018 · 2026-11-02 · resuelto
 - **Síntoma**: la nota de la vigilancia del blog de Anthropic (2026-11-02) cita D-0125 (WEB), D-0135 (WEB), D-0136 (WEB) y D-0140 (WEB), que no están en `DECISIONES.md` ni en `docs/bitacora/web/`.
 - **Contexto**: cierre de la sesión de la fase 1 de Ego, en la PC.
 - **Causa raíz**: las decisiones se tomaron en claude.ai y no se dejaron como archivo en `docs/bitacora/web/` (la regla de esa carpeta lo pide).
-- **Arreglo**: pendiente. Gregory le pide a la sesión de la web que suba sus archivos de decisiones a `docs/bitacora/web/`; al traerlos, se pasan a `DECISIONES.md`. Gregory (2026-11-02): mientras tanto, la marca «(WEB)» distingue las que repiten número; al pasarlas, la que choque con una de la PC recibe el siguiente número libre y se anota su número viejo.
+- **Arreglo**: resuelto el 2026-11-02 (E-0020 (WEB)): la web sí había subido sus archivos, pero a la rama `ampliar-agentes`; los unió a `personajes-oficina` y la PC los pasó ese día a `DECISIONES.md` (D-0121 (WEB) a D-0150 (WEB); D-0119 (WEB) y D-0120 (WEB) pasaron a D-0149 (WEB) y D-0150 (WEB)). Antes: Gregory le pide a la sesión de la web que suba sus archivos de decisiones a `docs/bitacora/web/`; al traerlos, se pasan a `DECISIONES.md`. Gregory (2026-11-02): mientras tanto, la marca «(WEB)» distingue las que repiten número; al pasarlas, la que choque con una de la PC recibe el siguiente número libre y se anota su número viejo.
 - **Lección**: ver la lección activa «Lo aprobado en la web llega al repositorio el mismo día».
 
 ### E-0017 · 2026-10-30 · resuelto

@@ -16,35 +16,36 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | Archivo | Decisiones | ¿Pasado a DECISIONES.md? |
 | --- | --- | --- |
 | `decisiones-2026-10-30-openbot.md` | D-0116 (WEB) a D-0118 (WEB) | Sí, el 2026-10-30 (VS Code). La decisión de la PC que también se había numerado D-0116 pasó a D-0119. |
-| `decisiones-2026-10-30-openmausbot.md` | D-0119 (WEB) | No |
-| `decisiones-2026-10-30-claude-mem.md` | D-0120 (WEB) | No |
-| `decisiones-2026-10-30-lightpanda.md` | D-0121 (WEB) | No |
-| `decisiones-2026-10-31-actualizacion-general.md` (borradores en `gedo-mazo/borradores/web-2026-10-31/`) | D-0122 (WEB) | No |
-| `decisiones-2026-10-31-falsas-alarmas.md` | D-0123 (WEB) | No |
-| `decisiones-2026-10-31-ciclo-de-aprendizaje.md` | D-0124 (WEB) | No |
-| `decisiones-2026-10-31-ideas-a-futuro.md` (sección nueva en `estudio/ideas/`) | D-0125 (WEB) | No |
-| `decisiones-2026-10-31-ideas-deeptutor-para-ego.md` | D-0126 (WEB) | No |
-| `decisiones-2026-10-31-orkas.md` | D-0127 (WEB) | No |
-| `decisiones-2026-10-31-ziwei.md` (ficha nueva `proyectos/casbi.md`) | D-0128 (WEB) | No |
-| `decisiones-2026-10-31-ahorro-de-ia.md` (incluye revisar el código ya programado) | D-0129 (WEB) | No |
-| `decisiones-2026-10-31-mattpocock-skills.md` | D-0130 (WEB) | No |
-| `decisiones-2026-10-31-freqtrade.md` (pendiente de confirmar; incluye cambios para `egos-pixel-fund`) | D-0131 (WEB) | No |
-| `decisiones-2026-10-31-domvicio-y-openviking.md` (ficha nueva `estudio/ideas/domvicio.md`) | D-0132 (WEB) y D-0133 (WEB) | No |
-| `decisiones-2026-10-31-harness-engineering.md` (incluye comparación de ALOIO con las recomendaciones) | D-0134 (WEB) | No |
-| `decisiones-2026-10-31-cierre-de-revisiones.md` (cierra la etapa de revisiones) | D-0135 (WEB) | No |
-| `decisiones-2026-10-31-construir-agentes.md` (registro nuevo `estudio/fichas/estado-de-construccion.md` por crear en VS Code) | D-0136 (WEB) | No |
-| `decisiones-2026-10-31-agentes-al-iniciar-sesion.md` (ya creados el registro y los pasos 3b y 6b de `/iniciar-sesion`) | D-0137 (WEB) | No |
-| `decisiones-2026-10-31-anydoc.md` (incluye una prueba para `adjudicado`) | D-0138 (WEB) | No |
-| `decisiones-2026-10-31-deepseek-harness.md` (cierra el punto 4 de D-0134 (WEB)) | D-0139 (WEB) | No |
-| `decisiones-2026-10-31-multiagente-y-blog-anthropic.md` (tarea semanal del blog de Anthropic ya creada) | D-0140 (WEB) | No |
-| `decisiones-2026-11-01-agents-md.md` (archivos ya creados en el cerebro y en los cuatro proyectos) | D-0141 (WEB) | No |
-| `decisiones-2026-11-01-obscura.md` (D-0143 (WEB) deja el modo sigiloso siempre encendido) | D-0142 (WEB) y D-0143 (WEB) | No |
-| `decisiones-2026-11-01-agent-beacon.md` (idea nueva `estudio/ideas/auditoria-de-agentes-de-ia.md` y fila en `reserva-web.md`) | D-0144 (WEB) | No |
-| `decisiones-2026-11-01-iso.md` (mapa nuevo `estudio/cumplimiento-iso.md`, plantilla del método e idea de preparación ISO) | D-0145 (WEB) | No |
-| `decisiones-2026-11-02-graphify.md` (nota en `adjudicado`) | D-0146 (WEB) | No |
-| `decisiones-2026-11-02-politicas.md` (lista de políticas en `estudio/cumplimiento-iso.md`) | D-0147 (WEB) | No |
-| `decisiones-2026-11-02-soup.md` (idea nueva `estudio/ideas/modelos-propios.md`) | D-0148 (WEB) | No |
-| `errores-2026-10-31.md` (para `ERRORES.md`) | E-0016 (WEB) a E-0019 (WEB) | No |
+| `decisiones-2026-10-30-openmausbot.md` | D-0119 (WEB) | Sí, el 2026-11-02 (VS Code), como D-0149 (WEB): D-0119 ya lo usaba la PC. |
+| `decisiones-2026-10-30-claude-mem.md` | D-0120 (WEB) | Sí, el 2026-11-02 (VS Code), como D-0150 (WEB): D-0120 ya lo usaba la PC. |
+| `decisiones-2026-10-30-lightpanda.md` | D-0121 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-actualizacion-general.md` (borradores en `gedo-mazo/borradores/web-2026-10-31/`) | D-0122 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-falsas-alarmas.md` | D-0123 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-ciclo-de-aprendizaje.md` | D-0124 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-ideas-a-futuro.md` (sección nueva en `estudio/ideas/`) | D-0125 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-ideas-deeptutor-para-ego.md` | D-0126 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-orkas.md` | D-0127 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-ziwei.md` (ficha nueva `proyectos/casbi.md`) | D-0128 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-ahorro-de-ia.md` (incluye revisar el código ya programado) | D-0129 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-mattpocock-skills.md` | D-0130 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-freqtrade.md` (pendiente de confirmar; incluye cambios para `egos-pixel-fund`) | D-0131 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-domvicio-y-openviking.md` (ficha nueva `estudio/ideas/domvicio.md`) | D-0132 (WEB) y D-0133 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-harness-engineering.md` (incluye comparación de ALOIO con las recomendaciones) | D-0134 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-cierre-de-revisiones.md` (cierra la etapa de revisiones) | D-0135 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-construir-agentes.md` (registro nuevo `estudio/fichas/estado-de-construccion.md` por crear en VS Code) | D-0136 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-agentes-al-iniciar-sesion.md` (ya creados el registro y los pasos 3b y 6b de `/iniciar-sesion`) | D-0137 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-anydoc.md` (incluye una prueba para `adjudicado`) | D-0138 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-deepseek-harness.md` (cierra el punto 4 de D-0134 (WEB)) | D-0139 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-10-31-multiagente-y-blog-anthropic.md` (tarea semanal del blog de Anthropic ya creada) | D-0140 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-11-01-agents-md.md` (archivos ya creados en el cerebro y en los cuatro proyectos) | D-0141 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-11-01-obscura.md` (D-0143 (WEB) deja el modo sigiloso siempre encendido) | D-0142 (WEB) y D-0143 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-11-01-agent-beacon.md` (idea nueva `estudio/ideas/auditoria-de-agentes-de-ia.md` y fila en `reserva-web.md`) | D-0144 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-11-01-iso.md` (mapa nuevo `estudio/cumplimiento-iso.md`, plantilla del método e idea de preparación ISO) | D-0145 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-11-02-graphify.md` (nota en `adjudicado`) | D-0146 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-11-02-politicas.md` (lista de políticas en `estudio/cumplimiento-iso.md`) | D-0147 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `decisiones-2026-11-02-soup.md` (idea nueva `estudio/ideas/modelos-propios.md`) | D-0148 (WEB) | Sí, el 2026-11-02 (VS Code). |
+| `errores-2026-10-31.md` (para `ERRORES.md`) | E-0016 (WEB) a E-0019 (WEB) | Sí, el 2026-11-02 (VS Code): E-0016 a E-0018 (WEB) pasaron a E-0021 a E-0023 (WEB); E-0019 (WEB) conserva su número. |
+| `errores-2026-11-02.md` (para `ERRORES.md`) | E-0020 (WEB) | Sí, el 2026-11-02 (VS Code); deja resuelta E-0018 de la PC. |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md` y `docs/bitacora/sesiones/2026-10-31-2118-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 
