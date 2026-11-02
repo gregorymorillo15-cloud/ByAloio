@@ -1599,3 +1599,10 @@ Gregory eligió «Traspaso hoy» (recomendado). Pasar decisiones al registro es 
 - **Números:** D-0119 (WEB) y D-0120 (WEB) pasan a D-0149 (WEB) y D-0150 (WEB); E-0016 a E-0018 (WEB) pasan a E-0021 a E-0023 (WEB). Se cambiaron también en los documentos en uso (`estudio/`, `gedo-mazo/borradores/web-2026-10-31/`); los archivos originales de `docs/bitacora/web/` y los diarios conservan el número viejo.
 - **Komugi:** primer pendiente de la próxima sesión de Gedo Mazo: escanear sus cuatro skills que faltan, adaptarlas, examen y marcarlo «activo».
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0152 · 2026-11-02 · Método ALOIO v3 (lo que la web llamó «v1.1»)
+Gregory confirmó aplicar la parte «Primero» de `docs/bitacora/web/lo-que-cambia-en-el-plan.md`, que pide subir el kit a «v1.1» por D-0137 (WEB), D-0141 (WEB) y D-0145 (WEB). En la PC el kit ya estaba en v2 (D-0120), y las versiones se numeran v2, v3…: sale como **v3**.
+- **Qué trae:** el paso 6b de `/iniciar-sesion` (qué agentes hacen falta, D-0136 (WEB)), `AGENTS.md` y `GEMINI.md` (D-0141 (WEB)) y la plantilla `cumplimiento-iso.md`, que va a `docs/` de cada proyecto y se pone al día al cerrar cada fase (D-0145 (WEB)). Instrucciones en `estudio/metodo-aloio/regularizar/v3.md`.
+- **Método:** `estudio/metodologia.md` y `estudio/metodo-aloio/README.md` al día; la regla de D-0136 (WEB), punto 3, en `/iniciar-sesion` del método.
+- **A los proyectos:** `REGULARIZAR-METODO-ALOIO.md` con la v2 y la v3 juntas (ninguno aplicó todavía la v2), cuando Gregory dé el «sí» (D-0120: cada subida a un proyecto se le confirma antes).
+- **Provisional:** sí, como todo lo aprobado «por ahora».

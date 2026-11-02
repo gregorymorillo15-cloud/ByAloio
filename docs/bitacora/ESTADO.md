@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-02 09:10 · por: cierre de la sesión de la fase 1 de Ego, en la PC (Claude)_
+_Última actualización: 2026-11-02 09:35 · por: sesión del traspaso de las decisiones de la web, en la PC (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -8,10 +8,14 @@ _Última actualización: 2026-11-02 09:10 · por: cierre de la sesión de la fas
 - **Agente del proyecto:** Ego (el central), en construcción (fase 0 cerrada; fase 1 con el código terminado)
 - **Fase del ciclo ALOIO (0 a 8):** **etapa 1, construcción** (D-0107). La etapa cero de la central se cerró el 2026-10-30: organigrama, fichas, skills y espectro de servicios aprobados por ahora
 - **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 con el código terminado el 2026-10-30 (D-0119)**: falta solo la lectura real con la llave de GitHub de Ego para cerrarla
-- **Semáforo:** verde (avance: fase 1 de Ego construida con 320 pruebas, revisión de cada tarea y revisión final; método v2 en el kit y en los cuatro proyectos)
+- **Semáforo:** verde (avance: fase 1 de Ego construida con 320 pruebas, revisión de cada tarea y revisión final; decisiones de la web al día; kit del método en v3)
+- **Foco (D-0135 (WEB)):** terminó la etapa de agregar revisiones de repositorios, skills y herramientas. Ahora se construye Ego v1 y se prueba con el trabajo real: Best Vacations Tours (su aplicación), J-ROD (la ampliación de Basket Stats) y ADJUDICADO (cuando lleguen las pruebas de empresas reales).
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0120 (más D-0116 (WEB) a D-0118 (WEB)), método ALOIO v2 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0152 (las de la web llevan «(WEB)»; D-0119 (WEB) y D-0120 (WEB) pasaron a D-0149 (WEB) y D-0150 (WEB)), método ALOIO v3 y su kit.
+- **Ideas a futuro** (D-0125 (WEB)) en `estudio/ideas/`: Kage Bunshin, Domvicio (antes de nada, la pregunta legal de las apuestas), ALOIO Academy, auditoría de agentes de IA, preparación ISO para clientes y modelos de IA propios. El radar las compara con todo lo nuevo.
+- **Listo para ISO 27001, 42001 y 27701** (D-0145 (WEB)): mapa en `estudio/cumplimiento-iso.md`, con su lista de políticas (D-0147 (WEB)). Construir alineado no es estar certificado.
+- **Registro de agentes construidos** (D-0136 (WEB)): `estudio/fichas/estado-de-construccion.md`. Hoy, todos en papel salvo Ego.
 - **Ego, la base (fase 0, D-0113):** en `central/` (Python 3.12 con uv, sin bibliotecas de terceros para funcionar). `uv run python -m ego --config config.example.toml` arranca y dice «Ego listo: 5 proyectos», o dice en español por qué no. Tiene configuración validada, memoria SQLite con búsqueda por palabras, llaves desde `systemd-creds` o variables de entorno sin mostrarlas, personalidad aprobada (D-0114) y detector de llaves. Todavía no lee, no calcula ni habla por Telegram: eso llega en las fases 1 a 4.
 - **Ego, la lectura (fase 1, D-0119; código terminado, falta la prueba real):** `uv run python -m ego --config config.example.toml --leer` lee por GitHub, solo mirando, el cerebro, `estado-vivo`, los cuatro proyectos y `aloio-historial`, y muestra en español qué encontró de cada uno, sin enviar nada; `--buscar "palabras"` busca en lo leído. Solo descarga lo que cambió, guarda todo marcado como datos externos, avisa de órdenes escondidas (sin repetirlas) y solo puede escribir en `tablero/`. Necesita la llave `EGO_GITHUB_TOKEN`, que se escribe al abrir la terminal (`read -rs EGO_GITHUB_TOKEN && export EGO_GITHUB_TOKEN`). Los `.jsonl` del historial (más de 1 MB) se saltan: pendiente de decisión.
 - **Revisiones en cada sesión:** `scripts/verificar-cerebro.sh` revisa también Gedo Mazo (`scripts/revisar-gedo-mazo.js`, D-0112) y el código de Ego (pruebas, ruff y mypy, D-0113). No corren en GitHub por decisión de Gregory.
@@ -51,6 +55,8 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1b. **Historial del cerebro (D-0080):** Gregory pide la exportación de datos de claude.ai y la adjunta; se limpia con `scripts/historial-cerebro.py` y se sube a `aloio-historial/byaloio/`.
 1c. **Seguridad:** resuelto el 2026-10-30: Pixel Fund quitó la dirección de su servidor de su bitácora; como todos los repositorios de Gregory son privados (y lo seguirán siendo), no se borra del historial de cambios.
 1d. **Índice del cerebro y verificación (D-0083):** `INDICE.md` (se rehace con `node scripts/indice-cerebro.js`) y `scripts/verificar-cerebro.sh` al iniciar cada sesión. Mantener: al cerrar sesión, rehacer el índice.
+1e. **Decisiones de la web (2026-11-02):** pasadas a `DECISIONES.md` y aplicada la parte «Primero» de `docs/bitacora/web/lo-que-cambia-en-el-plan.md`. Faltan sus secciones 1 a 6 (plan, especificación de Ego, fichas, otros documentos y otros proyectos), en su orden.
+1f. **Komugi (D-0151):** construirlo con la receta de D-0136 (WEB): escanear con SkillSpector `rules-distill`, `skill-stocktake`, `config-gc` y `context-and-decisions`, adaptar sus siete skills, examen y marcarlo «activo».
 2. **Etapa 1 (D-0107, D-0108):** especificación de Ego v1 y plan por entregas aprobados por ahora. **Pieza 0 en curso (D-0109, D-0110); fase 0 de Ego cerrada (D-0113).** Lo siguiente, en orden:
    - a. **Cerrar la fase 1 de Ego v1:** crear con Gregory la llave de GitHub de Ego (de grano fino, 90 días, solo lectura de Contents y Actions en ByAloio, los cuatro proyectos y `aloio-historial`; GitHub le pide su teléfono) y hacer la lectura real (`--leer` y `--buscar "Hinata"`). Avisarle antes: saldrán unos 28 avisos de órdenes escondidas que son falsas alarmas (15 en el propio plan de la fase 1) y unos 20 archivos saltados del historial. Anotar la fecha de vencimiento de la llave aquí. Después, fase 2 (cálculos).
    - b. **Gedo Mazo:** escanear con SkillSpector las 104 skills aprobadas que faltan (lista en `gedo-mazo/CATALOGO.md`) y los ocho borradores de RD. Al entrar a `skills/`, `scripts/revisar-gedo-mazo.js` les exige encabezado completo y su fila en el catálogo. Hecho el 2026-10-30: la revisión automática del catálogo (corre en cada sesión, D-0112).
@@ -70,7 +76,12 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - **Cierre de la fase 1 de Ego:** la llave de GitHub de Ego, solo de lectura, que crea Gregory con su teléfono. Las fases 3, 4 y 6 necesitan el bot de Telegram, la clave de omniroute y el servidor; está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- **Nuevo (2026-11-02), decisiones de la web que faltan en el repositorio (E-0018):** la nota del blog de Anthropic cita D-0125 (WEB), D-0135 (WEB), D-0136 (WEB) y D-0140 (WEB). Pedirle a la sesión de la web que deje sus archivos en `docs/bitacora/web/`; al traerlos, se pasan a `DECISIONES.md`. Gregory (2026-11-02): mientras tanto, la marca «(WEB)» distingue las que repiten número; al pasarlas, la que choque con una de la PC recibe el siguiente número libre y se anota su número viejo.
+- **Nuevo (2026-11-02), kit v3 a los cuatro proyectos (D-0152):** dejar `REGULARIZAR-METODO-ALOIO.md` (v2 y v3 juntas, porque ninguno aplicó todavía la v2) en Best Vacations Tours, J-ROD, ADJUDICADO y Pixel Fund. Espera el «sí» de Gregory.
+- **Nuevo (2026-11-02), fase 1 de Ego y los ANBU:** la guía de la web pone como primera tarea de la fase 1 construir ANBU 1, 4, 5, 9 y 15 (D-0137 (WEB)), pero el código de la fase 1 ya está hecho. Propuesta: construirlos al empezar la fase 2.
+- **Nuevo (2026-10-31), CASBI:** proyecto fallido que hay que reencauzar (`proyectos/casbi.md`, D-0128 (WEB)); falta el plan.
+- **Nuevo (2026-10-31), Freqtrade en Pixel Fund** (D-0131 (WEB), punto 6): aprobar o no la sala; qué exchange usar desde RD; cuánto dura la simulación; si se analiza Qlib a fondo.
+- **Nuevo (2026-10-31), lo que aparezca mientras se construye** (D-0135 (WEB), punto 1, sugerencia): anotarlo en una línea en `estudio/ideas/para-despues.md`, sin revisarlo, hasta probar la primera versión.
+- Resuelto el 2026-11-02: decisiones de la web que faltaban (E-0018, resuelta por E-0020 (WEB)); pasadas a `DECISIONES.md` (D-0151).
 - **Nuevo (2026-10-30), historial:** cómo leer los `.jsonl` de `aloio-historial` (propuesta: por partes, una conversación por documento), antes de la fase 4 (`docs/PLAN.md`).
 - **Nuevo (2026-10-30), plazo de guardado del registro de acciones** (D-0116 (WEB), punto 12): FALTA.
 - **Nuevo (2026-11-02), vigilancia del blog de Anthropic:** dos ideas para proponer, un vigía por pieza y reglas de aprobación según lo que cambia (`estudio/vigilancia/anthropic-blog/2026-11-02.md`).
@@ -92,7 +103,6 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Siguen de antes: identidad visual (la piensa con calma), permiso de Best Vacations para mostrarlo, montos de mantenimiento y precios de los paquetes.
 
 ## Riesgos y errores abiertos
-- E-0018: decisiones de la web que no están en el repositorio.
 - Los cuatro proyectos aparecen con «cambios que el cerebro no tiene» hasta su próxima subida (E-0017; esperado).
 - Hostinger: la renovación de los servidores y el correo era para la primera semana de noviembre.
 - Clave de Pixabay expuesta en un chat: regenerarla.

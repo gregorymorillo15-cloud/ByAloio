@@ -7,14 +7,14 @@ _Preparado en claude.ai (WEB) el 2026-11-02 a pedido de Gregory. Junta en un sol
 ---
 
 ## 0. Primero (antes de programar nada)
-- [ ] Copiar a `docs/bitacora/DECISIONES.md` las decisiones D-0116 (WEB) a D-0148 (WEB), con su «(WEB)» y su número (regla en `docs/bitacora/web/LEEME.md`). D-0134 (WEB), punto 4, queda resuelto por D-0139 (WEB).
-- [ ] Copiar a `docs/bitacora/ERRORES.md` los errores E-0016 (WEB) a E-0019 (WEB) de `errores-2026-10-31.md` y E-0020 (WEB) de `errores-2026-11-02.md` (este último explica E-0018 de la PC y la deja resuelta). Los números que choquen con los de la PC (D-0119 (WEB), D-0120 (WEB), E-0016 a E-0018 (WEB)) reciben el siguiente libre y se anota el viejo (regla de Gregory del 2026-11-02).
-- [ ] `CLAUDE.md` del cerebro, sección 7 y reglas:
+- [x] Copiar a `docs/bitacora/DECISIONES.md` las decisiones D-0116 (WEB) a D-0148 (WEB), con su «(WEB)» y su número (regla en `docs/bitacora/web/LEEME.md`). D-0134 (WEB), punto 4, queda resuelto por D-0139 (WEB).
+- [x] Copiar a `docs/bitacora/ERRORES.md` los errores E-0016 (WEB) a E-0019 (WEB) de `errores-2026-10-31.md` y E-0020 (WEB) de `errores-2026-11-02.md` (este último explica E-0018 de la PC y la deja resuelta). Los números que choquen con los de la PC (D-0119 (WEB), D-0120 (WEB), E-0016 a E-0018 (WEB)) reciben el siguiente libre y se anota el viejo (regla de Gregory del 2026-11-02).
+- [x] `CLAUDE.md` del cerebro, sección 7 y reglas:
   - «(10-31) Terminó la etapa de agregar revisiones; ahora construir la primera versión y probarla con trabajo real» (D-0135 (WEB)).
   - «Todo se construye listo para ISO 27001, 42001 y 27701 (mapa en `estudio/cumplimiento-iso.md`); nunca decir "certificado" sin certificado» (D-0145 (WEB)).
   - Las preferencias nuevas del diario `docs/bitacora/sesiones/2026-10-31-2118-web.md`.
-- [ ] **Kit del método v1 → v1.1** (D-0137 (WEB), D-0141 (WEB), D-0145 (WEB)): el paso 6b de `iniciar-sesion.md` (ya en la plantilla), `AGENTS.md` y `GEMINI.md` (ya en la plantilla y en los cuatro proyectos), y la plantilla `cumplimiento-iso.md` (ya creada). Falta: subir la versión, actualizar `docs/metodo-aloio/README.md` y dejar `REGULARIZAR-METODO-ALOIO.md` en cada proyecto.
-- [ ] `docs/bitacora/ESTADO.md` (D-0125, D-0128, D-0131, D-0132, D-0135 (WEB)): etapa de revisiones cerrada y foco en Ego v1, probado con Best Vacations Tours, J-ROD y ADJUDICADO; ideas a futuro con enlace a `estudio/ideas/` (Kage Bunshin, Domvicio con su pregunta legal, ALOIO Academy, auditoría de agentes, preparación ISO); CASBI en la tabla de proyectos y en «Decisiones pendientes» («reencauzar»); Freqtrade como decisión pendiente de Gregory.
+- [ ] **Kit del método v1 → v1.1** (hecho en la PC como **v3**, D-0152; falta subir `REGULARIZAR-METODO-ALOIO.md` a los proyectos con el «sí» de Gregory) (D-0137 (WEB), D-0141 (WEB), D-0145 (WEB)): el paso 6b de `iniciar-sesion.md` (ya en la plantilla), `AGENTS.md` y `GEMINI.md` (ya en la plantilla y en los cuatro proyectos), y la plantilla `cumplimiento-iso.md` (ya creada). Falta: subir la versión, actualizar `docs/metodo-aloio/README.md` y dejar `REGULARIZAR-METODO-ALOIO.md` en cada proyecto.
+- [x] `docs/bitacora/ESTADO.md` (D-0125, D-0128, D-0131, D-0132, D-0135 (WEB)): etapa de revisiones cerrada y foco en Ego v1, probado con Best Vacations Tours, J-ROD y ADJUDICADO; ideas a futuro con enlace a `estudio/ideas/` (Kage Bunshin, Domvicio con su pregunta legal, ALOIO Academy, auditoría de agentes, preparación ISO); CASBI en la tabla de proyectos y en «Decisiones pendientes» («reencauzar»); Freqtrade como decisión pendiente de Gregory.
 
 ## 1. `docs/PLAN.md`
 

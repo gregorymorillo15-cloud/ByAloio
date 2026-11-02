@@ -38,3 +38,6 @@ Todo lo aprobado «por ahora» se revisará más adelante con el socio, Yan Hern
 - Ejemplos de arreglo frente a cambio nuevo; montos del mantenimiento.
 - Herramientas de imagen y video para Contenido.
 - Contador y abogado de confianza; dónde se lleva la contabilidad.
+
+## Qué agentes están construidos
+`estado-de-construccion.md`: una fila por agente, «en papel» o «activo». Antes de planear una tarea se mira ahí; si su agente está en papel, se construye primero con la receta fija de D-0136 (WEB), punto 4.

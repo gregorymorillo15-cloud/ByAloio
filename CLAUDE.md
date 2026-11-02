@@ -79,6 +79,19 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (10-30) Todos sus repositorios son privados y lo seguirán siendo: un dato interno que quedó en el historial de cambios no obliga a reescribirlo; basta con quitarlo de los documentos actuales.
 - (10-30) Pregunta qué significa un término del proceso («aprobada, ¿a qué te refieres?»): decir siempre quién aprueba qué (los revisores aprueban tareas; él aprueba planes, decisiones y la prueba real).
 - (10-30) Entiende mejor con un ejemplo de lo que acaba de pasar en la sesión que con uno inventado.
+- (10-31) Terminó la etapa de agregar revisiones: ahora se construye la primera versión y se prueba con trabajo real (D-0135 (WEB)).
+- (10-31) Pide el tamaño real de cada mejora: hoy contra mañana, con un ejemplo, y decir con honestidad si es poco. Antes de aprobar, cada pieza con su área, cómo estaba y cuánto cambia la calidad.
+- (10-31) La calidad manda; el ahorro de IA solo donde no la arriesga, y lo que sirve a un producto se aprovecha para todo ALOIO (D-0129 (WEB)).
+- (10-31) Lo decidido debe pasar solo, desde lo que el agente lee al empezar; una decisión ya tomada no se vuelve a pedir: se cumple con receta fija y solo sube lo nuevo (D-0136 (WEB)).
+- (10-31) Separar siempre lo que existe como programa, lo que se hizo a mano siguiendo una ficha y lo que solo está diseñado.
+- (10-31) Cuando pregunta cómo funciona algo por dentro: el flujo real con un ejemplo, relacionado con lo que ya existe; si dos piezas parecen hacer lo mismo, el papel de cada una.
+- (10-31) Cada revisión de repositorios termina comparando con sus ideas a futuro; el cerebro avisa cuando una idea tiene piezas suficientes (D-0125 (WEB)).
+- (10-31) Descarta herramientas que arriesguen el bloqueo de un número o una cuenta. Lo que le interesa para un producto lo quiere en su área y probado antes de decidir.
+- (10-31) Si recuerda un proyecto que el cerebro no tiene (como CASBI), se crea su ficha en el momento.
+- (11-01) Cuando decide algo con riesgo, se le explican los riesgos una vez, con claridad, y se respeta lo que decida (Obscura, D-0143 (WEB)).
+- (11-01) Todo se construye listo para ISO 27001, 42001 y 27701 (mapa en `estudio/cumplimiento-iso.md`); nunca decir «certificado» sin certificado (D-0145 (WEB)).
+- (11-01) Frase acordada: «mi sistema lo construyeron mis propios agentes, bajo mi dirección», sostenida con el registro de construcción y la línea de agentes del diario.
+- (11-02) Cuando se acumulan decisiones de la web, el agente de VS Code pone al día el plan con una guía junta (paso 3b de `/iniciar-sesion`).
 
 ## 8. Dónde está la información
 `INDICE.md` es el mapa completo (se rehace solo). Lo más usado:

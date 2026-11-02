@@ -1,6 +1,6 @@
 # Método ALOIO
 
-Versión de trabajo diario (v1, 2026-10-27, D-0038; v2, 2026-10-30, D-0120: línea de agentes en el diario). La versión formal para clientes está en el documento «Metodología ALOIO» (Claude Docs). El kit para aplicarlo en cada repositorio está en `estudio/metodo-aloio/`.
+Versión de trabajo diario (v1, 2026-10-27, D-0038; v2, 2026-10-30, D-0120: línea de agentes en el diario; v3, 2026-11-02, D-0152: qué agentes hacen falta al iniciar, `AGENTS.md` y `GEMINI.md`, y mapa de cumplimiento ISO). La versión formal para clientes está en el documento «Metodología ALOIO» (Claude Docs). El kit para aplicarlo en cada repositorio está en `estudio/metodo-aloio/`.
 
 **Principio:** la IA propone y las pruebas comprueban; las decisiones las toma Gregory (y el cliente, en lo suyo). Nada se construye sobre una suposición que no esté escrita y aprobada.
 
@@ -49,7 +49,7 @@ Si el proyecto ya tenía su plan o su especificación con otro nombre (por ejemp
 
 ## 4. La sesión de trabajo
 - **Arranque automático:** al abrir Claude Code se cargan solos `ESTADO.md`, la última sesión, los errores abiertos y los cambios sin guardar.
-- **`/iniciar-sesion`:** comprueba que no quedó nada sin cerrar, corre las pruebas rápidas, revisa las lecciones activas, propone el objetivo y espera el «sí» de Gregory.
+- **`/iniciar-sesion`:** comprueba que no quedó nada sin cerrar, corre las pruebas rápidas, revisa las lecciones activas, propone el objetivo y espera el «sí» de Gregory. Al proponerlo, mira qué agente hace cada tarea (fichas y `estudio/fichas/estado-de-construccion.md`); si está «en papel», el primer paso es construirlo con la receta fija, sin decisión nueva (D-0136 (WEB)).
 - **Durante:** cada error resuelto va a `ERRORES.md` en el momento, con su causa; cada decisión, a `DECISIONES.md`.
 - **`/cerrar-sesion`:** verifica (pruebas, revisión de código), actualiza la bitácora, escribe el diario, reescribe `ESTADO.md`, guarda y sube a GitHub y da un resumen de 3 a 5 líneas.
 - Si una sesión se cortó sin cierre, la siguiente lo detecta y lo reconstruye antes de seguir.
