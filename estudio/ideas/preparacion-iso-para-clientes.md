@@ -11,8 +11,8 @@ Dejar a las empresas clientes **listas para certificarse** en ISO/IEC 27001 (seg
 | # | Pieza | Estado | Qué hay |
 | --- | --- | --- | --- |
 | 1 | ALOIO alineado con las tres normas (para hablar con evidencia propia) | encontrada | `estudio/cumplimiento-iso.md`: 10 requisitos ya cubiertos, 12 piezas por hacer |
-| 2 | Plantilla del mapa de cumplimiento para cada cliente | lista | `estudio/metodo-aloio/plantillas/cumplimiento-iso.md` |
-| 3 | Agentes que junten pruebas solos (registros, respaldos probados, accesos) | encontrada | Registro de acciones (D-0116 (WEB)), Tengen, Agent Beacon en reserva (D-0144 (WEB)) |
+| 2 | Plantilla del mapa de cumplimiento para cada cliente | lista | `estudio/metodo-aloio/plantillas/cumplimiento-iso.md`; plantillas de políticas de JupiterOne (CC BY-SA 4.0) y Basecamp (CC BY 4.0) (D-0147 (WEB)) |
+| 3 | Agentes que junten pruebas solos (registros, respaldos probados, accesos) | encontrada | Registro de acciones (D-0116 (WEB)), Tengen, Agent Beacon en reserva (D-0144 (WEB)); CISO Assistant para llevar riesgos, controles y auditorías (`intuitem/ciso-assistant-community`, AGPL, programa aparte; D-0147 (WEB)) |
 | 4 | Credencial personal de Gregory (por ejemplo, «Lead Implementer» de ISO 27001 o 42001) para que el servicio tenga peso | falta | Mucho más barata que certificar la empresa; costo FALTA |
 | 5 | Precio, alcance y contrato | falta | Kurapika y Cheadle |
 

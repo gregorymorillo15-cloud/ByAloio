@@ -30,7 +30,7 @@ _Creado el 2026-11-01. Lo cuidan **Kurapika** (políticas y privacidad), **Gojo*
 | # | Pieza | Norma | Dueño | Estado |
 | --- | --- | --- | --- | --- |
 | 1 | Alcance escrito del sistema de gestión (qué cubre: Ego, central, productos, servicios; qué queda fuera) | todas | Kurapika | falta |
-| 2 | Tres políticas cortas firmadas por Gregory: seguridad, uso de IA y privacidad (la de privacidad ya estaba pendiente por la Ley 172-13) | todas | Kurapika | falta |
+| 2 | Las políticas de la empresa y del sistema (lista completa abajo); primero las de prioridad 1, firmadas por Gregory | todas | Kurapika | falta |
 | 3 | Inventario de activos (servidores, repositorios, cuentas, datos de clientes) con dueño y nivel: pública, interna o confidencial | 27001 | Gojo y Komugi | falta |
 | 4 | Inventario de sistemas de IA (Ego y cada agente: modelo, proveedor y para qué) | 42001 | Netero | falta (el registro de construcción, D-0137 (WEB), es la base) |
 | 5 | Registro de riesgos con su tratamiento (y, al certificar, la declaración de aplicabilidad) | 27001 | Gojo | falta |
@@ -43,6 +43,66 @@ _Creado el 2026-11-01. Lo cuidan **Kurapika** (políticas y privacidad), **Gojo*
 | 12 | Objetivos medibles de seguridad e IA, y capacitación de las personas que se contraten | todas | Netero | falta |
 
 **Se reutiliza para la DGII:** las piezas 2, 7, 8 y la bitácora de eventos son las mismas que pide la DGII para ser proveedor de facturación electrónica (`estudio/formalizacion.md`, D-0078). Se escriben una sola vez.
+
+## Políticas de la empresa y del sistema (D-0147 (WEB))
+Lista completa (2026-11-02). «Regla» = ya existe como regla en el cerebro y falta escribirla como política. **Prioridad 1** = antes del primer cliente y de la SRL (sirven a la vez a clientes, DGII e ISO). Las de privacidad, términos, propiedad del trabajo y encargado de tratamiento las revisa un **abogado dominicano** antes de publicarse.
+
+### 1. Seguridad e IA (ISO 27001 y 42001)
+| Política | Estado | Prioridad | Base sugerida |
+| --- | --- | --- | --- |
+| Seguridad de la información (la principal) | falta (la pide la DGII) | **1** | JupiterOne (`program`, `corp-gov`) |
+| Uso de IA y de agentes (qué hace la IA sola, qué aprueba un jefe, qué aprueba Gregory) | regla (D-0057) | **1** | Propia |
+| Continuidad y contingencia | falta (la pide la DGII) | **1** | JupiterOne (`bcdr`) |
+| Control de acceso y claves | regla | 2 | JupiterOne (`access`) |
+| Incidentes | parcial | 2 | JupiterOne (`ir`, `breach`) |
+| Respaldo y recuperación, con prueba de restaurar | parcial (la pide la DGII) | 2 | JupiterOne (`bcdr`) |
+| Registro de actividad (bitácora de eventos) | existe (la pide la DGII) | 2 | Propia (D-0067, D-0116 (WEB)) |
+| Desarrollo seguro y cambios | regla | 2 | JupiterOne (`sdlc`) |
+| Proveedores y software de terceros | parcial | 2 | JupiterOne (`vendor`) |
+| Clasificación de la información | falta | 2 | JupiterOne (`data-mgmt`) |
+| Guarda y borrado | falta | 2 | JupiterOne (`data-mgmt`) |
+| Uso aceptable de cuentas y equipos | falta | 3 | JupiterOne |
+
+### 2. Privacidad (Ley 172-13 e ISO 27701)
+| Política | Estado | Prioridad | Base sugerida |
+| --- | --- | --- | --- |
+| Privacidad pública en la web | falta (la pide la DGII) | **1** | Basecamp (`privacy`) |
+| Acuerdo de encargado de tratamiento con cada cliente | falta | **1** | Propia, con abogado |
+| Aviso de cookies | falta | 2 | — |
+| Atención a personas que piden ver, corregir o borrar sus datos | falta | 2 | JupiterOne (`privacy`) |
+
+### 3. Clientes y servicios
+| Política | Estado | Prioridad | Base sugerida |
+| --- | --- | --- | --- |
+| Términos y condiciones del servicio | falta | **1** | Basecamp (`terms`) |
+| Diagnóstico de 50 USD | regla | **1** | Propia (`estudio/servicios-y-precios.md`) |
+| Confidencialidad con clientes | falta | **1** | Propia, con abogado |
+| Propiedad del trabajo entregado (de quién es el código, qué se reutiliza) | falta | 2 | Basecamp (`ownership`) |
+| Mantenimiento y garantía (arreglo contra cambio nuevo) | regla; falta revisión de abogado | 2 | Propia |
+| Niveles de servicio (tiempos de respuesta y vías de asistencia) | falta (la pide la DGII) | 2 | — |
+| Casos públicos solo con permiso escrito | regla | 3 | Propia |
+| Términos de uso y privacidad propios de ADJUDICADO | revisar qué tiene hoy | 2 | Basecamp, cancelación y reembolsos |
+
+### 4. Internas
+| Política | Estado | Prioridad | Base sugerida |
+| --- | --- | --- | --- |
+| Código de ética (incluido el uso ético de la IA) | falta | 2 | — |
+| Conflicto de intereses (por ejemplo, Sterling como proveedor y futura competencia) | falta | 2 | — |
+| Gastos y compras | regla (nivel 1) | 3 | Propia |
+| Marca y redes | regla (`voz/`, lo prohibido) | 3 | Propia |
+| Equipos y trabajo remoto | falta | 3 | JupiterOne (`mdm`) |
+| Riesgo de inversión de Pixel Fund | existe en sus reglas | 3 | Propia |
+| Al contratar: reglamento interno, confidencialidad de empleados, propiedad intelectual y capacitación | más adelante | al contratar | GitHub (acuerdo de propiedad intelectual de empleados) |
+
+### Repositorios de apoyo (revisados el 2026-11-02)
+| Repositorio | Licencia | Para qué |
+| --- | --- | --- |
+| `JupiterOne/security-policy-templates` (último cambio 2025-12-09) | CC BY-SA 4.0: citar el origen; si se comparte la versión adaptada (por ejemplo, a un cliente), lleva la misma licencia | Unas 25 plantillas de seguridad: acceso, activos, continuidad, incidentes, filtraciones, datos, privacidad, riesgos, desarrollo seguro, proveedores, vulnerabilidades, auditoría, gobierno |
+| `basecamp/policies` | CC BY 4.0: citar a Basecamp | Términos, privacidad, cancelación, reembolsos, seguridad, uso indebido y propiedad de los datos, en lenguaje claro |
+| `github/balanced-employee-ip-agreement` | CC0: uso libre | Acuerdo de propiedad intelectual con empleados, para cuando se contrate |
+| `intuitem/ciso-assistant-community` (actualizado el 2026-11-02) | AGPL-3.0: solo como programa aparte, sin modificarlo | Programa para gestionar riesgos, controles y auditorías contra más de 150 marcos (ISO 27001 entre ellos; ISO 42001 sin confirmar). Candidato para llevar este mapa y para el servicio de preparación ISO |
+
+Todas son puntos de partida pensados para EE. UU. y Europa: se adaptan a la Ley 172-13 y a cómo trabaja ALOIO.
 
 ## Para clientes
 - **Todo lo que ALOIO construye para un cliente** se entrega con su propio mapa de cumplimiento, a partir de la plantilla `estudio/metodo-aloio/plantillas/cumplimiento-iso.md`: qué cubre lo entregado, qué le queda a la empresa y qué pruebas deja el sistema.
