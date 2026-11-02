@@ -76,7 +76,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - **Cierre de la fase 1 de Ego:** la llave de GitHub de Ego, solo de lectura, que crea Gregory con su teléfono. Las fases 3, 4 y 6 necesitan el bot de Telegram, la clave de omniroute y el servidor; está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- **Nuevo (2026-11-02), kit v3 a los cuatro proyectos (D-0152):** dejar `REGULARIZAR-METODO-ALOIO.md` (v2 y v3 juntas, porque ninguno aplicó todavía la v2) en Best Vacations Tours, J-ROD, ADJUDICADO y Pixel Fund. Espera el «sí» de Gregory.
+- Resuelto el 2026-11-02: kit v3 (con el medidor de contexto, D-0153 (WEB), y la v2 en anexo) subido a los cuatro proyectos con el «sí» de Gregory; lo aplican al decir «trae lo nuevo de GitHub».
 - **Nuevo (2026-11-02), fase 1 de Ego y los ANBU:** la guía de la web pone como primera tarea de la fase 1 construir ANBU 1, 4, 5, 9 y 15 (D-0137 (WEB)), pero el código de la fase 1 ya está hecho. Propuesta: construirlos al empezar la fase 2.
 - **Nuevo (2026-10-31), CASBI:** proyecto fallido que hay que reencauzar (`proyectos/casbi.md`, D-0128 (WEB)); falta el plan.
 - **Nuevo (2026-10-31), Freqtrade en Pixel Fund** (D-0131 (WEB), punto 6): aprobar o no la sala; qué exchange usar desde RD; cuánto dura la simulación; si se analiza Qlib a fondo.
