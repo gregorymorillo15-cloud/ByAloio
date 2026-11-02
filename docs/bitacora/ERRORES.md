@@ -16,6 +16,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0025 · 2026-11-02 · resuelto
+- **Síntoma**: el segundo escaneo de `construccion:error-handling` dio riesgo 0 pero revisó el 0 % del texto (aviso `static_parse_limit`); sin el 100 % la skill no puede entrar a Gedo Mazo.
+- **Contexto**: adaptación de las skills de los ANBU 1, 4, 5, 9 y 15 para la fase 2 de Ego.
+- **Causa raíz**: el lector fijo de SkillSpector no alcanzó a leer una línea del ejemplo de Python: un `raise` con un mensaje largo con tilde («FALTA la fecha del próximo cobro»). Se encontró probando copias recortadas en la carpeta temporal.
+- **Arreglo**: mensaje más corto («FALTA la fecha de cobro») y nuevo escaneo: 100 %.
+- **Lección**: si un escaneo sale con cobertura menor al 100 %, leer «Ledger Exceptions» del informe y partir el archivo hasta encontrar la línea; en los ejemplos de código, mensajes cortos.
+
 ### E-0024 · 2026-11-02 · resuelto
 - **Síntoma**: al poner la llave de Ego, la terminal de Gregory respondió «El token '&&' no es un separador de instrucciones válido».
 - **Contexto**: la orden escrita en el plan de la fase 1 (`read -rs EGO_GITHUB_TOKEN && export EGO_GITHUB_TOKEN`) es de Git Bash; la terminal que VS Code abre a Gregory es PowerShell 5.
