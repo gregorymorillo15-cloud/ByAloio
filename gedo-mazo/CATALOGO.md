@@ -50,16 +50,26 @@ Departamentos (carpeta): `ego`, `comercial-y-marca`, `clientes-y-entrega`, `cons
 | `estudio-y-metodo:config-gc` | Komugi | ECC | `escaneos/estudio-y-metodo/config-gc.md`, riesgo 0 (original 43 con avisos altos; entra cambiada, D-0156) | 2026-11-02 |
 | `estudio-y-metodo:context-and-decisions` | Komugi | ECC (commit 159e3899) | `escaneos/estudio-y-metodo/context-and-decisions.md`, riesgo 0 | 2026-11-02 |
 | `estudio-y-metodo:data-governance` | Komugi | headcount | `escaneos/estudio-y-metodo/data-governance.md`, riesgo 0 (original 7, falsa alarma) | 2026-11-02 |
+| `construccion:blueprint` | ANBU 1 | ECC | `escaneos/construccion/blueprint.md`, riesgo 0 (original 6, falsa alarma) | 2026-11-02 |
+| `construccion:search-first` | ANBU 1 | ECC | `escaneos/construccion/search-first.md`, riesgo 0 (original 38 con aviso alto, falsa alarma, D-0110) | 2026-11-02 |
+| `construccion:tdd-workflow` | ANBU 4 | ECC | `escaneos/construccion/tdd-workflow.md`, riesgo 0 (original 22 con aviso alto, falsa alarma, D-0110) | 2026-11-02 |
+| `construccion:python-testing` | ANBU 4 | ECC | `escaneos/construccion/python-testing.md`, riesgo 0 (original 8, falsa alarma) | 2026-11-02 |
+| `construccion:python-patterns` | ANBU 5 | ECC | `escaneos/construccion/python-patterns.md`, riesgo 0 | 2026-11-02 |
+| `construccion:error-handling` | ANBU 5 | ECC | `escaneos/construccion/error-handling.md`, riesgo 0 | 2026-11-02 |
+| `construccion:security-review` | ANBU 9 | ECC | `escaneos/construccion/security-review.md`, riesgo 0 (original 33 con aviso alto, falsa alarma, D-0110) | 2026-11-02 |
+| `construccion:agent-security-hardening` | ANBU 9 | ECC (commit 159e3899) | `escaneos/construccion/agent-security-hardening.md`, riesgo 0 (original 7, falsa alarma) | 2026-11-02 |
+| `estudio-y-metodo:bitacora-aloio` | ANBU 15 | Propia | `escaneos/estudio-y-metodo/bitacora-aloio.md`, riesgo 0 | 2026-11-02 |
 
 Gregory aprobó la forma de adaptarlas al ver `ego:chief-of-staff` (2026-10-30).
 
 ## Por entrar
 
-### Escaneadas el 2026-10-30, por adaptar (86)
+### Escaneadas el 2026-10-30, por adaptar (78)
+_El 2026-11-02 salieron de aquí ocho skills de Construcción, adaptadas para los ANBU 1, 4, 5 y 9 (tabla de arriba); los agentes base `planner`, `tdd-guide`, `python-reviewer`, `security-reviewer` y `doc-updater` ya se usaron como base de sus agentes en `.claude/agents/`._
 Cada una tiene su informe en `escaneos/<departamento>/`. Ninguna es maliciosa. 68 no tienen avisos de nivel alto; **18 sí, todos falsas alarmas**, revisados y **aprobados por Gregory el 2026-10-30 (D-0110)**: `agent-evaluator`, `api-design`, `codebase-onboarding`, `coding-standards`, `decision-questionnaire`, `diagram-design`, `docker-patterns`, `fastapi-patterns`, `git-workflow`, `growth-log`, `inherit-legacy-style`, `prisma-patterns`, `safety-guard`, `santa-method`, `search-first`, `security-audit`, `security-review` y `tdd-workflow`.
 
 - **Ego, para v2 y v3 (13):** las otras doce de D-0101 (`operator-approval-loop`, `unified-notifications-ops`, `council`, `growth-log`, `enterprise-agent-ops`, `chief-executive`, `ceo-advisor`, `business-growth-consultant`, `portfolio-governance`, `dependency-and-risk-management`, `document-to-action-items`, `decision-questionnaire`) y el agente base `loop-operator` (D-0049).
-- **Construcción (68):** 17 agentes base de ECC y 51 skills, según `estudio/investigaciones/2026-10-28-ecc.md` (D-0049).
+- **Construcción (60):** 17 agentes base de ECC y 43 skills, según `estudio/investigaciones/2026-10-28-ecc.md` (D-0049).
 - **Estudio y método (3):** el agente `agent-evaluator` (base de todos los jefes), el agente `doc-updater` (Komugi; ya usado como base de `.claude/agents/komugi.md` el 2026-11-02) y `diagram-design` (compartida con Sakura, Killua, ANBU 2 y 15 y Sai, D-0095).
 - **Comercial y marca (1):** el agente `marketing-agent` (Sai).
 - **Seguridad y auditoría (1):** `security-audit` de Cloudflare (Maki, D-0086).
@@ -78,5 +88,5 @@ Pasan por la misma aduana. Las de herramientas de ataque o de vigilancia (`web-p
 - **Lean REA (D-0092):** `a16z/lean-rea` ya no existe. Hay un `aicodeking/leanrea` con otro dueño; no se usa sin la aprobación de Gregory (circularon copias falsas de REA con virus).
 
 ### Después
-- Las skills propias: `estudio-y-metodo:bitacora-aloio` (ANBU 15), `seguridad-y-auditoria:registro-de-hallazgos` e `informe-de-auditoria-aloio` (Gojo), `vigilancia-de-llaves` y `registro-de-accesos` (Tengen), `desmonte:desmonte-en-limpio` (Ging y Dwun).
+- Las skills propias: `seguridad-y-auditoria:registro-de-hallazgos` e `informe-de-auditoria-aloio` (Gojo), `vigilancia-de-llaves` y `registro-de-accesos` (Tengen), `desmonte:desmonte-en-limpio` (Ging y Dwun).
 - Las de República Dominicana para Ijichi, Beans y Mei Mei, con la investigación de Gregory.

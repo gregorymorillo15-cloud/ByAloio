@@ -11,7 +11,7 @@ Cada fuente con su licencia y qué se puede hacer con ella (D-0096). Al copiar l
 | `github.com/a16z/lean-rea` | a16z | MIT | — | Ging y Dwun (desmonte) | **No existe** (GitHub responde «no encontrado» el 2026-10-30). Aparece `aicodeking/leanrea` con el mismo nombre y otro dueño: no se usa sin aprobación de Gregory, porque circularon copias falsas de REA con virus (D-0092) | D-0092 |
 | `github.com/morluto/rea` | morluto | MIT | copiar y adaptar, con su aviso | Ging y Dwun (desmonte), si hace falta REA completo | FALTA (no se copió nada todavía) | D-0092 |
 | `github.com/cathrynlavery/diagram-design` | Cathryn Lavery | MIT; trae íconos y una letra de terceros (MIT, CC0 y SIL OFL 1.1, en `licencias/diagram-design-terceros.md`) | copiar y adaptar, con sus avisos | Sakura, Killua, ANBU 2 y 15, Sai, Komugi | commit b46c970 del 2026-10-16 (no publica versiones; licencia confirmada el 2026-10-30) | D-0095 |
-| Propias de ALOIO STUDIOS | ALOIO STUDIOS | de la empresa | todo | Las que escribimos nosotros | — | D-0053 |
+| Propias de ALOIO STUDIOS | ALOIO STUDIOS | de la empresa | todo | Las que escribimos nosotros. Primera: `estudio-y-metodo:bitacora-aloio` (ANBU 15, 2026-11-02) | — | D-0053 |
 
 **La aduana no es una fuente:** SkillSpector (`github.com/NVIDIA/SkillSpector`, NVIDIA, Apache 2.0) se usa como herramienta y no se copia aquí (D-0094, D-0109).
 
