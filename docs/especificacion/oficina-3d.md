@@ -70,7 +70,7 @@ Cada puesto queda **marcado en el modelo** con un punto con nombre (por ejemplo 
 - **Por piezas:** el edificio se arma y se guarda **por áreas**, cada una como pieza aparte. Hoy se abre todo junto con doble clic, pero así, cuando cada persona contratada vea solo su área (entrega 5), no hay que rehacerlo **[decisión del constructor]**.
 - **Luz que cambia:** la luz horneada queda fija. Cuando la oficina cobre vida, los avisos se harán con brillos encima (pantallas que se encienden, el área que se resalta), sin cambiar la luz del edificio ni poner día y noche **[decisión del constructor]**.
 - **Licencia:** los paquetes son de Envato Elements, con la suscripción de pago de Gregory. Los archivos originales no se suben a GitHub (D-0060). La oficina es privada (la central), no una página pública.
-- **Dónde se guarda:** `central/oficina/edificio/`, con los modelos en Git LFS como los personajes, en la rama `personajes-oficina` o en una nueva si Gregory prefiere **[decisión del constructor]**.
+- **Dónde se guarda:** `central/oficina/edificio/`, con los modelos en Git LFS como los personajes, en la rama principal `main` (D-0154).
 - **Personajes después:** los jefes pesan cerca de un millón de triángulos cada uno y habrá que aligerarlos para la oficina en vivo. Eso es de la entrega siguiente, pero el edificio se diseña desde ya pensando en ello.
 - Los documentos del cerebro no se editan directamente: los cambios se le proponen a Gregory (`central/CLAUDE.md`).
 

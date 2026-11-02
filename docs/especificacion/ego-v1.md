@@ -16,7 +16,7 @@ Ego responde **desde el cerebro**, igual que Claude (D-0083): primero el mapa, d
 
 | De dónde | Qué lee |
 | --- | --- |
-| Cerebro (ByAloio, la rama que diga `RAMA-DEL-CEREBRO`; hoy `personajes-oficina`) | `INDICE.md` como mapa; **cualquier documento** que una pregunta pida (fichas, investigaciones, clientes, costos, voz, plan maestro, decisiones, diarios de sesión), siguiendo sus enlaces; y una búsqueda por palabras en todo el cerebro (§2.9). Para los resúmenes: `docs/bitacora/ESTADO.md`, las decisiones recientes, las metas de `CLAUDE.md` y `estudio/resumenes-del-vigia.md` |
+| Cerebro (ByAloio, la rama que diga `RAMA-DEL-CEREBRO`; hoy `main`) | `INDICE.md` como mapa; **cualquier documento** que una pregunta pida (fichas, investigaciones, clientes, costos, voz, plan maestro, decisiones, diarios de sesión), siguiendo sus enlaces; y una búsqueda por palabras en todo el cerebro (§2.9). Para los resúmenes: `docs/bitacora/ESTADO.md`, las decisiones recientes, las metas de `CLAUDE.md` y `estudio/resumenes-del-vigia.md` |
 | Rama `estado-vivo` del cerebro (D-0079) | El estado de cada proyecto al momento: su `ESTADO.md`, su `PLAN.md` (casillas `[ ]` y `[x]`), decisiones, errores, historia, última sesión y `vivo.md` (rama, último cambio, ramas sin unir) |
 | adjudicado, bestvacationstours-videoapp, egos-pixel-fund, j-rod | **Solo el detalle que `estado-vivo` no trae:** el resultado de las revisiones automáticas de GitHub (si el proyecto las tiene) y la lista de cambios de los últimos 30 días |
 

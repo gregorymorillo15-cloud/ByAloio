@@ -4,7 +4,7 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 
 1. **Las decisiones de la web llevan «(WEB)»** después del número. Ejemplo: `D-0116 (WEB)`.
 2. **Antes de numerar, la web revisa el repositorio** (`docs/bitacora/DECISIONES.md` en la rama de trabajo y esta carpeta) y toma el siguiente número libre.
-2b. **La web guarda siempre en la rama del cerebro**: la que dice el archivo `RAMA-DEL-CEREBRO` de la rama `estado-vivo` (hoy `personajes-oficina`), nunca en una rama aparte (E-0020 (WEB)).
+2b. **La web guarda siempre en la rama del cerebro**: la que dice el archivo `RAMA-DEL-CEREBRO` de la rama `estado-vivo` (hoy `main`, desde el 2026-11-02, D-0154), nunca en una rama aparte (E-0020 (WEB)).
 3. **La web no edita `DECISIONES.md`**: deja aquí un archivo nuevo por sesión (`decisiones-AAAA-MM-DD-tema.md`), para no chocar con el trabajo de la PC.
 4. **VS Code, antes de numerar**, revisa también esta carpeta: un número usado aquí ya está ocupado.
 5. **Al traer lo nuevo de GitHub**, el agente de VS Code copia estas decisiones a `DECISIONES.md` conservando «(WEB)» y su número, aplica la lista de cambios que traigan y marca el archivo como pasado en la tabla de abajo. Si el número ya se usó, toma el siguiente libre y lo anota en la tabla.

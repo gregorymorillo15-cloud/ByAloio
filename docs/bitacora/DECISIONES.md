@@ -1631,3 +1631,11 @@ Gregory: «¿Es posible ver qué porcentaje de la ventana de contexto está ocup
 - Al abrir la sesión: comprobar que abajo aparece «Contexto: N %». Si no aparece, revisar que `node` funcione en la terminal.
 - Nota: `node --test scripts/` (la carpeta entera) falla en Node 22 también sin estos cambios; las pruebas se corren nombrando los archivos.
 - Kit del método: incluir el medidor en la próxima versión (hoy v3) y llevarlo a ADJUDICADO, J-ROD, Pixel Fund y Reels Studio con su `REGULARIZAR-METODO-ALOIO.md`.
+
+## D-0154 · 2026-11-02 · Una sola rama: el cerebro vive en `main`
+Gregory: «si tenemos ramas divididas, júntalas, para no estar cambiando tanto»; eligió «Todo a la principal» (recomendado). Cambia lo que pidió el 2026-10-28 (no unir todavía `personajes-oficina` a la principal).
+- **Hecho:** `main` puesta al día con los 170 cambios de `personajes-oficina` (sin choques: `main` no tenía nada propio). La PC trabaja en `main`.
+- **`RAMA-DEL-CEREBRO`** (rama `estado-vivo`) dice ahora `main`: los cuatro proyectos y la web leen y guardan allí. `estado-vivo` sigue aparte, porque es el canal por donde avisan los proyectos.
+- **Ramas viejas:** `ampliar-agentes` se borra (ya estaba entera en `personajes-oficina`); `personajes-oficina` queda en GitHub solo como respaldo, sin trabajo nuevo.
+- **Documentos al día:** regla 2b de `docs/bitacora/web/LEEME.md`, especificación de Ego (§ lectura) y de la oficina en 3D, método v3 y `ESTADO.md`.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
