@@ -13,15 +13,15 @@ Fichas completas: `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`.
 | --- | --- | --- | --- | --- | --- | --- |
 | Ego (Sukuna) | Agente central | — | en construcción (fase 0 cerrada el 2026-10-30) | | | |
 | Kakashi | Jefe de Construcción | Construcción | en papel | | | |
-| ANBU 1 · Planificador | Agente | Construcción | construido, examen DEVUELTO (3 de 4; repetir la pregunta 1) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); `.claude/agents/anbu-1-planificador.md`, skills `blueprint` y `search-first` | (este commit) |
+| ANBU 1 · Planificador | Agente | Construcción | activo (examen 3 de 4 y la 1 repetida: APROBADO, 2026-11-02) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); `.claude/agents/anbu-1-planificador.md`, skills `blueprint` y `search-first` | (este commit) |
 | ANBU 2 · Arquitecto | Agente | Construcción | en papel | | | |
 | ANBU 3 · Explorador | Agente | Construcción | en papel | | | |
 | ANBU 4 · Guía de pruebas | Agente | Construcción | activo | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `tdd-workflow` y `python-testing`, examen 4 de 4 | (este commit) |
-| ANBU 5 · Revisor de Python | Agente | Construcción | construido, falta el examen (lo frenó la protección automática de la sesión) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `python-patterns` y `error-handling` | (este commit) |
+| ANBU 5 · Revisor de Python | Agente | Construcción | activo (examen 4 de 4, 2026-11-02) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `python-patterns` y `error-handling` | (este commit) |
 | ANBU 6 · Revisor de FastAPI | Agente | Construcción | en papel | | | |
 | ANBU 7 · Revisor web | Agente | Construcción | en papel | | | |
 | ANBU 8 · Revisor de base de datos | Agente | Construcción | en papel | | | |
-| ANBU 9 · Revisor de seguridad | Agente | Construcción | construido, falta el examen (lo frenó la protección automática de la sesión) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `security-review` y `agent-security-hardening` | (este commit) |
+| ANBU 9 · Revisor de seguridad | Agente | Construcción | activo (examen 4 de 4, 2026-11-02) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `security-review` y `agent-security-hardening` | (este commit) |
 | ANBU 10 · Cazador de fallas silenciosas | Agente | Construcción | en papel | | | |
 | ANBU 11 · Simplificador | Agente | Construcción | en papel | | | |
 | ANBU 12 · Resolvedor de errores | Agente | Construcción | en papel | | | |
