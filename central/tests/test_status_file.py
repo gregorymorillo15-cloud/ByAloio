@@ -491,3 +491,24 @@ def test_other_fence_mark_inside_a_block_does_not_close_it() -> None:
     """A `~~~` inside a ``` block is part of the example: only the same mark closes it (as in plan.py)."""
     text = estado("```", "~~~", WAIT + "las fotos · desde 2026-11-01 11:00", "```", WAIT + "nada")
     assert parse_wait(text, RD) is None
+
+
+# --- ANBU 5 second review of 2026-11-02 (N2 to N4) ----------------------------------------------
+
+
+def test_billing_cut_template_hint_is_missing() -> None:
+    """The kit template line without its closing `; o FALTA)_` must not become a 250 USD billing (N2)."""
+    line = BILL + "no aplica _(o: hito · monto USD · AAAA-MM-DD, ejemplo: primer 50 % · 250 USD · 2026-11-10"
+    assert_missing(parse_billing(estado(line)))
+
+
+@pytest.mark.parametrize("milestone", ["FALTA", "falta", "Falta"])
+def test_billing_milestone_falta_is_missing(milestone: str) -> None:
+    """The project marked the milestone as missing: it is never shown as a real billing (N3)."""
+    assert_missing(parse_billing(estado(BILL + f"{milestone} · 300 USD · 2026-11-13")))
+
+
+@pytest.mark.parametrize("amount", ["USD 300 USD", "1.2.3,,", "300,", ".300 USD"])
+def test_billing_odd_amount_is_missing(amount: str) -> None:
+    result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-11-13"))
+    assert isinstance(result, Missing) and "cifra" in result.reason

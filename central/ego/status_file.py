@@ -29,8 +29,11 @@ _WAIT_RE = re.compile(r"^(.*)·[ \t]*desde\b[ \t]*(.*)$", re.IGNORECASE)
 _WAIT_SINCE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})[ \t]+([0-9]{1,2}):([0-9]{2})$", re.ASCII)
 _ISO_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$", re.ASCII)
 _CURRENCY = r"(?:USD|US\$|RD\$|\$)"
-_AMOUNT_RE = re.compile(rf"^(?:{_CURRENCY}[ \t]*)?[0-9][0-9.,]*(?:[ \t]*{_CURRENCY})?$", re.IGNORECASE)
+_FIGURE = r"[0-9]+(?:[.,][0-9]+)*"
+# A figure with its currency on one side at most: `300 USD`, `RD$ 15,000`, `1.500,50 USD`.
+_AMOUNT_RE = re.compile(rf"^(?:{_CURRENCY}[ \t]*{_FIGURE}|{_FIGURE}(?:[ \t]*{_CURRENCY})?)$", re.IGNORECASE)
 _FALTA_RE = re.compile(r"^falta\b", re.IGNORECASE)
+_FALTA_ONLY_RE = re.compile(r"^falta$", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -59,7 +62,7 @@ def _values(text: str, label: str) -> list[str] | Missing:
     values: list[str] = []
     seen_label = False
     fence: str | None = None
-    for line in text.removeprefix("﻿").replace("\r\n", "\n").split("\n"):
+    for line in text.removeprefix("\ufeff").replace("\r\n", "\n").split("\n"):
         mark = FENCE_RE.match(line)
         if mark is not None:
             if fence is None:
@@ -134,16 +137,18 @@ def _billing(value: str) -> Billing | Literal["no aplica"] | Missing:
         return Missing(reason="la línea «Próximo cobro» está vacía")
     if value.casefold() == "no aplica":
         return "no aplica"
+    if "_(" in value:
+        return Missing(reason="la línea «Próximo cobro» trae la pista de la plantilla sin cerrar")
     if "·" not in value and _FALTA_RE.match(value):
         return Missing(reason="el proyecto escribió FALTA en el próximo cobro")
     parts = [part.strip() for part in value.rsplit("·", 2)]
     if len(parts) != 3:
         return Missing(reason="el próximo cobro no tiene la forma «hito · monto USD · AAAA-MM-DD»")
     milestone, amount, due = parts
-    if not milestone:
+    if not milestone or _FALTA_ONLY_RE.match(milestone):
         return Missing(reason="el próximo cobro no dice el hito")
     if not _AMOUNT_RE.match(amount):
-        return Missing(reason="el monto del próximo cobro no es una cifra con su moneda")
+        return Missing(reason="el monto del próximo cobro no tiene forma de cifra (con su moneda a un lado)")
     written = _ISO_DATE_RE.match(due)
     if written is None:
         return Missing(reason="la fecha del próximo cobro no tiene la forma AAAA-MM-DD")
