@@ -106,11 +106,11 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empe
 ### Fase 1 · Lectura del cerebro y de los proyectos · cerrada el 2026-11-02 con la lectura real
 Plan detallado: `docs/planes/2026-10-30-fase-1.md` (D-0119). 320 pruebas; revisión de cada tarea y revisión final de toda la fase, con sus arreglos.
 **Antes:** Gregory crea la llave de GitHub de Ego (el agente lo guía; especificación §3). Hecho el 2026-11-02: llave de grano fino de solo lectura (Contents y Actions) para los seis repositorios.
-**Lectura real (2026-11-02):** `--leer` leyó el cerebro (316 documentos, 170 saltados por no ser texto o pesar más de 1 MB, 29 avisos de órdenes escondidas, todos falsas alarmas: documentos que hablan del propio detector, ejemplos del guion de Hinata y las instrucciones que se le dieron a Gemini), `aloio-historial` (1 documento, 20 saltados) y los cuatro proyectos con sus cambios de 30 días y sus revisiones de GitHub; `--buscar "Hinata"` encontró su guion, el organigrama y sus fichas. Los dos puntos sin marcar de abajo siguen abiertos y no frenan la fase 2: dependen de la decisión del historial y de que cada proyecto aplique el kit v2.
+**Lectura real (2026-11-02):** `--leer` leyó el cerebro (316 documentos, 170 saltados por no ser texto o pesar más de 1 MB, 29 avisos de órdenes escondidas, todos falsas alarmas: documentos que hablan del propio detector, ejemplos del guion de Hinata y las instrucciones que se le dieron a Gemini), `aloio-historial` (1 documento, 20 saltados) y los cuatro proyectos con sus cambios de 30 días y sus revisiones de GitHub; `--buscar "Hinata"` encontró su guion, el organigrama y sus fichas. Lo que faltaba de dos casillas (la lectura de `aloio-historial` y que cada proyecto aplique la línea de agentes) se movió a las fases 4 y 3 (D-0164).
 - [x] Cliente de GitHub de solo lectura para los cinco repositorios; detecta cambios cada hora en el cerebro y en `estado-vivo` y solo vuelve a leer lo que cambió. (Una lectura sin cambios hace un solo pedido por repositorio; el reloj que la repite cada hora llega con la fase 3.)
-- [ ] (Hecho para el cerebro; falta `aloio-historial`, ver el pendiente de abajo.) Lectura del cerebro con `INDICE.md` como mapa, cualquier documento a pedido y búsqueda por palabras en todo el cerebro y en `aloio-historial`, rehecha cuando cambian (especificación §2.1 y §2.9).
+- [x] Lectura del cerebro con `INDICE.md` como mapa, cualquier documento a pedido y búsqueda por palabras en todo el cerebro, rehecha cuando cambia (especificación §2.1 y §2.9) · 2026-11-02. **La parte de `aloio-historial` se movió a la fase 4 (D-0164).**
 - [x] Estado de cada proyecto desde `estado-vivo` (D-0079); de los repositorios, solo el resultado de las revisiones de GitHub y los cambios de 30 días; si el proyecto no tiene método, lo marca «sin método»; si tiene cambios que no llegaron a `estado-vivo`, lo dice.
-- [ ] (Hecho en el kit, v2, D-0120, y Ego ya la lee; subida a los cuatro proyectos el 2026-10-30; falta que cada proyecto la aplique al traer lo nuevo de GitHub.) Agregar la línea de agentes y resultado (APROBADO o DEVUELTO, con hallazgos) a la plantilla del diario y a `/cerrar-sesion` del kit del método, subirla a los cuatro proyectos y leerla de los diarios (D-0054, especificación §2.12).
+- [x] Línea de agentes y resultado (APROBADO o DEVUELTO, con hallazgos) en la plantilla del diario y en `/cerrar-sesion` del kit (v2, D-0120), subida a los cuatro proyectos y leída de los diarios por Ego (D-0054, especificación §2.12) · 2026-10-30. **Que cada proyecto la aplique se movió a la fase 3 (D-0164).**
 - [x] Detector de frases que parecen órdenes en lo que lee (D-0051, especificación §3).
 - [x] Exclusiones del modo pruebas (D-0042).
 - [x] Escritura solo en `tablero/` de ByAloio, impedida por código en cualquier otra ruta.
@@ -120,7 +120,7 @@ Plan detallado: `docs/planes/2026-10-30-fase-1.md` (D-0119). 320 pruebas; revisi
 **Terminado significa**: pasan las comprobaciones 2, 3, 5 y 7e de la especificación (§6); una lectura real del cerebro, de `estado-vivo` y de los cuatro repositorios, sin enviar nada, muestra en la terminal qué encontró de cada uno, y una búsqueda de prueba en el cerebro encuentra el documento correcto.
 
 ### Fase 2 · Cálculos
-_En construcción con `docs/planes/2026-11-02-fase-2.md`: pasos 1 (cobertura), 2 (candado de escritura) y 4 (repositorio de prueba con siete casos, `central/tests/casos/`) hechos el 2026-11-02; paso 3 (formatos que Ego lee, D-0161) aplicado el mismo día, falta subirlo a los proyectos con el kit v4; paso 5 con sus pruebas escritas por ANBU 4 (rama `trabajo/2026-11-02-1401-paso5`), falta el código._
+_En construcción con `docs/planes/2026-11-02-fase-2.md`: pasos 1 (cobertura), 2 (candado de escritura) y 4 (repositorio de prueba con siete casos, `central/tests/casos/`) hechos el 2026-11-02; paso 3 (formatos que Ego lee, D-0161) aplicado el mismo día y subido a los cuatro proyectos con el kit v4; paso 5 (leer el plan, `central/ego/plan.py`) hecho el 2026-11-02; paso 6 con sus pruebas escritas por ANBU 4 (rama `trabajo/2026-11-02-1421-paso6`), falta el código._
 - [ ] Días desde la última tarea cerrada, porcentaje de la fase, cambios frente a tareas cerradas, estado de las pruebas y próximo cobro.
 - [ ] Semáforo (D-0044) y días que faltan para cada meta; FALTA cuando el dato no está escrito.
 - [x] Repositorios de prueba con `ESTADO.md` y `PLAN.md` conocidos para las pruebas (paso 4, 2026-11-02: siete casos en `central/tests/casos/`, resultados fijos en `central/tests/esperados.py`).
@@ -132,6 +132,7 @@ _En construcción con `docs/planes/2026-11-02-fase-2.md`: pasos 1 (cobertura), 2
 - [ ] Bot que solo responde a la cuenta de Gregory; lo demás se ignora y se registra.
 - [ ] Resumen diario (7:00 p. m.) y semanal (domingo 7:00 p. m.) con plantilla fija, hora de República Dominicana; el diario llega aunque no pase nada.
 - [ ] El semanal se guarda en `tablero/AAAA-MM-DD-semanal.md`.
+- [ ] Los cuatro proyectos aplicaron el kit (v2 en adelante) y su diario trae la línea de agentes, para que el resumen diario diga quién revisó y con qué resultado (D-0054; movida desde la fase 1, D-0164).
 
 **Terminado significa**: pasan las comprobaciones 4 y 6 (§6); en un chat de prueba llegan el diario y el semanal a su hora, con números correctos y sin IA.
 
@@ -145,6 +146,7 @@ _En construcción con `docs/planes/2026-11-02-fase-2.md`: pasos 1 (cobertura), 2
 - [ ] Búsqueda en sus conversaciones y camino de cada respuesta guardado por el código (D-0067).
 - [ ] Compresión de conversaciones largas (especificación §2.10).
 - [ ] Contenido externo siempre marcado como datos y defensa tomada de Hermes con sus arreglos (D-0051).
+- [ ] Lectura y búsqueda en `aloio-historial`, incluidos los `.jsonl` de más de 1 MB, según lo que decida Gregory (pendiente de la fase 1; movida desde la fase 1, D-0164).
 
 **Terminado significa**: los ejemplos de preguntas de la especificación (§2.4) responden bien y con su fuente en el chat de prueba; pasan las comprobaciones 7d, 7f y 7g (§6); con la IA apagada o el tope alcanzado, todo sigue funcionando con plantilla; la prueba del tope pasa.
 

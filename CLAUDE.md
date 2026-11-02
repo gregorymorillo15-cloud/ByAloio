@@ -95,6 +95,7 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (11-02) El cerebro vive en `main` (D-0154), pero se trabaja en una rama aparte por sesión y se une a `main` al cerrar, solo si está probado y todo bien, «para no estropear nada de main» (D-0159); lo que mejora el método va a todos los proyectos a la vez.
 - (11-02) Su terminal de VS Code es PowerShell: las órdenes para su PC van en PowerShell (E-0024).
 - (11-02) En los detalles técnicos que no cambian el negocio puede pedir «elige tú tu recomendación»: se elige según el cerebro, queda como decisión provisional y se le dice qué se eligió (D-0157, D-0158).
+- (11-02) Cuando una orden puede entenderse de dos formas (dijo «Ego v2» y era seguir con Ego v1), preguntarle en una línea con las dos opciones antes de empezar: lo agradece.
 
 ## 8. Dónde está la información
 `INDICE.md` es el mapa completo (se rehace solo). Lo más usado:
