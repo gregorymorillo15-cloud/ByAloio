@@ -5,6 +5,8 @@ Tomada en claude.ai (WEB). Para copiar a `docs/bitacora/DECISIONES.md` según `d
 ## D-0153 (WEB) · 2026-11-02 · Cada sesión muestra cuánto contexto lleva y, desde el 50 %, el agente recomienda cerrarla
 Gregory: «¿Es posible ver qué porcentaje de la ventana de contexto está ocupado en cada sesión? Me gustaría que parte de nuestro método sea que, una vez la ventana de contexto de cada sesión esté a un 50 %, el agente recomiende cerrar la sesión diciéndome qué porcentaje está lleno.» Tras la propuesta: «Sí, hazlo ahora y cárgalo para iniciar a trabajar en la PC».
 
+**Lo que Gregory quiere lograr (09:33):** «ahorrar IA, tener un trabajo de calidad, que el agente siempre pueda hacer el mejor trabajo y tener un control en cada sesión».
+
 **Por qué:** pasada la mitad, el agente reparte su atención entre mucha conversación vieja y, si la sesión se alarga, Claude Code la resume sola y se pierden detalles. Cerrar a tiempo deja todo bien guardado en la bitácora.
 
 **Cómo funciona (lo calcula el código, no la IA):**
