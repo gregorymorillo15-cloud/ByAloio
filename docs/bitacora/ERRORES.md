@@ -16,6 +16,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0039 · 2026-11-02 · resuelto
+- **Síntoma**: al subir el kit v4 desde copias temporales de los proyectos, Git no guardó nada («Author identity unknown»); y al cambiar con `sed` la marca BOM invisible por `\ufeff` en `ego/plan.py`, quedó escrito «Feff».
+- **Contexto**: subida del kit v4 y arreglos de ANBU 5 en el paso 5 de la fase 2, en la PC.
+- **Causa raíz**: la PC no tiene nombre de Git en la configuración global (el cerebro lo saca de otro lado), así que una copia nueva no sabe con qué nombre firmar; y en el `sed` de GNU, `\u` dentro del reemplazo significa «la letra siguiente en mayúscula».
+- **Arreglo**: firmar con el mismo nombre que usan los cambios del cerebro (`git -c user.name=… -c user.email=…`); cambiar caracteres invisibles con un programa de Python que usa `chr(0xFEFF)`, nunca con `sed`. Las pruebas lo confirman (`test_bom_at_start_keeps_the_first_phase`).
+- **Lección**: en una copia nueva de un repositorio, comprobar la firma antes de guardar; para caracteres invisibles o barras invertidas, un programa pequeño en vez de `sed`.
+
 ### E-0038 · 2026-11-02 · resuelto en parte
 - **Síntoma**: la exportación de Gemini (Google Takeout, dos .zip de 2,1 GB y 280 MB) no traía los chats normales con Gemini; casi todo el peso eran imágenes y videos de Flow.
 - **Contexto**: copia del historial de Gemini con el criterio de D-0160, en la PC.
