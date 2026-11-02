@@ -1710,3 +1710,11 @@ Gregory, al leer la explicación del paso 3: «Sí, apruebo los formatos que sug
 ## D-0162 · 2026-11-02 · La casilla del servidor de las claves pasa a la fase 6 del plan
 ANBU 4, al escribir las pruebas del paso 5, encontró que la Fase 0 de `docs/PLAN.md` tenía abierta la casilla de `systemd-creds`, cuya parte del servidor ya era de la fase 6 (D-0113): con la regla de la fase actual (D-0158, precisión 1), Ego diría siempre «Fase 0». Gregory: «bien, actualiza todo». La parte del código queda marcada en la Fase 0 (hecha el 2026-10-30) y la del servidor es una casilla nueva de la Fase 6. La regla no cambia; el ejemplo de la precisión 1 del plan de la fase 2 se corrige con esto.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0163 · 2026-11-02 · Una tarea con «·» en el nombre y sin fecha al final no es una fecha rara
+Duda que dejó abierta el paso 5 de la fase 2. Lo que sigue al último «·» de una casilla hecha solo se toma como intento de fecha si son dígitos y separadores (`2026-11-02`, `30-10-2026`) o una palabra de tiempo (hoy, ayer, anteayer, mañana); si no, es parte del nombre y no deja nota. Ejemplo: «Aviso · por WhatsApp» o «Semáforo · D-0044» quedan sin fecha y sin falsa alarma; «· 2026-02-30» o «· ayer» sí dejan su nota. La eligió la IA y Gregory la aceptó con su recomendación («los puntos a decidir, según tu recomendación»). Código: `central/ego/plan.py`.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0164 · 2026-11-02 · Las dos casillas abiertas de la fase 1 pasan a las fases 3 y 4 del plan
+Con el código del paso 5, Ego decía «Fase 1, 75 %» para el cerebro, aunque la fase 1 está cerrada: le quedaban abiertas la lectura de `aloio-historial` y que los proyectos apliquen la línea de agentes. Igual que D-0162: lo hecho queda marcado en la fase 1 y lo que falta va a la fase donde se usa: la línea de agentes, a la fase 3 (el resumen diario la usa, D-0054); `aloio-historial` y sus `.jsonl`, a la fase 4 (se decide antes de esa fase y la búsqueda en conversaciones es de ahí). Ahora Ego dice «Fase 2, 33 %». Gregory: «según tu recomendación».
+- **Provisional:** sí, como todo lo aprobado «por ahora».
