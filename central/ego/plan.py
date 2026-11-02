@@ -18,7 +18,7 @@ from datetime import date
 TIME_WORDS = frozenset({"hoy", "ayer", "anteayer", "mañana"})
 
 _HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
-_FENCE_RE = re.compile(r"^ {0,3}(```|~~~)")
+FENCE_RE = re.compile(r"^ {0,3}(```|~~~)")
 _PHASE_RE = re.compile(r"^Fase\b")
 _BOX_RE = re.compile(r"^[ \t]*- \[([ xX])\](?:[ \t]+(.*))?$")
 # Only digits and separators: `2026-02-30`, `30-10-2026`, `2026/11/02`; not `D-0044` nor `3D`.
@@ -58,7 +58,7 @@ def parse_plan(text: str, today: date) -> Plan:
 
     fence: str | None = None
     for line in text.removeprefix("\ufeff").replace("\r\n", "\n").split("\n"):
-        mark = _FENCE_RE.match(line)
+        mark = FENCE_RE.match(line)
         if mark:
             if fence is None:
                 fence = mark.group(1)

@@ -1,0 +1,521 @@
+"""Reading the two fixed lines of an ESTADO.md: client wait and next billing (fase 2, paso 6).
+
+Rules under test (plan `docs/planes/2026-11-02-fase-2.md`, step 6 and risk 3; D-0157 points 3 and 4;
+spec `docs/especificacion/ego-v1.md` §2.2; D-0161):
+- `- **Esperando del cliente:** qué · desde AAAA-MM-DD HH:MM` (RD time, given as `tz`), or `nada`;
+- `- **Próximo cobro (solo clientes):** hito · monto USD · AAAA-MM-DD`, or `no aplica`, or `FALTA`;
+- what is not understood gives `Missing` with its reason in Spanish, never a supposed value and
+  never an exception; the amount is kept exactly as written (Ego shows it, it never computes with it).
+
+Tolerance used here (the plan's principle «lo que no se entiende da FALTA»): differences that do not
+change any value (spaces, Windows line endings, BOM, case of the fixed words `nada` / `no aplica`)
+are accepted; anything that would need guessing a value (a missing minute, a missing hour, another
+date order, another separator than «·», two different lines) gives `Missing`. The cases marked
+«propuesta» are not written in the plan: ANBU 4 left them as doubts in its report.
+"""
+
+from dataclasses import FrozenInstanceError
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from ego.status_file import Billing, ClientWait, Missing, parse_billing, parse_wait
+from tests.esperados import CASES, NOW, RD, VIVO_DIR
+
+TODAY = NOW.date()  # 2026-11-04, the fixed day of the whole phase
+
+WAIT = "- **Esperando del cliente:** "
+BILL = "- **Próximo cobro (solo clientes):** "
+
+
+def estado(*lines: str) -> str:
+    """A small ESTADO.md header with the given lines (LF endings)."""
+    head = "# Estado del proyecto\n\n_Última actualización: 2026-11-03 20:00 · por: prueba_\n\n"
+    return head + "- **Tipo:** cliente\n" + "".join(f"{line}\n" for line in lines)
+
+
+def fixture_estado_raw(case: str) -> str:
+    """The fixture exactly as it is on disk (with its Windows line endings, if any)."""
+    path: Path = VIVO_DIR / "proyectos" / case / "ESTADO.md"
+    return path.read_bytes().decode("utf-8")
+
+
+def assert_missing(result: object) -> None:
+    assert isinstance(result, Missing), result
+    assert isinstance(result.reason, str) and result.reason.strip()
+
+
+# --- what we wait from the client ----------------------------------------------------------------
+
+
+def test_wait_example_of_d0157() -> None:
+    text = estado(WAIT + "los clips r1–r5 de la asesora · desde 2026-10-28 15:00")
+    assert parse_wait(text, RD) == ClientWait(
+        what="los clips r1–r5 de la asesora",
+        since=datetime(2026, 10, 28, 15, 0, tzinfo=RD),
+    )
+
+
+def test_wait_hour_is_in_the_given_timezone() -> None:
+    """The hour is read in the zone it receives (`Config.tz`), never in the machine's or in UTC."""
+    line = WAIT + "las fotos · desde 2026-11-01 11:00"
+    in_rd = parse_wait(estado(line), RD)
+    in_utc = parse_wait(estado(line), UTC)
+    assert isinstance(in_rd, ClientWait) and isinstance(in_utc, ClientWait)
+    assert in_rd.since.utcoffset() == timedelta(hours=-4)
+    assert in_rd.since - in_utc.since == timedelta(hours=4)  # 11:00 RD is 15:00 UTC
+
+
+@pytest.mark.parametrize("value", ["nada", "Nada", "NADA"])  # «NADA»: propuesta (same word, no value)
+def test_wait_nothing(value: str) -> None:
+    assert parse_wait(estado(WAIT + value), RD) is None
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "",  # label with nothing after it
+        "las fotos",  # no «desde»
+        "las fotos · 2026-11-01 11:00",  # «·» but no «desde»
+        "las fotos desde 2026-11-01 11:00",  # no «·» (risk 3 of the plan)
+        "las fotos - desde 2026-11-01 11:00",  # another separator instead of «·»
+        "las fotos · desde 2026-11-01 25:00",  # impossible hour (plan)
+        "las fotos · desde 2026-11-01 11:60",  # impossible minute
+        "las fotos · desde 2026-02-30 10:00",  # impossible day
+        "las fotos · desde 01-11-2026 11:00",  # day first
+        "las fotos · desde 2026/11/01 11:00",  # other separator in the date
+        "las fotos · desde 2026–11–01 11:00",  # en dashes in the date
+        "las fotos · desde 2026-11-01 11",  # hour without minutes (propuesta)
+        "las fotos · desde 2026-11-01",  # «desde» without hour (propuesta)
+        "las fotos · desde ayer",  # a word
+        "las fotos · desde",  # nothing after «desde»
+        "· desde 2026-11-01 11:00",  # no «qué» (propuesta)
+        "FALTA",  # written as missing
+        "nada todavía",  # not exactly «nada»
+    ],
+)
+def test_wait_line_missing_or_broken(value: str) -> None:
+    assert_missing(parse_wait(estado(WAIT + value), RD))
+
+
+def test_wait_without_the_line() -> None:
+    assert_missing(parse_wait(estado(BILL + "no aplica"), RD))
+
+
+@pytest.mark.parametrize("text", ["", "\n\n  \n", "# Estado del proyecto\n"])
+def test_wait_empty_text(text: str) -> None:
+    assert_missing(parse_wait(text, RD))
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        WAIT + "las fotos · desde 2026-11-01 11:00   ",  # trailing spaces
+        WAIT + "  las fotos  ·  desde 2026-11-01 11:00",  # spaces around the value and the «·»
+        "- **Esperando del cliente:**   las fotos · desde 2026-11-01 11:00\t",  # tab at the end
+    ],
+)
+def test_wait_tolerates_extra_spaces(line: str) -> None:
+    assert parse_wait(estado(line), RD) == ClientWait(
+        what="las fotos", since=datetime(2026, 11, 1, 11, 0, tzinfo=RD)
+    )
+
+
+def test_wait_windows_line_endings_and_bom() -> None:
+    text = estado(WAIT + "las fotos · desde 2026-11-01 11:00")
+    expected = parse_wait(text, RD)
+    assert isinstance(expected, ClientWait)
+    assert parse_wait(text.replace("\n", "\r\n"), RD) == expected
+    # BOM right before the line itself (a file whose first line is this one)
+    assert parse_wait("\ufeff" + WAIT + "las fotos · desde 2026-11-01 11:00\r\n", RD) == expected
+    assert parse_wait("\ufeff" + WAIT + "nada\n", RD) is None
+
+
+def test_wait_middle_dot_inside_what() -> None:
+    """Only the last «· desde» separates the date (propuesta): a «·» in the «qué» stays in it."""
+    text = estado(WAIT + "los clips · parte 1 · desde 2026-10-28 15:00")
+    result = parse_wait(text, RD)
+    assert isinstance(result, ClientWait)
+    assert result.what == "los clips · parte 1"
+    assert result.since == datetime(2026, 10, 28, 15, 0, tzinfo=RD)
+
+
+def test_wait_repeated_line_with_different_values() -> None:
+    """Two lines that disagree: choosing one would be guessing (propuesta: FALTA)."""
+    text = estado(WAIT + "nada", WAIT + "las fotos · desde 2026-11-01 11:00")
+    assert_missing(parse_wait(text, RD))
+
+
+def test_wait_template_hint_is_not_a_real_wait() -> None:
+    """The kit template line, copied as it is, carries an example with a date inside its hint.
+
+    It must never become a real wait (it would give a false «80 horas esperando al cliente»).
+    Propuesta: the `_(…)_` hint is ignored and the value is «nada» (None).
+    """
+    line = (
+        WAIT + "nada _(o: qué · desde AAAA-MM-DD HH:MM, en hora de RD; "
+        "ejemplo: las fotos de los productos · desde 2026-11-01 11:00)_"
+    )
+    result = parse_wait(estado(line), RD)
+    assert not isinstance(result, ClientWait)
+    assert result is None or isinstance(result, Missing)
+
+
+def test_wait_reads_only_its_own_line() -> None:
+    text = estado(
+        "- **Fase del plan (`docs/PLAN.md`):** fase 1 · desde 2026-10-01 09:00",
+        WAIT + "nada",
+        BILL + "entrega final · 450 USD · 2026-11-20",
+        "",
+        "## Próximos pasos",
+        "1. Seguimos esperando del cliente las fotos · desde 2026-11-01 11:00.",
+    )
+    assert parse_wait(text, RD) is None
+
+
+# --- next billing --------------------------------------------------------------------------------
+
+
+def test_billing_fixed_form() -> None:
+    text = estado(BILL + "segundo 50 % · 300 USD · 2026-11-13")
+    assert parse_billing(text) == Billing(milestone="segundo 50 %", amount="300 USD", due=date(2026, 11, 13))
+
+
+@pytest.mark.parametrize("value", ["no aplica", "No aplica", "NO APLICA"])  # mayúsculas: propuesta
+def test_billing_no_aplica(value: str) -> None:
+    assert parse_billing(estado(BILL + value)) == "no aplica"
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "FALTA",  # as Best Vacations and J-ROD write it today
+        "Falta",
+        "FALTA (el cliente no ha confirmado la fecha)",
+    ],
+)
+def test_billing_falta_is_missing_not_an_error(value: str) -> None:
+    assert_missing(parse_billing(estado(BILL + value)))
+
+
+@pytest.mark.parametrize("amount", ["1,500 USD", "1.500,50 USD", "300.00 USD", "300 USD"])
+def test_billing_amount_kept_as_written(amount: str) -> None:
+    result = parse_billing(estado(BILL + f"entrega final · {amount} · 2026-11-20"))
+    assert isinstance(result, Billing)
+    assert result.amount == amount and isinstance(result.amount, str)  # never converted to a number
+
+
+def test_billing_other_currency_is_never_converted() -> None:
+    """«RD$» is not the fixed form («monto USD»). Whatever is decided, the amount is never changed.
+
+    Propuesta: keep it as written (Ego only shows it); ANBU 9 and Gregory decide.
+    """
+    result = parse_billing(estado(BILL + "anticipo · RD$ 15,000 · 2026-11-20"))
+    if isinstance(result, Billing):
+        assert result.amount == "RD$ 15,000"
+        assert result.milestone == "anticipo" and result.due == date(2026, 11, 20)
+    else:
+        assert_missing(result)
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "2026-02-30",  # impossible day
+        "2026-13-01",  # impossible month
+        "13-11-2026",  # day first
+        "2026/11/13",  # other separator
+        "2026–11–13",  # en dashes
+        "13 de noviembre",  # words
+        "pronto",
+    ],
+)
+def test_billing_bad_date(raw: str) -> None:
+    assert_missing(parse_billing(estado(BILL + f"segundo 50 % · 300 USD · {raw}")))
+
+
+def test_billing_past_date_is_kept() -> None:
+    """A due date already passed is still a billing: step 7 says «venció hace 1 día»."""
+    result = parse_billing(estado(BILL + "segundo 50 % · 300 USD · 2026-11-03"))
+    assert result == Billing(milestone="segundo 50 %", amount="300 USD", due=date(2026, 11, 3))
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "",  # label with nothing after it
+        "segundo 50 % · 300 USD",  # no date
+        "segundo 50 % · 2026-11-13",  # no amount
+        "segundo 50 % - 300 USD - 2026-11-13",  # dashes instead of «·» (risk 3)
+        "segundo 50 %, 300 USD, 2026-11-13",  # commas instead of «·»
+        "segundo 50 % 300 USD 2026-11-13",  # no «·» at all
+        "· 300 USD · 2026-11-13",  # empty milestone
+        "segundo 50 % ·  · 2026-11-13",  # empty amount
+    ],
+)
+def test_billing_broken_form(value: str) -> None:
+    assert_missing(parse_billing(estado(BILL + value)))
+
+
+def test_template_line_without_form() -> None:
+    """The old template line (before D-0161) gives FALTA and breaks nothing."""
+    assert_missing(parse_billing(estado(BILL + "hito, monto y tareas que faltan")))
+
+
+def test_billing_template_hint_is_not_a_real_billing() -> None:
+    """The kit template line, copied as it is, carries an example billing inside its hint.
+
+    It must never become a real billing. Propuesta: the `_(…)_` hint is ignored: «no aplica».
+    """
+    line = BILL + (
+        "no aplica _(o: hito · monto USD · AAAA-MM-DD, ejemplo: primer 50 % · 250 USD · 2026-11-10; o FALTA)_"
+    )
+    result = parse_billing(estado(line))
+    assert not isinstance(result, Billing)
+    assert result == "no aplica" or isinstance(result, Missing)
+
+
+def test_billing_without_the_line() -> None:
+    assert_missing(parse_billing(estado(WAIT + "nada")))
+
+
+@pytest.mark.parametrize("text", ["", "\n\n  \n", "# Estado del proyecto\n"])
+def test_billing_empty_text(text: str) -> None:
+    assert_missing(parse_billing(text))
+
+
+def test_billing_tolerates_spaces_windows_endings_and_bom() -> None:
+    expected = Billing(milestone="segundo 50 %", amount="300 USD", due=date(2026, 11, 13))
+    assert parse_billing(estado(BILL + "  segundo 50 %  ·  300 USD  ·  2026-11-13   ")) == expected
+    windows = estado(BILL + "segundo 50 % · 300 USD · 2026-11-13").replace("\n", "\r\n")
+    assert parse_billing(windows) == expected
+    assert parse_billing("\ufeff" + BILL + "segundo 50 % · 300 USD · 2026-11-13\r\n") == expected
+
+
+def test_billing_repeated_line_with_different_values() -> None:
+    """Two lines that disagree: choosing one would be guessing (propuesta: FALTA)."""
+    text = estado(BILL + "segundo 50 % · 300 USD · 2026-11-13", BILL + "no aplica")
+    assert_missing(parse_billing(text))
+
+
+def test_billing_reads_only_its_own_line() -> None:
+    text = estado(
+        WAIT + "las fotos · desde 2026-11-01 11:00",
+        BILL + "no aplica",
+        "",
+        "## Próximos pasos",
+        "1. Cobrar el anticipo · 300 USD · 2026-11-13.",
+    )
+    assert parse_billing(text) == "no aplica"
+
+
+# --- shared values -------------------------------------------------------------------------------
+
+
+def test_values_are_frozen() -> None:
+    missing = Missing(reason="no está la línea")
+    wait = ClientWait(what="las fotos", since=datetime(2026, 11, 1, 11, 0, tzinfo=RD))
+    billing = Billing(milestone="anticipo", amount="300 USD", due=date(2026, 11, 13))
+    with pytest.raises(FrozenInstanceError):
+        missing.reason = "otra"  # type: ignore[misc]
+    with pytest.raises(FrozenInstanceError):
+        wait.what = "otra"  # type: ignore[misc]
+    with pytest.raises(FrozenInstanceError):
+        billing.amount = "1 USD"  # type: ignore[misc]
+    assert Missing(reason="x") == Missing(reason="x")  # compared by value, shared by every calculation
+
+
+# --- the fixture repository and the real brain ---------------------------------------------------
+
+FIXTURE_WAITS = {"cliente-quieto": "las fotos de los productos de la ferretería"}
+
+
+@pytest.mark.parametrize("case", sorted(CASES))
+def test_fixture_cases_match_known_answers(case: str) -> None:
+    """Every ESTADO.md of `tests/casos/vivo/proyectos/`, read as it is on disk, against esperados.py."""
+    expected = CASES[case]
+    text = fixture_estado_raw(case)
+
+    wait = parse_wait(text, RD)
+    if case == "vacio":
+        assert_missing(wait)  # empty ESTADO.md: the line is not there (its LEEME.md)
+    elif case in FIXTURE_WAITS:
+        assert isinstance(wait, ClientWait)
+        assert wait.what == FIXTURE_WAITS[case]
+        hours = int((NOW - wait.since).total_seconds() // 3600)
+        assert f"{hours} horas esperando al cliente" in expected.reasons  # 80 hours
+    else:
+        assert wait is None
+
+    billing = parse_billing(text)
+    if expected.billing == "FALTA":
+        assert_missing(billing)
+    elif expected.billing == "no aplica":
+        if case == "vacio":
+            assert_missing(billing)  # step 7 turns it into «no aplica» because it is an own product
+        else:
+            assert billing == "no aplica"
+    else:
+        assert isinstance(billing, Billing)
+        assert f"{billing.milestone} · {billing.amount} · {billing.due.isoformat()}" == expected.billing
+        assert (billing.due - TODAY).days == expected.billing_days
+
+
+def test_fixture_reads_the_same_with_unix_line_endings() -> None:
+    for case in CASES:
+        raw = fixture_estado_raw(case)
+        unix = raw.replace("\r\n", "\n")
+        assert parse_wait(unix, RD) == parse_wait(raw, RD), case
+        assert parse_billing(unix) == parse_billing(raw), case
+
+
+# Copied from `docs/bitacora/ESTADO.md` of the brain on 2026-11-02 (long lines shortened).
+BRAIN_ESTADO = (
+    "# Estado del proyecto\n"
+    "\n"
+    "_Última actualización: 2026-11-02 · por: cierre de la sesión del historial de Gemini y los pasos 3 y 5 "
+    "de la fase 2 de Ego, en la PC (Claude)_\n"
+    "\n"
+    "- **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)\n"
+    "- **Tipo:** interno de la empresa\n"
+    "- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el "
+    "2026-11-02 con la lectura real (D-0119, D-0155)**\n"
+    "- **Semáforo:** verde (avance: fase 2 de Ego con los pasos 1 a 4 hechos)\n"
+    "- **Esperando del cliente:** nada\n"
+    "- **Próximo cobro (solo clientes):** no aplica\n"
+    "- **Foco (D-0135 (WEB)):** terminó la etapa de agregar revisiones.\n"
+    "\n"
+    "## Qué funciona hoy\n"
+)
+
+
+def test_brain_estado_shape() -> None:
+    assert parse_wait(BRAIN_ESTADO, RD) is None
+    assert parse_billing(BRAIN_ESTADO) == "no aplica"
+
+
+# --- ANBU 5 review of 2026-11-02 (A1, A2 and the medium findings) -------------------------------
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "300 USD · segundo 50 % · 2026-11-13",  # parts in another order (A1)
+        "anticipo · 2 cuotas · 2026-11-13",  # a number that is not an amount (A1)
+        "anticipo · USD · 2026-11-13",  # currency without the number
+    ],
+)
+def test_billing_amount_must_look_like_an_amount(value: str) -> None:
+    assert_missing(parse_billing(estado(BILL + value)))
+
+
+@pytest.mark.parametrize("amount", ["USD 300", "US$ 300", "$300", "RD$15,000", "300usd"])
+def test_billing_other_amount_writings_kept(amount: str) -> None:
+    result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-11-13"))
+    assert isinstance(result, Billing) and result.amount == amount
+
+
+def test_billing_bad_date_reason_never_repeats_the_amount() -> None:
+    """With the parts swapped the third one is the amount: the reason must not carry it (ANBU 5)."""
+    result = parse_billing(estado(BILL + "anticipo · 2026-11-13 · 300 USD"))
+    assert_missing(result)
+    assert isinstance(result, Missing) and "300" not in result.reason
+
+
+FENCED_EXAMPLE = [
+    "```",
+    WAIT + "las fotos · desde 2026-11-01 11:00",
+    BILL + "anticipo · 300 USD · 2026-11-13",
+    "```",
+]
+
+
+def test_lines_inside_code_blocks_are_ignored() -> None:
+    """An example in a code block is not the real line (A2).
+
+    Alone it is FALTA; next to the real line it is ignored.
+    """
+    only_example = estado(*FENCED_EXAMPLE)
+    assert_missing(parse_wait(only_example, RD))
+    assert_missing(parse_billing(only_example))
+    tildes = [line.replace("```", "~~~") for line in FENCED_EXAMPLE]
+    with_real = estado(WAIT + "nada", BILL + "no aplica", *tildes)
+    assert parse_wait(with_real, RD) is None
+    assert parse_billing(with_real) == "no aplica"
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["falta el segundo 50 % · 250 USD · 2026-11-20", "Faltante del pago · 250 USD · 2026-11-20"],
+)
+def test_billing_starting_with_falta_word_is_still_read(value: str) -> None:
+    result = parse_billing(estado(BILL + value))
+    assert isinstance(result, Billing) and result.amount == "250 USD"
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("no aplica", "No aplica"),
+        ("segundo 50 % · 300 USD · 2026-11-13", "segundo 50 %  ·  300 USD · 2026-11-13"),
+    ],
+)
+def test_billing_repeated_line_with_the_same_value(first: str, second: str) -> None:
+    assert parse_billing(estado(BILL + first, BILL + second)) == parse_billing(estado(BILL + first))
+
+
+def test_wait_repeated_line_with_the_same_value() -> None:
+    text = estado(WAIT + "las fotos · desde 2026-11-01 11:00", WAIT + "las fotos  ·  desde 2026-11-01 11:00")
+    assert parse_wait(text, RD) == ClientWait(what="las fotos", since=datetime(2026, 11, 1, 11, 0, tzinfo=RD))
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "- **Próximo cobro (solo clientes)**: no aplica",  # colon outside the bold
+        "* **Próximo cobro (solo clientes):** no aplica",  # another bullet
+    ],
+)
+def test_label_in_another_form_says_so(line: str) -> None:
+    result = parse_billing(estado(line))
+    assert isinstance(result, Missing) and "forma" in result.reason
+
+
+def test_wait_cut_template_hint_is_missing() -> None:
+    """The template hint copied without its closing `)_` must not become a wait."""
+    assert_missing(parse_wait(estado(WAIT + "nada _(ej.: las fotos · desde 2026-11-01 11:00"), RD))
+
+
+def test_other_fence_mark_inside_a_block_does_not_close_it() -> None:
+    """A `~~~` inside a ``` block is part of the example: only the same mark closes it (as in plan.py)."""
+    text = estado("```", "~~~", WAIT + "las fotos · desde 2026-11-01 11:00", "```", WAIT + "nada")
+    assert parse_wait(text, RD) is None
+
+
+# --- ANBU 5 second review of 2026-11-02 (N2 to N4) ----------------------------------------------
+
+
+def test_billing_cut_template_hint_is_missing() -> None:
+    """The kit template line without its closing `; o FALTA)_` must not become a 250 USD billing (N2)."""
+    line = BILL + "no aplica _(o: hito · monto USD · AAAA-MM-DD, ejemplo: primer 50 % · 250 USD · 2026-11-10"
+    assert_missing(parse_billing(estado(line)))
+
+
+@pytest.mark.parametrize("milestone", ["FALTA", "falta", "Falta"])
+def test_billing_milestone_falta_is_missing(milestone: str) -> None:
+    """The project marked the milestone as missing: it is never shown as a real billing (N3)."""
+    assert_missing(parse_billing(estado(BILL + f"{milestone} · 300 USD · 2026-11-13")))
+
+
+@pytest.mark.parametrize("amount", ["USD 300 USD", "1.2.3,,", "300,", ".300 USD"])
+def test_billing_odd_amount_is_missing(amount: str) -> None:
+    result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-11-13"))
+    assert isinstance(result, Missing) and "cifra" in result.reason
+
+
+@pytest.mark.parametrize("amount", ["300", "1,500", "15.000,50"])
+def test_billing_amount_without_currency_is_missing(amount: str) -> None:
+    """300 USD and RD$ 300 are very different: without its currency the amount is FALTA (D-0166)."""
+    result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-11-13"))
+    assert isinstance(result, Missing) and "moneda" in result.reason

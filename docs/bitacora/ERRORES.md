@@ -8,6 +8,7 @@ _Causas que se han repetido 2 o más veces._
 - **Un número de decisión se toma mirando lo que ya está en GitHub, y la decisión se sube en el momento** (E-0014, E-0016, E-0021 (WEB)). Antes de anotar una decisión, traer lo nuevo de GitHub (también `docs/bitacora/web/`); después de anotarla, subirla enseguida, para que la otra sesión la vea.
 - **Lo aprobado en la web llega al repositorio el mismo día, y a la rama del cerebro** (E-0012, E-0018, E-0020 (WEB)). Cada decisión de claude.ai va como archivo a `docs/bitacora/web/`, en la rama que dice `RAMA-DEL-CEREBRO` de `estado-vivo`; si un documento cita una decisión que no está en el repositorio, el cerebro está incompleto y se corrige.
 - **Antes de decir que algo falta o de proponer, revisar todas las fuentes del cerebro y de Gedo Mazo** (E-0009, E-0019 (WEB)). Buscar en `INDICE.md` y en `gedo-mazo/` antes de escribir FALTA o «el cerebro no dice».
+- **Caracteres invisibles, barras invertidas y tabuladores nunca se cambian con `sed` ni con un `heredoc` de Bash** (E-0039, E-0040). En el `sed` de GNU, `\u` pone en mayúscula la letra siguiente («Feff»). Para esos cambios se usa la herramienta de edición o un programa de Python que construya el carácter con `chr(…)`. Después se comprueba el resultado con `grep`.
 - **No reutilizar un campo para dos cosas distintas** (E-0005, E-0006). En la página del cerebro, `p` es la posición en 3D y `ruta` es la ruta del documento. Antes de usar un campo, comprobar qué guarda de verdad.
 
 ## Errores abiertos
@@ -15,6 +16,13 @@ _Causas que se han repetido 2 o más veces._
 - La clave de Pixabay se pegó en un chat compartido: regenerarla y no pegar claves en chats (lección heredada de Reels Studio).
 
 ## Historial
+
+### E-0040 · 2026-11-02 · resuelto
+- **Síntoma**: al atender la revisión de ANBU 5 del paso 6, la marca BOM de `central/ego/status_file.py` quedó escrita como «Feff» (otra vez con `sed`); después, un programa de Python escrito con un `heredoc` no encontró el texto que debía cambiar porque los `\t` llegaron como tabuladores reales.
+- **Contexto**: paso 6 de la fase 2 de Ego, en la PC.
+- **Causa raíz**: la misma que E-0039: `\u` en el reemplazo de `sed` pone la letra siguiente en mayúscula; y escribir texto con barras invertidas a través de la terminal cambia lo escrito sin avisar.
+- **Arreglo**: la herramienta de edición para el código y un programa de Python con `chr(0xFEFF)` y `chr(92)` para el BOM; `grep` confirmó `removeprefix("\ufeff")`, y las pruebas pasaron (521).
+- **Lección**: subida a «Lecciones activas» (se repitió dos veces).
 
 ### E-0039 · 2026-11-02 · resuelto
 - **Síntoma**: al subir el kit v4 desde copias temporales de los proyectos, Git no guardó nada («Author identity unknown»); y al cambiar con `sed` la marca BOM invisible por `\ufeff` en `ego/plan.py`, quedó escrito «Feff».
