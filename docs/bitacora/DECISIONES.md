@@ -1693,5 +1693,5 @@ Gregory, al revisar su exportación de claude.ai: «todo lo de trabajo, y ademá
 - **Cómo:** `scripts/historial-cerebro.py <carpeta de la exportación> <aloio-historial>/byaloio --todo --guardar` (en la PC, desde `central/` con `uv run python -I`); deja `conversaciones/`, `proyectos/`, `memorias/` y `disenos/`, con la misma limpieza de antes (claves, servidores, correos, teléfonos, sin imágenes ni adjuntos). Sin `--todo` sigue la regla de D-0080.
 - **Hoy:** dos cuentas de claude.ai: 28 conversaciones (abril a noviembre), 5 proyectos, la memoria y 3 diseños; segunda revisión sin claves, cédulas, tarjetas ni contraseñas.
 - **La exportación cruda** se queda solo en la PC, en `CLAUDE HISTORIA PEROSNAL/` (excluida de Git en la PC); nunca se sube.
-- **Fuera por ahora:** el canal de la nube de la segunda cuenta es de Pixel Fund («Pixel Art Investment Found IA», desde el 2026-10-21), no del cerebro. Gemini y ChatGPT llegan después, cada uno con su formato.
+- **Fuera por ahora:** el canal de la nube de la cuenta 1 (la de menos conversaciones) es de Pixel Fund («Pixel Art Investment Found IA», desde el 2026-10-21), no del cerebro. Gemini y ChatGPT llegan después, cada uno con su formato.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
