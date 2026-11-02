@@ -1695,3 +1695,13 @@ Gregory, al revisar su exportación de claude.ai: «todo lo de trabajo, y ademá
 - **La exportación cruda** se queda solo en la PC, en `CLAUDE HISTORIA PEROSNAL/` (excluida de Git en la PC); nunca se sube.
 - **Fuera por ahora:** el canal de la nube de la cuenta 1 (la de menos conversaciones) es de Pixel Fund («Pixel Art Investment Found IA», desde el 2026-10-21), no del cerebro. Gemini y ChatGPT llegan después, cada uno con su formato.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0161 · 2026-11-02 · Formatos que Ego lee, escritos donde los agentes trabajan (paso 3 de la fase 2)
+Gregory, al leer la explicación del paso 3: «Sí, apruebo los formatos que sugieres para el paso 3». Completa D-0157: sus formatos quedan escritos en los documentos que leen los agentes, para que Ego no saque FALTA para siempre.
+- **Fecha de cierre:** `- [x] tarea · AAAA-MM-DD`, al marcar la casilla (skill `bitacora-aloio`, regla 5).
+- **Esperando del cliente:** `qué · desde AAAA-MM-DD HH:MM` (hora de RD), o `nada`, en la cabecera de `ESTADO.md` (plantilla del kit y `ESTADO.md` del cerebro).
+- **Próximo cobro:** `hito · monto USD · AAAA-MM-DD`, o `no aplica`, o `FALTA`.
+- **Clientes pagados:** tabla `## Clientes pagados` en `clientes/README.md` (vacía hoy) y aparte `## Diagnósticos pagados` (indicador, no cuenta para la meta).
+- **Especificación de Ego §2.2:** con los puntos 2, 3, 6 y 7 de D-0157 y las precisiones 1 a 4 y 7 de D-0158.
+- **Los cuatro proyectos:** los formatos viajan en el kit v4 (`estudio/metodo-aloio/regularizar/v4.md`, paso 5b), que sigue esperando el «sí» de Gregory para subirse; mientras no lo apliquen, sus cálculos salen FALTA (es lo correcto).
+- **Provisional:** sí, como todo lo aprobado «por ahora».

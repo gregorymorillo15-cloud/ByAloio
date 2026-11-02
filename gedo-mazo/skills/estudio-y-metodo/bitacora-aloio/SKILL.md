@@ -28,7 +28,7 @@ La bitácora es la memoria del proyecto: la próxima sesión, Ego y Gregory leen
 2. **Un error, su causa.** No basta con «se arregló»: qué pasó, por qué y qué regla evita que se repita. Si una causa ya se repitió dos veces, se propone subirla a «Lecciones activas».
 3. **Decisiones con número libre.** Antes de dar un número, traer lo nuevo de GitHub y revisar también `docs/bitacora/web/` (lección activa: un número de la web ya está ocupado). Después de anotarla, subirla enseguida.
 4. **La línea de agentes** del diario (D-0054): cada agente que revisó trabajo en la sesión y su resultado, separados por «;». Ejemplo: `Kakashi: APROBADO; ANBU 5: DEVUELTO (2 hallazgos)`. Si no participó ninguno, `ninguno`. Ego la lee para el resumen diario.
-5. **El plan se marca solo con pruebas.** En `docs/PLAN.md`, `[x]` únicamente para las tareas cuya prueba pasó. Si se cerró una fase, se comprueba su «Terminado significa» y se dice explícitamente.
+5. **El plan se marca solo con pruebas.** En `docs/PLAN.md`, `[x]` únicamente para las tareas cuya prueba pasó, con la fecha de cierre al final: `- [x] tarea · AAAA-MM-DD` (D-0157, D-0161; Ego cuenta los días desde ahí). En `ESTADO.md`, las líneas «Esperando del cliente» (`qué · desde AAAA-MM-DD HH:MM`, o `nada`) y «Próximo cobro» (`hito · monto USD · AAAA-MM-DD`, o `no aplica`, o `FALTA`) se escriben siempre con esa forma. Si se cerró una fase, se comprueba su «Terminado significa» y se dice explícitamente.
 6. **Documentación junto con el código.** Si un cambio cambia cómo se usa algo (una orden, una opción, una llave), el documento que lo explica se actualiza en el mismo cambio (criterio 4 de Kakashi).
 7. **Lo viejo se marca como historia, no se borra.**
 

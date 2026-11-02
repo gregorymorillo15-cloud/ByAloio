@@ -9,6 +9,8 @@ _Última actualización: 2026-11-02 · por: cierre de la sesión del historial d
 - **Fase del ciclo ALOIO (0 a 8):** **etapa 1, construcción** (D-0107). La etapa cero de la central se cerró el 2026-10-30: organigrama, fichas, skills y espectro de servicios aprobados por ahora
 - **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; **fase 2 (cálculos) en construcción: pasos 1, 2 y 4 de 11 hechos el 2026-11-02**; sigue el paso 5
 - **Semáforo:** verde (avance: fase 2 de Ego con los pasos 1, 2 y 4 hechos; historial de claude.ai guardado en `aloio-historial/byaloio/`, D-0160)
+- **Esperando del cliente:** nada
+- **Próximo cobro (solo clientes):** no aplica
 - **Foco (D-0135 (WEB)):** terminó la etapa de agregar revisiones de repositorios, skills y herramientas. Ahora se construye Ego v1 y se prueba con el trabajo real: Best Vacations Tours (su aplicación), J-ROD (la ampliación de Basket Stats) y ADJUDICADO (cuando lleguen las pruebas de empresas reales).
 
 ## Qué funciona hoy

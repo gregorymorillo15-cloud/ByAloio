@@ -29,10 +29,18 @@ Ego responde **desde el cerebro**, igual que Claude (D-0083): primero el mapa, d
 ### 2.2 Calcula (siempre con código, nunca con la IA)
 Los números los calcula el código; la IA solo los redacta. Igual que en Pixel Fund.
 - **Por proyecto:** días desde la última tarea cerrada, porcentaje de la fase actual, cambios frente a tareas cerradas en 7 días, si las pruebas de GitHub están en verde y el próximo cobro (solo clientes, si `ESTADO.md` lo dice).
+- **Cómo se leen los datos (D-0157, D-0161):**
+  - **Fecha de cierre de una tarea:** al final de la casilla, `- [x] tarea · AAAA-MM-DD`. Si una casilla vieja no la tiene, Ego usa la fecha del último cambio de `docs/PLAN.md` en GitHub y la marca «aproximada»; nunca la inventa.
+  - **Fase actual:** la primera `### Fase …` que tiene casillas y al menos una sin marcar; si todas están completas, la última con casillas. **Porcentaje:** casillas marcadas sobre el total de la fase (también las que van con sangría), redondeado hacia abajo: 199 de 200 es 99 %.
+  - **Lo que se espera del cliente:** en la cabecera de `ESTADO.md`, `- **Esperando del cliente:** qué · desde AAAA-MM-DD HH:MM` (hora de RD), o `nada`. Las 72 horas se cuentan en horas desde ahí.
+  - **Próximo cobro:** `- **Próximo cobro (solo clientes):** hito · monto USD · AAAA-MM-DD`, o `no aplica`, o `FALTA`. Ego muestra el texto y cuenta los días hasta la fecha.
+  - **Clientes pagados:** la tabla `## Clientes pagados` de `clientes/README.md` (cliente, proyecto, fecha de pago, monto). Cuenta cada fila con fecha válida; una fecha ilegible no se cuenta y deja una nota. Los diagnósticos de 50 USD van en la tabla aparte `## Diagnósticos pagados`, como indicador: no cuentan para la meta. Sin la tabla, sale FALTA, no 0.
+  - **Un «día»** del semáforo es una fecha del calendario en hora de RD (lunes a miércoles son 2 días, sin importar la hora); «en los últimos 5 días» incluye el quinto.
 - **Semáforo (D-0044):**
   - **verde:** al menos una tarea comprobada en los últimos 5 días;
   - **amarillo:** 5 o más cambios en la semana y ninguna tarea cerrada (agente dando vueltas), o más de 72 horas esperando algo del cliente (si `ESTADO.md` lo anota);
   - **rojo:** más de 5 días quieto (cliente) o más de 14 (producto propio).
+  - **Gana el peor color** y Ego dice todos los motivos que se cumplen («rojo: 6 días quieto; además, 80 horas esperando al cliente»). Si no se cumple ni verde ni rojo (por ejemplo, un producto propio con 8 días sin tarea cerrada, o un plan sin ninguna tarea cerrada todavía), sale amarillo con su motivo. Un proyecto sin método sale «sin método».
 - **De la empresa:** días que faltan para cada meta (1 cliente antes del 25-nov-2026, 3 antes del 24-ene-2027, 5 antes del 26-abr-2027) y lo cumplido según el cerebro. Si un dato no está escrito, dice **FALTA**: no lo supone.
 
 ### 2.3 Resúmenes por Telegram
