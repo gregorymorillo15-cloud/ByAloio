@@ -15,14 +15,22 @@ Sin --guardar solo muestra qué tomaría. Con --guardar escribe una por archivo 
 proyectos/, memorias/ y disenos/ dentro del destino, sin imágenes ni adjuntos, con claves, tokens,
 direcciones de servidores, correos y teléfonos borrados. Termina comprobando que no queden IP públicas.
 Reglas de limpieza: las mismas de scripts/limpiar-conversaciones.py de Pixel Fund, más correo y teléfono.
+
+Gemini (D-0160): con --gemini, el origen es la carpeta con los .zip de Google Takeout y se escribe en
+<destino>/gemini/: gems/ (instrucciones de cada Gem), workspace/ (conversaciones de Gemini en Workspace),
+notebooklm/ (cada cuaderno con los chats guardados en él) y flow/ (el texto pedido para cada imagen y video,
+por proyecto). Los documentos subidos y las imágenes y videos no se copian; de los documentos queda el nombre.
+Los chats normales de Gemini no vienen en esta parte de Takeout: están en «Mi actividad».
 """
 
 import collections
+import html
 import io
 import json
 import os
 import re
 import sys
+import unicodedata
 import zipfile
 
 if len(sys.argv) < 3:
@@ -151,6 +159,157 @@ def escribir(carpeta, id_, cabecera, lineas):
             quedan += len(IP_PUBLICA.findall(linea["texto"]))
             out.write(json.dumps(linea, ensure_ascii=False) + "\n")
 
+
+def html_a_texto(h):
+    h = re.sub(r"(?is)<(script|style).*?</\1>", "", h)
+    h = re.sub(r"(?i)<br\s*/?>|</(?:p|div|li|h\d|tr)>", "\n", h)
+    return re.sub(r"\n{3,}", "\n\n", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
+
+
+def nombre_de_archivo(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:80] or "sin-nombre"
+
+
+def gemini(carpeta):
+    """Exportación de Google Takeout (D-0160): Gems, Gemini en Workspace, NotebookLM y Flow, solo su texto.
+
+    Los documentos subidos a los Gems y a los cuadernos, y las imágenes y videos de Flow, no se copian:
+    de los documentos queda solo el nombre.
+    """
+    global quedan
+    textos = collections.defaultdict(list)  # nombre dentro del .zip → contenidos (Flow repite archivos en cada .zip)
+    adjuntos = []
+    for ruta in sorted(os.path.join(carpeta, n) for n in os.listdir(carpeta) if n.endswith(".zip")):
+        with zipfile.ZipFile(ruta) as z:
+            for n in z.namelist():
+                if n.endswith("/"):
+                    continue
+                if n.startswith("Takeout/Gemini/"):
+                    if n.endswith("_data.html"):
+                        textos[n].append(z.read(n).decode("utf-8", "replace"))
+                    else:
+                        adjuntos.append(n.rsplit("/", 1)[-1])
+                elif n.startswith(("Takeout/Gemini en Workspace/", "Takeout/NotebookLM/")) or (
+                    n.startswith("Takeout/Flow/") and n.endswith(".json")
+                ):
+                    textos[n].append(z.read(n).decode("utf-8", "replace"))
+
+    gems, vistos = [], collections.Counter()
+    for pagina in textos.get("Takeout/Gemini/gemini_gems_data.html", []):
+        for nombre, instrucciones in re.findall(
+            r"(?s)<b>Nombre:</b>(.*?)<br><b>Instrucciones:</b>(.*?)(?=<br><br><b>Nombre:</b>|</div>)", pagina
+        ):
+            nombre = html_a_texto(nombre)
+            id_ = nombre_de_archivo(nombre)
+            vistos[id_] += 1
+            if vistos[id_] > 1:
+                id_ += f"-{vistos[id_]}"
+            gems.append({"id": id_, "nombre": nombre, "instrucciones": html_a_texto(instrucciones), "archivos": []})
+    sueltos = []
+    for a in adjuntos:
+        dueno = max((g for g in gems if nombre_de_archivo(a).startswith(nombre_de_archivo(g["nombre"]) + "-")),
+                    key=lambda g: len(g["nombre"]), default=None)
+        (dueno["archivos"] if dueno else sueltos).append(a)
+
+    charlas = []
+    for n, (t, *_) in textos.items():
+        if n.startswith("Takeout/Gemini en Workspace/") and n.endswith(".txt"):
+            w = json.loads(t)
+            turnos = sorted(w.get("conversation_turns") or [],
+                            key=lambda x: next(iter(x.values())).get("turn_index", 0))
+            charlas.append({"id": "workspace-" + n.rsplit("_", 1)[-1][:-4], "titulo": w.get("title") or "",
+                            "creada": w.get("creation_time"), "actualizada": w.get("last_modification_time"),
+                            "turnos": turnos})
+
+    cuadernos = {}
+    for n, (t, *_) in sorted(textos.items()):
+        partes = n.split("/")
+        if partes[1] != "NotebookLM" or not n.endswith(" metadata.json"):
+            continue
+        meta = json.loads(t)
+        c = cuadernos.setdefault(partes[2], {"fuentes": []})
+        if len(partes) == 4:
+            c.update(id=meta.get("id") or nombre_de_archivo(partes[2]), titulo=meta.get("title") or partes[2],
+                     creado=(meta.get("metadata") or {}).get("createTime"))
+        else:
+            tipo = (meta.get("metadata") or {}).get("originalSourceContentType") or ""
+            pagina = textos.get(n[: -len(" metadata.json")] + ".html", [""])[0]
+            es_charla = tipo.endswith("GEMINI_CHAT")
+            c["fuentes"].append({"fuente": meta.get("title") or "", "tipo": tipo,
+                                 "creada": (meta.get("metadata") or {}).get("sourceAddedTimestamp"),
+                                 "texto": html_a_texto(pagina) if es_charla else "",
+                                 "adjunto_quitado": not es_charla})
+
+    proyectos_flow, escenas, medios = {}, collections.defaultdict(list), {}
+    for n, contenidos in textos.items():
+        if not n.startswith("Takeout/Flow/"):
+            continue
+        for t in contenidos:
+            datos = json.loads(t)
+            for p in datos.get("projects") or []:
+                proyectos_flow[p["projectId"]] = p
+            for s in datos.get("scenes") or []:
+                escenas[s.get("projectId")].append(s)
+            for m in datos.get("mediaEntries") or []:
+                medios[m["mediaId"]] = m
+    por_proyecto = collections.defaultdict(list)
+    for m in medios.values():
+        por_proyecto[m.get("projectId") or "sin-proyecto"].append(m)
+
+    print(f"Gems: {len(gems)} · conversaciones de Workspace: {len(charlas)} · cuadernos de NotebookLM: "
+          f"{len(cuadernos)} · proyectos de Flow: {len(por_proyecto)} ({len(medios)} imágenes y videos, "
+          f"{sum(1 for m in medios.values() if (m.get('generationInputs') or {}).get('prompt'))} con su texto)")
+    for g in gems:
+        print(f"  gem       {len(g['instrucciones']):6d} letras {len(g['archivos']):3d} documentos quitados  {g['nombre']}")
+    for c in charlas:
+        print(f"  workspace {(c['creada'] or '')[:10]}  {len(c['turnos']):4d} turnos  {c['titulo'][:70]}")
+    for c in cuadernos.values():
+        print(f"  cuaderno  {(c.get('creado') or '')[:10]}  {sum(not f['adjunto_quitado'] for f in c['fuentes'])} chats, "
+              f"{sum(f['adjunto_quitado'] for f in c['fuentes'])} documentos quitados  {c.get('titulo')}")
+    if sueltos:
+        print(f"  Documentos sin Gem (se quitan igual): {len(sueltos)}")
+    if not guardar:
+        print("Revisa la lista. Para escribirlas, repite con --guardar.")
+        return
+
+    quedan = 0
+    base = os.path.join(destino, "gemini")
+    for g in gems:
+        escribir(os.path.join(base, "gems"), g["id"],
+                 {"tipo": "gem", "id": g["id"], "titulo": limpiar(g["nombre"]),
+                  "documentos_quitados": [limpiar(a) for a in g["archivos"]]},
+                 [{"ruta": "instrucciones", "texto": g["instrucciones"]}])
+    for c in charlas:
+        escribir(os.path.join(base, "workspace"), c["id"],
+                 {"tipo": "conversacion", "id": c["id"], "titulo": limpiar(c["titulo"]),
+                  "creada": c["creada"], "actualizada": c["actualizada"]},
+                 [{"quien": "human" if "user_turn" in x else "assistant",
+                   "cuando": next(iter(x.values())).get("turn_last_modified"),
+                   "texto": next(iter(x.values())).get("prompt")
+                   or "\n".join(p.get("data") or "" for p in next(iter(x.values())).get("text") or [])}
+                  for x in c["turnos"]])
+    for c in cuadernos.values():
+        escribir(os.path.join(base, "notebooklm"), c["id"],
+                 {"tipo": "cuaderno", "id": c["id"], "titulo": limpiar(c.get("titulo") or ""), "creado": c.get("creado")},
+                 [dict(f, fuente=limpiar(f["fuente"])) for f in c["fuentes"]])
+    for id_, lista in por_proyecto.items():
+        p = proyectos_flow.get(id_) or {}
+        escribir(os.path.join(base, "flow"), id_,
+                 {"tipo": "proyecto_flow", "id": id_, "titulo": limpiar(p.get("name") or ""), "creado": p.get("createdAt"),
+                  "escenas": [{"nombre": limpiar(s.get("name") or ""),
+                               "clips": [limpiar(x.get("mediaTitle") or "") for x in s.get("clips") or []]}
+                              for s in escenas.get(id_, [])]},
+                 [{"cuando": m.get("createdAt"), "titulo": limpiar(m.get("mediaTitle") or ""), "clase": m.get("mediaType"),
+                   "modelo": m.get("modelName"), "texto": (m.get("generationInputs") or {}).get("prompt") or ""}
+                  for m in sorted(lista, key=lambda m: m.get("createdAt") or "")])
+    print("Borrado:", ", ".join(f"{k} {v}" for k, v in hits.items() if v) or "nada")
+    print("IP públicas que quedan:", "ninguna" if quedan == 0 else quedan)
+
+
+if "--gemini" in sys.argv:
+    gemini(origen)
+    sys.exit(0)
 
 conversaciones = cargar(origen)
 elegidas = []
