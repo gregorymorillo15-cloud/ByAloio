@@ -9,7 +9,8 @@ _Última actualización: AAAA-MM-DD HH:MM · por: (sesión, agente o persona)_
 - **Fase del ciclo ALOIO (0 a 8):**
 - **Fase del plan (`docs/PLAN.md`):** nombre y % aproximado
 - **Semáforo:** verde / amarillo / rojo, con el motivo en una línea
-- **Próximo cobro (solo clientes):** hito, monto y tareas que faltan
+- **Esperando del cliente:** nada _(o: qué · desde AAAA-MM-DD HH:MM, en hora de RD; ejemplo: las fotos de los productos · desde 2026-11-01 11:00)_
+- **Próximo cobro (solo clientes):** no aplica _(o: hito · monto USD · AAAA-MM-DD, ejemplo: primer 50 % · 250 USD · 2026-11-10; o FALTA)_
 
 ## Qué funciona hoy
 -

@@ -1,18 +1,20 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-02 · por: cierre de la sesión del historial de claude.ai (D-0160) y el paso 4 de la fase 2 de Ego, en la PC (Claude)_
+_Última actualización: 2026-11-02 · por: cierre de la sesión del historial de Gemini y los pasos 3 y 5 de la fase 2 de Ego, en la PC (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
 - **Tipo:** interno de la empresa
 - **Agente del proyecto:** Ego (el central), en construcción (fases 0 y 1 cerradas)
 - **Fase del ciclo ALOIO (0 a 8):** **etapa 1, construcción** (D-0107). La etapa cero de la central se cerró el 2026-10-30: organigrama, fichas, skills y espectro de servicios aprobados por ahora
-- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; **fase 2 (cálculos) en construcción: pasos 1, 2 y 4 de 11 hechos el 2026-11-02**; sigue el paso 5
-- **Semáforo:** verde (avance: fase 2 de Ego con los pasos 1, 2 y 4 hechos; historial de claude.ai guardado en `aloio-historial/byaloio/`, D-0160)
+- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; **fase 2 (cálculos) en construcción: pasos 1, 2, 3 y 4 de 11 hechos el 2026-11-02** (el 3 falta subirlo a los proyectos); paso 5 con sus pruebas escritas, falta el código
+- **Semáforo:** verde (avance: fase 2 de Ego con los pasos 1 a 4 hechos y las pruebas del 5 escritas; historial de Gemini guardado en `aloio-historial/byaloio/gemini/`, D-0160)
+- **Esperando del cliente:** nada
+- **Próximo cobro (solo clientes):** no aplica
 - **Foco (D-0135 (WEB)):** terminó la etapa de agregar revisiones de repositorios, skills y herramientas. Ahora se construye Ego v1 y se prueba con el trabajo real: Best Vacations Tours (su aplicación), J-ROD (la ampliación de Basket Stats) y ADJUDICADO (cuando lleguen las pruebas de empresas reales).
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0159 (las de la web llevan «(WEB)»; D-0119 (WEB) y D-0120 (WEB) pasaron a D-0149 (WEB) y D-0150 (WEB)), método ALOIO v4 y su kit (desde D-0159, cada sesión trabaja en una rama `trabajo/…` y se une a `main` al cerrar si está probada).
+- Cerebro con reglas, metas, decisiones D-0001 a D-0162 (las de la web llevan «(WEB)»; D-0119 (WEB) y D-0120 (WEB) pasaron a D-0149 (WEB) y D-0150 (WEB)), método ALOIO v4 y su kit (desde D-0159, cada sesión trabaja en una rama `trabajo/…` y se une a `main` al cerrar si está probada).
 - **Ideas a futuro** (D-0125 (WEB)) en `estudio/ideas/`: Kage Bunshin, Domvicio (antes de nada, la pregunta legal de las apuestas), ALOIO Academy, auditoría de agentes de IA, preparación ISO para clientes y modelos de IA propios. El radar las compara con todo lo nuevo.
 - **Listo para ISO 27001, 42001 y 27701** (D-0145 (WEB)): mapa en `estudio/cumplimiento-iso.md`, con su lista de políticas (D-0147 (WEB)). Construir alineado no es estar certificado.
 - **Registro de agentes construidos** (D-0136 (WEB)): `estudio/fichas/estado-de-construccion.md`. **Komugi activo desde el 2026-11-02** (`.claude/agents/komugi.md`, seis skills en `gedo-mazo/skills/estudio-y-metodo/`, examen en `estudio/fichas/examenes/komugi.md`). **ANBU 1, 4, 5, 9 y 15 construidos el 2026-11-02** (`.claude/agents/anbu-*.md`, ocho skills en `gedo-mazo/skills/construccion/` y `bitacora-aloio` en `estudio-y-metodo/`, exámenes en `estudio/fichas/examenes/`): 4 y 15 activos; 1 devuelto; 5 y 9 sin examen. Los demás en papel salvo Ego.
@@ -35,6 +37,7 @@ _Última actualización: 2026-11-02 · por: cierre de la sesión del historial d
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- Sesión del 2026-11-02, tarde (historial de Gemini; paso 3 de la fase 2 aplicado, D-0161; pruebas del paso 5 y D-0162, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1401.md`.
 - Sesión del 2026-11-02, después del mediodía (historial de claude.ai con todo lo de trabajo y lo que ayude a conocer a Gregory, D-0160; fase 2 de Ego, paso 4, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1234.md`.
 - Sesión del 2026-11-02, mediodía (fase 2 de Ego, pasos 1 y 2: cobertura en la revisión y candado de escritura; D-0159 y método v4, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1154.md`.
 - Sesión del 2026-11-02, mediodía (siete datos de la fase 2, exámenes de ANBU 1, 5 y 9, `coverage` instalado y plan de la fase 2 aprobado, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1127.md`.
@@ -59,14 +62,14 @@ _Última actualización: 2026-11-02 · por: cierre de la sesión del historial d
 ## Próximos pasos
 _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md` · vista: [Plan maestro de ALOIO: cómo vamos](https://claude.ai/artifact/THW3PpR8CKg5N7Be5fATwX). La vista no se pudo poner al día el 2026-10-30 desde la PC (no se abre desde aquí): rehacerla desde la nube con el plan maestro actual._
 1. **Cerebro en vivo (D-0079, 2026-10-29):** los proyectos avisan al cerebro en cada subida y lo leen al iniciar. Pendiente en la PC de Gregory: en cada proyecto, «trae lo nuevo de GitHub» e iniciar sesión (se activa el aviso); comprobar que la primera subida diga «Cerebro avisado». La rama del método de ADJUDICADO ya está unida a `main` (2026-10-29) y el aviso se probó con una subida real.
-1b. **Historial del cerebro (D-0080, D-0160):** primera copia hecha el 2026-11-02 (dos cuentas de claude.ai: 28 conversaciones, 5 proyectos, la memoria y 3 diseños, en `aloio-historial/byaloio/`). Se repite con cada exportación: `uv run python -I ../scripts/historial-cerebro.py "<carpeta de la cuenta>" ../../aloio-historial/byaloio --todo` desde `central/`. Faltan Gemini y ChatGPT (Gregory los está exportando) y decidir si el canal de Pixel Fund de la cuenta 1 va a `egos-pixel-fund/`.
+1b. **Historial del cerebro (D-0080, D-0160):** primera copia hecha el 2026-11-02 (dos cuentas de claude.ai: 28 conversaciones, 5 proyectos, la memoria y 3 diseños, en `aloio-historial/byaloio/`). Se repite con cada exportación: `uv run python -I ../scripts/historial-cerebro.py "<carpeta de la cuenta>" ../../aloio-historial/byaloio --todo` desde `central/`. Gemini hecho el 2026-11-02 con `--gemini` (Gems, Workspace, NotebookLM y Flow, en `byaloio/gemini/`); faltan los chats normales de Gemini («Mi actividad» → «Apps de Gemini», E-0038) y ChatGPT y decidir si el canal de Pixel Fund de la cuenta 1 va a `egos-pixel-fund/`.
 1c. **Seguridad:** resuelto el 2026-10-30: Pixel Fund quitó la dirección de su servidor de su bitácora; como todos los repositorios de Gregory son privados (y lo seguirán siendo), no se borra del historial de cambios.
 1d. **Índice del cerebro y verificación (D-0083):** `INDICE.md` (se rehace con `node scripts/indice-cerebro.js`) y `scripts/verificar-cerebro.sh` al iniciar cada sesión. Mantener: al cerrar sesión, rehacer el índice.
 1e. **Decisiones de la web (2026-11-02):** pasadas a `DECISIONES.md` y aplicada la parte «Primero» de `docs/bitacora/web/lo-que-cambia-en-el-plan.md`. Faltan sus secciones 1 a 6 (plan, especificación de Ego, fichas, otros documentos y otros proyectos), en su orden.
 1g. **Avisar a la web** que el cerebro vive en `main` (D-0154) y **comprobar el medidor de contexto** (marcó 94 % y 100 % al final de la sesión del 2026-11-02; ver si el número es real).
 1f. **Hecho el 2026-11-02: Komugi activo** (D-0151, D-0156). Pendiente: adaptar `diagram-design` cuando un agente tenga que dibujar un mapa; que Gregory diga si se suma al plan maestro la línea de D-0154 que propuso Komugi en su examen.
 2. **Etapa 1 (D-0107, D-0108):** especificación de Ego v1 y plan por entregas aprobados por ahora. **Pieza 0 en curso (D-0109, D-0110); fase 0 de Ego cerrada (D-0113).** Lo siguiente, en orden:
-   - a. **Fase 2 de Ego v1 (cálculos):** **en construcción** con el plan `docs/planes/2026-11-02-fase-2.md` (11 pasos). **Hechos el 2026-11-02:** paso 1 (cobertura con ramas, 95 % de partida; la revisión de cada sesión exige 95 % a los cálculos) y paso 2 (candado de escritura: `:`, nombres reservados de Windows y caracteres prohibidos, igual en Linux; ANBU 4 y 9 APROBADO). Paso 4 hecho el mismo día (siete casos en `central/tests/casos/`, resultados fijos en `central/tests/esperados.py`). Siguiente: paso 5 (leer el plan: fases, casillas, fechas y porcentaje) y después 6 a 11, en una rama `trabajo/…` (D-0159). Pendiente de Gregory: responder la propuesta del paso 3 (documentos del cerebro y del kit que pide D-0157); no frena la construcción. `safety-guard` (ANBU 9) queda para la puerta única de Ego v2: sola no frena nada (sin ganchos, D-0049).
+   - a. **Fase 2 de Ego v1 (cálculos):** **en construcción** con el plan `docs/planes/2026-11-02-fase-2.md` (11 pasos). **Hechos el 2026-11-02:** paso 1 (cobertura con ramas, 95 % de partida; la revisión de cada sesión exige 95 % a los cálculos) y paso 2 (candado de escritura: `:`, nombres reservados de Windows y caracteres prohibidos, igual en Linux; ANBU 4 y 9 APROBADO). Paso 4 hecho el mismo día (siete casos en `central/tests/casos/`, resultados fijos en `central/tests/esperados.py`). Paso 3 aplicado el mismo día con el «sí» de Gregory (D-0161; falta subirlo a los proyectos con el kit v4). **Siguiente: paso 5:** las 21 pruebas de ANBU 4 están en la rama `trabajo/2026-11-02-1401-paso5` (`central/tests/test_plan.py`); traerlas, ajustar `test_brain_plan_shape` a D-0162 (la Fase 0 ya no tiene casillas abiertas), escribir `central/ego/plan.py` y revisión de ANBU 5. Después 6 a 11. `safety-guard` (ANBU 9) queda para la puerta única de Ego v2: sola no frena nada (sin ganchos, D-0049).
    - b. **Gedo Mazo:** escanear con SkillSpector las 104 skills aprobadas que faltan (lista en `gedo-mazo/CATALOGO.md`) y los ocho borradores de RD. Al entrar a `skills/`, `scripts/revisar-gedo-mazo.js` les exige encabezado completo y su fila en el catálogo. Hecho el 2026-10-30: la revisión automática del catálogo (corre en cada sesión, D-0112).
    - c. **Adaptar por tandas las 86 piezas escaneadas**, empezando por las de Construcción que se usan en la fase 0 (Python, pruebas, seguridad, Git y revisión de código, unas 16). Fijar la versión de cada herramienta que se ejecute con `npx` (12 piezas).
    - d. Para cerrar la pieza 0 falta además medir cuánto contexto gasta el piloto en `central/`, que necesita a Ego funcionando.
@@ -84,7 +87,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Resuelto el 2026-11-02: la llave de GitHub de Ego (D-0155). Las fases 3, 4 y 6 necesitan el bot de Telegram, la clave de omniroute y el servidor; está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- **Nuevo (2026-11-02), kit v4 a los proyectos (D-0159):** dejar `estudio/metodo-aloio/regularizar/v4.md` como `REGULARIZAR-METODO-ALOIO.md` en los cuatro proyectos; se sube con su «sí» antes de cada subida.
+- **Nuevo (2026-11-02), kit v4 a los proyectos (D-0159, D-0161):** dejar `estudio/metodo-aloio/regularizar/v4.md` (rama de trabajo por sesión y, en su paso 5b, los formatos que Ego lee) como `REGULARIZAR-METODO-ALOIO.md` en los cuatro proyectos; se sube con su «sí» antes de cada subida.
 - Resuelto el 2026-11-02: los siete datos de la fase 2 de Ego (cobertura, fecha de cierre, espera del cliente, próximo cobro, clientes pagados, qué es un día y qué color gana); los eligió la IA por encargo de Gregory (D-0157). `coverage` 7.16.2 instalado con su «sí» el mismo día.
 - Resuelto el 2026-11-02: kit v3 (con el medidor de contexto, D-0153 (WEB), y la v2 en anexo) subido a los cuatro proyectos con el «sí» de Gregory; lo aplican al decir «trae lo nuevo de GitHub».
 - Resuelto el 2026-11-02: los ANBU 1, 4, 5, 9 y 15 se construyen como primer paso de la fase 2, sin preguntarle a Gregory (D-0136 (WEB): lo aprueba Kakashi y se le avisa).
@@ -121,6 +124,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Consultas al abogado: estatutos de la SRL y límites laborales del panel.
 
 ## Pruebas
+- 2026-11-02, tarde: `central/` 353 de 353 (sin las pruebas del paso 5, que esperan su código en la rama `trabajo/2026-11-02-1401-paso5`), cobertura 95 % con ramas; ruff y mypy limpios; scripts del cerebro 26 de 26; Gedo Mazo «todo en orden».
 - 2026-11-02, paso 4 de la fase 2: `central/` 353 de 353, cobertura 95 % con ramas; ruff y mypy limpios; scripts del cerebro 26 de 26.
 - 2026-11-02, pasos 1 y 2 de la fase 2: `central/` 348 de 348, cobertura 95 % contando ramas; ruff y mypy limpios; scripts del cerebro 26 de 26; Gedo Mazo «todo en orden».
 - 2026-11-02, mediodía: `central/` pasa entera con cobertura de 96 % (`uv run coverage run --source=ego -m pytest` y `uv run coverage report`); ruff y mypy limpios; scripts del cerebro, 26 de 26.

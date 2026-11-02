@@ -1694,4 +1694,19 @@ Gregory, al revisar su exportación de claude.ai: «todo lo de trabajo, y ademá
 - **Hoy:** dos cuentas de claude.ai: 28 conversaciones (abril a noviembre), 5 proyectos, la memoria y 3 diseños; segunda revisión sin claves, cédulas, tarjetas ni contraseñas.
 - **La exportación cruda** se queda solo en la PC, en `CLAUDE HISTORIA PEROSNAL/` (excluida de Git en la PC); nunca se sube.
 - **Fuera por ahora:** el canal de la nube de la cuenta 1 (la de menos conversaciones) es de Pixel Fund («Pixel Art Investment Found IA», desde el 2026-10-21), no del cerebro. Gemini y ChatGPT llegan después, cada uno con su formato.
+- **Gemini (2026-11-02, mismo criterio, con el «sí» de Gregory para subirlo):** `historial-cerebro.py --gemini` sobre Google Takeout dejó en `aloio-historial/byaloio/gemini/` 32 Gems, 3 conversaciones de Gemini en Workspace, 7 cuadernos de NotebookLM y 46 proyectos de Flow (solo el texto pedido); fuera, los 50 documentos subidos (queda su nombre) y las imágenes y videos. Faltan los chats normales de Gemini, que Takeout da aparte en «Mi actividad» (E-0038); Gregory los pide.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0161 · 2026-11-02 · Formatos que Ego lee, escritos donde los agentes trabajan (paso 3 de la fase 2)
+Gregory, al leer la explicación del paso 3: «Sí, apruebo los formatos que sugieres para el paso 3». Completa D-0157: sus formatos quedan escritos en los documentos que leen los agentes, para que Ego no saque FALTA para siempre.
+- **Fecha de cierre:** `- [x] tarea · AAAA-MM-DD`, al marcar la casilla (skill `bitacora-aloio`, regla 5).
+- **Esperando del cliente:** `qué · desde AAAA-MM-DD HH:MM` (hora de RD), o `nada`, en la cabecera de `ESTADO.md` (plantilla del kit y `ESTADO.md` del cerebro).
+- **Próximo cobro:** `hito · monto USD · AAAA-MM-DD`, o `no aplica`, o `FALTA`.
+- **Clientes pagados:** tabla `## Clientes pagados` en `clientes/README.md` (vacía hoy) y aparte `## Diagnósticos pagados` (indicador, no cuenta para la meta).
+- **Especificación de Ego §2.2:** con los puntos 2, 3, 6 y 7 de D-0157 y las precisiones 1 a 4 y 7 de D-0158.
+- **Los cuatro proyectos:** los formatos viajan en el kit v4 (`estudio/metodo-aloio/regularizar/v4.md`, paso 5b), que sigue esperando el «sí» de Gregory para subirse; mientras no lo apliquen, sus cálculos salen FALTA (es lo correcto).
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0162 · 2026-11-02 · La casilla del servidor de las claves pasa a la fase 6 del plan
+ANBU 4, al escribir las pruebas del paso 5, encontró que la Fase 0 de `docs/PLAN.md` tenía abierta la casilla de `systemd-creds`, cuya parte del servidor ya era de la fase 6 (D-0113): con la regla de la fase actual (D-0158, precisión 1), Ego diría siempre «Fase 0». Gregory: «bien, actualiza todo». La parte del código queda marcada en la Fase 0 (hecha el 2026-10-30) y la del servidor es una casilla nueva de la Fase 6. La regla no cambia; el ejemplo de la precisión 1 del plan de la fase 2 se corrige con esto.
 - **Provisional:** sí, como todo lo aprobado «por ahora».

@@ -16,6 +16,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0038 · 2026-11-02 · resuelto en parte
+- **Síntoma**: la exportación de Gemini (Google Takeout, dos .zip de 2,1 GB y 280 MB) no traía los chats normales con Gemini; casi todo el peso eran imágenes y videos de Flow.
+- **Contexto**: copia del historial de Gemini con el criterio de D-0160, en la PC.
+- **Causa raíz**: Takeout guarda aparte los chats de Gemini, en «Mi actividad» → «Actividad en las Apps de Gemini». La carpeta «Gemini» de Takeout solo trae los Gems (instrucciones y documentos subidos); además vienen Gemini en Workspace, NotebookLM y Flow. Las respuestas de Workspace llegan en trozos (`text` es una lista de `{data}`), no en un solo texto.
+- **Arreglo**: `scripts/historial-cerebro.py --gemini` lee esas cuatro partes (solo texto; de los documentos, el nombre) y las escribe en `aloio-historial/byaloio/gemini/`. Faltan los chats: Gregory pide en Takeout «Mi actividad», solo «Apps de Gemini».
+- **Lección**: antes de leer una exportación, listar qué trae por dentro sin abrirla; en Google, los chats de Gemini se piden en «Mi actividad», no en «Gemini».
+
 ### E-0037 · 2026-11-02 · resuelto
 - **Síntoma**: los dos archivos «manifest» de la exportación de claude.ai pesaban 1 y 2 KB y no traían conversaciones; al intentar bajar sus enlaces desde la terminal, claude.ai respondió 403 (prohibido).
 - **Contexto**: primera copia del historial del cerebro (D-0080, D-0160), en la PC.
