@@ -1,14 +1,14 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-02 · por: cierre de la sesión del kit v4 a los proyectos y el paso 5 de la fase 2 de Ego, en la PC (Claude)_
+_Última actualización: 2026-11-02 · por: cierre de la sesión del paso 6 de la fase 2 de Ego, en la PC (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
 - **Tipo:** interno de la empresa
 - **Agente del proyecto:** Ego (el central), en construcción (fases 0 y 1 cerradas)
 - **Fase del ciclo ALOIO (0 a 8):** **etapa 1, construcción** (D-0107). La etapa cero de la central se cerró el 2026-10-30: organigrama, fichas, skills y espectro de servicios aprobados por ahora
-- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; **fase 2 (cálculos) en construcción: pasos 1 a 5 de 11 hechos el 2026-11-02**; paso 6 con sus pruebas escritas (rama `trabajo/2026-11-02-1421-paso6`), falta el código
-- **Semáforo:** verde (avance: fase 2 de Ego con los pasos 1 a 5 hechos y las pruebas del 6 escritas; kit v4 subido a los cuatro proyectos)
+- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; **fase 2 (cálculos) en construcción: pasos 1 a 5 de 11 hechos el 2026-11-02**; paso 6 escrito y en revisión (ANBU 9 lo devolvió con 4 hallazgos medios)
+- **Semáforo:** verde (avance: fase 2 de Ego con los pasos 1 a 5 hechos y el 6 escrito, en revisión)
 - **Esperando del cliente:** nada
 - **Próximo cobro (solo clientes):** no aplica
 - **Foco (D-0135 (WEB)):** terminó la etapa de agregar revisiones de repositorios, skills y herramientas. Ahora se construye Ego v1 y se prueba con el trabajo real: Best Vacations Tours (su aplicación), J-ROD (la ampliación de Basket Stats) y ADJUDICADO (cuando lleguen las pruebas de empresas reales).
@@ -37,6 +37,7 @@ _Última actualización: 2026-11-02 · por: cierre de la sesión del kit v4 a lo
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- Sesión del 2026-11-02, tarde (paso 6 de la fase 2 de Ego, `ego/status_file.py`, en revisión; D-0165 y D-0166; Kakashi sigue en papel, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1500.md`.
 - Sesión del 2026-11-02, tarde (kit v4 a los cuatro proyectos; paso 5 de la fase 2 de Ego, `ego/plan.py`; D-0163 y D-0164; pruebas del paso 6, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1421.md`.
 - Sesión del 2026-11-02, tarde (historial de Gemini; paso 3 de la fase 2 aplicado, D-0161; pruebas del paso 5 y D-0162, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1401.md`.
 - Sesión del 2026-11-02, después del mediodía (historial de claude.ai con todo lo de trabajo y lo que ayude a conocer a Gregory, D-0160; fase 2 de Ego, paso 4, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1234.md`.
@@ -70,7 +71,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1g. **Avisar a la web** que el cerebro vive en `main` (D-0154) y **comprobar el medidor de contexto** (marcó 94 % y 100 % al final de la sesión del 2026-11-02; ver si el número es real).
 1f. **Hecho el 2026-11-02: Komugi activo** (D-0151, D-0156). Pendiente: adaptar `diagram-design` cuando un agente tenga que dibujar un mapa; que Gregory diga si se suma al plan maestro la línea de D-0154 que propuso Komugi en su examen.
 2. **Etapa 1 (D-0107, D-0108):** especificación de Ego v1 y plan por entregas aprobados por ahora. **Pieza 0 en curso (D-0109, D-0110); fase 0 de Ego cerrada (D-0113).** Lo siguiente, en orden:
-   - a. **Fase 2 de Ego v1 (cálculos):** **en construcción** con el plan `docs/planes/2026-11-02-fase-2.md` (11 pasos). **Hechos el 2026-11-02:** paso 1 (cobertura con ramas, 95 % de partida; la revisión de cada sesión exige 95 % a los cálculos) y paso 2 (candado de escritura: `:`, nombres reservados de Windows y caracteres prohibidos, igual en Linux; ANBU 4 y 9 APROBADO). Paso 4 hecho el mismo día (siete casos en `central/tests/casos/`, resultados fijos en `central/tests/esperados.py`). Paso 3 aplicado el mismo día con el «sí» de Gregory (D-0161) y subido con el kit v4. Paso 5 hecho el mismo día (`central/ego/plan.py`, ANBU 5 APROBADO con sus 7 avisos atendidos; D-0163 y D-0164). **Siguiente: paso 6:** las 31 pruebas de ANBU 4 están en la rama `trabajo/2026-11-02-1421-paso6` (`central/tests/test_status_file.py`); primero, que Gregory confirme las cuatro recomendaciones de abajo («Decisiones pendientes»); después, escribir `central/ego/status_file.py` y revisión de ANBU 5 y ANBU 9 (próximo cobro: dinero). Después 7 a 11. `safety-guard` (ANBU 9) queda para la puerta única de Ego v2: sola no frena nada (sin ganchos, D-0049).
+   - a. **Fase 2 de Ego v1 (cálculos):** **en construcción** con el plan `docs/planes/2026-11-02-fase-2.md` (11 pasos). **Hechos el 2026-11-02:** paso 1 (cobertura con ramas, 95 % de partida; la revisión de cada sesión exige 95 % a los cálculos) y paso 2 (candado de escritura: `:`, nombres reservados de Windows y caracteres prohibidos, igual en Linux; ANBU 4 y 9 APROBADO). Paso 4 hecho el mismo día (siete casos en `central/tests/casos/`, resultados fijos en `central/tests/esperados.py`). Paso 3 aplicado el mismo día con el «sí» de Gregory (D-0161) y subido con el kit v4. Paso 5 hecho el mismo día (`central/ego/plan.py`, ANBU 5 APROBADO con sus 7 avisos atendidos; D-0163 y D-0164). **Paso 6 escrito el 2026-11-02** (`central/ego/status_file.py`, D-0165 y D-0166; ANBU 5 APROBADO tras dos rondas). **Siguiente:** atender los 4 hallazgos de ANBU 9 (línea muy larga que congela la lectura; formas de «FALTA» en el hito; pista de la plantilla cortada por los dos lados; motivo de la espera que copia sin límite), cada uno con su prueba antes, y volver a pasarlo por ANBU 9. Después 7 a 11. `safety-guard` (ANBU 9) queda para la puerta única de Ego v2: sola no frena nada (sin ganchos, D-0049).
    - b. **Gedo Mazo:** escanear con SkillSpector las 104 skills aprobadas que faltan (lista en `gedo-mazo/CATALOGO.md`) y los ocho borradores de RD. Al entrar a `skills/`, `scripts/revisar-gedo-mazo.js` les exige encabezado completo y su fila en el catálogo. Hecho el 2026-10-30: la revisión automática del catálogo (corre en cada sesión, D-0112).
    - c. **Adaptar por tandas las 86 piezas escaneadas**, empezando por las de Construcción que se usan en la fase 0 (Python, pruebas, seguridad, Git y revisión de código, unas 16). Fijar la versión de cada herramienta que se ejecute con `npx` (12 piezas).
    - d. Para cerrar la pieza 0 falta además medir cuánto contexto gasta el piloto en `central/`, que necesita a Ego funcionando.
@@ -88,7 +89,10 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Resuelto el 2026-11-02: la llave de GitHub de Ego (D-0155). Las fases 3, 4 y 6 necesitan el bot de Telegram, la clave de omniroute y el servidor; está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- **Nuevo (2026-11-02), paso 6 de la fase 2 (dudas de ANBU 4), recomendación de la IA:** 1) el ejemplo entre `_(…)_` de la plantilla se ignora («nada _(o: …)_» se lee «nada»; evita amarillos falsos); 2) un monto en RD$ se guarda tal como está escrito, sin convertir; 3) hora sin minutos o «desde» sin hora: FALTA, con lo escrito copiado en el motivo; 4) una espera con fecha en el futuro la revisa el paso 7, nunca horas negativas. Gregory dijo «cerramos» sin responderlas una por una: confirmarlas al iniciar.
+- **Nuevo (2026-11-02), paso 6, dos preguntas de ANBU 9:** a) si «falta definir · 300 USD · …» es un hito válido (hoy se lee como cobro, a propósito: «falta el segundo 50 %»); b) qué se copia en el motivo de FALTA de la espera (D-0165 punto 3 pide copiar lo escrito; ANBU 9 recomienda copiarlo solo si son hasta unos 20 caracteres de cifras, espacios, `-` y `:`, para que un monto o un texto enorme no viajen en el motivo).
+- **Nuevo (2026-11-02), Kakashi:** sigue en papel; sus aprobaciones las hizo a mano el agente de cada sesión siguiendo su ficha. Recomendación: construirlo con la receta de D-0136 (WEB).
+- **Nuevo (2026-11-02), ramas viejas:** `trabajo/2026-11-02-1401-paso5` y `trabajo/2026-11-02-1421-paso6` ya no hacen falta (lo útil está en `main`); el sistema de permisos no dejó borrarlas: Gregory las borra o da permiso.
+- Resuelto el 2026-11-02: las cuatro reglas del paso 6 (D-0165) y el monto sin moneda (D-0166).
 - **Nuevo (2026-11-02), orden después de la fase 2:** recomendación de la IA: retomar las plantillas del diagnóstico de 50 USD (D-0115) antes de la fase 3, por la meta del 25 de noviembre. Gregory no lo ha decidido.
 - **Menor (2026-11-02):** en `central/config.example.toml`, Best Vacations y Pixel Fund tienen el nombre viejo de su repositorio (GitHub los redirige: `BestVacationsTours-VideoApp`, `Egos-Pixel-Fund`).
 - Resuelto el 2026-11-02: kit v4 (con la v3 en anexo, porque ningún proyecto la había aplicado) subido a los cuatro proyectos con el «sí» de Gregory: 47b0d26 (ADJUDICADO), 5cf38ca (Best Vacations), 4bf655f (Pixel Fund), df22bbf (J-ROD).
@@ -128,6 +132,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Consultas al abogado: estatutos de la SRL y límites laborales del panel.
 
 ## Pruebas
+- 2026-11-02, paso 6 de la fase 2: `central/` 521 de 521, `ego/status_file.py` 100 % con ramas; ruff y mypy limpios; scripts del cerebro 26 de 26. ANBU 5 APROBADO; ANBU 9 DEVUELTO (4 medios).
 - 2026-11-02, paso 5 de la fase 2: `central/` 409 de 409 (sin `test_status_file.py`, apartado en su rama), cobertura 96 % con ramas y `ego/plan.py` 100 %; ruff y mypy limpios; scripts del cerebro 26 de 26.
 - 2026-11-02, tarde: `central/` 353 de 353 (sin las pruebas del paso 5, que esperan su código en la rama `trabajo/2026-11-02-1401-paso5`), cobertura 95 % con ramas; ruff y mypy limpios; scripts del cerebro 26 de 26; Gedo Mazo «todo en orden».
 - 2026-11-02, paso 4 de la fase 2: `central/` 353 de 353, cobertura 95 % con ramas; ruff y mypy limpios; scripts del cerebro 26 de 26.
