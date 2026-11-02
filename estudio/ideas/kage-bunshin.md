@@ -15,6 +15,7 @@ Un servicio para **replicar el sistema de ALOIO en otras empresas**, nuevas o ex
 | 3 | Un proceso de instalación en la empresa del cliente | falta | — |
 | 4 | Contrato y licencia del servicio | falta | Cheadle y Kurapika |
 | 5 | Precio y alcance | falta | — |
+| 6 | Entregar la empresa lista para ISO 27001, 42001 y 27701 (D-0145 (WEB)) | encontrada | Mapa de ALOIO `estudio/cumplimiento-iso.md` y plantilla `estudio/metodo-aloio/plantillas/cumplimiento-iso.md` (12 piezas por hacer en ALOIO) |
 
 ## Piezas encontradas (fuentes)
 | Fecha | Qué | Fuente y licencia | Pieza | Dónde se revisó |
@@ -22,4 +23,4 @@ Un servicio para **replicar el sistema de ALOIO en otras empresas**, nuevas o ex
 | 2026-10-30 | Equipo completo desde un archivo, con pantalla de revisión | `milind-soni/OpenMausBot` (idea), Apache 2.0 | 2 | D-0119 (WEB) |
 
 ## Umbral de aviso
-Ego avisa cuando las piezas 1 a 5 estén listas o encontradas y Gregory haya elegido el nombre. Hoy: **2 de 5 encontradas, ninguna probada.**
+Ego avisa cuando las piezas 1 a 6 estén listas o encontradas y Gregory haya elegido el nombre. Hoy: **3 de 6 encontradas, ninguna probada.**

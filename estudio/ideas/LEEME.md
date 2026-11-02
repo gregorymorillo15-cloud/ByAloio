@@ -7,9 +7,10 @@ Ideas de Gregory que todavía no son proyecto: no tienen fecha ni plan, pero el 
 | Idea | Archivo | Desde | Piezas imprescindibles con algo encontrado | Estado |
 | --- | --- | --- | --- | --- |
 | ALOIO Academy | `aloio-academy.md` | 2026-10-31 | 8 de 9: 7 encontradas y 1 lista como regla (ninguna probada); falta la validez de los títulos | Juntando piezas |
-| Kage Bunshin (replicar el sistema de ALOIO en otras empresas) | `kage-bunshin.md` | 2026-10-30 | 2 de 5 (ninguna probada) | Juntando piezas |
+| Kage Bunshin (replicar el sistema de ALOIO en otras empresas) | `kage-bunshin.md` | 2026-10-30 | 3 de 6 (ninguna probada) | Juntando piezas |
 | Domvicio (apuestas con juegos tradicionales dominicanos de mesa) | `domvicio.md` | 2026-10-31 | 1 de 7 (ninguna probada); falta lo legal, que puede bloquearla | Juntando piezas |
 | Auditoría de agentes de IA para empresas (servicio) | `auditoria-de-agentes-de-ia.md` | 2026-11-01 | 3 de 5 (ninguna probada); faltan contrato, manejo de datos y precio | Juntando piezas |
+| Preparación ISO para clientes (servicio) | `preparacion-iso-para-clientes.md` | 2026-11-01 | 3 de 5 (1 lista, 2 encontradas); faltan la credencial de Gregory y precio y contrato | Juntando piezas |
 
 ## Cómo es cada ficha de idea
 1. **La idea en palabras de Gregory** (sin agregar nada que él no dijo).
