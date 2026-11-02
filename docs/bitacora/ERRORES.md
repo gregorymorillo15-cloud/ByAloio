@@ -16,6 +16,20 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0037 · 2026-11-02 · resuelto
+- **Síntoma**: los dos archivos «manifest» de la exportación de claude.ai pesaban 1 y 2 KB y no traían conversaciones; al intentar bajar sus enlaces desde la terminal, claude.ai respondió 403 (prohibido).
+- **Contexto**: primera copia del historial del cerebro (D-0080, D-0160), en la PC.
+- **Causa raíz**: la exportación nueva de claude.ai llega en dos tiempos: el «manifest» es solo el índice con un enlace por cada .zip, y esos enlaces solo abren desde el navegador con la cuenta iniciada (vencen en 24 horas y pueden servir una sola vez). Además, dos cuentas dan .zip con los mismos nombres.
+- **Arreglo**: una página local con los enlaces en orden y una carpeta por cuenta; Gregory los bajó desde el navegador.
+- **Lección**: con una exportación de claude.ai, bajar los .zip desde el navegador, cada cuenta en su carpeta, el mismo día; la exportación cruda se queda fuera de Git.
+
+### E-0036 · 2026-11-02 · resuelto
+- **Síntoma**: los casos de prueba del paso 4 de la fase 2 no aparecían en Git y la revisión de llaves (`test_no_secrets`) se los saltaba.
+- **Contexto**: paso 4 de la fase 2 de Ego (ANBU 4), en la PC.
+- **Causa raíz**: la regla `datos/` de `central/.gitignore`, pensada para la base de Ego, escondía cualquier carpeta llamada `datos` en cualquier parte.
+- **Arreglo**: los casos se guardaron en `central/tests/casos/`, y la regla quedó en `/datos/` (solo `central/datos/`).
+- **Lección**: una regla para esconder archivos de Git se ancla a su carpeta (`/datos/`), no a un nombre suelto.
+
 ### E-0035 · 2026-11-02 · resuelto
 - **Síntoma**: al marcar los pasos 1 y 2 en el plan de la fase 2, la orden `python -` respondió «Python was not found» y el commit salió sin el plan marcado.
 - **Contexto**: cierre del paso 2 de la fase 2 de Ego, en la PC.
