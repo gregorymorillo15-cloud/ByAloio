@@ -21,7 +21,7 @@ _Causas que se han repetido 2 o más veces._
 - **Síntoma**: la nota de la vigilancia del blog de Anthropic (2026-11-02) cita D-0125 (WEB), D-0135 (WEB), D-0136 (WEB) y D-0140 (WEB), que no están en `DECISIONES.md` ni en `docs/bitacora/web/`.
 - **Contexto**: cierre de la sesión de la fase 1 de Ego, en la PC.
 - **Causa raíz**: las decisiones se tomaron en claude.ai y no se dejaron como archivo en `docs/bitacora/web/` (la regla de esa carpeta lo pide).
-- **Arreglo**: pendiente. Gregory le pide a la sesión de la web que suba sus archivos de decisiones a `docs/bitacora/web/`; al traerlos, se pasan a `DECISIONES.md` y se revisa que no choquen con D-0119 y D-0120 de la PC.
+- **Arreglo**: pendiente. Gregory le pide a la sesión de la web que suba sus archivos de decisiones a `docs/bitacora/web/`; al traerlos, se pasan a `DECISIONES.md`. Gregory (2026-11-02): mientras tanto, la marca «(WEB)» distingue las que repiten número; al pasarlas, la que choque con una de la PC recibe el siguiente número libre y se anota su número viejo.
 - **Lección**: ver la lección activa «Lo aprobado en la web llega al repositorio el mismo día».
 
 ### E-0017 · 2026-10-30 · resuelto

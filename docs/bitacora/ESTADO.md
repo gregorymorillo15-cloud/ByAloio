@@ -70,7 +70,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - **Cierre de la fase 1 de Ego:** la llave de GitHub de Ego, solo de lectura, que crea Gregory con su teléfono. Las fases 3, 4 y 6 necesitan el bot de Telegram, la clave de omniroute y el servidor; está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- **Nuevo (2026-11-02), decisiones de la web que faltan en el repositorio (E-0018):** la nota del blog de Anthropic cita D-0125 (WEB), D-0135 (WEB), D-0136 (WEB) y D-0140 (WEB). Pedirle a la sesión de la web que deje sus archivos en `docs/bitacora/web/`; al traerlos, se pasan a `DECISIONES.md` y se revisa que no choquen con D-0119 y D-0120 de la PC.
+- **Nuevo (2026-11-02), decisiones de la web que faltan en el repositorio (E-0018):** la nota del blog de Anthropic cita D-0125 (WEB), D-0135 (WEB), D-0136 (WEB) y D-0140 (WEB). Pedirle a la sesión de la web que deje sus archivos en `docs/bitacora/web/`; al traerlos, se pasan a `DECISIONES.md`. Gregory (2026-11-02): mientras tanto, la marca «(WEB)» distingue las que repiten número; al pasarlas, la que choque con una de la PC recibe el siguiente número libre y se anota su número viejo.
 - **Nuevo (2026-10-30), historial:** cómo leer los `.jsonl` de `aloio-historial` (propuesta: por partes, una conversación por documento), antes de la fase 4 (`docs/PLAN.md`).
 - **Nuevo (2026-10-30), plazo de guardado del registro de acciones** (D-0116 (WEB), punto 12): FALTA.
 - **Nuevo (2026-11-02), vigilancia del blog de Anthropic:** dos ideas para proponer, un vigía por pieza y reglas de aprobación según lo que cambia (`estudio/vigilancia/anthropic-blog/2026-11-02.md`).
