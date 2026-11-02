@@ -1722,3 +1722,7 @@ Con el código del paso 5, Ego decía «Fase 1, 75 %» para el cerebro, aunque l
 ## D-0165 · 2026-11-02 · Cuatro reglas para leer el ESTADO.md de cada proyecto (paso 6 de la fase 2)
 Dudas que dejó ANBU 4 al escribir las pruebas del paso 6 (`central/tests/test_status_file.py`). Gregory confirmó las cuatro recomendaciones de la IA: 1) el ejemplo entre `_(…)_` de la plantilla se ignora: «nada _(o: el logo desde el 28-oct)_» se lee «nada» y no da un amarillo falso; 2) un monto en RD$ se guarda tal como está escrito, sin convertirlo; 3) una hora sin minutos o un «desde» sin hora es FALTA, con lo escrito copiado en el motivo; 4) una espera con fecha en el futuro nunca da horas negativas: la revisa el paso 7. Código: `central/ego/status_file.py`.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0166 · 2026-11-02 · Un monto sin moneda en el próximo cobro es FALTA
+Duda que dejó ANBU 5 en la segunda revisión del paso 6: la regla no decía si la moneda del monto es obligatoria. Recomendación de la IA, aceptada por Gregory («tu recomendación en cuanto a lo del monto está bien»): «anticipo · 300 · 2026-11-13» da FALTA, porque 300 USD y RD$ 300 son cifras muy distintas y Ego no adivina. Vale una cifra con su moneda a un solo lado (`300 USD`, `USD 300`, `RD$ 15,000`, `1.500,50 USD`), guardada tal como está escrita (D-0165). Código: `central/ego/status_file.py`.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

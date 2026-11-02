@@ -512,3 +512,10 @@ def test_billing_milestone_falta_is_missing(milestone: str) -> None:
 def test_billing_odd_amount_is_missing(amount: str) -> None:
     result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-11-13"))
     assert isinstance(result, Missing) and "cifra" in result.reason
+
+
+@pytest.mark.parametrize("amount", ["300", "1,500", "15.000,50"])
+def test_billing_amount_without_currency_is_missing(amount: str) -> None:
+    """300 USD and RD$ 300 are very different: without its currency the amount is FALTA (D-0166)."""
+    result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-11-13"))
+    assert isinstance(result, Missing) and "moneda" in result.reason

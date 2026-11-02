@@ -30,8 +30,8 @@ _WAIT_SINCE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})[ \t]+([0-9]{1,2}
 _ISO_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$", re.ASCII)
 _CURRENCY = r"(?:USD|US\$|RD\$|\$)"
 _FIGURE = r"[0-9]+(?:[.,][0-9]+)*"
-# A figure with its currency on one side at most: `300 USD`, `RD$ 15,000`, `1.500,50 USD`.
-_AMOUNT_RE = re.compile(rf"^(?:{_CURRENCY}[ \t]*{_FIGURE}|{_FIGURE}(?:[ \t]*{_CURRENCY})?)$", re.IGNORECASE)
+# A figure with its currency on exactly one side: `300 USD`, `RD$ 15,000`, `1.500,50 USD` (D-0166).
+_AMOUNT_RE = re.compile(rf"^(?:{_CURRENCY}[ \t]*{_FIGURE}|{_FIGURE}[ \t]*{_CURRENCY})$", re.IGNORECASE)
 _FALTA_RE = re.compile(r"^falta\b", re.IGNORECASE)
 _FALTA_ONLY_RE = re.compile(r"^falta$", re.IGNORECASE)
 
@@ -148,7 +148,7 @@ def _billing(value: str) -> Billing | Literal["no aplica"] | Missing:
     if not milestone or _FALTA_ONLY_RE.match(milestone):
         return Missing(reason="el próximo cobro no dice el hito")
     if not _AMOUNT_RE.match(amount):
-        return Missing(reason="el monto del próximo cobro no tiene forma de cifra (con su moneda a un lado)")
+        return Missing(reason="el monto del próximo cobro no tiene forma de cifra con su moneda a un lado")
     written = _ISO_DATE_RE.match(due)
     if written is None:
         return Missing(reason="la fecha del próximo cobro no tiene la forma AAAA-MM-DD")
