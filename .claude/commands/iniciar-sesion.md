@@ -6,7 +6,7 @@ Sigue el inicio de sesión del método ALOIO, paso a paso. Todo lo que me digas,
 1. Si la memoria no se cargó al abrir, ejecuta `bash scripts/session-start.sh` y léela.
 2. Revisa `git status` y `git log --oneline -10`. Si hay cambios sin guardar o sin subir de una sesión anterior, pregúntame antes de tocarlos. Si `ESTADO.md` es más viejo que el último cambio, la sesión anterior no se cerró: reconstruye su diario desde `git log` y `git diff` antes de seguir.
 3. Comprueba en GitHub si hay algo nuevo (`git fetch`). Si lo hay, dímelo; si llegó `REGULARIZAR-METODO-ALOIO.md` o una versión nueva del método, sigue el procedimiento de `docs/metodo-aloio/README.md`.
-3b. Revisa la tabla de `docs/bitacora/web/LEEME.md`: si hay decisiones de la web con «No» en «¿Pasado a DECISIONES.md?», dímelo y propón pasarlas y aplicar su lista «Para aplicar en VS Code» antes de cualquier otra tarea (CLAUDE.md, sección 6).
+3b. Revisa la tabla de `docs/bitacora/web/LEEME.md`: si hay decisiones de la web con «No» en «¿Pasado a DECISIONES.md?», dímelo y propón pasarlas y aplicar su lista «Para aplicar en VS Code» antes de cualquier otra tarea (CLAUDE.md, sección 6). Si existe `docs/bitacora/web/lo-que-cambia-en-el-plan.md`, úsalo como guía: junta todas esas listas en orden y por destino; marca `[x]` lo que apliques.
 4. Corre las pruebas rápidas del proyecto. Si algo falla, empieza por ahí.
 4b. Revisa «PROYECTOS EN VIVO» del arranque: si un proyecto dejó algo «Para el cerebro», incorpóralo al documento que corresponda y anótalo en DECISIONES; si hay avisos (archivos bloqueados, ramas sin unir), dímelos.
 5. Lee las lecciones activas de `docs/bitacora/ERRORES.md`.

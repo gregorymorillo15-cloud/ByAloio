@@ -3,14 +3,14 @@
 Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a mano; D-0083).
 **Cómo se usa (agentes y personas):** lee este índice, elige los documentos que tu pregunta necesita, ábrelos y sigue sus enlaces solo si hace falta. No leas el cerebro entero. El estado de cada proyecto, al momento, está en la rama `estado-vivo` (`proyectos/<proyecto>/ESTADO.md`, D-0079).
 
-298 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
+299 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
 
 ## (raíz)
-- `AGENTS.md` (5) · **Instrucciones para agentes de IA (Codex, Cursor, Gemini CLI y otros)** · Este repositorio es de ALOIO STUDIOS. Las instrucciones completas están en CLAUDE.md, en esta misma carpeta: léelo entero antes de hacer nada y síguelo como si…
+- `AGENTS.md` (6) · **Instrucciones para agentes de IA (Codex, Cursor, Gemini CLI y otros)** · Este repositorio es de ALOIO STUDIOS. Las instrucciones completas están en CLAUDE.md, en esta misma carpeta: léelo entero antes de hacer nada y síguelo como si…
   → `CLAUDE.md`, `.claude/commands/iniciar-sesion.md`, `.claude/commands/cerrar-sesion.md`
-- `CLAUDE.md` (48) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
+- `CLAUDE.md` (49) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
   → `clientes/criterios-de-aceptacion.md`, `estudio/empresa.md`, `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `estudio/organigrama-empresa.md`, `estudio/ego.md`, `ventas/objeciones.md`, `docs/bitacora/DECISIONES.md`, `docs/bitacora/web/LEEME.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`, `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/ERRORES.md`, `docs/bitacora/historia.md`, `estudio/capacidades.md`
-- `GEMINI.md` (2) · **Instrucciones para Gemini CLI** · Gemini CLI carga este archivo y, con las dos líneas de abajo, también las instrucciones del proyecto. No copies aquí su contenido: se mantiene en CLAUDE.md (la…
+- `GEMINI.md` (3) · **Instrucciones para Gemini CLI** · Gemini CLI carga este archivo y, con las dos líneas de abajo, también las instrucciones del proyecto. No copies aquí su contenido: se mantiene en CLAUDE.md (la…
   → `CLAUDE.md`, `AGENTS.md`
 - `README.md` (0) · FALTA 1 · **ALOIO HQ** · Repositorio central y privado de ALOIO STUDIOS (la firma de sus soluciones es «by Aloio»): el cerebro del estudio y el control de todos sus proyectos.
   → `CLAUDE.md`
@@ -19,10 +19,10 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `.claude/commands/cerrar-sesion.md` (2) · **cerrar-sesion** · description: Cierra la sesión guardando memoria, errores, decisiones y estado (método ALOIO)
   → `docs/bitacora/ERRORES.md`, `docs/bitacora/DECISIONES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`, `docs/bitacora/historia.md`, `docs/bitacora/ESTADO.md`
 - `.claude/commands/iniciar-sesion.md` (2) · **iniciar-sesion** · description: Inicia una sesión de trabajo con el método ALOIO
-  → `docs/metodo-aloio/README.md`, `docs/bitacora/web/LEEME.md`, `docs/bitacora/ERRORES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`, `estudio/fichas/estado-de-construccion.md`
+  → `docs/metodo-aloio/README.md`, `docs/bitacora/web/LEEME.md`, `docs/bitacora/web/lo-que-cambia-en-el-plan.md`, `docs/bitacora/ERRORES.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`, `estudio/fichas/estado-de-construccion.md`
 
 ## central
-- `central/CLAUDE.md` (9) · **central/ · el código de la central de ALOIO** · Aquí se construye Ego (y después la bandeja, los agentes y la oficina). Las reglas del CLAUDE.md de la raíz siguen valiendo; estas se suman cuando se trabaja e…
+- `central/CLAUDE.md` (10) · **central/ · el código de la central de ALOIO** · Aquí se construye Ego (y después la bandeja, los agentes y la oficina). Las reglas del CLAUDE.md de la raíz siguen valiendo; estas se suman cuando se trabaja e…
   → `CLAUDE.md`, `docs/especificacion/ego-v1.md`, `docs/PLAN.md`, `docs/bitacora/DECISIONES.md`
 - `central/THIRD_PARTY_NOTICES.md` (4) · **Avisos de licencia de terceros** · Código de otros proyectos copiado dentro de central/, con su licencia, el archivo y la versión de donde salió (especificación §3, D-0081).
 - `central/ego/personalidad.md` (4) · FALTA 3 · **Personalidad de Ego** · Aprobado por Gregory el 2026-10-30, por ahora (D-0114). Cambiar este archivo es nivel 1: lo aprueba Gregory (especificación §2.11). Sale de D-0063 y D-0101, si…
@@ -37,15 +37,15 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `clientes/criterios-de-aceptacion.md` (6) · **Criterios para aceptar o rechazar un cliente** · Regla de Gregory (2026-10-26): no hay tipo de negocio que no se atienda de antemano. Todos se evalúan. Si decide no tomar un cliente, explica por qué, y la raz…
 
 ## docs/PLAN.md
-- `docs/PLAN.md` (50) · FALTA 2 · **Plan de construcción de la central de ALOIO** · Método ALOIO (estudio/metodologia.md). Cada fase termina solo cuando se cumple su «Terminado significa». No se empieza una fase sin cerrar la anterior, salvo q…
+- `docs/PLAN.md` (51) · FALTA 2 · **Plan de construcción de la central de ALOIO** · Método ALOIO (estudio/metodologia.md). Cada fase termina solo cuando se cumple su «Terminado significa». No se empieza una fase sin cerrar la anterior, salvo q…
   → `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/ESTADO.md`, `gedo-mazo/CATALOGO.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `central/ego/personalidad.md`, `central/THIRD_PARTY_NOTICES.md`
 
 ## docs/bitacora
-- `docs/bitacora/DECISIONES.md` (42) · FALTA 12 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
+- `docs/bitacora/DECISIONES.md` (43) · FALTA 12 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
   → `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `estudio/plan-sistema-aloio.md`, `estudio/ego.md`, `estudio/metodologia.md`, `docs/bitacora/historia.md`, `docs/PLAN.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `docs/especificacion/ego-v1.md`, `estudio/agentes-por-departamento.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `clientes/criterios-de-aceptacion.md`, `estudio/fichas/README.md`, `central/oficina/personajes/LEEME.md`, `central/CLAUDE.md`, `estudio/referencias/arana-cerebro.md`, `central/oficina/cerebro/LEEME.md`, `docs/especificacion/oficina-3d.md`, `central/oficina/edificio/LEEME.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`, `estudio/empresa.md`, `gedo-mazo/ORIGEN.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `central/ego/personalidad.md`, `estudio/servicios-y-precios.md`
-- `docs/bitacora/ERRORES.md` (9) · **Bitácora de errores** · Cada error resuelto se anota en el momento, con su causa raíz. Leer las lecciones activas al iniciar cada sesión.
+- `docs/bitacora/ERRORES.md` (10) · **Bitácora de errores** · Cada error resuelto se anota en el momento, con su causa raíz. Leer las lecciones activas al iniciar cada sesión.
   → `gedo-mazo/CATALOGO.md`, `CLAUDE.md`, `estudio/formalizacion.md`
-- `docs/bitacora/ESTADO.md` (16) · FALTA 1 · **Estado del proyecto** · Última actualización: 2026-10-30 17:45 · por: cierre de la sesión de la fase 0 de Ego, en la PC (Claude)
+- `docs/bitacora/ESTADO.md` (17) · FALTA 1 · **Estado del proyecto** · Última actualización: 2026-10-30 17:45 · por: cierre de la sesión de la fase 0 de Ego, en la PC (Claude)
   → `docs/PLAN.md`, `docs/especificacion/oficina-3d.md`, `estudio/organigrama-empresa.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/sesiones/2026-10-30-1745.md`, `docs/bitacora/sesiones/2026-10-30-1001.md`, `docs/bitacora/sesiones/2026-10-30-1715.md`, `docs/bitacora/sesiones/2026-10-30-1405.md`, `docs/bitacora/sesiones/2026-10-30-1055.md`, `docs/bitacora/sesiones/2026-10-30-0945.md`, `docs/bitacora/sesiones/2026-10-28-0859.md`, `docs/bitacora/sesiones/2026-10-28-1130.md`, `docs/bitacora/sesiones/2026-10-28-1330.md`, `docs/bitacora/sesiones/2026-10-29-1340.md`, `docs/bitacora/sesiones/2026-10-29-1630.md`, `docs/bitacora/sesiones/2026-10-29-1950.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/DECISIONES.md`, `gedo-mazo/CATALOGO.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `estudio/formalizacion.md`, `docs/bitacora/historia.md`, `docs/planes/2026-10-30-fase-0.md`, `gedo-mazo/ORIGEN.md`, `estudio/ego.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `estudio/metodologia.md`, `central/oficina/personajes/LEEME.md`, `central/oficina/cerebro/LEEME.md`
 - `docs/bitacora/historia.md` (12) · **Historia de ALOIO** · Cómo se construyó ALOIO, incluido lo que se intentó y no funcionó. Sirve para revisar el camino y para la metodología y el portafolio (D-0039). Se completa al…
 - `docs/bitacora/sesiones/2026-10-26.md` (0) · **Sesión 2026-10-26** · Entrevista ARAÑA (una pregunta a la vez) y construcción del cerebro: formalización, cliente ideal, productos propios y sus metas, organigramas y panel, prompts…
@@ -79,10 +79,10 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `proyectos/casbi.md`, `docs/bitacora/web/errores-2026-10-31.md`, `gedo-mazo/reserva.md`
 - `docs/bitacora/sesiones/2026-10-31-1625-web.md` (1) · **Sesión 2026-10-31 16:25 (web, claude.ai)** · - Objetivo acordado con Gregory: revisar los repositorios que trajo (Freqtrade, Qlib y Evolution API) y decir qué se aprovecha, sobre todo para Pixel Fund.
   → `proyectos/egos.md`, `docs/bitacora/web/decisiones-2026-10-31-freqtrade.md`
-- `docs/bitacora/sesiones/2026-10-31-2118-web.md` (1) · **Sesión 2026-10-31 21:18 (web, claude.ai)** · - Objetivo acordado con Gregory: buscar lo que hubiera de Domvicio; revisar Claude Code Game Studios, OpenViking y awesome-harness-engineering; comparar la arq…
-  → `AGENTS.md`, `estudio/ideas/domvicio.md`, `estudio/ideas/LEEME.md`, `GEMINI.md`, `estudio/ideas/aloio-academy.md`, `docs/bitacora/web/LEEME.md`, `estudio/fichas/estado-de-construccion.md`, `docs/bitacora/web/decisiones-2026-10-31-domvicio-y-openviking.md`, `docs/bitacora/web/decisiones-2026-10-31-harness-engineering.md`, `docs/bitacora/web/decisiones-2026-10-31-cierre-de-revisiones.md`, `docs/bitacora/web/decisiones-2026-10-31-construir-agentes.md`, `docs/bitacora/web/decisiones-2026-10-31-agentes-al-iniciar-sesion.md`, `docs/bitacora/web/decisiones-2026-10-31-anydoc.md`, `docs/bitacora/web/decisiones-2026-10-31-deepseek-harness.md`, `docs/bitacora/web/decisiones-2026-10-31-multiagente-y-blog-anthropic.md`, `docs/bitacora/web/decisiones-2026-11-01-agents-md.md`, `docs/bitacora/web/decisiones-2026-11-01-obscura.md`, `docs/bitacora/web/decisiones-2026-11-01-agent-beacon.md`, `docs/bitacora/web/decisiones-2026-11-01-iso.md`, `estudio/cumplimiento-iso.md`, `docs/bitacora/web/decisiones-2026-11-02-graphify.md`, `docs/bitacora/web/decisiones-2026-11-02-politicas.md`, `CLAUDE.md`
+- `docs/bitacora/sesiones/2026-10-31-2118-web.md` (2) · **Sesión 2026-10-31 21:18 (web, claude.ai)** · - Objetivo acordado con Gregory: buscar lo que hubiera de Domvicio; revisar Claude Code Game Studios, OpenViking y awesome-harness-engineering; comparar la arq…
+  → `AGENTS.md`, `estudio/ideas/domvicio.md`, `estudio/ideas/LEEME.md`, `GEMINI.md`, `estudio/ideas/aloio-academy.md`, `docs/bitacora/web/LEEME.md`, `estudio/fichas/estado-de-construccion.md`, `docs/bitacora/web/decisiones-2026-10-31-domvicio-y-openviking.md`, `docs/bitacora/web/decisiones-2026-10-31-harness-engineering.md`, `docs/bitacora/web/decisiones-2026-10-31-cierre-de-revisiones.md`, `docs/bitacora/web/decisiones-2026-10-31-construir-agentes.md`, `docs/bitacora/web/decisiones-2026-10-31-agentes-al-iniciar-sesion.md`, `docs/bitacora/web/decisiones-2026-10-31-anydoc.md`, `docs/bitacora/web/decisiones-2026-10-31-deepseek-harness.md`, `docs/bitacora/web/decisiones-2026-10-31-multiagente-y-blog-anthropic.md`, `docs/bitacora/web/decisiones-2026-11-01-agents-md.md`, `docs/bitacora/web/decisiones-2026-11-01-obscura.md`, `docs/bitacora/web/decisiones-2026-11-01-agent-beacon.md`, `docs/bitacora/web/decisiones-2026-11-01-iso.md`, `estudio/cumplimiento-iso.md`, `docs/bitacora/web/decisiones-2026-11-02-graphify.md`, `docs/bitacora/web/decisiones-2026-11-02-politicas.md`, `CLAUDE.md`, `docs/bitacora/web/lo-que-cambia-en-el-plan.md`
 - `docs/bitacora/sesiones/_PLANTILLA.md` (0) · **Sesión AAAA-MM-DD HH:MM** · - Objetivo acordado con Gregory:
-- `docs/bitacora/web/LEEME.md` (31) · **Decisiones tomadas en la web (claude.ai)** · Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. Para que los números de decisión no choquen (pidió esta regla el 2026-10-30):
+- `docs/bitacora/web/LEEME.md` (32) · **Decisiones tomadas en la web (claude.ai)** · Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. Para que los números de decisión no choquen (pidió esta regla el 2026-10-30):
   → `docs/bitacora/DECISIONES.md`, `proyectos/casbi.md`, `estudio/ideas/domvicio.md`, `estudio/fichas/estado-de-construccion.md`, `estudio/ideas/auditoria-de-agentes-de-ia.md`, `estudio/cumplimiento-iso.md`, `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md`, `docs/bitacora/sesiones/2026-10-31-2118-web.md`
 - `docs/bitacora/web/decisiones-2026-10-30-claude-mem.md` (0) · **Decisiones de ALOIO del 30 de octubre de 2026: Claude-Mem (D-0120 (WEB))** · Tomada en claude.ai (WEB). Para copiar a docs/bitacora/DECISIONES.md según docs/bitacora/web/LEEME.md. Número elegido después de revisar el repositorio (última…
   → `docs/bitacora/DECISIONES.md`, `docs/bitacora/web/LEEME.md`
@@ -142,15 +142,17 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `docs/bitacora/DECISIONES.md`, `docs/bitacora/web/LEEME.md`, `estudio/cumplimiento-iso.md`, `estudio/ideas/preparacion-iso-para-clientes.md`, `docs/PLAN.md`, `estudio/plan-sistema-aloio.md`
 - `docs/bitacora/web/errores-2026-10-31.md` (2) · FALTA 2 · **Errores de la sesión web del 30 y 31 de octubre de 2026** · Para copiar a docs/bitacora/ERRORES.md en VS Code (desde la nube no se edita, para no chocar con la PC). Llevan «(WEB)» como las decisiones; si el número ya es…
   → `docs/bitacora/ERRORES.md`, `CLAUDE.md`
+- `docs/bitacora/web/lo-que-cambia-en-el-plan.md` (2) · FALTA 2 · **Lo que cambia en el plan: todo lo decidido en la web, junto y ordenado** · Preparado en claude.ai (WEB) el 2026-11-02 a pedido de Gregory. Junta en un solo lugar las listas «Para aplicar en VS Code» de las decisiones D-0116 (WEB) a D-…
+  → `docs/bitacora/web/LEEME.md`, `docs/bitacora/DECISIONES.md`, `docs/bitacora/ERRORES.md`, `CLAUDE.md`, `estudio/cumplimiento-iso.md`, `docs/bitacora/sesiones/2026-10-31-2118-web.md`, `AGENTS.md`, `GEMINI.md`, `docs/metodo-aloio/README.md`, `docs/bitacora/ESTADO.md`, `docs/PLAN.md`, `estudio/fichas/estado-de-construccion.md`, `gedo-mazo/ORIGEN.md`, `gedo-mazo/reserva.md`, `gedo-mazo/borradores/web-2026-10-31/reserva-web.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `estudio/fichas/README.md`, `estudio/metodologia.md`, `estudio/plan-sistema-aloio.md`, `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`
 
 ## docs/especificacion
-- `docs/especificacion/ego-v1.md` (11) · FALTA 1 · **Especificación de Ego v1** · Etapa cero, fase 2 del ciclo ALOIO. Aprobada por Gregory el 2026-10-27 (D-0046).
+- `docs/especificacion/ego-v1.md` (12) · FALTA 1 · **Especificación de Ego v1** · Etapa cero, fase 2 del ciclo ALOIO. Aprobada por Gregory el 2026-10-27 (D-0046).
   → `docs/bitacora/DECISIONES.md`, `estudio/ego.md`, `docs/bitacora/ESTADO.md`, `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `central/ego/personalidad.md`, `central/THIRD_PARTY_NOTICES.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`
 - `docs/especificacion/oficina-3d.md` (5) · FALTA 1 · **La central de ALOIO · oficina 3D en vivo · diseño** · Reparto de salas aprobado por Gregory el 2026-10-28 («está bien, iniciemos con él»); versión estática sobria aprobada el mismo día (D-0062). Resultado: central…
   → `CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `central/oficina/edificio/LEEME.md`, `central/CLAUDE.md`
 
 ## docs/metodo-aloio
-- `docs/metodo-aloio/README.md` (9) · **Método ALOIO en este repositorio** · El kit vive en estudio/metodo-aloio/ (este es el repositorio que lo distribuye). Versión aplicada aquí: VERSION.
+- `docs/metodo-aloio/README.md` (10) · **Método ALOIO en este repositorio** · El kit vive en estudio/metodo-aloio/ (este es el repositorio que lo distribuye). Versión aplicada aquí: VERSION.
 
 ## docs/planes
 - `docs/planes/2026-10-30-fase-0.md` (2) · **Fase 0 de Ego v1 · Base del código · plan detallado** · Para el agente que construye: seguir con superpowers:executing-plans (o superpowers:subagent-driven-development), tarea por tarea, con pruebas primero. Las cas…
@@ -176,10 +178,10 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `estudio/casos/bvt-filtro-de-leads.md` (3) · FALTA 7 · **Caso: filtro de leads para Best Vacations Tours** · Fuente: relato de Gregory (2026-10-26). Es su primer problema resuelto para un cliente. Todo lo que no dijo está en FALTA.
 
 ## estudio/costos-fijos.md
-- `estudio/costos-fijos.md` (11) · **Costos fijos de ALOIO (2026-10-26)** · Según lo dicho por Gregory y una captura de Hostinger. Por confirmar: el período de cada renovación (la captura no lo muestra). No se anotan direcciones de ser…
+- `estudio/costos-fijos.md` (12) · **Costos fijos de ALOIO (2026-10-26)** · Según lo dicho por Gregory y una captura de Hostinger. Por confirmar: el período de cada renovación (la captura no lo muestra). No se anotan direcciones de ser…
 
 ## estudio/cumplimiento-iso.md
-- `estudio/cumplimiento-iso.md` (6) · FALTA 1 · **Mapa de cumplimiento ISO de ALOIO (D-0145 (WEB))** · Creado el 2026-11-01. Lo cuidan Kurapika (políticas y privacidad), Gojo (riesgos y continuidad) y Netero (auditoría interna y mejora). Se revisa en la revisión…
+- `estudio/cumplimiento-iso.md` (7) · FALTA 1 · **Mapa de cumplimiento ISO de ALOIO (D-0145 (WEB))** · Creado el 2026-11-01. Lo cuidan Kurapika (políticas y privacidad), Gojo (riesgos y continuidad) y Netero (auditoría interna y mejora). Se revisa en la revisión…
   → `estudio/organigrama-empresa.md`, `estudio/resumenes-del-vigia.md`, `estudio/formalizacion.md`, `estudio/servicios-y-precios.md`, `estudio/metodo-aloio/plantillas/cumplimiento-iso.md`, `estudio/ideas/preparacion-iso-para-clientes.md`
 
 ## estudio/diagramas
@@ -197,9 +199,9 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `CLAUDE.md`, `estudio/formalizacion.md`, `estudio/plan-sistema-aloio.md`, `clientes/criterios-de-aceptacion.md`, `estudio/capacidades.md`, `estudio/casos/bvt-filtro-de-leads.md`, `proyectos/adjudicado.md`, `estudio/resumenes-del-vigia.md`, `estudio/ego.md`, `central/oficina/personajes/LEEME.md`, `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`
 
 ## estudio/fichas
-- `estudio/fichas/README.md` (4) · FALTA 1 · **Fichas de los agentes** · Una ficha por agente: misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción (D-005…
+- `estudio/fichas/README.md` (5) · FALTA 1 · **Fichas de los agentes** · Una ficha por agente: misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción (D-005…
   → `estudio/organigrama-empresa.md`, `central/oficina/personajes/LEEME.md`, `estudio/ego.md`
-- `estudio/fichas/estado-de-construccion.md` (6) · **Estado de construcción de los agentes (D-0136 (WEB))** · Qué agentes ya existen de verdad y cuáles siguen solo en su ficha. Lo cuida Komugi. Antes de planear cualquier tarea, se mira aquí (regla de /iniciar-sesion, p…
+- `estudio/fichas/estado-de-construccion.md` (7) · **Estado de construcción de los agentes (D-0136 (WEB))** · Qué agentes ya existen de verdad y cuáles siguen solo en su ficha. Lo cuida Komugi. Antes de planear cualquier tarea, se mira aquí (regla de /iniciar-sesion, p…
 
 ## estudio/formalizacion.md
 - `estudio/formalizacion.md` (16) · FALTA 4 · **Formalización de ALOIO STUDIOS (República Dominicana)** · Estado al 2026-10-26: nada formalizado todavía (dicho por Gregory).
@@ -266,7 +268,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `docs/metodo-aloio/README.md`, `CLAUDE.md`, `docs/bitacora/ESTADO.md`, `docs/PLAN.md`, `docs/bitacora/historia.md`
 
 ## estudio/metodologia.md
-- `estudio/metodologia.md` (8) · **Método ALOIO** · Versión de trabajo diario (v1, 2026-10-27, D-0038). La versión formal para clientes está en el documento «Metodología ALOIO» (Claude Docs). El kit para aplicar…
+- `estudio/metodologia.md` (9) · **Método ALOIO** · Versión de trabajo diario (v1, 2026-10-27, D-0038). La versión formal para clientes está en el documento «Metodología ALOIO» (Claude Docs). El kit para aplicar…
   → `CLAUDE.md`, `docs/PLAN.md`, `estudio/capacidades.md`, `estudio/metodo-aloio/README.md`, `docs/bitacora/historia.md`
 
 ## estudio/organigrama-empresa.md
@@ -277,7 +279,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `estudio/organigrama-y-panel.md` (0) · FALTA 1 · **Organigrama de agentes y panel de control (PROPUESTA, 2026-10-26)** · Estado: propuesta dibujada, pendiente de aprobación de Gregory. Nada construido todavía.
 
 ## estudio/plan-sistema-aloio.md
-- `estudio/plan-sistema-aloio.md` (13) · FALTA 4 · **Plan maestro de ALOIO** · Actualizado el 2026-10-30 con todo lo decidido hasta D-0115. Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
+- `estudio/plan-sistema-aloio.md` (14) · FALTA 4 · **Plan maestro de ALOIO** · Actualizado el 2026-10-30 con todo lo decidido hasta D-0115. Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
   → `docs/PLAN.md`, `gedo-mazo/agentes/empresa/aprobado-2026-10-30/fichas-clientes-y-entrega.md`, `estudio/servicios-y-precios.md`, `estudio/formalizacion.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `docs/bitacora/ESTADO.md`, `CLAUDE.md`, `estudio/organigrama-empresa.md`, `docs/especificacion/ego-v1.md`, `docs/especificacion/oficina-3d.md`, `tablero/README.md`, `docs/bitacora/DECISIONES.md`
 
 ## estudio/referencias
@@ -290,7 +292,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `estudio/ego.md`
 
 ## estudio/servicios-y-precios.md
-- `estudio/servicios-y-precios.md` (14) · FALTA 7 · **Servicios y precios** · Estado: incompleto. Lo que sigue es lo que Gregory ha definido; todo lo demás es FALTA.
+- `estudio/servicios-y-precios.md` (15) · FALTA 7 · **Servicios y precios** · Estado: incompleto. Lo que sigue es lo que Gregory ha definido; todo lo demás es FALTA.
   → `estudio/casos/bvt-filtro-de-leads.md`
 
 ## estudio/vigilancia
@@ -300,7 +302,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 ## gedo-mazo
 - `gedo-mazo/CATALOGO.md` (5) · **Catálogo de Gedo Mazo** · Gedo Mazo es la biblioteca única de agentes y skills de ALOIO STUDIOS (D-0030, D-0053): lo que saben todos nuestros agentes vive aquí.
   → `estudio/investigaciones/2026-10-28-ecc.md`
-- `gedo-mazo/ORIGEN.md` (4) · FALTA 1 · **Origen de lo que hay en Gedo Mazo** · Cada fuente con su licencia y qué se puede hacer con ella (D-0096). Al copiar la primera skill de una fuente, su aviso de licencia se guarda tal cual en licenc…
+- `gedo-mazo/ORIGEN.md` (5) · FALTA 1 · **Origen de lo que hay en Gedo Mazo** · Cada fuente con su licencia y qué se puede hacer con ella (D-0096). Al copiar la primera skill de una fuente, su aviso de licencia se guarda tal cual en licenc…
 - `gedo-mazo/agentes/empresa/aprobado-2026-10-30/LEEME.md` (0) · FALTA 1 · **Fichas y skills aprobadas el 2026-10-30 (copia de los documentos de Claude)** · Arreglo de E-0012. Hasta hoy, las fichas de los agentes y las listas de skills aprobadas (D-0100, D-0101, D-0102) solo estaban en documentos de Claude hechos d…
   → `estudio/ego.md`, `docs/bitacora/DECISIONES.md`
 - `gedo-mazo/agentes/empresa/aprobado-2026-10-30/ficha-ego.md` (0) · FALTA 1 · **Ficha de Ego: especialidades propias** · 2026-10-30 · @gregory mota Morillo
@@ -345,7 +347,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/radar-de-ideas/SKILL.md` (1) · **Radar de ideas** · name: "estudio-y-metodo:radar-de-ideas"
   → `estudio/ideas/LEEME.md`, `gedo-mazo/reserva.md`
 - `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/reporte-sin-adivinar/SKILL.md` (1) · FALTA 2 · **Reporte sin adivinar** · name: "estudio-y-metodo:reporte-sin-adivinar"
-- `gedo-mazo/borradores/web-2026-10-31/reserva-web.md` (3) · **Filas para gedo-mazo/reserva.md (desde la web, 2026-10-31)** · Para copiar a gedo-mazo/reserva.md en VS Code, con el mismo formato (desde la nube no se edita ese archivo, para no chocar con el trabajo de la PC). Incluye lo…
+- `gedo-mazo/borradores/web-2026-10-31/reserva-web.md` (4) · **Filas para gedo-mazo/reserva.md (desde la web, 2026-10-31)** · Para copiar a gedo-mazo/reserva.md en VS Code, con el mismo formato (desde la nube no se edita ese archivo, para no chocar con el trabajo de la PC). Incluye lo…
   → `gedo-mazo/reserva.md`, `estudio/ideas/aloio-academy.md`
 - `gedo-mazo/borradores/web-2026-10-31/seguridad-y-auditoria/datos-privados/SKILL.md` (0) · **Datos privados** · name: "seguridad-y-auditoria:datos-privados"
 - `gedo-mazo/borradores/web-2026-10-31/seguridad-y-auditoria/puerta-unica-de-acciones/SKILL.md` (0) · **Puerta única de acciones** · name: "seguridad-y-auditoria:puerta-unica-de-acciones"
@@ -457,7 +459,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/escaneos/estudio-y-metodo/diagram-design.md` (0) · **Escaneo de estudio-y-metodo:diagram-design** · - Fuente: Diagram Design (cathrynlavery/diagram-design), commit b46c970 del 2026-10-16, skills/diagram-design/.
 - `gedo-mazo/escaneos/seguridad-y-auditoria/security-audit.md` (0) · **Escaneo de seguridad-y-auditoria:security-audit** · - Fuente: Cloudflare (cloudflare/security-audit-skill), commit c1c8a8c del 2026-09-14, skills/security-audit/.
 - `gedo-mazo/licencias/diagram-design-terceros.md` (0) · **Third-party licenses** · The diagram-design skill itself is MIT-licensed (see LICENSE). It bundles content from the following third-party sources, redistributed under their respective…
-- `gedo-mazo/reserva.md` (9) · **Reserva de Gedo Mazo** · Skills conocidas y revisadas que todavía no entran, con su motivo y cuándo se vuelven a mirar. Entrar desde aquí exige pasar la aduana completa (CATALOGO.md).
+- `gedo-mazo/reserva.md` (10) · **Reserva de Gedo Mazo** · Skills conocidas y revisadas que todavía no entran, con su motivo y cuándo se vuelven a mirar. Entrar desde aquí exige pasar la aduana completa (CATALOGO.md).
 - `gedo-mazo/skills/ego/chief-of-staff/SKILL.md` (0) · **Jefe de despacho de Ego** · name: "ego:chief-of-staff"
   → `CLAUDE.md`
 - `gedo-mazo/skills/ego/completion-verification/SKILL.md` (0) · **Comprobar antes de decir «terminado»** · name: "ego:completion-verification"

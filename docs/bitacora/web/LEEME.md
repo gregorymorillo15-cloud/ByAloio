@@ -8,6 +8,8 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 4. **VS Code, antes de numerar**, revisa también esta carpeta: un número usado aquí ya está ocupado.
 5. **Al traer lo nuevo de GitHub**, el agente de VS Code copia estas decisiones a `DECISIONES.md` conservando «(WEB)» y su número, aplica la lista de cambios que traigan y marca el archivo como pasado en la tabla de abajo. Si el número ya se usó, toma el siguiente libre y lo anota en la tabla.
 
+**Guía para aplicar todo junto:** `lo-que-cambia-en-el-plan.md` (2026-11-02) reúne las listas «Para aplicar en VS Code» de D-0116 (WEB) a D-0147 (WEB), ordenadas por destino (plan, especificación de Ego, fichas, otros documentos, otros proyectos) y con lo que espera una decisión de Gregory.
+
 | Archivo | Decisiones | ¿Pasado a DECISIONES.md? |
 | --- | --- | --- |
 | `decisiones-2026-10-30-openbot.md` | D-0116 (WEB) a D-0118 (WEB) | No |
