@@ -1679,3 +1679,11 @@ Gregory aprobó el plan detallado de la fase 2 (`docs/planes/2026-11-02-fase-2.m
 7. **Clientes pagados:** cuenta las filas de la tabla con fecha de pago válida; una meta se cumple si hay tantos pagos con fecha anterior o igual a su fecha límite; una fecha ilegible no cuenta y sale una nota. Sin la tabla sale FALTA (no 0); en modo pruebas, «FALTA (modo pruebas: no se leen los clientes)».
 - **Sigue pendiente:** la respuesta de Gregory a la propuesta del paso 3 del plan (cambios a documentos del cerebro y del kit). No frena la construcción.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0159 · 2026-11-02 · Rama de trabajo por sesión; se une a `main` al cerrar, solo si está probado
+Gregory: «sí es bueno trabajar en ramas aparte, pero una vez probado que funciona y todo está bien, unirlas a main; puede ser al cierre de la sesión, porque no quiero estropear nada de main por estar trabajando directamente ahí». Completa D-0154 sin cambiarla: el cerebro sigue viviendo en `main` y los proyectos y la web siguen leyendo de allí.
+- **Cómo funciona:** al iniciar, con el objetivo confirmado, se crea `trabajo/AAAA-MM-DD-HHMM` desde `main` (`/iniciar-sesion`, paso 7b). Al cerrar, si las pruebas pasan y la revisión del cerebro no da avisos de código, se une a `main`, se vuelve a probar en `main`, se sube y se borra la rama (`/cerrar-sesion`, paso 9). Si algo falla, la rama se sube aparte y `main` no se toca.
+- **Sesión que no se cerró:** su rama queda; al abrir la siguiente se le avisa a Gregory y se une o se descarta con su «sí».
+- **Hoy:** los cambios de los pasos 1 y 2 de la fase 2 se hicieron en `main` antes de esta decisión; están probados (348 pruebas pasan) y no se mueven.
+- **Pendiente:** llevar la misma regla al kit del método y a los cuatro proyectos a la vez (D-0154), con la confirmación de Gregory antes de cada subida.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

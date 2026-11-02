@@ -12,7 +12,7 @@ Sigue el cierre de sesión del método ALOIO. No digas que la sesión está cerr
 7. **Estado:** reescribe `docs/bitacora/ESTADO.md` (fase, semáforo, próximos pasos concretos, bloqueos, decisiones pendientes).
 8. **Documentación:** si cambió un comportamiento, actualiza los documentos que correspondan.
 8b. **Índice y páginas del cerebro (D-0083):** `node scripts/indice-cerebro.js`, `node central/oficina/cerebro/construir.js` y `node central/oficina/cerebro/construir-operable.js`.
-9. **Guardar y subir:** commit `cierre de sesión AAAA-MM-DD` y sube a GitHub todo lo pendiente.
+9. **Guardar y subir:** commit `cierre de sesión AAAA-MM-DD` en la rama de trabajo. **Unir a `main` solo si todo está bien (D-0159):** las pruebas del paso 1 pasan y `bash scripts/verificar-cerebro.sh` no da avisos de código; entonces trae lo nuevo de `main`, une la rama a `main`, vuelve a correr las pruebas en `main`, sube `main` a GitHub y borra la rama de trabajo. Si algo falla, no se une: la rama se sube tal cual a GitHub, `main` queda como estaba y se le dice a Gregory qué falló.
 9a. **Verificar:** `bash scripts/verificar-cerebro.sh` debe decir que todo está al día.
 9b. **Historial (D-0080):** si pasó una semana desde la última copia de las conversaciones del cerebro en `aloio-historial/byaloio/`, recuérdale a Gregory pedir la exportación de datos de claude.ai para limpiarla con `scripts/historial-cerebro.py`.
 10. **Resumen para Gregory:** 3 a 5 líneas en español llano: qué se hizo, qué falta y qué necesita decidir.

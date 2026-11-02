@@ -92,7 +92,7 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (11-01) Todo se construye listo para ISO 27001, 42001 y 27701 (mapa en `estudio/cumplimiento-iso.md`); nunca decir «certificado» sin certificado (D-0145 (WEB)).
 - (11-01) Frase acordada: «mi sistema lo construyeron mis propios agentes, bajo mi dirección», sostenida con el registro de construcción y la línea de agentes del diario.
 - (11-02) Cuando se acumulan decisiones de la web, el agente de VS Code pone al día el plan con una guía junta (paso 3b de `/iniciar-sesion`).
-- (11-02) Una sola rama de trabajo, `main`, «para no estar cambiando tanto» (D-0154); lo que mejora el método va a todos los proyectos a la vez.
+- (11-02) El cerebro vive en `main` (D-0154), pero se trabaja en una rama aparte por sesión y se une a `main` al cerrar, solo si está probado y todo bien, «para no estropear nada de main» (D-0159); lo que mejora el método va a todos los proyectos a la vez.
 - (11-02) Su terminal de VS Code es PowerShell: las órdenes para su PC van en PowerShell (E-0024).
 - (11-02) En los detalles técnicos que no cambian el negocio puede pedir «elige tú tu recomendación»: se elige según el cerebro, queda como decisión provisional y se le dice qué se eligió (D-0157, D-0158).
 
