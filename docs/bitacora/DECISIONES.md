@@ -1718,3 +1718,7 @@ Duda que dejó abierta el paso 5 de la fase 2. Lo que sigue al último «·» de
 ## D-0164 · 2026-11-02 · Las dos casillas abiertas de la fase 1 pasan a las fases 3 y 4 del plan
 Con el código del paso 5, Ego decía «Fase 1, 75 %» para el cerebro, aunque la fase 1 está cerrada: le quedaban abiertas la lectura de `aloio-historial` y que los proyectos apliquen la línea de agentes. Igual que D-0162: lo hecho queda marcado en la fase 1 y lo que falta va a la fase donde se usa: la línea de agentes, a la fase 3 (el resumen diario la usa, D-0054); `aloio-historial` y sus `.jsonl`, a la fase 4 (se decide antes de esa fase y la búsqueda en conversaciones es de ahí). Ahora Ego dice «Fase 2, 33 %». Gregory: «según tu recomendación».
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0165 · 2026-11-02 · Cuatro reglas para leer el ESTADO.md de cada proyecto (paso 6 de la fase 2)
+Dudas que dejó ANBU 4 al escribir las pruebas del paso 6 (`central/tests/test_status_file.py`). Gregory confirmó las cuatro recomendaciones de la IA: 1) el ejemplo entre `_(…)_` de la plantilla se ignora: «nada _(o: el logo desde el 28-oct)_» se lee «nada» y no da un amarillo falso; 2) un monto en RD$ se guarda tal como está escrito, sin convertirlo; 3) una hora sin minutos o un «desde» sin hora es FALTA, con lo escrito copiado en el motivo; 4) una espera con fecha en el futuro nunca da horas negativas: la revisa el paso 7. Código: `central/ego/status_file.py`.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
