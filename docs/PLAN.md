@@ -103,9 +103,10 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empe
 
 **Terminado significa** (ajustado por D-0113): `uv run pytest`, `ruff` y `mypy` pasan en la PC; Ego arranca con una configuración de ejemplo y se niega a arrancar si falta un dato obligatorio, diciéndolo en español.
 
-### Fase 1 · Lectura del cerebro y de los proyectos · código terminado el 2026-10-30; falta la lectura real
+### Fase 1 · Lectura del cerebro y de los proyectos · cerrada el 2026-11-02 con la lectura real
 Plan detallado: `docs/planes/2026-10-30-fase-1.md` (D-0119). 320 pruebas; revisión de cada tarea y revisión final de toda la fase, con sus arreglos.
-**Antes:** Gregory crea la llave de GitHub de Ego (el agente lo guía; especificación §3).
+**Antes:** Gregory crea la llave de GitHub de Ego (el agente lo guía; especificación §3). Hecho el 2026-11-02: llave de grano fino de solo lectura (Contents y Actions) para los seis repositorios.
+**Lectura real (2026-11-02):** `--leer` leyó el cerebro (316 documentos, 170 saltados por no ser texto o pesar más de 1 MB, 29 avisos de órdenes escondidas, todos falsas alarmas: documentos que hablan del propio detector, ejemplos del guion de Hinata y las instrucciones que se le dieron a Gemini), `aloio-historial` (1 documento, 20 saltados) y los cuatro proyectos con sus cambios de 30 días y sus revisiones de GitHub; `--buscar "Hinata"` encontró su guion, el organigrama y sus fichas. Los dos puntos sin marcar de abajo siguen abiertos y no frenan la fase 2: dependen de la decisión del historial y de que cada proyecto aplique el kit v2.
 - [x] Cliente de GitHub de solo lectura para los cinco repositorios; detecta cambios cada hora en el cerebro y en `estado-vivo` y solo vuelve a leer lo que cambió. (Una lectura sin cambios hace un solo pedido por repositorio; el reloj que la repite cada hora llega con la fase 3.)
 - [ ] (Hecho para el cerebro; falta `aloio-historial`, ver el pendiente de abajo.) Lectura del cerebro con `INDICE.md` como mapa, cualquier documento a pedido y búsqueda por palabras en todo el cerebro y en `aloio-historial`, rehecha cuando cambian (especificación §2.1 y §2.9).
 - [x] Estado de cada proyecto desde `estado-vivo` (D-0079); de los repositorios, solo el resultado de las revisiones de GitHub y los cambios de 30 días; si el proyecto no tiene método, lo marca «sin método»; si tiene cambios que no llegaron a `estado-vivo`, lo dice.

@@ -16,6 +16,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0024 · 2026-11-02 · resuelto
+- **Síntoma**: al poner la llave de Ego, la terminal de Gregory respondió «El token '&&' no es un separador de instrucciones válido».
+- **Contexto**: la orden escrita en el plan de la fase 1 (`read -rs EGO_GITHUB_TOKEN && export EGO_GITHUB_TOKEN`) es de Git Bash; la terminal que VS Code abre a Gregory es PowerShell 5.
+- **Causa raíz**: las instrucciones para la PC de Gregory se escribieron para una sola terminal sin comprobar cuál usa él.
+- **Arreglo**: versión para PowerShell (`Read-Host -AsSecureString`, que no muestra la llave ni la guarda en el historial) anotada junto a la de Git Bash en el plan de la fase 1 y en `ESTADO.md`.
+- **Lección**: toda orden para la terminal de Gregory se da en PowerShell, o en las dos versiones; si su terminal empieza por `PS`, es PowerShell.
+
 ### E-0023 (WEB) · 2026-10-31 · resuelto
 - **Origen**: copiado de `docs/bitacora/web/` el 2026-11-02; se numeró E-0018 (WEB) en la web y pasó a E-0023 (WEB) porque E-0018 ya lo usaba un error de la PC.
 - **Síntoma**: Gregory no veía en la ficha de cargo de Sakura las piezas nuevas que sí estaban.

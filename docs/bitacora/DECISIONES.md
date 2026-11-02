@@ -1639,3 +1639,10 @@ Gregory: «si tenemos ramas divididas, júntalas, para no estar cambiando tanto�
 - **Ramas viejas:** `ampliar-agentes` se borra (ya estaba entera en `personajes-oficina`); `personajes-oficina` queda en GitHub solo como respaldo, sin trabajo nuevo.
 - **Documentos al día:** regla 2b de `docs/bitacora/web/LEEME.md`, especificación de Ego (§ lectura) y de la oficina en 3D, método v3 y `ESTADO.md`.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0155 · 2026-11-02 · Fase 1 de Ego cerrada; la llave de GitHub de Ego, sin vencimiento
+Gregory creó la llave de GitHub de Ego y se hizo la lectura real: la fase 1 de Ego v1 queda cerrada (detalle en `docs/PLAN.md`, fase 1).
+- **La llave:** de grano fino, `ego-lectura`, solo lectura de Contents y Actions (Metadata sola), en seis repositorios: ByAloio, `aloio-historial`, `egos-pixel-fund`, `adjudicado`, `bestvacationstours-videoapp` y `j-rod`. No se guarda en ningún archivo: se escribe al abrir la terminal (en PowerShell, E-0024).
+- **Sin vencimiento**, en vez de los 90 días del plan: Gregory: «dejémosla sin vencimiento, es más cómodo para mí». Se le explicó el riesgo una vez (si se filtra, sirve hasta que se borre a mano) y se respeta (sección 7, 11-01). Lo que la limita: solo lee y solo entra a esos seis repositorios.
+- **Cuidados:** no pegarla en chats ni archivos; si se sospecha que se filtró, borrarla en GitHub (Settings → Developer settings → Fine-grained tokens) y crear otra. Se revisa al pasar Ego al servidor (fase 6), cuando irá en la bóveda.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
