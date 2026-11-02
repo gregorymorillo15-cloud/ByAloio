@@ -1611,6 +1611,8 @@ Gregory confirmó aplicar la parte «Primero» de `docs/bitacora/web/lo-que-camb
 _Tomada en claude.ai; copiada de `docs/bitacora/web/decisiones-2026-11-02-contexto.md` el 2026-11-02. El medidor entra en el método v3 (D-0152), que todavía no había salido a los proyectos._
 Gregory: «¿Es posible ver qué porcentaje de la ventana de contexto está ocupado en cada sesión? Me gustaría que parte de nuestro método sea que, una vez la ventana de contexto de cada sesión esté a un 50 %, el agente recomiende cerrar la sesión diciéndome qué porcentaje está lleno.» Tras la propuesta: «Sí, hazlo ahora y cárgalo para iniciar a trabajar en la PC».
 
+**Lo que Gregory quiere lograr (09:33):** «ahorrar IA, tener un trabajo de calidad, que el agente siempre pueda hacer el mejor trabajo y tener un control en cada sesión».
+
 **Por qué:** pasada la mitad, el agente reparte su atención entre mucha conversación vieja y, si la sesión se alarga, Claude Code la resume sola y se pierden detalles. Cerrar a tiempo deja todo bien guardado en la bitácora.
 
 **Cómo funciona (lo calcula el código, no la IA):**
