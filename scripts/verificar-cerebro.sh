@@ -4,7 +4,7 @@
 #  2. El índice del cerebro (INDICE.md) refleja todos los documentos.
 #  3. No hay cambios del cerebro sin guardar o sin subir.
 #  4. Gedo Mazo pasa su revisión: cada skill con origen, licencia, fuentes, límites y escaneo, sin nombres repetidos.
-#  5. El código de Ego (central/) pasa sus pruebas, ruff y mypy (D-0113).
+#  5. El código de Ego (central/) pasa sus pruebas, ruff, mypy y la cobertura de los cálculos (D-0113, D-0157).
 # Solo avisa; no cambia nada.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -40,7 +40,17 @@ if [ -f "$ROOT/central/pyproject.toml" ]; then
     (cd "$ROOT/central" && uv run --frozen --offline ruff check . >/dev/null 2>&1) || fallas="$fallas ruff"
     (cd "$ROOT/central" && uv run --frozen --offline ruff format --check . >/dev/null 2>&1) || fallas="$fallas formato"
     (cd "$ROOT/central" && uv run --frozen --offline mypy . >/dev/null 2>&1) || fallas="$fallas mypy"
-    [ -n "$fallas" ] && { echo "AVISO: el código de Ego no pasa sus revisiones:$fallas. Ver desde central/: uv run pytest, uv run ruff check ., uv run ruff format --check . y uv run mypy ."; avisos=1; }
+    # Phase 2 plan, step 1: the calculation modules must keep 95 % coverage; only the ones that exist yet.
+    calculos=""
+    for m in plan status_file metrics traffic goals calc; do
+      [ -f "$ROOT/central/ego/$m.py" ] && calculos="${calculos:+$calculos,}ego/$m.py"
+    done
+    if [ -n "$calculos" ]; then
+      (cd "$ROOT/central" && uv run --frozen --offline coverage run -m pytest -q >/dev/null 2>&1 \
+        && uv run --frozen --offline coverage report --fail-under=95 --include="$calculos" >/dev/null 2>&1) \
+        || fallas="$fallas cobertura"
+    fi
+    [ -n "$fallas" ] && { echo "AVISO: el código de Ego no pasa sus revisiones:$fallas. Ver desde central/: uv run pytest, uv run ruff check ., uv run ruff format --check ., uv run mypy . y uv run coverage run -m pytest seguido de uv run coverage report"; avisos=1; }
   fi
 fi
 

@@ -35,6 +35,13 @@ select = ["E", "F", "W", "I", "B", "UP", "S"]
 strict = true
 exclude = ["^oficina/"]
 
+[tool.coverage.run]
+source = ["ego"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
