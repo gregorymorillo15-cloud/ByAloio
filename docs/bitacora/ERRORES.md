@@ -5,13 +5,39 @@ Cada error resuelto se anota en el momento, con su causa raíz. Leer las leccion
 ## Lecciones activas
 _Causas que se han repetido 2 o más veces._
 
+- **Un número de decisión se toma mirando lo que ya está en GitHub, y la decisión se sube en el momento** (E-0014, E-0016). Antes de anotar una decisión, traer lo nuevo de GitHub (también `docs/bitacora/web/`); después de anotarla, subirla enseguida, para que la otra sesión la vea.
+- **Lo aprobado en la web llega al repositorio el mismo día** (E-0012, E-0018). Cada decisión de claude.ai va como archivo a `docs/bitacora/web/`; si un documento cita una decisión que no está en el repositorio, el cerebro está incompleto y se corrige.
 - **No reutilizar un campo para dos cosas distintas** (E-0005, E-0006). En la página del cerebro, `p` es la posición en 3D y `ruta` es la ruta del documento. Antes de usar un campo, comprobar qué guarda de verdad.
 
 ## Errores abiertos
 
+- E-0018: las decisiones de la web D-0119 (WEB) a D-0140 (WEB), o las que existan entre ellas, no están en el repositorio.
+
 - La clave de Pixabay se pegó en un chat compartido: regenerarla y no pegar claves en chats (lección heredada de Reels Studio).
 
 ## Historial
+
+### E-0018 · 2026-11-02 · abierto
+- **Síntoma**: la nota de la vigilancia del blog de Anthropic (2026-11-02) cita D-0125 (WEB), D-0135 (WEB), D-0136 (WEB) y D-0140 (WEB), que no están en `DECISIONES.md` ni en `docs/bitacora/web/`.
+- **Contexto**: cierre de la sesión de la fase 1 de Ego, en la PC.
+- **Causa raíz**: las decisiones se tomaron en claude.ai y no se dejaron como archivo en `docs/bitacora/web/` (la regla de esa carpeta lo pide).
+- **Arreglo**: pendiente. Gregory le pide a la sesión de la web que suba sus archivos de decisiones a `docs/bitacora/web/`; al traerlos, se pasan a `DECISIONES.md` y se revisa que no choquen con D-0119 y D-0120 de la PC.
+- **Lección**: ver la lección activa «Lo aprobado en la web llega al repositorio el mismo día».
+
+### E-0017 · 2026-10-30 · resuelto
+- **Síntoma**: tras subir `REGULARIZAR-METODO-ALOIO.md` a los cuatro proyectos, `scripts/verificar-cerebro.sh` avisa que los cuatro tienen en GitHub cambios que el cerebro no tiene.
+- **Contexto**: tarea 9 de la fase 1 de Ego (método v2, D-0120), desde copias temporales en la PC.
+- **Causa raíz**: el aviso al cerebro lo hace el gancho de cada proyecto al subir; las copias temporales no lo tienen.
+- **Arreglo**: ninguno hace falta: el aviso se pone al día solo en la próxima subida de cada proyecto, que es justamente cuando su agente aplica la v2. Hasta entonces el aviso es esperado.
+- **Lección**: al subir algo a un proyecto desde fuera de su carpeta de trabajo, decir de antemano que el cerebro avisará de ese cambio.
+
+### E-0016 · 2026-10-30 · resuelto
+- **Síntoma**: la decisión de la PC «plan de la fase 1 aprobado» y una de la web («OpenBot») salieron las dos como D-0116.
+- **Contexto**: sesión de la fase 1 de Ego en la PC mientras Gregory trabajaba en claude.ai.
+- **Causa raíz**: la de la PC se anotó pero no se subió; la web revisó el repositorio, no la vio y tomó el mismo número. Es la segunda vez (E-0014).
+- **Arreglo**: la de la PC pasó a D-0119 (las de la web se citan entre sí); se anotó en las dos. La web ya marca sus decisiones con «(WEB)» y las deja en `docs/bitacora/web/`.
+- **Lección**: lección activa «Un número de decisión se toma mirando lo que ya está en GitHub, y la decisión se sube en el momento».
+
 
 ### E-0015 · 2026-10-30 · resuelto
 - **Síntoma**: al cerrar la fase 0, la verificación del cerebro decía «el índice no está al día» justo después de rehacerlo, y el índice incluía un archivo de mypy de `central/.venv` y el registro temporal de la construcción.

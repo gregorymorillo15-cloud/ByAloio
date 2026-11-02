@@ -76,6 +76,9 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (10-30) Para lo que hace en su PC y la terminal: los pasos en orden, uno a la vez, con lo que debe ver al terminar cada uno.
 - (10-30) Lo aprobado se guarda en el repositorio, no solo en documentos de Claude: la PC no puede abrirlos (E-0012).
 - (10-30) Una skill de otro país vale por su oficio: se usa como base y se le pone encima el conocimiento de RD (D-0111, E-0013).
+- (10-30) Todos sus repositorios son privados y lo seguirán siendo: un dato interno que quedó en el historial de cambios no obliga a reescribirlo; basta con quitarlo de los documentos actuales.
+- (10-30) Pregunta qué significa un término del proceso («aprobada, ¿a qué te refieres?»): decir siempre quién aprueba qué (los revisores aprueban tareas; él aprueba planes, decisiones y la prueba real).
+- (10-30) Entiende mejor con un ejemplo de lo que acaba de pasar en la sesión que con uno inventado.
 
 ## 8. Dónde está la información
 `INDICE.md` es el mapa completo (se rehace solo). Lo más usado:

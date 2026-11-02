@@ -103,16 +103,17 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empe
 
 **Terminado significa** (ajustado por D-0113): `uv run pytest`, `ruff` y `mypy` pasan en la PC; Ego arranca con una configuración de ejemplo y se niega a arrancar si falta un dato obligatorio, diciéndolo en español.
 
-### Fase 1 · Lectura del cerebro y de los proyectos
+### Fase 1 · Lectura del cerebro y de los proyectos · código terminado el 2026-10-30; falta la lectura real
+Plan detallado: `docs/planes/2026-10-30-fase-1.md` (D-0119). 320 pruebas; revisión de cada tarea y revisión final de toda la fase, con sus arreglos.
 **Antes:** Gregory crea la llave de GitHub de Ego (el agente lo guía; especificación §3).
-- [ ] Cliente de GitHub de solo lectura para los cinco repositorios; detecta cambios cada hora en el cerebro y en `estado-vivo` y solo vuelve a leer lo que cambió.
-- [ ] Lectura del cerebro con `INDICE.md` como mapa, cualquier documento a pedido y búsqueda por palabras en todo el cerebro y en `aloio-historial`, rehecha cuando cambian (especificación §2.1 y §2.9).
-- [ ] Estado de cada proyecto desde `estado-vivo` (D-0079); de los repositorios, solo el resultado de las revisiones de GitHub y los cambios de 30 días; si el proyecto no tiene método, lo marca «sin método»; si tiene cambios que no llegaron a `estado-vivo`, lo dice.
-- [ ] Agregar la línea de agentes y resultado (APROBADO o DEVUELTO, con hallazgos) a la plantilla del diario y a `/cerrar-sesion` del kit del método, subirla a los cuatro proyectos y leerla de los diarios (D-0054, especificación §2.12).
-- [ ] Detector de frases que parecen órdenes en lo que lee (D-0051, especificación §3).
-- [ ] Exclusiones del modo pruebas (D-0042).
-- [ ] Escritura solo en `tablero/` de ByAloio, impedida por código en cualquier otra ruta.
-- [ ] Lo leído se guarda marcado como datos externos.
+- [x] Cliente de GitHub de solo lectura para los cinco repositorios; detecta cambios cada hora en el cerebro y en `estado-vivo` y solo vuelve a leer lo que cambió. (Una lectura sin cambios hace un solo pedido por repositorio; el reloj que la repite cada hora llega con la fase 3.)
+- [ ] (Hecho para el cerebro; falta `aloio-historial`, ver el pendiente de abajo.) Lectura del cerebro con `INDICE.md` como mapa, cualquier documento a pedido y búsqueda por palabras en todo el cerebro y en `aloio-historial`, rehecha cuando cambian (especificación §2.1 y §2.9).
+- [x] Estado de cada proyecto desde `estado-vivo` (D-0079); de los repositorios, solo el resultado de las revisiones de GitHub y los cambios de 30 días; si el proyecto no tiene método, lo marca «sin método»; si tiene cambios que no llegaron a `estado-vivo`, lo dice.
+- [ ] (Hecho en el kit, v2, D-0120, y Ego ya la lee; subida a los cuatro proyectos el 2026-10-30; falta que cada proyecto la aplique al traer lo nuevo de GitHub.) Agregar la línea de agentes y resultado (APROBADO o DEVUELTO, con hallazgos) a la plantilla del diario y a `/cerrar-sesion` del kit del método, subirla a los cuatro proyectos y leerla de los diarios (D-0054, especificación §2.12).
+- [x] Detector de frases que parecen órdenes en lo que lee (D-0051, especificación §3).
+- [x] Exclusiones del modo pruebas (D-0042).
+- [x] Escritura solo en `tablero/` de ByAloio, impedida por código en cualquier otra ruta.
+- [x] Lo leído se guarda marcado como datos externos.
 - **Pendiente, decide Gregory (2026-10-30):** `aloio-historial` guarda las conversaciones en archivos `.jsonl` de más de 1 MB, que Ego hoy se salta; hasta resolverlo, la búsqueda en el historial (especificación §2.9, «¿cuándo decidimos lo de Rowboat?») no funciona. Propuesta: leer cada `.jsonl` por partes, una conversación por documento. Se decide antes de la fase 4.
 
 **Terminado significa**: pasan las comprobaciones 2, 3, 5 y 7e de la especificación (§6); una lectura real del cerebro, de `estado-vivo` y de los cuatro repositorios, sin enviar nada, muestra en la terminal qué encontró de cada uno, y una búsqueda de prueba en el cerebro encuentra el documento correcto.

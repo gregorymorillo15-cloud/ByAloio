@@ -1,6 +1,6 @@
 # Plan maestro de ALOIO
 
-Actualizado el 2026-10-30 con todo lo decidido hasta D-0115. Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
+Actualizado el 2026-11-02 con todo lo decidido hasta D-0120 y D-0118 (WEB) (las de la web D-0119 (WEB) a D-0140 (WEB) aún no están en el repositorio, E-0018). Reemplaza al «plan de siete capas» del 2026-10-26 (queda en el historial de git).
 
 - Este archivo es **la fuente de verdad del avance**: una casilla `[x]` es algo hecho o decidido; `[ ]`, algo pendiente.
 - Lo que se va a programar tiene su **hoja de ruta** en `docs/PLAN.md` (de Gedo Mazo y Ego v1 a la oficina 3D, más las tareas nuevas para cuando empecemos a desarrollar) y cada pieza su plan por fases; la etapa cero se cerró el 2026-10-30 y ya se avanza en la construcción (D-0107).
@@ -36,7 +36,7 @@ Actualizado el 2026-10-30 con todo lo decidido hasta D-0115. Reemplaza al «plan
 **Etapa 1: construcción (desde el 2026-10-30)**
 - [x] Poner al día la especificación de Ego v1 (D-0081, D-0082, D-0083, D-0051, camino 1 de D-0054, D-0101) y escribir el plan por entregas; Gregory lo aprueba (capa 3). Escritos el 2026-10-30 (versión 2 de la especificación y «Plan por entregas» en `docs/PLAN.md`); aprobados por ahora (D-0108).
 - [ ] Pieza 0: Gedo Mazo con SkillSpector (capa 2). En curso: SkillSpector instalado, carpeta creada, las nueve skills de Ego v1 dentro (D-0109, D-0110); revisión automática del catálogo hecha (corre en cada sesión, D-0112); las 127 skills de D-0102 ya en el repositorio (110 distintas, 104 por escanear) y ocho borradores de RD (D-0111); falta escanear y adaptar el resto y medir el contexto con Ego.
-- [ ] Construir Ego v1 (`docs/PLAN.md`), y después las entregas v2 a v4 (capa 3). **Fase 0 cerrada el 2026-10-30 (D-0113):** Ego arranca con su configuración, su memoria y sus llaves; 63 pruebas. Personalidad aprobada (D-0114). Sigue la fase 1 (lectura del cerebro y los proyectos), que necesita la llave de GitHub de Ego.
+- [ ] Construir Ego v1 (`docs/PLAN.md`), y después las entregas v2 a v4 (capa 3). **Fase 0 cerrada el 2026-10-30 (D-0113):** Ego arranca con su configuración, su memoria y sus llaves; 63 pruebas. Personalidad aprobada (D-0114). **Fase 1, código terminado el 2026-10-30 (D-0119):** Ego lee por GitHub, solo mirando, el cerebro, `estado-vivo` y los cuatro proyectos; busca por palabras, detecta órdenes escondidas, sabe cómo va cada proyecto y solo escribe en `tablero/`; 320 pruebas y revisión final. **Falta la lectura real con la llave de GitHub de Ego**, que Gregory crea con su teléfono. La búsqueda en `aloio-historial` queda pendiente de decisión.
 
 ## Capa 0 · Formalización
 Guía y requisitos: `estudio/formalizacion.md`. Lista completa: [Formalizar ALOIO STUDIOS, S.R.L.](https://claude.ai/artifact/3mc4yFGNmFspkrVsnPvUUh).
@@ -108,8 +108,8 @@ Especificación: `docs/especificacion/ego-v1.md`. Plan: `docs/PLAN.md`. Oficina:
 - [x] Edificio con plano definitivo, foto fija (D-0062, D-0064)
 - [x] Personajes de los seis jefes y de los ocho agentes (D-0059, D-0065)
 - [x] Pantallas del despacho y del lobby, con modo visita (D-0069 a D-0072)
-- [ ] Ajustar la especificación y el plan: rastro del equipo de construcción (camino 1, D-0054) y que la araña repita el camino de Ego (D-0067)
-- [ ] Construir Ego v1, fases 0 a 6 (`docs/PLAN.md`): fase 0 cerrada el 2026-10-30
+- [x] Ajustar la especificación y el plan: rastro del equipo de construcción (camino 1, D-0054) y que la araña repita el camino de Ego (D-0067) (versión 2 de la especificación, D-0108; al día con OpenBot, D-0118 (WEB))
+- [ ] Construir Ego v1, fases 0 a 6 (`docs/PLAN.md`): fase 0 cerrada el 2026-10-30; fase 1 con el código terminado, falta la lectura real
 - [ ] v2: bandeja de aprobaciones, encargos y avisos de servidores, copias, pagos y renovaciones
 - [ ] Piezas nuevas para la central: registro único de contactos, agenda y cobro del diagnóstico, informe mensual de resultados, base de conocimiento por cliente, costo por cliente
 - [ ] v3: agentes de área y jefes de departamento
@@ -160,6 +160,7 @@ Análisis: [El espectro completo de ALOIO](https://claude.ai/artifact/EE78V3yAiU
 
 ## Capa 7 · Producción y método
 - [x] Método ALOIO v1 y su kit (D-0038)
+- [ ] Método ALOIO v2: línea de agentes en el diario (D-0120). En el kit y subido a los cuatro proyectos el 2026-10-30; falta que cada proyecto lo aplique al traer lo nuevo de GitHub
 - [x] Kit e instrucciones subidos a los cuatro proyectos
 - [x] Pixel Fund regularizado con el método v1
 - [x] Repositorio `aloio-historial` creado; Claude Code guarda las conversaciones 10 años (D-0039)
