@@ -7,13 +7,16 @@ from pathlib import Path
 BOARD_DIR = "tablero"
 # Device names Windows reserves in every folder, with or without an extension.
 _RESERVED = frozenset(
-    {"CON", "PRN", "AUX", "NUL"} | {f"{p}{n}" for p in ("COM", "LPT") for n in range(1, 10)}
+    {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"}
+    | {f"{p}{n}" for p in ("COM", "LPT") for n in "0123456789¹²³"}
 )
+# Characters Windows refuses in a name: ':' (hidden stream), the rest so Linux refuses them too.
+_FORBIDDEN_CHARS = frozenset(':?*<>|"') | {chr(c) for c in range(32)}
 
 
 def _is_windows_trap(part: str) -> bool:
-    """A ':' (hidden stream), a trailing dot or space (Windows drops it) or a reserved name."""
-    if ":" in part or part.endswith((".", " ")):
+    """A forbidden character, a trailing dot or space (Windows drops it) or a reserved name."""
+    if any(char in _FORBIDDEN_CHARS for char in part) or part.endswith((".", " ")):
         return True
     return part.split(".", 1)[0].rstrip(" ").upper() in _RESERVED
 

@@ -48,7 +48,29 @@ def test_rejects_windows_traps(tmp_path: Path, relative: str) -> None:
     assert list(tmp_path.rglob("*")) == []
 
 
-@pytest.mark.parametrize("relative", ["ego/consola.md", "ego/nulo.md", "ego/com10.md"])
+@pytest.mark.parametrize(
+    "relative",
+    ["ego/COM0", "lpt0.md", "ego/com¹.md", "LPT³", "CONIN$", "ego/conout$.txt"],
+)
+def test_rejects_more_reserved_names(tmp_path: Path, relative: str) -> None:
+    with pytest.raises(WriteForbiddenError):
+        write_board_file(tmp_path, relative, "x")
+    assert list(tmp_path.rglob("*")) == []
+
+
+@pytest.mark.parametrize(
+    "relative",
+    ["ego/a?b.md", "x*.md", "a<b.md", "a>b.md", "a|b.md", 'a"b.md', "a\tb.md", "a\x1fb.md"],
+)
+def test_rejects_characters_windows_forbids(tmp_path: Path, relative: str) -> None:
+    with pytest.raises(WriteForbiddenError):
+        write_board_file(tmp_path, relative, "x")
+    assert list(tmp_path.rglob("*")) == []
+
+
+@pytest.mark.parametrize(
+    "relative", ["ego/consola.md", "ego/nulo.md", "ego/com10.md", "ego/conin.md", "ego/lpt.md"]
+)
 def test_allows_similar_safe_names(tmp_path: Path, relative: str) -> None:
     target = write_board_file(tmp_path, relative, "hola")
     assert target.read_text(encoding="utf-8") == "hola"
