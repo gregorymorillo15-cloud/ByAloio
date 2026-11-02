@@ -36,7 +36,7 @@ Actualizado el 2026-11-02 con todo lo decidido hasta D-0120 y D-0118 (WEB) (las 
 **Etapa 1: construcción (desde el 2026-10-30)**
 - [x] Poner al día la especificación de Ego v1 (D-0081, D-0082, D-0083, D-0051, camino 1 de D-0054, D-0101) y escribir el plan por entregas; Gregory lo aprueba (capa 3). Escritos el 2026-10-30 (versión 2 de la especificación y «Plan por entregas» en `docs/PLAN.md`); aprobados por ahora (D-0108).
 - [ ] Pieza 0: Gedo Mazo con SkillSpector (capa 2). En curso: SkillSpector instalado, carpeta creada, las nueve skills de Ego v1 dentro (D-0109, D-0110); revisión automática del catálogo hecha (corre en cada sesión, D-0112); las 127 skills de D-0102 ya en el repositorio (110 distintas, 104 por escanear) y ocho borradores de RD (D-0111); falta escanear y adaptar el resto y medir el contexto con Ego.
-- [ ] Construir Ego v1 (`docs/PLAN.md`), y después las entregas v2 a v4 (capa 3). **Fase 0 cerrada el 2026-10-30 (D-0113):** Ego arranca con su configuración, su memoria y sus llaves; 63 pruebas. Personalidad aprobada (D-0114). **Fase 1, código terminado el 2026-10-30 (D-0119):** Ego lee por GitHub, solo mirando, el cerebro, `estado-vivo` y los cuatro proyectos; busca por palabras, detecta órdenes escondidas, sabe cómo va cada proyecto y solo escribe en `tablero/`; 320 pruebas y revisión final. **Falta la lectura real con la llave de GitHub de Ego**, que Gregory crea con su teléfono. La búsqueda en `aloio-historial` queda pendiente de decisión.
+- [ ] Construir Ego v1 (`docs/PLAN.md`), y después las entregas v2 a v4 (capa 3). **Fase 0 cerrada el 2026-10-30 (D-0113):** Ego arranca con su configuración, su memoria y sus llaves; 63 pruebas. Personalidad aprobada (D-0114). **Fase 1, código terminado el 2026-10-30 (D-0119):** Ego lee por GitHub, solo mirando, el cerebro, `estado-vivo` y los cuatro proyectos; busca por palabras, detecta órdenes escondidas, sabe cómo va cada proyecto y solo escribe en `tablero/`; 320 pruebas y revisión final. **Fase 1 cerrada el 2026-11-02 (D-0155):** lectura real con la llave de GitHub de Ego, de solo lectura y sin vencimiento por decisión de Gregory. Sigue la fase 2 (cálculos), con los ANBU de Construcción construidos primero (D-0136 (WEB)). La búsqueda en `aloio-historial` queda pendiente de decisión.
 
 ## Capa 0 · Formalización
 Guía y requisitos: `estudio/formalizacion.md`. Lista completa: [Formalizar ALOIO STUDIOS, S.R.L.](https://claude.ai/artifact/3mc4yFGNmFspkrVsnPvUUh).
@@ -109,7 +109,7 @@ Especificación: `docs/especificacion/ego-v1.md`. Plan: `docs/PLAN.md`. Oficina:
 - [x] Personajes de los seis jefes y de los ocho agentes (D-0059, D-0065)
 - [x] Pantallas del despacho y del lobby, con modo visita (D-0069 a D-0072)
 - [x] Ajustar la especificación y el plan: rastro del equipo de construcción (camino 1, D-0054) y que la araña repita el camino de Ego (D-0067) (versión 2 de la especificación, D-0108; al día con OpenBot, D-0118 (WEB))
-- [ ] Construir Ego v1, fases 0 a 6 (`docs/PLAN.md`): fase 0 cerrada el 2026-10-30; fase 1 con el código terminado, falta la lectura real
+- [ ] Construir Ego v1, fases 0 a 6 (`docs/PLAN.md`): fase 0 cerrada el 2026-10-30; fase 1 cerrada el 2026-11-02 con la lectura real (D-0155); sigue la fase 2 (cálculos)
 - [ ] v2: bandeja de aprobaciones, encargos y avisos de servidores, copias, pagos y renovaciones
 - [ ] Piezas nuevas para la central: registro único de contactos, agenda y cobro del diagnóstico, informe mensual de resultados, base de conocimiento por cliente, costo por cliente
 - [ ] v3: agentes de área y jefes de departamento
