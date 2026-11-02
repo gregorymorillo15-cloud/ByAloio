@@ -393,3 +393,101 @@ BRAIN_ESTADO = (
 def test_brain_estado_shape() -> None:
     assert parse_wait(BRAIN_ESTADO, RD) is None
     assert parse_billing(BRAIN_ESTADO) == "no aplica"
+
+
+# --- ANBU 5 review of 2026-11-02 (A1, A2 and the medium findings) -------------------------------
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "300 USD · segundo 50 % · 2026-11-13",  # parts in another order (A1)
+        "anticipo · 2 cuotas · 2026-11-13",  # a number that is not an amount (A1)
+        "anticipo · USD · 2026-11-13",  # currency without the number
+    ],
+)
+def test_billing_amount_must_look_like_an_amount(value: str) -> None:
+    assert_missing(parse_billing(estado(BILL + value)))
+
+
+@pytest.mark.parametrize("amount", ["USD 300", "US$ 300", "$300", "RD$15,000", "300usd"])
+def test_billing_other_amount_writings_kept(amount: str) -> None:
+    result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-11-13"))
+    assert isinstance(result, Billing) and result.amount == amount
+
+
+def test_billing_bad_date_reason_never_repeats_the_amount() -> None:
+    """With the parts swapped the third one is the amount: the reason must not carry it (ANBU 5)."""
+    result = parse_billing(estado(BILL + "anticipo · 2026-11-13 · 300 USD"))
+    assert_missing(result)
+    assert isinstance(result, Missing) and "300" not in result.reason
+
+
+FENCED_EXAMPLE = [
+    "```",
+    WAIT + "las fotos · desde 2026-11-01 11:00",
+    BILL + "anticipo · 300 USD · 2026-11-13",
+    "```",
+]
+
+
+def test_lines_inside_code_blocks_are_ignored() -> None:
+    """An example in a code block is not the real line (A2).
+
+    Alone it is FALTA; next to the real line it is ignored.
+    """
+    only_example = estado(*FENCED_EXAMPLE)
+    assert_missing(parse_wait(only_example, RD))
+    assert_missing(parse_billing(only_example))
+    tildes = [line.replace("```", "~~~") for line in FENCED_EXAMPLE]
+    with_real = estado(WAIT + "nada", BILL + "no aplica", *tildes)
+    assert parse_wait(with_real, RD) is None
+    assert parse_billing(with_real) == "no aplica"
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["falta el segundo 50 % · 250 USD · 2026-11-20", "Faltante del pago · 250 USD · 2026-11-20"],
+)
+def test_billing_starting_with_falta_word_is_still_read(value: str) -> None:
+    result = parse_billing(estado(BILL + value))
+    assert isinstance(result, Billing) and result.amount == "250 USD"
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("no aplica", "No aplica"),
+        ("segundo 50 % · 300 USD · 2026-11-13", "segundo 50 %  ·  300 USD · 2026-11-13"),
+    ],
+)
+def test_billing_repeated_line_with_the_same_value(first: str, second: str) -> None:
+    assert parse_billing(estado(BILL + first, BILL + second)) == parse_billing(estado(BILL + first))
+
+
+def test_wait_repeated_line_with_the_same_value() -> None:
+    text = estado(WAIT + "las fotos · desde 2026-11-01 11:00", WAIT + "las fotos  ·  desde 2026-11-01 11:00")
+    assert parse_wait(text, RD) == ClientWait(what="las fotos", since=datetime(2026, 11, 1, 11, 0, tzinfo=RD))
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "- **Próximo cobro (solo clientes)**: no aplica",  # colon outside the bold
+        "* **Próximo cobro (solo clientes):** no aplica",  # another bullet
+    ],
+)
+def test_label_in_another_form_says_so(line: str) -> None:
+    result = parse_billing(estado(line))
+    assert isinstance(result, Missing) and "forma" in result.reason
+
+
+def test_wait_cut_template_hint_is_missing() -> None:
+    """The template hint copied without its closing `)_` must not become a wait."""
+    assert_missing(parse_wait(estado(WAIT + "nada _(ej.: las fotos · desde 2026-11-01 11:00"), RD))
+
+
+def test_other_fence_mark_inside_a_block_does_not_close_it() -> None:
+    """A `~~~` inside a ``` block is part of the example: only the same mark closes it (as in plan.py)."""
+    text = estado("```", "~~~", WAIT + "las fotos · desde 2026-11-01 11:00", "```", WAIT + "nada")
+    assert parse_wait(text, RD) is None
