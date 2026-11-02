@@ -1705,3 +1705,7 @@ Gregory, al leer la explicación del paso 3: «Sí, apruebo los formatos que sug
 - **Especificación de Ego §2.2:** con los puntos 2, 3, 6 y 7 de D-0157 y las precisiones 1 a 4 y 7 de D-0158.
 - **Los cuatro proyectos:** los formatos viajan en el kit v4 (`estudio/metodo-aloio/regularizar/v4.md`, paso 5b), que sigue esperando el «sí» de Gregory para subirse; mientras no lo apliquen, sus cálculos salen FALTA (es lo correcto).
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0162 · 2026-11-02 · La casilla del servidor de las claves pasa a la fase 6 del plan
+ANBU 4, al escribir las pruebas del paso 5, encontró que la Fase 0 de `docs/PLAN.md` tenía abierta la casilla de `systemd-creds`, cuya parte del servidor ya era de la fase 6 (D-0113): con la regla de la fase actual (D-0158, precisión 1), Ego diría siempre «Fase 0». Gregory: «bien, actualiza todo». La parte del código queda marcada en la Fase 0 (hecha el 2026-10-30) y la del servidor es una casilla nueva de la Fase 6. La regla no cambia; el ejemplo de la precisión 1 del plan de la fase 2 se corrige con esto.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

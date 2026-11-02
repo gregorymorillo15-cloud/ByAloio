@@ -96,7 +96,7 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md` (lo escribe el agente al empe
 - [x] Estructura de `central/` (paquete `ego`, `tests/`, `pyproject.toml` con Python 3.12 y `uv`), con versiones fijas.
 - [x] Revisión de fallos conocidos de cada biblioteca antes de instalarla, explicada a Gregory en llano (D-0113).
 - [x] Configuración en archivo (repositorios y apodos, horarios, exclusiones del modo pruebas, umbrales del semáforo, tope de gasto, modelos de IA) validada al arrancar.
-- [ ] Claves cifradas en el servidor con `systemd-creds` (D-0108). **Fase 0 (hecho):** el código las recibe de la carpeta de `systemd-creds` o, en la PC, de variables de entorno, sin mostrarlas nunca. **La parte del servidor pasa a la fase 6 (D-0113):** confirmar el sistema del servidor, revisar los fallos conocidos y explicárselos a Gregory; Ego las recibe al arrancar, nunca en archivos de texto; `.env.example` solo con los nombres, sin valores.
+- [x] Claves cifradas con `systemd-creds` (D-0108), la parte del código: lo recibe de la carpeta de `systemd-creds` o, en la PC, de variables de entorno, sin mostrarlas nunca. · 2026-10-30. **La parte del servidor se movió a la fase 6 (D-0113; casilla movida el 2026-11-02 con el «sí» de Gregory, D-0162):** confirmar el sistema del servidor, revisar los fallos conocidos y explicárselos a Gregory; Ego las recibe al arrancar, nunca en archivos de texto; `.env.example` solo con los nombres, sin valores.
 - [x] Base SQLite con sus tablas (lecturas, semáforo, gasto, avisos, conversaciones, aprendizajes, camino de cada respuesta) y su búsqueda por palabras.
 - [x] Archivo de personalidad de Ego (`central/ego/personalidad.md`, especificación §2.11) y `central/THIRD_PARTY_NOTICES.md` para el código tomado de Hermes.
 - [x] Revisiones de `central/` (pruebas, `ruff`, `mypy`) en la PC en cada sesión, dentro de `scripts/verificar-cerebro.sh`, y control de que no haya claves ni direcciones de servidores (prueba automática). En GitHub, no por ahora (D-0113); se decide de nuevo en la fase 6.
@@ -173,6 +173,7 @@ _En construcción con `docs/planes/2026-11-02-fase-2.md`: pasos 1 (cobertura), 2
 
 ### Fase 6 · Servidor y semana real
 **Antes:** Gregory confirma el espacio en el servidor mediano y **autoriza el despliegue** (no se toca producción sin su confirmación).
+- [ ] Claves cifradas en el servidor con `systemd-creds` (D-0108, D-0113): confirmar el sistema del servidor, revisar los fallos conocidos y explicárselos a Gregory; Ego las recibe al arrancar, nunca en archivos de texto; `.env.example` solo con los nombres, sin valores.
 - [ ] Contenedor en el servidor mediano, siempre encendido, con copia de la base SQLite y las claves desde la bóveda (comprobación 7h).
 - [ ] Semana real con Gregory.
 
