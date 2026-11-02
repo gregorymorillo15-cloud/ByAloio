@@ -82,6 +82,7 @@ Organigrama: `estudio/organigrama-empresa.md`. Fichas: `estudio/fichas/`.
 - [x] Fichas de Comercial y marca y de Clientes y entrega (D-0058)
 - [x] Fichas de Finanzas y de Legal y registro, por ahora (D-0075)
 - [x] Fichas de Estudio y método con tabla de tareas; Kite y Komugi (D-0074)
+- [x] Komugi (Memoria del cerebro) construido y activo con la receta de D-0136 (WEB): seis skills adaptadas, examen 5 de 5 (D-0151, D-0156, 2026-11-02). Falta adaptar `diagram-design`.
 - [x] Nombres de los ocho agentes de Comercial y Clientes (D-0065)
 - [x] Departamento de Seguridad y auditoría: Gojo, Maki y Tengen, en la sala de control (D-0085)
 - [x] Departamento de Desmonte: Ging, Dwun y Razor, en un sótano nuevo (D-0092)

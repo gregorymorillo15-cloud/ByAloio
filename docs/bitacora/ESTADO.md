@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-02 · por: cierre de la sesión de la fase 1 de Ego, en la PC (Claude)_
+_Última actualización: 2026-11-02 · por: cierre de la sesión de Komugi, en la PC (Claude)_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -12,10 +12,10 @@ _Última actualización: 2026-11-02 · por: cierre de la sesión de la fase 1 de
 - **Foco (D-0135 (WEB)):** terminó la etapa de agregar revisiones de repositorios, skills y herramientas. Ahora se construye Ego v1 y se prueba con el trabajo real: Best Vacations Tours (su aplicación), J-ROD (la ampliación de Basket Stats) y ADJUDICADO (cuando lleguen las pruebas de empresas reales).
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0155 (las de la web llevan «(WEB)»; D-0119 (WEB) y D-0120 (WEB) pasaron a D-0149 (WEB) y D-0150 (WEB)), método ALOIO v3 y su kit.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0156 (las de la web llevan «(WEB)»; D-0119 (WEB) y D-0120 (WEB) pasaron a D-0149 (WEB) y D-0150 (WEB)), método ALOIO v3 y su kit.
 - **Ideas a futuro** (D-0125 (WEB)) en `estudio/ideas/`: Kage Bunshin, Domvicio (antes de nada, la pregunta legal de las apuestas), ALOIO Academy, auditoría de agentes de IA, preparación ISO para clientes y modelos de IA propios. El radar las compara con todo lo nuevo.
 - **Listo para ISO 27001, 42001 y 27701** (D-0145 (WEB)): mapa en `estudio/cumplimiento-iso.md`, con su lista de políticas (D-0147 (WEB)). Construir alineado no es estar certificado.
-- **Registro de agentes construidos** (D-0136 (WEB)): `estudio/fichas/estado-de-construccion.md`. Hoy, todos en papel salvo Ego.
+- **Registro de agentes construidos** (D-0136 (WEB)): `estudio/fichas/estado-de-construccion.md`. **Komugi activo desde el 2026-11-02** (`.claude/agents/komugi.md`, seis skills en `gedo-mazo/skills/estudio-y-metodo/`, examen en `estudio/fichas/examenes/komugi.md`); los demás en papel salvo Ego.
 - **Ego, la base (fase 0, D-0113):** en `central/` (Python 3.12 con uv, sin bibliotecas de terceros para funcionar). `uv run python -m ego --config config.example.toml` arranca y dice «Ego listo: 5 proyectos», o dice en español por qué no. Tiene configuración validada, memoria SQLite con búsqueda por palabras, llaves desde `systemd-creds` o variables de entorno sin mostrarlas, personalidad aprobada (D-0114) y detector de llaves. Todavía no lee, no calcula ni habla por Telegram: eso llega en las fases 1 a 4.
 - **Ego, la lectura (fase 1, D-0119; cerrada el 2026-11-02 con la lectura real, D-0155):** `uv run python -m ego --config config.example.toml --leer` lee por GitHub, solo mirando, el cerebro, `estado-vivo`, los cuatro proyectos y `aloio-historial`, y muestra en español qué encontró de cada uno, sin enviar nada; `--buscar "palabras"` busca en lo leído. Solo descarga lo que cambió, guarda todo marcado como datos externos, avisa de órdenes escondidas (sin repetirlas) y solo puede escribir en `tablero/`. Necesita la llave `EGO_GITHUB_TOKEN`, que se escribe al abrir la terminal: en PowerShell, la que usa Gregory, con los tres pasos de `docs/planes/2026-10-30-fase-1.md` (E-0024); en Git Bash, `read -rs EGO_GITHUB_TOKEN && export EGO_GITHUB_TOKEN`. La llave es de solo lectura y no vence, por decisión de Gregory (D-0155). Los `.jsonl` del historial (más de 1 MB) se saltan: pendiente de decisión.
 - **Revisiones en cada sesión:** `scripts/verificar-cerebro.sh` revisa también Gedo Mazo (`scripts/revisar-gedo-mazo.js`, D-0112) y el código de Ego (pruebas, ruff y mypy, D-0113). No corren en GitHub por decisión de Gregory.
@@ -35,6 +35,7 @@ _Última actualización: 2026-11-02 · por: cierre de la sesión de la fase 1 de
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- Sesión del 2026-11-02, media mañana (Komugi construido y activo, D-0156, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1010.md`.
 - Sesión del 2026-11-02, media mañana (fase 1 de Ego cerrada con la llave de GitHub y la lectura real, en la PC): ver `docs/bitacora/sesiones/2026-11-02-0941.md`.
 - Sesión del 2026-11-02, mañana (decisiones de la web pasadas al registro, método v3 con medidor de contexto en los cuatro proyectos, una sola rama `main`, en la PC): ver `docs/bitacora/sesiones/2026-11-02-0913.md`.
 - Sesión del 2026-10-30, noche, al 2026-11-02 (fase 1 de Ego construida, método v2, decisiones de OpenBot pasadas, en la PC): ver `docs/bitacora/sesiones/2026-10-30-1746.md`.
@@ -59,7 +60,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1d. **Índice del cerebro y verificación (D-0083):** `INDICE.md` (se rehace con `node scripts/indice-cerebro.js`) y `scripts/verificar-cerebro.sh` al iniciar cada sesión. Mantener: al cerrar sesión, rehacer el índice.
 1e. **Decisiones de la web (2026-11-02):** pasadas a `DECISIONES.md` y aplicada la parte «Primero» de `docs/bitacora/web/lo-que-cambia-en-el-plan.md`. Faltan sus secciones 1 a 6 (plan, especificación de Ego, fichas, otros documentos y otros proyectos), en su orden.
 1g. **Avisar a la web** que el cerebro vive en `main` (D-0154) y **comprobar el medidor de contexto** (marcó 94 % y 100 % al final de la sesión del 2026-11-02; ver si el número es real).
-1f. **Komugi (D-0151), primero en la próxima sesión (lo eligió Gregory el 2026-11-02):** construirlo con la receta de D-0136 (WEB): escanear con SkillSpector `rules-distill`, `skill-stocktake`, `config-gc` y `context-and-decisions`, adaptar sus siete skills, examen y marcarlo «activo».
+1f. **Hecho el 2026-11-02: Komugi activo** (D-0151, D-0156). Pendiente: adaptar `diagram-design` cuando un agente tenga que dibujar un mapa; que Gregory diga si se suma al plan maestro la línea de D-0154 que propuso Komugi en su examen.
 2. **Etapa 1 (D-0107, D-0108):** especificación de Ego v1 y plan por entregas aprobados por ahora. **Pieza 0 en curso (D-0109, D-0110); fase 0 de Ego cerrada (D-0113).** Lo siguiente, en orden:
    - a. **Fase 2 de Ego v1 (cálculos):** la fase 1 se cerró el 2026-11-02 con la lectura real (D-0155). Antes de programarla: construir los ANBU que pida (propuesta pendiente, ver «Decisiones pendientes») y escribir su plan detallado.
    - b. **Gedo Mazo:** escanear con SkillSpector las 104 skills aprobadas que faltan (lista en `gedo-mazo/CATALOGO.md`) y los ocho borradores de RD. Al entrar a `skills/`, `scripts/revisar-gedo-mazo.js` les exige encabezado completo y su fila en el catálogo. Hecho el 2026-10-30: la revisión automática del catálogo (corre en cada sesión, D-0112).
