@@ -6,7 +6,12 @@ requires-python = "==3.12.*"
 dependencies = []
 
 [dependency-groups]
-dev = ["pytest==9.1.1", "ruff==0.17.0", "mypy==2.4.0"]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.17.0",
+    "mypy==2.4.0",
+    "coverage==7.16.2",
+]
 
 [tool.uv]
 # D-0113: nothing published in the last two weeks. Move only after a new vulnerability review.

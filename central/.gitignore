@@ -4,3 +4,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
+
+# Medición de cobertura (coverage, D-0157)
+.coverage
+htmlcov/
