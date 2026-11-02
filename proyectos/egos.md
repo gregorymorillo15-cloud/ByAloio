@@ -22,3 +22,7 @@
 
 ## Plan de dinero real (2026-10-27)
 Gregory prevé, en aproximadamente un mes, poner unos 200 USD reales en la parte que opera con ETFs. Las demás partes, más adelante y sin plazo. Rige la confirmación expresa y el tope de capital (D-0025).
+
+## Opciones pendientes de confirmar (2026-10-31)
+- **Sala de Freqtrade** (D-0131 (WEB)): un área propia del fondo donde el bot de criptomonedas Freqtrade opere tal como fue diseñado, aislado del fondo de ETF; primero con datos del pasado y en simulación. Pendiente de Gregory: aprobarla o no, qué exchange usar desde RD y cuánto dura la simulación.
+- De la misma revisión salen cinco ideas para el fondo (prueba de «mirar al futuro», órdenes sin llenar de E-0034, frenos por activo, comandos de Telegram y Kronos), que no dependen de la sala.

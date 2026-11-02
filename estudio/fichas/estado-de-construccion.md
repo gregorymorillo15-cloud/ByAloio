@@ -1,0 +1,57 @@
+# Estado de construcción de los agentes (D-0136 (WEB))
+
+Qué agentes ya existen de verdad y cuáles siguen solo en su ficha. Lo cuida Komugi. **Antes de planear cualquier tarea, se mira aquí** (regla de `/iniciar-sesion`, paso 6).
+
+- **en papel:** ficha aprobada, todavía sin construir.
+- **activo:** construido con la receta de D-0136 (WEB), punto 4: ficha pasada a `.claude/agents/`, skills revisadas con SkillSpector, examen de 3 a 5 preguntas aprobado. Se queda activo; no se guarda por falta de uso (D-0135 (WEB)).
+
+Construir un agente **no es una decisión nueva**: lo aprueba Kakashi (nivel 2) y Gregory recibe el aviso. Solo sube a Gregory lo que la ficha no tiene (skill nueva, permiso más alto, herramienta de pago), una tarea que no está en ninguna ficha o un riesgo alto de SkillSpector.
+
+Fichas completas: `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`.
+
+| Agente | Puesto | Departamento | Estado | Fecha | Tarea que lo pidió | Commit |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ego (Sukuna) | Agente central | — | en construcción (fase 0 cerrada el 2026-10-30) | | | |
+| Kakashi | Jefe de Construcción | Construcción | en papel | | | |
+| ANBU 1 · Planificador | Agente | Construcción | en papel | | | |
+| ANBU 2 · Arquitecto | Agente | Construcción | en papel | | | |
+| ANBU 3 · Explorador | Agente | Construcción | en papel | | | |
+| ANBU 4 · Guía de pruebas | Agente | Construcción | en papel | | | |
+| ANBU 5 · Revisor de Python | Agente | Construcción | en papel | | | |
+| ANBU 6 · Revisor de FastAPI | Agente | Construcción | en papel | | | |
+| ANBU 7 · Revisor web | Agente | Construcción | en papel | | | |
+| ANBU 8 · Revisor de base de datos | Agente | Construcción | en papel | | | |
+| ANBU 9 · Revisor de seguridad | Agente | Construcción | en papel | | | |
+| ANBU 10 · Cazador de fallas silenciosas | Agente | Construcción | en papel | | | |
+| ANBU 11 · Simplificador | Agente | Construcción | en papel | | | |
+| ANBU 12 · Resolvedor de errores | Agente | Construcción | en papel | | | |
+| ANBU 13 · Probador web | Agente | Construcción | en papel | | | |
+| ANBU 14 · Especialista SEO | Agente | Construcción | en papel | | | |
+| ANBU 15 · Documentador | Agente | Construcción | en papel | | | |
+| Jiraiya | Jefe de Comercial y marca | Comercial y marca | en papel | | | |
+| Hinata · Recepción | Agente | Comercial y marca | en papel | | | |
+| Nobara · Ventas | Agente | Comercial y marca | en papel | | | |
+| Sai · Contenido | Agente | Comercial y marca | en papel | | | |
+| Neji · Investigador de mercado | Agente | Comercial y marca | en papel | | | |
+| Shikamaru | Jefe de Clientes y entrega | Clientes y entrega | en papel | | | |
+| Sakura · Diagnóstico | Agente | Clientes y entrega | en papel | | | |
+| Killua · Propuestas | Agente | Clientes y entrega | en papel | | | |
+| Gon · Seguimiento de entrega | Agente | Clientes y entrega | en papel | | | |
+| Shoko · Soporte | Agente | Clientes y entrega | en papel | | | |
+| Nanami | Jefe de Finanzas | Finanzas | en papel | | | |
+| Mei Mei · Contador | Agente | Finanzas | en papel | | | |
+| Ijichi · Impuestos | Agente | Finanzas | en papel | | | |
+| Kurapika | Jefe de Legal y registro | Legal y registro | en papel | | | |
+| Beans · Formalización | Agente | Legal y registro | en papel | | | |
+| Cheadle · Contratos | Agente | Legal y registro | en papel | | | |
+| Netero | Jefe de Estudio y método | Estudio y método | en papel | | | |
+| Kite · Investigador, I+D | Agente | Estudio y método | en papel | | | |
+| Komugi · Memoria del cerebro | Agente | Estudio y método | en papel | | | |
+| Gojo | Jefe de Seguridad y auditoría | Seguridad y auditoría | en papel | | | |
+| Maki · Auditor | Agente | Seguridad y auditoría | en papel | | | |
+| Tengen · Guardia de operación | Agente | Seguridad y auditoría | en papel | | | |
+| Ging | Jefe de Desmonte | Desmonte | en papel | | | |
+| Dwun · Desmontador | Agente | Desmonte | en papel | | | |
+| Razor · Comparador | Agente | Desmonte | en papel | | | |
+
+Total: Ego y 41 agentes (8 jefes y 33 agentes). Al 2026-10-31: ninguno activo.

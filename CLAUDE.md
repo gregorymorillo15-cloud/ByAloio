@@ -87,6 +87,7 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - Rama `estado-vivo` → el estado de cada proyecto al momento.
 - `estudio/metodologia.md` y `estudio/metodo-aloio/` → el método ALOIO y su kit.
 - `docs/especificacion/ego-v1.md` y `central/CLAUDE.md` → Ego y las reglas de su código.
+- `estudio/ideas/` → **ideas a futuro** de Gregory (D-0125 (WEB)). Toda revisión de algo nuevo (repositorio, video, skill, herramienta) termina con «¿Sirve a una idea a futuro?» y, si sirve, se anota en la ficha de la idea.
 
 ## 9. Al iniciar y al cerrar una sesión (método ALOIO v1)
 0. El cerebro está conectado en vivo con los proyectos (D-0079): le avisan en cada subida y lo leen al iniciar. El arranque muestra la tabla de proyectos, sus avisos, lo que dejaron «Para el cerebro» (se incorpora en la sesión) y la verificación del cerebro (D-0083).
