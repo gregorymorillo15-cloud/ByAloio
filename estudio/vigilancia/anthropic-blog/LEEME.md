@@ -1,0 +1,3 @@
+# Vigilancia del blog de ingeniería de Anthropic (D-0140 (WEB))
+
+Cada lunes una tarea programada revisa `anthropic.com/engineering` («Engineering at Anthropic») desde la publicación anotada en `ULTIMA-REVISION`, y deja aquí una nota `AAAA-MM-DD.md` en español: qué publicó Anthropic, qué confirma de lo que ALOIO ya decidió, qué es nuevo y aprovechable (dónde y con un ejemplo del negocio), qué no conviene y si sirve a una idea a futuro. Solo lee: no instala ni decide nada; lo que valga la pena se le propone a Gregory. Cuando Kite (Investigador, I+D) esté construido, toma esta vigilancia y la tarea programada se apaga.
