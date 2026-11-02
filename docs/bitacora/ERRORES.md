@@ -16,6 +16,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0035 · 2026-11-02 · resuelto
+- **Síntoma**: al marcar los pasos 1 y 2 en el plan de la fase 2, la orden `python -` respondió «Python was not found» y el commit salió sin el plan marcado.
+- **Contexto**: cierre del paso 2 de la fase 2 de Ego, en la PC.
+- **Causa raíz**: en la PC de Gregory no hay Python suelto (solo el de `uv`, dentro de `central/`); `python` abre el aviso de la tienda de Windows. Además, la orden se encadenó con `;` y no con `&&`, así que el commit siguió aunque el paso anterior falló.
+- **Arreglo**: el plan se marcó con el editor y se guardó en un commit aparte.
+- **Lección**: en la PC, Python solo con `uv run python` desde `central/`; para editar documentos, el editor; encadenar con `&&` cuando el paso siguiente depende del anterior. (E-0024 es la otra cara: la terminal de Gregory es PowerShell.)
+
 ### E-0025 · 2026-11-02 · resuelto
 - **Síntoma**: el segundo escaneo de `construccion:error-handling` dio riesgo 0 pero revisó el 0 % del texto (aviso `static_parse_limit`); sin el 100 % la skill no puede entrar a Gedo Mazo.
 - **Contexto**: adaptación de las skills de los ANBU 1, 4, 5, 9 y 15 para la fase 2 de Ego.
