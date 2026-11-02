@@ -46,6 +46,7 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-11-02-soup.md` (idea nueva `estudio/ideas/modelos-propios.md`) | D-0148 (WEB) | Sí, el 2026-11-02 (VS Code). |
 | `errores-2026-10-31.md` (para `ERRORES.md`) | E-0016 (WEB) a E-0019 (WEB) | Sí, el 2026-11-02 (VS Code): E-0016 a E-0018 (WEB) pasaron a E-0021 a E-0023 (WEB); E-0019 (WEB) conserva su número. |
 | `errores-2026-11-02.md` (para `ERRORES.md`) | E-0020 (WEB) | Sí, el 2026-11-02 (VS Code); deja resuelta E-0018 de la PC. |
+| `decisiones-2026-11-02-contexto.md` (barra de contexto y aviso al 50 %; scripts y configuración ya puestos) | D-0153 (WEB) | No |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md` y `docs/bitacora/sesiones/2026-10-31-2118-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 

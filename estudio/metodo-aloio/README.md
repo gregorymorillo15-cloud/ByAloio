@@ -10,8 +10,9 @@ Este kit es lo que se copia a cada repositorio para que trabaje con el método A
 | `plantillas/bitacora/` | `docs/bitacora/` | Estado, decisiones, errores, historia y plantilla de diario |
 | `plantillas/PLAN.md` | `docs/PLAN.md` | Fases con «Terminado significa» |
 | `plantillas/claude/commands/` | `.claude/commands/` | `/iniciar-sesion` y `/cerrar-sesion` |
-| `plantillas/claude/settings-gancho.json` | se **une** a `.claude/settings.json` (sin borrar lo que tenga) | Arranque automático |
+| `plantillas/claude/settings-gancho.json` | se **une** a `.claude/settings.json` (sin borrar lo que tenga) | Arranque automático, barra con el porcentaje de contexto y aviso al 50 % (D-0153 (WEB)) |
 | `plantillas/scripts/session-start.sh` | `scripts/session-start.sh` | Lo que se carga al abrir Claude Code |
+| `plantillas/scripts/contexto.js` y `contexto.test.js` | `scripts/contexto.js` y `scripts/contexto.test.js` | Mide cuánto de la ventana de contexto está lleno y, desde el 50 %, hace que el agente recomiende cerrar la sesión (D-0153 (WEB)); necesita Node |
 | `plantillas/seccion-claude.md` | se agrega al final del `CLAUDE.md` del proyecto | Reglas del método |
 | `regularizar/<proyecto>.md` | `REGULARIZAR-METODO-ALOIO.md` en la raíz del proyecto | Instrucciones a la medida de ese proyecto |
 
