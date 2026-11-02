@@ -28,6 +28,32 @@ def test_rejects_escapes(tmp_path: Path, relative: str) -> None:
     assert not (tmp_path.parent / "CLAUDE.md").exists()
 
 
+@pytest.mark.parametrize(
+    "relative",
+    [
+        "ego/informe.md:oculto",
+        "a:b/x.md",
+        "CON",
+        "ego/nul.txt",
+        "Com1.md",
+        "lpt9",
+        "ego/AUX/x.md",
+        "x.md.",
+        "x.md ",
+    ],
+)
+def test_rejects_windows_traps(tmp_path: Path, relative: str) -> None:
+    with pytest.raises(WriteForbiddenError):
+        write_board_file(tmp_path, relative, "x")
+    assert list(tmp_path.rglob("*")) == []
+
+
+@pytest.mark.parametrize("relative", ["ego/consola.md", "ego/nulo.md", "ego/com10.md"])
+def test_allows_similar_safe_names(tmp_path: Path, relative: str) -> None:
+    target = write_board_file(tmp_path, relative, "hola")
+    assert target.read_text(encoding="utf-8") == "hola"
+
+
 def test_rejects_board_as_file(tmp_path: Path) -> None:
     (tmp_path / "tablero").write_text("soy un archivo", encoding="utf-8")
     with pytest.raises(WriteForbiddenError):

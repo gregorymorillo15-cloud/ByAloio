@@ -5,6 +5,17 @@ from __future__ import annotations
 from pathlib import Path
 
 BOARD_DIR = "tablero"
+# Device names Windows reserves in every folder, with or without an extension.
+_RESERVED = frozenset(
+    {"CON", "PRN", "AUX", "NUL"} | {f"{p}{n}" for p in ("COM", "LPT") for n in range(1, 10)}
+)
+
+
+def _is_windows_trap(part: str) -> bool:
+    """A ':' (hidden stream), a trailing dot or space (Windows drops it) or a reserved name."""
+    if ":" in part or part.endswith((".", " ")):
+        return True
+    return part.split(".", 1)[0].rstrip(" ").upper() in _RESERVED
 
 
 class WriteForbiddenError(Exception):
@@ -23,6 +34,9 @@ def write_board_file(root: Path, relative: str, text: str) -> Path:
         raise WriteForbiddenError(relative)
     requested = Path(relative)
     if requested.is_absolute() or requested.drive or requested.root:
+        raise WriteForbiddenError(relative)
+    # Checked on the text of each part, so Linux refuses exactly what Windows would mangle.
+    if any(_is_windows_trap(part) for part in relative.split("/")):
         raise WriteForbiddenError(relative)
     board = root / BOARD_DIR
     if board.is_symlink() or (board.exists() and not board.is_dir()):
