@@ -120,10 +120,10 @@ Plan detallado: `docs/planes/2026-10-30-fase-1.md` (D-0119). 320 pruebas; revisi
 **Terminado significa**: pasan las comprobaciones 2, 3, 5 y 7e de la especificación (§6); una lectura real del cerebro, de `estado-vivo` y de los cuatro repositorios, sin enviar nada, muestra en la terminal qué encontró de cada uno, y una búsqueda de prueba en el cerebro encuentra el documento correcto.
 
 ### Fase 2 · Cálculos
-_En construcción con `docs/planes/2026-11-02-fase-2.md`: pasos 1 (cobertura) y 2 (candado de escritura) hechos el 2026-11-02; sigue el paso 4._
+_En construcción con `docs/planes/2026-11-02-fase-2.md`: pasos 1 (cobertura), 2 (candado de escritura) y 4 (repositorio de prueba con siete casos, `central/tests/casos/`) hechos el 2026-11-02; sigue el paso 5._
 - [ ] Días desde la última tarea cerrada, porcentaje de la fase, cambios frente a tareas cerradas, estado de las pruebas y próximo cobro.
 - [ ] Semáforo (D-0044) y días que faltan para cada meta; FALTA cuando el dato no está escrito.
-- [ ] Repositorios de prueba con `ESTADO.md` y `PLAN.md` conocidos para las pruebas.
+- [x] Repositorios de prueba con `ESTADO.md` y `PLAN.md` conocidos para las pruebas (paso 4, 2026-11-02: siete casos en `central/tests/casos/`, resultados fijos en `central/tests/esperados.py`).
 
 **Terminado significa**: pasa la comprobación 1 (§6); todo lo que calcula tiene pruebas con casos extremos (proyecto vacío, fechas raras, plan sin casillas) y cobertura de al menos 95 %.
 
