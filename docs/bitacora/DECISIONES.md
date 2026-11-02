@@ -1685,5 +1685,5 @@ Gregory: «sí es bueno trabajar en ramas aparte, pero una vez probado que funci
 - **Cómo funciona:** al iniciar, con el objetivo confirmado, se crea `trabajo/AAAA-MM-DD-HHMM` desde `main` (`/iniciar-sesion`, paso 7b). Al cerrar, si las pruebas pasan y la revisión del cerebro no da avisos de código, se une a `main`, se vuelve a probar en `main`, se sube y se borra la rama (`/cerrar-sesion`, paso 9). Si algo falla, la rama se sube aparte y `main` no se toca.
 - **Sesión que no se cerró:** su rama queda; al abrir la siguiente se le avisa a Gregory y se une o se descarta con su «sí».
 - **Hoy:** los cambios de los pasos 1 y 2 de la fase 2 se hicieron en `main` antes de esta decisión; están probados (348 pruebas pasan) y no se mueven.
-- **Pendiente:** llevar la misma regla al kit del método y a los cuatro proyectos a la vez (D-0154), con la confirmación de Gregory antes de cada subida.
+- **Kit v4 (hecho el mismo día, a pedido de Gregory):** método (`estudio/metodologia.md` §4), comandos de plantilla del kit y guía `estudio/metodo-aloio/regularizar/v4.md`. **Pendiente:** dejarla como `REGULARIZAR-METODO-ALOIO.md` en los cuatro proyectos a la vez (D-0154), con la confirmación de Gregory antes de cada subida.
 - **Provisional:** sí, como todo lo aprobado «por ahora».

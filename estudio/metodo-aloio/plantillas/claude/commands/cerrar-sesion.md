@@ -11,7 +11,7 @@ Sigue el cierre de sesión del método ALOIO. No digas que la sesión está cerr
 6. **Historia:** si se cerró una fase, agrega su resumen a `docs/bitacora/historia.md`.
 7. **Estado:** reescribe `docs/bitacora/ESTADO.md` (fase, semáforo, próximos pasos concretos, bloqueos, decisiones pendientes).
 8. **Documentación:** si cambió un comportamiento, actualiza los documentos que correspondan.
-9. **Guardar y subir:** commit `cierre de sesión AAAA-MM-DD` y sube a GitHub todo lo pendiente. Después corre `bash scripts/cerebro.sh avisar`: debe decir «Cerebro avisado» o que el cerebro ya tenía el estado (la subida lo avisa sola). Si dice AVISO, dímelo.
+9. **Guardar y subir:** commit `cierre de sesión AAAA-MM-DD` en la rama de trabajo. **Unir a `main` solo si todo está bien (D-0159 del cerebro):** si las pruebas del paso 1 pasan, trae lo nuevo de `main`, une la rama a `main`, vuelve a correr las pruebas en `main`, sube `main` a GitHub y borra la rama de trabajo. Si algo falla, no se une: la rama se sube tal cual a GitHub, `main` queda como estaba y me dices qué falló. Después corre `bash scripts/cerebro.sh avisar`: debe decir «Cerebro avisado» o que el cerebro ya tenía el estado (la subida lo avisa sola). Si dice AVISO, dímelo.
 10. **Resumen para Gregory:** 3 a 5 líneas en español llano: qué se hizo, qué falta y qué necesita decidir.
 
 $ARGUMENTS

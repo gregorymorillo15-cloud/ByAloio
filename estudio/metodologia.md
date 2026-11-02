@@ -53,6 +53,7 @@ Si el proyecto ya tenía su plan o su especificación con otro nombre (por ejemp
 - **Durante:** cada error resuelto va a `ERRORES.md` en el momento, con su causa; cada decisión, a `DECISIONES.md`.
 - **`/cerrar-sesion`:** verifica (pruebas, revisión de código), actualiza la bitácora, escribe el diario, reescribe `ESTADO.md`, guarda y sube a GitHub y da un resumen de 3 a 5 líneas.
 - Si una sesión se cortó sin cierre, la siguiente lo detecta y lo reconstruye antes de seguir.
+- **Rama de trabajo por sesión (D-0159):** con el objetivo confirmado se crea `trabajo/AAAA-MM-DD-HHMM` desde `main` y se trabaja ahí. Al cerrar, si las pruebas pasan, se une a `main`, se prueba otra vez en `main`, se sube y se borra la rama; si algo falla, `main` no se toca y la rama se sube aparte. Así `main`, que es lo que leen el cerebro y los demás, solo recibe trabajo probado.
 - **«Trae lo nuevo de GitHub»:** el agente revisa si hay cambios sin subir (si los hay, pregunta), trae, y si llegó una versión nueva del método la aplica con el procedimiento de `estudio/metodo-aloio/README.md`.
 
 ## 5. Ego y el proyecto
