@@ -1666,3 +1666,16 @@ Los exámenes de ANBU 1 y 4 encontraron siete datos que la fase 2 (cálculos) ne
 - **Para aplicar** (en el plan de la fase 2; por la sección 10 de `CLAUDE.md`, los documentos del cerebro se proponen, no se editan sueltos): especificación §2.2 (puntos 2, 3, 6 y 7); plantilla `ESTADO.md` del kit (líneas de los puntos 3 y 4) y la skill `bitacora-aloio` (fecha al marcar una casilla), que van a los cuatro proyectos a la vez (D-0154); la tabla de `clientes/README.md`; `coverage` en `central/pyproject.toml`, después del «sí» de Gregory.
 - **Instalación (2026-11-02):** Gregory dio su «sí» con la revisión de fallos conocidos (ninguno en OSV ni en los avisos de GitHub del autor; sin dependencias). Instalada `coverage==7.16.2` (27-sep-2026, más de dos semanas, dentro de `exclude-newer` de D-0113) en el grupo de desarrollo de `central/`. Primera medida: 96 % (1102 líneas, 41 sin probar).
 - **Provisional:** sí, como todo lo aprobado «por ahora»; se ajusta con el uso.
+
+
+## D-0158 · 2026-11-02 · Plan de la fase 2 de Ego aprobado; sus siete precisiones, elegidas por la IA
+Gregory aprobó el plan detallado de la fase 2 (`docs/planes/2026-11-02-fase-2.md`, escrito por ANBU 1) y pidió que la IA eligiera las siete precisiones que el plan propone. Se eligió en todas la recomendación del plan:
+1. **Fase actual:** la primera fase del plan, en orden, que tiene casillas y al menos una sin marcar; si todas están completas, la última, al 100 %. (No se toma del renglón «Fase del plan» de `ESTADO.md`, que se escribe a mano y puede quedar viejo.)
+2. **Porcentaje:** se redondea hacia abajo y cuenta todas las casillas de la fase, también las que van con sangría; nunca sale 100 % con algo pendiente.
+3. **«Últimos 5 días»** incluye el quinto día.
+4. **Plan sin tareas cerradas:** los días dicen FALTA y el semáforo sale amarillo («todavía no hay tareas cerradas en el plan»). Sin `PLAN.md` no hay color: «FALTA: no hay PLAN.md», y no se guarda en la historia del semáforo.
+5. **Proyecto con cambios que el cerebro no sabe:** el color se calcula con lo último que tiene, con el aviso primero y la marca «con datos del <fecha>».
+6. **ByAloio también lleva semáforo y porcentaje**, con el `docs/PLAN.md` y el `docs/bitacora/ESTADO.md` del cerebro.
+7. **Clientes pagados:** cuenta las filas de la tabla con fecha de pago válida; una meta se cumple si hay tantos pagos con fecha anterior o igual a su fecha límite; una fecha ilegible no cuenta y sale una nota. Sin la tabla sale FALTA (no 0); en modo pruebas, «FALTA (modo pruebas: no se leen los clientes)».
+- **Sigue pendiente:** la respuesta de Gregory a la propuesta del paso 3 del plan (cambios a documentos del cerebro y del kit). No frena la construcción.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
