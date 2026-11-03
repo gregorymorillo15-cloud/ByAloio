@@ -8,10 +8,13 @@ Ideas de Gregory que todavía no son proyecto: no tienen fecha ni plan, pero el 
 | --- | --- | --- | --- | --- |
 | ALOIO Academy | `aloio-academy.md` | 2026-10-31 | 8 de 9: 7 encontradas y 1 lista como regla (ninguna probada); falta la validez de los títulos | Juntando piezas |
 | Kage Bunshin (replicar el sistema de ALOIO en otras empresas) | `kage-bunshin.md` | 2026-10-30 | 3 de 6 (ninguna probada) | Juntando piezas |
-| Domvicio (apuestas con juegos tradicionales dominicanos de mesa) | `domvicio.md` | 2026-10-31 | 1 de 7 (ninguna probada); falta lo legal, que puede bloquearla | Juntando piezas |
+| Domvicio (apuestas con juegos tradicionales dominicanos de mesa) | `domvicio.md` | 2026-10-31 | 3 de 7 (ninguna probada; lo avanzado en abril, encontrado el 2026-11-02); falta lo legal, que puede bloquearla | Juntando piezas |
 | Auditoría de agentes de IA para empresas (servicio) | `auditoria-de-agentes-de-ia.md` | 2026-11-01 | 3 de 5 (ninguna probada); faltan contrato, manejo de datos y precio | Juntando piezas |
 | Preparación ISO para clientes (servicio) | `preparacion-iso-para-clientes.md` | 2026-11-01 | 3 de 5 (1 lista, 2 encontradas); faltan la credencial de Gregory y precio y contrato | Juntando piezas |
 | Modelos de IA propios (entrenados por ALOIO) | `modelos-propios.md` | 2026-11-02 | 3 de 5 (ninguna probada); faltan los datos y el permiso de los clientes | Juntando piezas |
+| «¿Qué pasó?», canal de noticias automatizado | `canal-de-noticias-que-paso.md` | 2026-11-02 (idea de abril) | 3 de 5 (ninguna probada); falta verificar noticias y publicar | Juntando piezas |
+| Canales de contenido hechos con IA | `canales-de-contenido-con-ia.md` | 2026-11-02 (Gems y Flow de 2026) | 2 de 4 (ninguna probada); faltan publicación y reglas de las plataformas | Juntando piezas |
+| Videos de producto con IA para comercios | `videos-de-producto.md` | 2026-11-02 (Gems de 2026) | 3 de 4 (ninguna probada); falta precio y contrato | Juntando piezas |
 
 ## Cómo es cada ficha de idea
 1. **La idea en palabras de Gregory** (sin agregar nada que él no dijo).
