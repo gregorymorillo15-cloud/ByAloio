@@ -18,7 +18,7 @@ from datetime import date
 TIME_WORDS = frozenset({"hoy", "ayer", "anteayer", "mañana"})
 
 _HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
-FENCE_RE = re.compile(r"^ {0,3}(```|~~~)")
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 _PHASE_RE = re.compile(r"^Fase\b")
 _BOX_RE = re.compile(r"^[ \t]*- \[([ xX])\](?:[ \t]+(.*))?$")
 # Only digits and separators: `2026-02-30`, `30-10-2026`, `2026/11/02`; not `D-0044` nor `3D`.
@@ -45,6 +45,23 @@ class Plan:
     notes: tuple[str, ...]
 
 
+def next_fence(fence: str | None, line: str) -> tuple[bool, str | None]:
+    """Whether `line` is a code block mark, and the block still open after it.
+
+    As in CommonMark, only a mark of the same character, as long or longer and with nothing after it,
+    closes the block: «```js» inside a ```` block is part of the example.
+    """
+    mark = FENCE_RE.match(line)
+    if mark is None:
+        return False, fence
+    run, rest = mark.group(1), mark.group(2)
+    if fence is None:
+        return True, run
+    if run[0] == fence[0] and len(run) >= len(fence) and not rest.strip():
+        return True, None
+    return True, fence
+
+
 def parse_plan(text: str, today: date) -> Plan:
     """Phases and boxes of a PLAN.md; boxes outside a `### Fase …` section are not counted."""
     phases: list[Phase] = []
@@ -58,14 +75,8 @@ def parse_plan(text: str, today: date) -> Plan:
 
     fence: str | None = None
     for line in text.removeprefix("\ufeff").replace("\r\n", "\n").split("\n"):
-        mark = FENCE_RE.match(line)
-        if mark:
-            if fence is None:
-                fence = mark.group(1)
-            elif mark.group(1) == fence:
-                fence = None
-            continue
-        if fence is not None:
+        is_mark, fence = next_fence(fence, line)
+        if is_mark or fence is not None:
             continue
         heading = _HEADING_RE.match(line)
         if heading:

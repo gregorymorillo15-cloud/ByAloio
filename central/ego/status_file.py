@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from typing import Literal
 
-from ego.plan import FENCE_RE
+from ego.plan import next_fence
 
 WAIT_LABEL = "Esperando del cliente"
 BILLING_LABEL = "Próximo cobro (solo clientes)"
@@ -40,7 +40,18 @@ _ISO_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$", re.ASCII)
 _CURRENCY = r"(?:USD|US\$|RD\$|\$)"
 _FIGURE = r"[0-9]+(?:[.,][0-9]+)*"
 # A figure with its currency on exactly one side: `300 USD`, `RD$ 15,000`, `1.500,50 USD` (D-0166).
-_AMOUNT_RE = re.compile(rf"^(?:{_CURRENCY}[ \t]*{_FIGURE}|{_FIGURE}[ \t]*{_CURRENCY})$", re.IGNORECASE)
+_AMOUNT_RE = re.compile(
+    rf"^(?:{_CURRENCY}[ \t]*{_FIGURE}|{_FIGURE}[ \t]*{_CURRENCY})$", re.IGNORECASE | re.ASCII
+)
+# The kit template's own examples (estudio/metodo-aloio/plantillas/bitacora/ESTADO.md): never real.
+_TEMPLATE_BILLING_DUE = date(2026, 11, 10)
+_TEMPLATE_BILLING_FIGURE = "250"
+_TEMPLATE_WAIT_SINCE = (2026, 11, 1, 11, 0)
+_TEMPLATE_WAIT_WHAT = "las fotos de los productos"
+_TEMPLATE_RE = re.compile(r"_\(|aaaa-mm-dd|(?:ej|emplo)\.?\s*:")
+# Invisible fillers that are not format characters (Cf) nor marks (Mn, Me).
+_FILLERS = frozenset(map(chr, (0x115F, 0x1160, 0x2800, 0x3164, 0xFFA0)))
+_MILESTONE_EXTRA = frozenset("¡¿«»“”‘’–—·°ºª€£")
 # «falta» not followed by a letter: `FALTA.`, `_FALTA_`, `falta definir`, but never «Faltante».
 _FALTA_RE = re.compile(r"^falta(?![^\W\d_])", re.IGNORECASE)
 
@@ -72,17 +83,11 @@ def _values(text: str, label: str) -> list[str] | Missing:
     seen_label = False
     fence: str | None = None
     for line in text.removeprefix("\ufeff").replace("\r\n", "\n").split("\n"):
-        mark = FENCE_RE.match(line)
-        if mark is not None:
-            if fence is None:
-                fence = mark.group(1)
-            elif mark.group(1) == fence:
-                fence = None
-            continue
-        if fence is not None:
+        is_mark, fence = next_fence(fence, line)
+        if is_mark or fence is not None:
             continue
         if len(line) > MAX_LINE_LENGTH:
-            if label in line:
+            if f"**{label}" in line:
                 too_long = f"más de {MAX_LINE_LENGTH} caracteres"
                 return Missing(reason=f"la línea «{label}» es demasiado larga ({too_long})")
             continue
@@ -106,16 +111,36 @@ def _without_hint(value: str) -> str:
     return value
 
 
+def _plain(text: str) -> str:
+    """`text` as it is seen: NFKC, without invisible characters, with single spaces."""
+    seen = unicodedata.normalize("NFKC", text)
+    hidden = {"Cf", "Mn", "Me"}
+    kept = (char for char in seen if unicodedata.category(char) not in hidden and char not in _FILLERS)
+    return " ".join("".join(kept).split())
+
+
 def _is_template(value: str) -> bool:
     """The template hint left in the value, even cut on both sides (the hint is never a real value)."""
-    folded = value.casefold()
-    return "_(" in value or "aaaa-mm-dd" in folded or "ejemplo:" in folded
+    return _TEMPLATE_RE.search(_plain(value).casefold()) is not None
+
+
+def _is_readable(milestone: str) -> bool:
+    """Only plain ASCII, Latin letters and a few Spanish signs: a look-alike letter is not read."""
+    return all(
+        " " <= char <= "~"
+        or char in _MILESTONE_EXTRA
+        or (char.isalpha() and unicodedata.name(char, "").startswith("LATIN"))
+        for char in unicodedata.normalize("NFKC", milestone)
+    )
 
 
 def _is_falta(text: str) -> bool:
-    """`text` starts with the word «falta» in any writing: bold, italics, invisible characters."""
-    visible = "".join(char for char in text if unicodedata.category(char) != "Cf")
-    return _FALTA_RE.match(visible.lstrip("*_ \t")) is not None
+    """`text` says FALTA (D-0171): it starts with the word «falta» after any signs, in any writing,
+    or it has the word FALTA in capitals anywhere, even with its letters apart."""
+    plain = _plain(text)
+    start = next((index for index, char in enumerate(plain) if char.isalnum()), len(plain))
+    letters = "".join(char for char in plain if char.isalnum())
+    return _FALTA_RE.match(plain[start:]) is not None or "FALTA" in letters
 
 
 def _shown_date(since: str) -> str:
@@ -154,6 +179,8 @@ def _wait(value: str, tz: timezone) -> ClientWait | None | Missing:
     what, since = found.group(1).strip(), found.group(2).strip()
     if not what:
         return Missing(reason="falta qué se espera del cliente antes de «· desde»")
+    if _plain(what).casefold() == "nada":
+        return Missing(reason="la línea «Esperando del cliente» dice «nada» y a la vez una fecha")
     when = _WAIT_SINCE_RE.match(since)
     if when is None:
         shown = _shown_date(since)
@@ -163,6 +190,9 @@ def _wait(value: str, tz: timezone) -> ClientWait | None | Missing:
         start = datetime(year, month, day, hour, minute, tzinfo=tz)
     except ValueError:
         return Missing(reason=f"la fecha de la espera no existe (dice «{since}»)")
+    is_example = _plain(what).casefold() == _TEMPLATE_WAIT_WHAT
+    if is_example and (year, month, day, hour, minute) == _TEMPLATE_WAIT_SINCE:
+        return Missing(reason="la línea «Esperando del cliente» es el ejemplo de la plantilla")
     return ClientWait(what=" ".join(what.split()), since=start)
 
 
@@ -187,12 +217,17 @@ def _billing(value: str) -> Billing | Literal["no aplica"] | Missing:
     if len(parts) != 3:
         return Missing(reason="el próximo cobro no tiene la forma «hito · monto USD · AAAA-MM-DD»")
     milestone, amount, due = parts
-    if not milestone.strip("*_ \t"):
+    if not any(char.isalnum() for char in _plain(milestone)):
         return Missing(reason="el próximo cobro no dice el hito")
+    if not _is_readable(milestone):
+        return Missing(reason="el hito del próximo cobro trae caracteres que no se pueden leer")
     if _is_falta(milestone):
         return Missing(reason="el proyecto escribió FALTA en el hito del próximo cobro")
     if not _AMOUNT_RE.match(amount):
         return Missing(reason="el monto del próximo cobro no tiene forma de cifra con su moneda a un lado")
+    figure = "".join(char for char in amount if char.isdigit()).lstrip("0")
+    if not figure:
+        return Missing(reason="el monto del próximo cobro es cero")
     written = _ISO_DATE_RE.match(due)
     if written is None:
         return Missing(reason="la fecha del próximo cobro no tiene la forma AAAA-MM-DD")
@@ -200,4 +235,7 @@ def _billing(value: str) -> Billing | Literal["no aplica"] | Missing:
         day = date(*(int(part) for part in written.groups()))
     except ValueError:
         return Missing(reason=f"la fecha del próximo cobro no existe (dice «{due}»)")
+    is_example = figure == _TEMPLATE_BILLING_FIGURE and "USD" in amount.upper()
+    if is_example and day == _TEMPLATE_BILLING_DUE:
+        return Missing(reason="la línea «Próximo cobro» es el ejemplo de la plantilla")
     return Billing(milestone=" ".join(milestone.split()), amount=amount, due=day)
