@@ -9,7 +9,7 @@ _Causas que se han repetido 2 o más veces._
 
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
-- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010 y E-0015). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta, y abrir el resultado real (el video, no solo el informe).
+- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017 y E-0018). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
 
@@ -25,10 +25,16 @@ _Causas que se han repetido 2 o más veces._
 
 <!-- Añadir entradas nuevas arriba. Siguiente id: E-0017 -->
 
-### E-0019 · 2026-11-03 · resuelto a medias (falta el arranque automático)
+### E-0020 · 2026-11-03 · resuelto
+- **Síntoma**: un guardado de la sesión incluyó 18 archivos de `work/proyectos/japon-fase2/`: las transcripciones de las voces de la asesora y un `project.json` con rutas de la PC. Se vio antes de subirlo.
+- **Causa raíz**: al abrir la app para probar el botón, el bloque de la fase 2 (Gemini, E-0015) escribió su proyecto dentro del repositorio (`main/index.ts`, ruta fija `work/proyectos/japon-fase2`), y `work/` no estaba en `.gitignore`. El guardado se hizo con `git add -A` sin mirar la lista.
+- **Arreglo**: se deshizo el guardado sin subirlo, se sacó `work/` y se añadió `/work/` a `.gitignore`. Los archivos siguen en la PC.
+- **Lección**: antes de cada guardado, leer la lista de archivos (`git status`), sobre todo después de abrir la app o correr algo que escriba datos.
+
+### E-0019 · 2026-11-03 · resuelto
 - **Síntoma**: Gregory: «no veo que estén trabajando los agentes de ALOIO». Al abrir el proyecto no estaba ninguno de los 7 agentes construidos (Kakashi, Komugi, ANBU 1, 4, 5, 9 y 15); hubo que llamarlos a mano con su ficha.
 - **Causa raíz**: los agentes solo existen en `.claude/agents/` del cerebro. D-0038 dice que el kit del método los copia a cada proyecto, pero esa pieza nunca se hizo.
-- **Arreglo** (D-0031): `~/.claude/hooks/aloio-agentes.mjs` instala los agentes del cerebro en `~/.claude/agents/` (disponibles en todos los proyectos), con un aviso de dónde están sus fichas y skills. Probado: instala los 7. **Falta**: engancharlo al arranque de cada sesión. El control de seguridad de Claude Code no deja que un agente se añada tareas automáticas; Gregory lo añade con `/hooks`.
+- **Arreglo** (D-0031): `~/.claude/hooks/aloio-agentes.mjs` instala los agentes del cerebro en `~/.claude/agents/` (disponibles en todos los proyectos). Gregory lo enganchó al arranque con `/hooks` (el control de seguridad no deja que un agente se añada tareas automáticas). ANBU 9 lo devolvió y se corrigió; solo instala versiones aprobadas por Gregory.
 - **Lección**: si se construye un agente y no se usa en los proyectos, no sirve para nada. Al iniciar sesión, el paso 6b debe usar los agentes de verdad, no solo nombrarlos.
 
 ### E-0018 · 2026-11-03 · resuelto

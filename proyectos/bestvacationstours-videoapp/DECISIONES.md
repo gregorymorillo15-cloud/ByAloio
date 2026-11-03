@@ -194,4 +194,4 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   - Los nombres de archivo raros se saltan y hay un tope de tamaño.
   - Sin red: usa la copia del cerebro que ya mantiene `cerebro.sh`. Arranca en 0,3 s, cuando con `git pull` tardaba de 8 a 17 s.
   - Durante la prueba con el cerebro real, las 7 copias se quitaron por los finales de línea de Windows; se corrigió y se volvieron a instalar.
-- **Pendiente de Gregory (recomendación de ANBU 9):** que los agentes se instalen solo cuando él apruebe una versión del cerebro (una etiqueta o una huella por ficha), en vez de con cada cambio.
+- **Aprobación por versión (Gregory: «apruebo tu recomendación sobre la aprobación de los agentes»):** solo se instala la versión de cada ficha cuya huella aprobó Gregory, guardada en `~/.aloio/agentes-aprobados.json`, fuera del cerebro. Si una ficha cambia, sigue la copia aprobada y el arranque avisa de que hay una versión esperando su «sí». Con su «sí», se aprueba con `node ~/.claude/hooks/aloio-agentes.mjs --aprobar`. El 2026-11-03 se aprobaron las 7 fichas actuales.
