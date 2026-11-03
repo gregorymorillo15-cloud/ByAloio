@@ -14,6 +14,7 @@ Ideas de Gregory que todavía no son proyecto: no tienen fecha ni plan, pero el 
 | Modelos de IA propios (entrenados por ALOIO) | `modelos-propios.md` | 2026-11-02 | 3 de 5 (ninguna probada); faltan los datos y el permiso de los clientes | Juntando piezas |
 | «¿Qué pasó?», canal de noticias automatizado | `canal-de-noticias-que-paso.md` | 2026-11-02 (idea de abril) | 3 de 5 (ninguna probada); falta verificar noticias y publicar | Juntando piezas |
 | Canales de contenido hechos con IA | `canales-de-contenido-con-ia.md` | 2026-11-02 (Gems y Flow de 2026) | 2 de 4 (ninguna probada); faltan publicación y reglas de las plataformas | Juntando piezas |
+| Pruebas de intrusión autorizadas (servicio; agente Toji, D-0172) | `pruebas-de-intrusion.md` | 2026-11-03 | 2 de 6 (ninguna probada); faltan la ficha de Toji, el permiso tipo, el entorno de pruebas y el precio | Juntando piezas |
 | Videos de producto con IA para comercios | `videos-de-producto.md` | 2026-11-02 (Gems de 2026) | 3 de 4 (ninguna probada); falta precio y contrato | Juntando piezas |
 
 ## Cómo es cada ficha de idea

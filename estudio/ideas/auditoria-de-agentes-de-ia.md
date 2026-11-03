@@ -22,7 +22,7 @@ Al revisar Agent Beacon, Gregory: «me gusta lo de ofrecer servicios con él, ta
 | # | Pieza | Estado | Qué hay |
 | --- | --- | --- | --- |
 | 6 | Un caso propio que mostrar: usar el registro en los agentes de ALOIO primero | falta | Cuando Gregory use varias herramientas (Claude Code, Codex, Gemini CLI, D-0141 (WEB)) |
-| 7 | Reglas para detectar conductas de riesgo (borrar en producción, leer claves, subir datos afuera) | encontrada | Beacon trae reglas de detección para herramientas de seguridad (carpeta `rules/`); por revisar |
+| 7 | Reglas para detectar conductas de riesgo (borrar en producción, leer claves, subir datos afuera) | encontrada | Beacon trae reglas de detección para herramientas de seguridad (carpeta `rules/`); por revisar. También la categoría `ai` (seguridad de IA) de Claude-Red (`pruebas-de-intrusion.md`, D-0172) |
 
 ## Piezas encontradas (fuentes)
 | Fecha | Qué | Fuente y licencia | Pieza | Dónde se revisó |
