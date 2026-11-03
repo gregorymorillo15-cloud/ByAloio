@@ -3,7 +3,7 @@
 Qué agentes ya existen de verdad y cuáles siguen solo en su ficha. Lo cuida Komugi. **Antes de planear cualquier tarea, se mira aquí** (regla de `/iniciar-sesion`, paso 6).
 
 - **en papel:** ficha aprobada, todavía sin construir.
-- **activo:** construido con la receta de D-0136 (WEB), punto 4: ficha pasada a `.claude/agents/`, skills revisadas con SkillSpector, examen de 3 a 5 preguntas aprobado. Se queda activo; no se guarda por falta de uso (D-0135 (WEB)).
+- **activo:** construido con la receta de D-0136 (WEB), punto 4: ficha pasada a `.claude/agents/`, skills revisadas con SkillSpector, examen aprobado según `estudio/fichas/examenes/REGLAS.md` (a ciegas, con examinador aparte, de 8 a 10 preguntas; D-0170 (WEB)). Los exámenes del 2026-11-02 son la primera versión y se repiten con esas reglas. Se queda activo; no se guarda por falta de uso (D-0135 (WEB)).
 
 Construir un agente **no es una decisión nueva**: lo aprueba Kakashi (nivel 2) y Gregory recibe el aviso. Solo sube a Gregory lo que la ficha no tiene (skill nueva, permiso más alto, herramienta de pago), una tarea que no está en ninguna ficha o un riesgo alto de SkillSpector.
 

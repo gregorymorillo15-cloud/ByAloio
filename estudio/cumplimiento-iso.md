@@ -40,7 +40,7 @@ _Creado el 2026-11-01. Lo cuidan **Kurapika** (políticas y privacidad), **Gojo*
 | 9 | Plazos de guarda y borrado de cada tipo de información | todas | Kurapika | falta (ya era FALTA en D-0118 (WEB)) |
 | 10 | Lista de proveedores críticos (Hostinger, Anthropic, Google, GitHub, Telegram) y qué datos ve cada uno | 27001 y 42001 | Kurapika | falta |
 | 11 | Auditoría interna una vez al año y revisión de la dirección (Gregory y Yan) con acta | todas | Netero | falta |
-| 12 | Objetivos medibles de seguridad e IA, y capacitación de las personas que se contraten | todas | Netero | falta |
+| 12 | Objetivos medibles de seguridad e IA, y capacitación de las personas que se contraten (forma prevista: la entrega 1 de ALOIO Academy, formación interna con registro de quién se formó, D-0168 (WEB)) | todas | Netero | falta |
 
 **Se reutiliza para la DGII:** las piezas 2, 7, 8 y la bitácora de eventos son las mismas que pide la DGII para ser proveedor de facturación electrónica (`estudio/formalizacion.md`, D-0078). Se escriben una sola vez.
 

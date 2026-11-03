@@ -47,11 +47,11 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `errores-2026-10-31.md` (para `ERRORES.md`) | E-0016 (WEB) a E-0019 (WEB) | Sí, el 2026-11-02 (VS Code): E-0016 a E-0018 (WEB) pasaron a E-0021 a E-0023 (WEB); E-0019 (WEB) conserva su número. |
 | `errores-2026-11-02.md` (para `ERRORES.md`) | E-0020 (WEB) | Sí, el 2026-11-02 (VS Code); deja resuelta E-0018 de la PC. |
 | `decisiones-2026-11-02-contexto.md` (barra de contexto y aviso al 50 %; scripts y configuración ya puestos) | D-0153 (WEB) | Sí, el 2026-11-02 (VS Code); el medidor entra en el método v3 (D-0152). |
-| `decisiones-2026-11-02-historial-gemini.md` (tres ideas nuevas y Domvicio al día en `estudio/ideas/`; CERTV como trayectoria) | D-0167 (WEB) | No |
-| `decisiones-2026-11-02-aloio-academy.md` (entregas de ALOIO Academy en `estudio/ideas/aloio-academy.md`) | D-0168 (WEB) | No |
-| `errores-2026-11-02-medidor.md` (medidor de contexto corregido en `scripts/contexto.js` y en el kit) | E-0041 (WEB) | No |
-| `decisiones-2026-11-02-umbral-350-mil.md` (aviso a los 350 mil tokens; cambia D-0153 (WEB); scripts, configuración y kit ya puestos) | D-0169 (WEB) | No |
-| `decisiones-2026-11-02-examenes.md` (reglas nuevas en `estudio/fichas/examenes/REGLAS.md`; cambia el paso 3 de la receta de D-0136 (WEB)) | D-0170 (WEB) | No |
+| `decisiones-2026-11-02-historial-gemini.md` (tres ideas nuevas y Domvicio al día en `estudio/ideas/`; CERTV como trayectoria) | D-0167 (WEB) | Sí (2026-11-03) |
+| `decisiones-2026-11-02-aloio-academy.md` (entregas de ALOIO Academy en `estudio/ideas/aloio-academy.md`) | D-0168 (WEB) | Sí (2026-11-03) |
+| `errores-2026-11-02-medidor.md` (medidor de contexto corregido en `scripts/contexto.js` y en el kit) | E-0041 (WEB) | Sí (2026-11-03) |
+| `decisiones-2026-11-02-umbral-350-mil.md` (aviso a los 350 mil tokens; cambia D-0153 (WEB); scripts, configuración y kit ya puestos) | D-0169 (WEB) | Sí (2026-11-03) |
+| `decisiones-2026-11-02-examenes.md` (reglas nuevas en `estudio/fichas/examenes/REGLAS.md`; cambia el paso 3 de la receta de D-0136 (WEB)) | D-0170 (WEB) | Sí (2026-11-03) |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md`, `docs/bitacora/sesiones/2026-10-31-2118-web.md` y `docs/bitacora/sesiones/2026-11-02-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 
