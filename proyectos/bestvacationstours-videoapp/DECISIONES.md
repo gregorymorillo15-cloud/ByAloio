@@ -126,3 +126,10 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Contexto**: cerebro, D-0159 y D-0161.
 - **Decisión**: cada sesión trabaja en la rama `trabajo/AAAA-MM-DD-HHMM`, que se une a `main` al cerrar solo si las pruebas pasan. `ESTADO.md` usa las líneas fijas «Esperando del cliente» y «Próximo cobro», y las tareas que se marcan `[x]` en `docs/PLAN.md` llevan su fecha.
 - **Consecuencias**: este cambio va directo a `main`; la regla de la rama empieza en la próxima sesión.
+
+### D-0024 · 2026-11-03 · Plantillas iniciales (P1 y P2) y generador automático de plantillas en la app
+- **Contexto**: Gregory aprueba cerrar las pruebas de la P1 (Japón v4) y la P2 (v1.5) para arrancar la construcción de la app. Pide registrar que no serán las únicas plantillas (se añadirán más en el camino) y que la app terminada debe tener funciones para armar nuevas plantillas automáticamente a partir de referencias.
+- **Decisión**:
+  1. La app se construye con arquitectura 100 % desacoplada: el motor no sabe qué es P1 o P2, solo interpreta esquemas de `template.json`. P1 y P2 son la base inicial y los casos de prueba de las Fases 0 a 6.
+  2. En la Fase 7 (módulo de administración / herramientas avanzadas) se incorpora la función para «armar nuevas plantillas automáticamente», trasladando a la interfaz de la app lo que hoy hace la skill `desmontar-referencia` (análisis fotograma a fotograma, detección de transiciones, capas ASS y ritmos de edición).
+- **Consecuencias**: se anota en `docs/PLAN.md` (B3 marcado `[x]` con fecha 2026-11-03 y creador automático en Fase 7) y en `docs/APP_SPEC.md`.

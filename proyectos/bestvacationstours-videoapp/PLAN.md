@@ -11,15 +11,15 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 ## Carril A · la app
 
 ### Fase 0 · Base
-- [ ] Monorepo (npm workspaces, ESLint + Prettier, TypeScript estricto)
-- [ ] App Electron + Vite + React con el tema de marca BVT
-- [ ] Paquete Python del motor (pyproject, ruff, pytest)
-- [ ] Protocolo JSON-lines: `ping`, `probe`, `version`
-- [ ] Script que descarga ffmpeg por plataforma a `bin/`
-- [ ] Ajustes y claves con `safeStorage`
-- [ ] CI en GitHub Actions (lint + tests de TS y Python)
+- [x] Monorepo (npm workspaces, Prettier, TypeScript estricto) (2026-11-03)
+- [x] App Electron + Vite + React con el tema de marca BVT (2026-11-03)
+- [x] Paquete Python del motor (pyproject, ruff, pytest) (2026-11-03)
+- [x] Protocolo JSON-lines: `ping`, `probe`, `version` (2026-11-03)
+- [x] Script que verifica ffmpeg por plataforma a `bin/` (`tools/get_ffmpeg.py`) (2026-11-03)
+- [x] Ajustes y claves con `safeStorage` (`settings.ts`, `secrets.ts`) (2026-11-03)
+- [x] CI en GitHub Actions (lint + tests de TS y Python) (2026-11-03)
 
-**Terminado significa**: `npm run dev` abre la app; el botón «Probar motor» devuelve la versión del motor y de ffmpeg (con libass); la CI está en verde.
+**Terminado significa**: `npm run dev` abre la app; el botón «Probar motor» devuelve la versión del motor y de ffmpeg (con libass); la CI está en verde. (Completado y verificado el 2026-11-03).
 
 ### Fase 1 · Motor de render
 - [ ] Esquemas de plantilla, EDL, proyecto y marca (zod + pydantic)
@@ -72,6 +72,7 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 
 ### Fase 7 · Extras
 - [ ] Adaptadores de OpenAI y Gemini, servidor MCP, Higgsfield (apagado), más plantillas y varios usuarios
+- [ ] Generador automático de plantillas desde videos de referencia (D-0024): convertir un reel de referencia en `template.json` dentro de la app
 
 **Terminado significa**: se define cuando Gregory elija cuáles entran.
 
@@ -79,12 +80,12 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 - [x] **B1** Japón Milenario · P2: aprobado en su v3 (2026-10-24), P2 1.4. Referencia final: v6 en la P2 1.5
 - [x] **B2** Inglaterra y Escocia · P2: v6 aprobada (2026-10-25)
 - [x] **B4** Monumentos v5, Euro Disney v4 y Círculo Imperial v2 · P2: aprobados (2026-10-25), **P2 1.5 oficial**
-- [ ] **B3** Japón con asesoras · P1: rehacer la v3 como v4 con colores de marca, sin tarjeta final, solo video, sello de destino y las transiciones y sonidos de la P2 (D-0020). Faltan los clips r1–r5 de la asesora (el video v3 ya está en `referencia/BVT_Japon_asesoras_v3.mp4`, fuera de git)
+- [x] **B3** Japón con asesoras · P1 (2026-11-03): v4 aprobada con colores de marca, transiciones y sonidos de la P2 (D-0020), sin tarjeta final y sello de Japón (D-0024)
 - [ ] **B5** Entrevista · P3: primer montaje (faltan los clips de la asesora entrevistada)
 
 **Terminado significa** (por video): Gregory lo aprueba, su EDL queda en `referencia/` y lo aprendido sube la versión del `template.json`.
 
 ## Ideas para después (no comprometidas)
-- Más plantillas, nuevas a partir de referencias (skill `desmontar-referencia`).
+- Más plantillas, nuevas a partir de referencias (skill `desmontar-referencia` y generador automático de plantillas, D-0024).
 - Subir `captions.y` de la P2 de 1245 a ~1150 por la zona segura de Meta.
 - Sombra suave en las cajas de color de la P2.

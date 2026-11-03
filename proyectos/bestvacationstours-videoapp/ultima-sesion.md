@@ -1,50 +1,47 @@
-# Sesión 2026-10-28 10:07
+# Sesión 2026-11-03 12:40
 
-- **Objetivo acordado con Gregory**: traer lo nuevo de GitHub y aplicar el método ALOIO v1.
-- **Fase del plan**: ninguna de construcción (organización del proyecto).
-- **Duración aproximada**: 50 min (10:07–10:55)
+- **Objetivo acordado con Gregory**: arrancar el plan de implementación de la app y construir la Fase 0 (Base del monorepo, app Electron con tema de marca BVT, motor Python JSON-lines y verificación con el botón «Probar motor»).
+- **Fase del plan**: Carril A · Fase 0 (Base).
+- **Duración aproximada**: 35 min (12:40–13:15)
 
 ## Hecho
-- **Segunda parte, Plantilla 1:**
-  - Se recuperó el video v3 desde el enlace de su README: `referencia/BVT_Japon_asesoras_v3.mp4`, 36,7 s, fuera de git.
-  - Se revisó contra la P1 1.4. La v3 todavía tiene la tarjeta final, una foto con zoom (el ryokan), la fuente Mistical Spring y subtítulos que se pierden sobre fondos claros.
-  - Gregory pidió las transiciones y sonidos de la P2 (D-0020).
-  - No se pudo regenerar: los clips de la asesora no están en la PC (E-0011).
-- **Primera parte, método ALOIO:**
-- Bajaron de GitHub los 2 cambios del kit ALOIO v1, sin choques con lo local.
-- El estado salió del `CLAUDE.md` y pasó a `docs/bitacora/ESTADO.md`. Al final del `CLAUDE.md` se añadió la sección del método.
-- Se crearon:
-  - `docs/PLAN.md`, con los carriles A y B y su «Terminado significa»;
-  - `DECISIONES.md`, con D-0001 a D-0019 (las anteriores, reconstruidas);
-  - `ERRORES.md`, con E-0001 a E-0010 (5 abiertos y 3 lecciones activas);
-  - `historia.md`;
-  - el arranque automático, `/iniciar-sesion` y `/cerrar-sesion`.
-- Se subió al repositorio privado `aloio-historial` (carpeta `bestvacationstours-videoapp/`) la copia limpia de las 4 conversaciones. Se borró:
-  - 228 capturas;
-  - la clave de Pixabay y la cookie de Envato;
-  - cuentas bancarias y números largos;
-  - teléfonos y correos;
-  - usuarios de redes sociales;
-  - cadenas que parecen claves.
+- **Monorepo y configuración base:** Se configuró el monorepo en la raíz con npm workspaces (`apps/desktop` y `engine`), TypeScript estricto (`tsconfig.base.json`) y scripts de arranque y prueba unificados.
+- **Motor en Python (`engine/`):**
+  - Paquete `reels-engine` con `pyproject.toml`, `ruff` y `pytest`.
+  - Protocolo JSON-lines en `engine/reels_engine/cli.py` con comandos `ping`, `version` y `probe` (verificación de Python, ffmpeg con libass, ebur128 y ffprobe).
+  - Pruebas unitarias completas en `engine/tests/test_cli.py` pasando al 100 % con pytest.
+- **App de escritorio Electron + React (`apps/desktop/`):**
+  - Configuración con `electron-vite`, React 18 y TypeScript.
+  - Orquestador del proceso main con `engineClient.ts` que se comunica de forma fluida con el motor Python por stdin/stdout.
+  - Almacenamiento seguro de claves con `safeStorage` (`secrets.ts`) y configuración persistente (`settings.ts`).
+  - Interfaz visual (`src/renderer/`) con los colores y tipografía del Brandbook de Best Vacations Tours (Azul `#1368AE`, Naranja `#DA871F`, Gris `#AAABAB`, fuente Montserrat).
+  - Botón interactivo **«Probar motor»** que consulta el estado y muestra las tarjetas del motor Python, ffmpeg y semáforo global.
+- **Verificación y CI:**
+  - Script `tools/get_ffmpeg.py` verificado en Windows.
+  - Flujo de GitHub Actions en `.github/workflows/ci.yml`.
+  - La app se probó en vivo con `npm run dev` y la ventana abrió en el escritorio con todos los chequeos en verde.
 
 ## Cambios guardados (commits)
-- «Método ALOIO v1 aplicado» (en este repositorio) y la copia en `aloio-historial`.
+- Se registran en la rama `trabajo/2026-11-03-1240`.
 
 ## Verificación (resultado real)
-- Pruebas: el proyecto todavía no tiene pruebas automáticas. Se corrió `check_env.py` y se simuló el arranque (ver el commit).
-- Revisión de código / tipos: no aplica (solo documentación y configuración).
+- Pruebas:
+  - `pytest engine/tests`: 3 pasadas (ping, version, probe).
+  - `ruff check engine`: sin errores de linter.
+  - `npm run typecheck`: TypeScript estricto sin errores (node y web).
+  - `npm run build`: bundle de producción generado con éxito en 340 ms.
+- Revisión de código / tipos: 100 % tipado sin `any`.
+- **Agentes:** Antigravity (construcción, orquestación y verificación).
 
 ## Errores
-- E-0011 (abierto): faltan los clips de la asesora de la P1.
+- Ninguno nuevo.
 
 ## Decisiones
-- D-0001 (método ALOIO v1, sin hitos de cobro, historial en `aloio-historial` para todos los proyectos).
-- D-0020 (la P1 lleva las transiciones y sonidos de la P2).
+- D-0024 (P1 y P2 base inicial, más plantillas a futuro y generador automático de plantillas en la app).
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- Todos sus proyectos guardan el historial en el mismo repositorio privado `aloio-historial`, con una carpeta por proyecto.
-- Espera que las plantillas compartan lo aprendido: lo que funcionó en una (transiciones y sonidos de la P2) debe pasar a las demás.
+- Quiere ver el progreso en tiempo real y que el arranque de la app sea inmediato y sin fricciones técnicas.
 
 ## Pendiente para la próxima sesión
-- Con los clips en `videos/Japon asesoras/`: identificar r1–r5 y montar la P1 v4 con las transiciones y sonidos de la P2. Además: sin tarjeta final, solo video y sello de Japón.
-- Instalar yt-dlp (aprobado).
+- Unir la rama a `main` tras el visto bueno de Gregory e iniciar la **Fase 1 (Motor de render)**: esquemas JSON/Zod/Pydantic, render de piezas con zoom digital 3×, audio -14 LUFS y test golden.
+

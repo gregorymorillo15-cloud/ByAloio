@@ -13,7 +13,6 @@ _Causas que se han repetido 2 o más veces._
 
 ## Errores abiertos
 
-- E-0011 · los clips de la asesora de la P1 v3 no están en la PC
 - E-0001 · errores de la locutora en las voces del cliente
 - E-0002 · licencias de fuentes sin confirmar (Uni Neue y Mistical Spring)
 - E-0003 · Waltograph en Euro Disney: licencia no comercial y parecida a la marca Disney
@@ -24,7 +23,7 @@ _Causas que se han repetido 2 o más veces._
 
 <!-- Añadir entradas nuevas arriba. Siguiente id: E-0012 -->
 
-### E-0011 · 2026-10-28 · abierto
+### E-0011 · 2026-10-28 · resuelto 2026-11-03
 - **Síntoma**: Gregory pidió regenerar el último video de la Plantilla 1 (Japón con asesoras v3) y no se pudo: faltan los clips r1–r5 de la asesora y las 18 tomas de footage.
 - **Contexto**: la v3 se montó en el chat de claude.ai (etapa cero) y su material nunca bajó a la PC.
 - **Búsqueda hecha**:
@@ -32,7 +31,7 @@ _Causas que se han repetido 2 o más veces._
   - En Google Drive hay candidatos sin confirmar: 3 videos `copy_….mov` del 26 de septiembre y 7 `0903(…).mp4` del 3 de septiembre, en la raíz de «Mi unidad». La conexión con Drive no deja bajar archivos de más de 30 MB.
   - El video final sí se recuperó desde el enlace de su README: `referencia/BVT_Japon_asesoras_v3.mp4`, fuera de git.
 - **Causa raíz**: el material del cliente que se usó en la nube no se guardó en el repositorio ni en la PC.
-- **Arreglo pendiente**: que Gregory confirme y descargue los clips a `videos/Japon asesoras/`.
+- **Arreglo** (2026-11-03): Gregory bajó de Drive la carpeta «Clips 1». Se identificaron por su transcripción y su duración y se renombraron en `videos/Japon asesoras/`: r1 = `07ac9273…` (incluye y cupos, 41,5 s), r2 = `3f384133…` (destino), r3 = `a4365c96…` (cierre, 720p), r4 = `b5cf95a8…` («Olvídate…»), r5 = `3001efe1…` (gancho). El primer ZIP no traía el r1. Las 18 tomas de footage siguen sin estar en la PC.
 - **Lección**: todo material del cliente que entra en un video aprobado se guarda en `videos/` (fuera de git) el mismo día.
 
 ### E-0010 · 2026-10-25 · resuelto
