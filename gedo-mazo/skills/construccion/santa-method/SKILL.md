@@ -22,7 +22,7 @@ Quien hizo un trabajo comparte sus propios puntos ciegos: si se revisa a sí mis
 ## Los pasos
 1. **La entrega:** el ANBU termina su trabajo y Kakashi corre `construccion:verification-loop`. Si algo falla ahí, se devuelve sin gastar revisores.
 2. **La lista de criterios:** la misma para los dos. Sale de la tarea («Terminado significa» del plan), de los criterios de Kakashi y de las skills del revisor (por ejemplo `python-patterns` y `error-handling` para ANBU 5, `security-review` para ANBU 9). Cada criterio se puede comprobar: «los motivos de FALTA no repiten montos», no «el código está bien».
-3. **Dos revisores nuevos, en paralelo:** dos subagentes que no vieron la construcción. Cada uno recibe la tarea, la entrega y la lista, nada más. No ven el informe del otro.
+3. **Dos revisores nuevos, en paralelo:** dos subagentes que no vieron la construcción; **el segundo, con un modelo de Claude distinto al primero** (D-0173), para que no compartan puntos ciegos. Cada uno recibe la tarea, la entrega y la lista, nada más. No ven el informe del otro.
 4. **Veredicto:** pasa solo si **los dos** dicen APROBADO. Si uno devuelve, se toma su hallazgo aunque el otro aprobara.
 5. **Corregir y volver a revisar:** el ANBU corrige cada hallazgo (con su prueba antes, si es código) y se revisa otra vez con **revisores nuevos** (no los mismos, que ya se acostumbraron a la entrega).
 6. **Tope:** después de **dos devoluciones**, Kakashi sube el caso a Gregory diciendo dónde se trabó (ficha de Kakashi).

@@ -4,7 +4,7 @@ Desde el 2026-11-02, a pedido de Gregory: «que sean más rigurosas las pregunta
 
 ## 1. Quién examina
 - **Examinado a ciegas:** el agente responde en una sesión o subagente nuevo, sin la conversación en que se construyó y **sin ver las respuestas esperadas**. Si el registro de herramientas muestra que abrió `estudio/fichas/examenes/`, el examen se anula y se repite con preguntas nuevas.
-- **Examinador aparte:** otro subagente, también nuevo, que no vio la construcción. Recibe las preguntas, las respuestas del examinado y la clave, y califica con la tabla de abajo. Nunca es el mismo contexto que construyó al agente.
+- **Examinador aparte:** otro subagente, también nuevo, que no vio la construcción. Recibe las preguntas, las respuestas del examinado y la clave, y califica con la tabla de abajo. Nunca es el mismo contexto que construyó al agente. **Y es de otro modelo (D-0173):** primero un modelo de otra familia por omniroute (`node scripts/examinador.js <preguntas-y-respuestas.md> <clave.md> --salida <archivo>`, con el túnel abierto; modelos en `scripts/examinador.json`); si omniroute no responde, un subagente con un modelo de Claude distinto al del examinado (por ejemplo, examinado Opus y examinador Sonnet). El resultado dice qué modelo calificó. Por los caminos gratis no viaja nada de `clientes/`, `estudio/costos-fijos.md` ni `estudio/formalizacion.md`, ni claves (el programa lo rechaza).
 - **Firma:** el jefe del departamento cuando esté construido (Kakashi en Construcción, Netero en Estudio y método…). Mientras esté en papel, el resultado se escribe como «examinador aparte, receta de D-0170 (WEB)», no como «aprobado por Kakashi».
 - **Gregory** ve el resultado en el diario; puede pedir repetirlo.
 

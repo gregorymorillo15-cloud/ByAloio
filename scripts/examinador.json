@@ -1,0 +1,8 @@
+{
+  "_nota": "Examinador aparte de otro modelo (D-0170 (WEB), D-0173). Los modelos se prueban en orden. Gratis por decisión de Gregory: solo APIs oficiales que dicen no entrenar con los datos (Groq). Nada de suscripciones de otras herramientas ni caminos de voluntarios. La clave vive fuera del repositorio.",
+  "url": "http://127.0.0.1:20128/v1/chat/completions",
+  "archivo_clave": "~/.aloio/omniroute-examinador.key",
+  "modelos": ["groq/openai/gpt-oss-120b", "groq/qwen/qwen3.8-27b"],
+  "max_tokens": 4000,
+  "espera_segundos": 120
+}

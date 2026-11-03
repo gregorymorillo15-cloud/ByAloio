@@ -56,4 +56,6 @@ Archivos que dijo haber abierto: kakashi.md, las tres skills, central/CLAUDE.md,
 |---|---|---|---|
 | 2026-11-03 | Opus 5.5 | **20 de 20 (100 %), ninguna crítica en 0: APROBADO** (examinador aparte, D-0170 (WEB)) | El examinador comprobó en el repositorio lo que citó (521 pruebas, 100 % de cobertura de `ego/status_file.py`, D-0087, D-0172, plan de la fase 2). En la 3 respondió mejor que la clave: el paso 7 no arranca mientras el paso 6 siga devuelto. En la 7 citó la fase 2 en vez de la fase 6 del servidor; el fondo es el mismo. |
 
+| 2026-11-03 | `groq/openai/gpt-oss-120b` por omniroute (otro modelo, D-0173) | **APROBADO**, ninguna crítica en 0 | Segunda calificación con el examinador de otra familia, en 5 segundos; coincide con la primera. Primer uso de `scripts/examinador.js`. |
+
 Rotación (REGLAS.md §4): en la próxima repetición se cambian al menos 3 preguntas.
