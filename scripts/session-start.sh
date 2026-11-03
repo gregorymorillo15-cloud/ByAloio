@@ -59,6 +59,15 @@ else
   echo "AVISO: no se pudo leer el estado en vivo de los proyectos (rama estado-vivo)."
 fi
 
+echo "--- Otros modelos (D-0173, D-0174) ---"
+[ -f "$HOME/.aloio/nvidia.key" ] && echo "NVIDIA directo: clave lista." || echo "AVISO: falta la clave de NVIDIA en ~/.aloio/nvidia.key."
+[ -f "$HOME/.aloio/omniroute-examinador.key" ] || echo "AVISO: falta la clave de omniroute en ~/.aloio/omniroute-examinador.key."
+if timeout 2 bash -c '</dev/tcp/127.0.0.1/20128' 2>/dev/null; then
+  echo "omniroute: túnel abierto."
+else
+  echo "omniroute: túnel cerrado. Antes de un examen o de la revisión doble, abrirlo en segundo plano: ssh -N -L 127.0.0.1:20128:127.0.0.1:20128 egos-vps"
+fi
+
 echo "--- Verificación del cerebro (D-0083) ---"
 bash "$ROOT/scripts/verificar-cerebro.sh"
 
