@@ -37,6 +37,7 @@ Ego se construye; no se reemplaza por Hermes. Ego no debe tener **nada que envid
 | Puntos de restauración y deshacer | No estaba | v3, para agentes que cambian archivos. |
 | Archivo de personalidad (`SOUL.md`) y archivos de contexto | Especialidades de Ego (pendiente) | v1: la personalidad de Ego (Sukuna) y sus reglas en un archivo propio. |
 | Compresión de conversaciones largas | No estaba | v1: para que las charlas largas por Telegram no se vuelvan caras. |
+| Mostrar caracteres escondidos en lo que se aprueba (Hermes v0.22.6) | No estaba | **Propuesta, por aprobar:** v1, antes de que Gregory apruebe algo desde Telegram se le muestra tal cual, sin caracteres invisibles ni relleno (`agent/redact.py`). Nota del 2026-11-03. |
 
 **Lo que no se trae, por la regla de «privado y controlado»:** terminal libre, manejar la computadora, navegador con tus sesiones y ejecutar código para Ego (lo hacen los agentes de Construcción con Claude Code, con sus propias reglas); las plataformas de mensajería que no usamos (chinas, Discord, Slack); y los extras de juego (mascotas, temas, Spotify).
 
