@@ -16,7 +16,11 @@ const RAIZ = path.resolve(__dirname, "..");
 const SENSIBLES = [["clientes"], ["estudio", "costos-fijos.md"], ["estudio", "formalizacion.md"]];
 const CRITICAS = new Set(["C", "D", "E", "F"]); // REGLAS.md §2
 const TROZO_MINIMO = 16; // caracteres de una línea sensible (sin espacios repetidos) que ya cuentan como trozo pegado
-const NUMERO_SENSIBLE_RE = /\b\d{7,}\b/g; // RNC, cédulas, cuentas, teléfonos de las partes sensibles
+// RNC, cédulas, cuentas y teléfonos de las partes sensibles, también con guiones, puntos o espacios.
+const NUMERO_RE = /\d(?:[\d .-]*\d)?/g;
+// Las fechas (2026-11-02, 15/01/2027) no son números sensibles: se quitan antes de buscar.
+const FECHA_RE = /\b(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4})\b/g;
+const numerosLargos = (t) => (t.replace(FECHA_RE, " ").match(NUMERO_RE) || []).map((n) => n.replace(/\D/g, "")).filter((n) => n.length >= 7);
 const CLAVES_RE = [
   /\b(sk|gsk|xox[abprs]|hf|xai)[-_][A-Za-z0-9_-]{10,}/, // OpenAI/Anthropic, Groq, Slack, Hugging Face, xAI
   /\b(ghp_|github_pat_)[A-Za-z0-9_]{20,}/,
@@ -26,8 +30,10 @@ const CLAVES_RE = [
   /\bya29\.[0-9A-Za-z_-]{16,}/, // Google
   /\b\d{8,10}:[A-Za-z0-9_-]{30,}/, // bot de Telegram
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
-  // Un nombre de secreto seguido de «:» o «=», con o sin comillas (también en configuración JSON).
-  /\b(password|passwd|contraseña|secret|token|clave|llave|credencial)["']?\s*[=:]\s*\S+/i,
+  // Un nombre de secreto seguido de «:» o «=», con o sin comillas (también en configuración JSON) y con hasta
+  // tres palabras en medio («Clave de la API: …»).
+  /\b(password|passwd|contraseña|secret|token|clave|llave|credencial)(?:\s+[\wáéíóúñ]+){0,3}["']?\s*[=:]\s*\S+/i,
+  /\b[0-9a-f]{32,}\b/i, // clave hexadecimal larga sin etiqueta
   /\b[\w-]*(api|access|private|secret)[_-]?key["']?\s*[=:]\s*\S+/i,
   /\b[A-Z0-9_]*(KEY|TOKEN)["']?\s*[=:]\s*\S+/,
   /\bbearer\s+[A-Za-z0-9._~+/-]{8,}/i,
@@ -37,7 +43,7 @@ const CLAVES_RE = [
 const CADENA_LARGA_RE = /\b(?=[A-Za-z0-9+/_-]*\d)(?=[A-Za-z0-9+/_-]*[A-Z])(?=[A-Za-z0-9+/_-]*[a-z])[A-Za-z0-9+/_-]{32,}/;
 const IP4_RE = /\b(\d{1,3})\.(\d{1,3})\.\d{1,3}\.\d{1,3}\b/g;
 const IP6_RE = /\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){2,7}\b/i;
-const URL_RE = /\bhttps?:\/\/([^\s/:]+)/gi;
+const URL_RE = /\b[a-z][a-z0-9+.-]*:\/\/([^\s/:@]+)/gi; // http, https, ftp, sftp, ws, redis…
 const DOMINIO_RE = /(^|[^/\\\w.-])([a-z0-9-]+(?:\.[a-z0-9-]+)*)\.([a-z]{2,})\b/gi;
 const ARCHIVOS = new Set(
   "md js mjs cjs ts tsx jsx py json jsonl toml yaml yml txt sh ps1 html css csv lock cfg ini env example key log sql svg png jpg pdf docx xlsx zip mmd".split(" "),
@@ -49,7 +55,7 @@ const AMBIGUAS = new Set(["md", "py", "sh", "zip"]);
 // rellenos, selectores de variante y caracteres de etiqueta, que sirven para esconder órdenes o datos.
 // El retorno de carro solo se quita al limpiar.
 const INVISIBLES =
-  "\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u180e\\u200b-\\u200f" +
+  "\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180e\\u200b-\\u200f" +
   "\\u2028-\\u202e\\u2060-\\u2069\\u2800\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb" +
   "\\u{1d173}-\\u{1d17a}\\u{e0000}-\\u{e007f}\\u{e0100}-\\u{e01ef}";
 const INVISIBLES_RE = new RegExp(`[${INVISIBLES}]`, "u");
@@ -79,7 +85,7 @@ function archivoSensible(archivo, raiz = RAIZ) {
   const partes = partesSensibles(raiz);
   if (partes.some((s) => dentro(p, s))) return true;
   const h = huella(p);
-  return partes.flatMap(archivosDe).some((s) => huella(s) === h);
+  return partes.flatMap((s) => archivosDe(s)).some((s) => huella(s) === h);
 }
 
 const normal = (t) => t.toLowerCase().replace(/\s+/g, " ").trim();
@@ -94,8 +100,8 @@ function trozoSensible(texto, raiz = RAIZ) {
     .map(normal)
     .filter((l) => l.length >= TROZO_MINIMO);
   if (trozos.some((l) => t.includes(l))) return true;
-  const numeros = new Set(contenido.flatMap((c) => c.match(NUMERO_SENSIBLE_RE) || []));
-  return (texto.match(NUMERO_SENSIBLE_RE) || []).some((n) => numeros.has(n));
+  const numeros = new Set(contenido.flatMap(numerosLargos));
+  return numerosLargos(texto).some((n) => numeros.has(n));
 }
 
 function textoSensible(texto, clave = "") {
@@ -120,7 +126,9 @@ function errorEnEspanol(e) {
   const m = String((e && e.message) || e);
   if ((e && (e.name === "TimeoutError" || e.name === "AbortError")) || /timeout|aborted/i.test(m)) return "tardó demasiado en responder";
   if (/fetch failed|ECONNREFUSED|ENOTFOUND|ECONNRESET/i.test(m)) return "no hay conexión (¿túnel a omniroute cerrado o sin internet?)";
-  return m.replace(/\b(sk|gsk|nvapi|hf|xai|ghp|github_pat)[-_][A-Za-z0-9_.*-]+/gi, "[clave oculta]").replace(/\bBearer\s+\S+/gi, "Bearer [clave oculta]");
+  return m
+    .replace(/\bBearer\s+\S+/gi, "Bearer [clave oculta]")
+    .replace(/\b((sk|gsk|nvapi|hf|xai|ghp|github_pat)[-_]|AIza)[A-Za-z0-9_.*-]+/gi, "[clave oculta]");
 }
 
 // Cada archivo de clave solo vale para su dirección: la de NVIDIA a NVIDIA, la de omniroute a la propia PC.
@@ -214,7 +222,7 @@ async function calificar({ textos, modelos, llamar, clave = "", aceptar = () => 
   for (const modelo of modelos) {
     try {
       const texto = await llamar(modelo, mensajes(textos));
-      const limpio = texto ? limpiar(tapar(texto)).trim() : "";
+      const limpio = texto ? tapar(limpiar(texto)).trim() : "";
       if (limpio && aceptar(limpio)) return { modelo, texto: limpio, fallos };
       fallos.push({ modelo, motivo: limpio ? "no dejó las líneas PUNTOS de todas las preguntas" : "respuesta vacía" });
     } catch (e) {
@@ -269,13 +277,14 @@ function leerTexto(archivo, claves = [], raiz = RAIZ, { sinPuntos = false } = {}
   if (invisiblesEn(texto)) throw new Error(`No se manda ${archivo}: tiene caracteres invisibles que pueden esconder órdenes.`);
   if (textoSensible(texto, claves)) throw new Error(`No se manda ${archivo}: tiene algo que parece una clave o una dirección de servidor.`);
   if (trozoSensible(texto, raiz)) throw new Error(`No se manda ${archivo}: tiene un trozo de una parte sensible del cerebro (D-0042).`);
-  if (sinPuntos && /^\s*PUNTOS\s*\|/im.test(texto)) throw new Error(`No se manda ${archivo}: las respuestas del examinado traen líneas PUNTOS, que solo escribe el examinador.`);
+  if (sinPuntos && /^[\s>*_-]*PUNTOS[*_]*\s*\|/im.test(texto)) throw new Error(`No se manda ${archivo}: las respuestas del examinado traen líneas PUNTOS, que solo escribe el examinador.`);
   return texto;
 }
 
 async function principal(args) {
   const salidaI = args.indexOf("--salida");
   const salida = salidaI >= 0 ? args[salidaI + 1] : null;
+  if (salidaI >= 0 && (!salida || salida.startsWith("--"))) throw new Error("Falta el nombre del archivo después de --salida.");
   const [respuestasF, claveF] = salidaI >= 0 ? [...args.slice(0, salidaI), ...args.slice(salidaI + 2)] : args;
   if (!respuestasF || !claveF) throw new Error("Uso: node scripts/examinador.js <preguntas-y-respuestas.md> <clave.md> [--salida <archivo.md>]");
   if (salida) salidaPermitida(salida);
@@ -304,7 +313,7 @@ async function principal(args) {
     comoCita(r.texto),
     "",
   ].join("\n");
-  if (salida) fs.writeFileSync(salida, informe);
+  if (salida) fs.writeFileSync(salida, informe, { flag: "wx" }); // «wx»: nunca escribe sobre un archivo que ya existe
   console.log(informe);
 }
 
