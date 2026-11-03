@@ -133,3 +133,11 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   1. La app se construye con arquitectura 100 % desacoplada: el motor no sabe qué es P1 o P2, solo interpreta esquemas de `template.json`. P1 y P2 son la base inicial y los casos de prueba de las Fases 0 a 6.
   2. En la Fase 7 (módulo de administración / herramientas avanzadas) se incorpora la función para «armar nuevas plantillas automáticamente», trasladando a la interfaz de la app lo que hoy hace la skill `desmontar-referencia` (análisis fotograma a fotograma, detección de transiciones, capas ASS y ritmos de edición).
 - **Consecuencias**: se anota en `docs/PLAN.md` (B3 marcado `[x]` con fecha 2026-11-03 y creador automático en Fase 7) y en `docs/APP_SPEC.md`.
+
+### D-0025 · 2026-11-03 · Arquitectura de la Fase 2: Transcripción fonética, VAD y fallback offline de IA
+- **Contexto**: Para completar la Fase 2 del carril A se requería transcribir audio, recortar pausas y clasificar tomas de las asesoras sin acelerar la voz ni depender de APIs de red para los tests unitarios y de CI.
+- **Decisión**:
+  1. La transcripción fonética y el VAD se ejecutan en local mediante `faster-whisper` (int8 en CPU) y análisis de envolvente RMS (-33 dB), leyendo PCM directo vía FFmpeg sin intermediarios.
+  2. La revisión de voz analiza pausas acústicas para descartar tomas fallidas (como arranques en falso o "vuelvo a atrás") y desplaza los tiempos matemáticamente sin tocar la velocidad de reproducción.
+  3. El cliente `AIEngine` y el adaptador de Claude soportan esquemas Zod con reintentos automáticos y proveen un fallback determinista inteligente para pruebas locales continuas y de CI sin requerir conexión a internet ni incurrir en gasto de tokens innecesario.
+- **Consecuencias**: `engine/reels_engine/` integra `media.py`, `vad.py`, `transcribe.py`, `voice_review.py`, `classify.py`, `script_builder.py` y `tour_ingest.py`. Los tests pasan en 2 segundos en cualquier PC limpia.

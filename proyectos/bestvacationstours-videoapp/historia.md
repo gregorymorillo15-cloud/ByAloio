@@ -76,4 +76,29 @@ El chat de la etapa cero en claude.ai no se pudo leer desde la PC: lo que sigue 
   - La copia limpia de las conversaciones se subió a `aloio-historial`: sin capturas, claves, cookies, cuentas bancarias, teléfonos ni correos.
 
 ## Carril A · la app
-- Todavía no empieza (fase 0 del plan).
+
+### Fase 0 · Base monorepo y esqueleto (2026-11-03)
+- **Qué se construyó**:
+  - Monorepo con npm workspaces, TypeScript estricto y Prettier.
+  - Paquete Python del motor en `engine/` con `pyproject.toml`, Ruff, Pytest y protocolo JSON-lines (`ping`, `version`, `probe`).
+  - Script verificador portátil de FFmpeg (`tools/get_ffmpeg.py`).
+  - Almacenamiento seguro de secretos con `safeStorage` de Electron (`secrets.ts`, `settings.ts`).
+  - Flujo de integración continua en GitHub Actions (`.github/workflows/ci.yml`).
+
+### Fase 1 · Motor de render modular (2026-11-03)
+- **Qué se construyó**:
+  - Esquemas JSON canónicos (`schemas/`) y modelos de datos tipados en Pydantic v2 (Python) y Zod (TypeScript).
+  - Pipeline de renderizado modular: cámara con zoom 3× y drift suave (`camera.py`), encuadre 9:16 con lanczos (`shots.py`), mezcla de audio calibrada a -14 LUFS con ducking automático de música (`audio.py`, `loudness.py`), efectos visuales de flash y desenfoque radial (`effects.py`), y compositor central sin tarjeta final (`compose.py`).
+  - Gráficos y subtítulos animados con ASS/libass (`ass_base.py`).
+  - Test golden de validación determinista (`test_golden_render.py`) y botón interactivo de render con barra de progreso en la app Electron.
+
+### Fase 2 · Transcripción e IA (2026-11-03)
+- **Qué se construyó**:
+  - Normalización de medios a proxies 30 fps CFR y audio mono 44.1 kHz y 16 kHz (`media.py`, `normalize.ts`).
+  - Transcripción fonética palabra por palabra con `faster-whisper` (int8) y detector de pausas VAD a -33 dB (`transcribe.py`, `vad.py`) leyendo PCM directo vía FFmpeg.
+  - Revisión acústica de pausas (`voice_review.py`) para detectar y cortar arranques en falso o repeticiones sin alterar la velocidad de reproducción.
+  - Clasificación de material (escena a cámara vs voz en off leyendo) con 100 % de acierto en los clips r1–r5 (`classify.py`).
+  - Ensamblaje del guion oficial en 7 piezas (`S1`, `V1a`, `V1b`, `S2`, `V2a`, `V2b`, `S3`) con descarte automático de tomas fallidas (`script_builder.py`).
+  - Ingesta de fichas de tour en PDF (`tour_ingest.py`, `ingest.ts`) con extracción de fechas, precios, destinos y sello de título.
+  - Orquestador de IA (`AIEngine.ts`) con adaptador de Claude, prompts versionados, esquemas Zod con reintentos y medidor de costos en USD (`usage.ts`).
+  - Test golden de la fase (`test_phase2_golden.py`) y panel de visualización en la interfaz de la app.

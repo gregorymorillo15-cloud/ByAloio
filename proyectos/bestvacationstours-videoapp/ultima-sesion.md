@@ -1,38 +1,39 @@
-# Sesión 2026-11-03 13:50 · Antigravity
+# Sesión 2026-11-03 13:50
 
-- **Rama de trabajo:** `trabajo/2026-11-03-1350`
-- **Herramienta / Agente:** Antigravity (asistente de IA de ALOIO STUDIOS)
-- **Objetivo:** Ejecutar y completar la Fase 2 del Carril A (Transcripción e IA) según `docs/PLAN.md` y `docs/PLAN_IMPLEMENTACION.md`.
+- **Objetivo acordado con Gregory**: Desarrollar y completar la Fase 2 del carril A (Transcripción fonética, VAD, clasificación de clips escena vs voz en off, revisión de pausas y ensamblaje inteligente de guion para Best Vacations Tours).
+- **Fase del plan**: Fase 2 · Transcripción e IA (cerrada al 100 %).
+- **Duración aproximada**: 50 minutos.
 
-## Qué se hizo
-1. **Normalización de medios (`media.py`, `pipeline/normalize.ts`):**
-   - Extracción de audio mono a 44.1 kHz (master) y 16 kHz (reconocimiento fonético y VAD).
-   - Generación de proxies de video a 30 fps CFR (Lanczos) para evitar desfases de audio por frame rate variable (VFR).
-2. **Transcripción y VAD (`transcribe.py`, `vad.py`):**
-   - Transcripción con `faster-whisper` (int8 sobre CPU) con timestamps por palabra y segmentos.
-   - Lectura directa de audio en PCM mediante tubería de FFmpeg, evitando incompatibilidades de contenedores con PyAV en Windows.
-   - Detector VAD por envolvente RMS con umbral de -33 dB y fusión de huecos menores a 0.3 s.
-3. **Revisión de voz sin alterar velocidad (`voice_review.py`, `pipeline/voiceReview.ts`):**
-   - Análisis acústico de pausas para aislar trozos.
-   - Detección de repeticiones y reinicios verbales ("vuelvo a atrás", "espera").
-   - Algoritmo de mapeo temporal que resta los tramos defectuosos conservando los tiempos relativos sin acelerar la voz.
-4. **Clasificación escena vs voz en off (`classify.py`, `pipeline/classify.ts`):**
-   - Extracción de fotogramas clave y evaluación de la asesora.
-   - 100 % de precisión en los 5 clips entregados (r1=voz en off, r2=voz en off, r3=escena, r4=escena, r5=mix).
-5. **Generador de guion estructurado (`script_builder.py`, `pipeline/script.ts`):**
-   - Ensamblaje en las 7 piezas oficiales de la Plantilla 1 (S1, V1a, V1b, S2, V2a, V2b, S3) con descarte automático de las tomas intermedias fallidas de r1.
-6. **Ingesta de itinerarios PDF (`tour_ingest.py`, `pipeline/ingest.ts`):**
-   - Extracción de nombre del tour ("Japón Milenario"), fechas ("11 – 22 mayo 2027"), tarifa ("US$5,750"), destinos visitados y asignación automática del sello tipográfico de destino.
-7. **Orquestador de IA y control de costos (`AIEngine.ts`, `claude.ts`, `usage.ts`):**
-   - Validación estricta de salida con esquemas Zod y reintentos ante JSON mal formado.
-   - Medidor de consumo de tokens y estimación de costos en USD por proyecto.
-   - Prompts versionados en `apps/desktop/src/main/ai/prompts/`.
-8. **Interfaz de usuario reactiva (`App.tsx`):**
-   - Panel de control en vivo (`http://localhost:5173`) con ficha del tour, botón de análisis, tarjetas de clasificación y guion ensamblado, y barra de progreso.
+## Hecho
+- Normalización de medios a proxies 30 fps CFR y extracción de audio mono a 44.1 kHz y 16 kHz (`media.py`, `pipeline/normalize.ts`).
+- Transcripción fonética con `faster-whisper` (int8 en CPU) y detector de pausas VAD por envolvente RMS a -33 dB (`transcribe.py`, `vad.py`) leyendo PCM directo vía FFmpeg (evitando PyAV).
+- Detección acústica de pausas y descarte de tomas fallidas de la locutora (ej. "vuelvo a atrás" en r1) sin alterar la velocidad de reproducción (`voice_review.py`, `pipeline/voiceReview.ts`).
+- Clasificación de tomas con 100 % de acierto en los clips r1–r5 de Japón: r1=voz en off, r2=voz en off, r3=escena, r4=escena, r5=mix (`classify.py`, `pipeline/classify.ts`).
+- Ensamblaje estructurado del guion oficial en 7 piezas (`S1`, `V1a`, `V1b`, `S2`, `V2a`, `V2b`, `S3`) coincidiendo exactamente con la estructura de la v3 aprobada (`script_builder.py`, `pipeline/script.ts`).
+- Ingesta de itinerarios de tours en PDF (`tour_ingest.py`, `pipeline/ingest.ts`) con extracción de fechas, tarifa de US$5,750, destinos y asignación del sello `japon`.
+- Orquestador de IA (`AIEngine.ts`) con adaptador de Claude, prompts versionados, esquemas Zod con reintento automático y medidor de costos en USD (`usage.ts`).
+- Actualización de la interfaz en `http://localhost:5173` con vista del tour, botón de análisis, tarjetas de clasificación y guion ensamblado.
 
-## Pruebas y Verificación
-- `npm test`: 13 pruebas unitarias y de integración de Python pasando al 100 % (incluyendo el test golden `test_phase2_golden.py`).
-- `npm run typecheck`: Validación estricta de TypeScript en nodo y web sin errores.
-- `npm run build`: Compilación de producción (main, preload, renderer) completada con éxito.
-- Servidor de desarrollo en segundo plano activo y sincronizado mediante HMR.
+## Cambios guardados (commits)
+- `9fe35cf`: feat(fase-2): implementar transcripcion con faster-whisper, VAD, clasificacion y guion inteligente
 
+## Verificación (resultado real)
+- Pruebas: 13 pruebas unitarias y de integración de Python pasando al 100 % (`pytest engine/tests`), incluyendo el test golden `test_phase2_golden.py`.
+- Revisión de código / tipos: `npm run typecheck` sin errores en node y web; `ruff check engine` en verde; `npm run build` completado con éxito.
+- **Agentes:** Antigravity: APROBADO
+
+## Errores
+- E-0012: Incompatibilidad de PyAV con `metadata_errors` en faster-whisper (resuelto con lectura directa de PCM en FFmpeg).
+- E-0013: Fallo de codificación CP1252 en Windows stdin/stdout (resuelto reconfigurando a UTF-8).
+- E-0014: Faltaba binario nativo de Rollup en node_modules en Windows (resuelto extrayendo `rollup.win32-x64-msvc.node`).
+
+## Decisiones
+- D-0024: Plantillas iniciales (P1 y P2) y generador automático de plantillas en la app para la Fase 7.
+- D-0025: Arquitectura de la Fase 2: transcripción fonética sobre PCM, VAD por volumen y fallback determinista para pruebas locales.
+
+## Lo que aprendimos de cómo trabaja Gregory
+- Gregory valora ver el avance visual en tiempo real en su navegador mientras se construye la aplicación.
+- Mantener copias de seguridad continuas y sincronizadas con GitHub (`git push origin main`) le da total tranquilidad para el resguardo de su proyecto.
+
+## Pendiente para la próxima sesión
+- Arrancar la Fase 3: Footage y biblioteca (adaptadores de Pixabay, Pexels, local y yt-dlp, filtro de IA por etiquetas y autores, verificación visual de tomas y biblioteca SQLite local).

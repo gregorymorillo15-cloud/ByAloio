@@ -21,7 +21,28 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0012 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0015 -->
+
+### E-0014 · 2026-11-03 · resuelto
+- **Síntoma**: Error al iniciar Vite/Electron: `Cannot find module @rollup/rollup-win32-x64-msvc`.
+- **Contexto**: El dev server de Electron falló al cargar el módulo nativo de Rollup.
+- **Causa raíz**: Bug conocido de npm en Windows al resolver dependencias nativas opcionales dentro de monorepos (`npm/cli#4828`), omitiendo el binario `.node`.
+- **Arreglo**: Se descargó el paquete oficial de npm registry y se extrajo `rollup.win32-x64-msvc.node` en `node_modules/@rollup/rollup-win32-x64-msvc/`.
+- **Lección**: En entornos Windows con workspaces de npm, verificar la presencia de binarios nativos de Rollup.
+
+### E-0013 · 2026-11-03 · resuelto
+- **Síntoma**: `UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96` al comunicarse con el motor por stdin/stdout.
+- **Contexto**: Llamada por JSON-lines a `cli.py` con texto en español (guiones medios, tildes).
+- **Causa raíz**: En Windows, cuando Python escribe a tuberías anónimas (pipes), su salida estándar usa por defecto CP1252 en vez de UTF-8.
+- **Arreglo**: Se reconfiguraron `sys.stdout` y `sys.stdin` a `utf-8` al inicio de `engine/reels_engine/cli.py`.
+- **Lección**: Toda herramienta de terminal o CLI en Python para Windows debe fijar explícitamente `sys.stdout.reconfigure(encoding="utf-8")`.
+
+### E-0012 · 2026-11-03 · resuelto
+- **Síntoma**: `faster-whisper` fallaba con `TypeError: open() got an unexpected keyword argument 'metadata_errors'` al procesar clips MP4 directamente.
+- **Contexto**: Transcripción fonética de los clips r1–r5 de la asesora.
+- **Causa raíz**: Versión de PyAV instalada incompatible con el parámetro `metadata_errors` usado por el decodificador interno de faster-whisper.
+- **Arreglo**: Se implementó `read_audio_pcm` que extrae el audio crudo float32 mono a 16 kHz vía FFmpeg portátil y se lo entrega como arreglo numpy a `model.transcribe()`, evitando la dependencia de PyAV por completo.
+- **Lección**: Extraer siempre el audio a PCM con FFmpeg antes de pasarlo a Whisper; no depender de librerías secundarias de contenedores.
 
 ### E-0011 · 2026-10-28 · resuelto 2026-11-03
 - **Síntoma**: Gregory pidió regenerar el último video de la Plantilla 1 (Japón con asesoras v3) y no se pudo: faltan los clips r1–r5 de la asesora y las 18 tomas de footage.
