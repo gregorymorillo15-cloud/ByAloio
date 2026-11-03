@@ -58,6 +58,9 @@ Departamentos (carpeta): `ego`, `comercial-y-marca`, `clientes-y-entrega`, `cons
 | `construccion:error-handling` | ANBU 5 | ECC | `escaneos/construccion/error-handling.md`, riesgo 0 | 2026-11-02 |
 | `construccion:security-review` | ANBU 9 | ECC | `escaneos/construccion/security-review.md`, riesgo 0 (original 33 con aviso alto, falsa alarma, D-0110) | 2026-11-02 |
 | `construccion:agent-security-hardening` | ANBU 9 | ECC (commit 159e3899) | `escaneos/construccion/agent-security-hardening.md`, riesgo 0 (original 7, falsa alarma) | 2026-11-02 |
+| `construccion:verification-loop` | Kakashi | ECC | `escaneos/construccion/verification-loop.md`, riesgo 0 | 2026-11-03 |
+| `construccion:santa-method` | Kakashi | ECC | `escaneos/construccion/santa-method.md`, riesgo 0 (original 20) | 2026-11-03 |
+| `construccion:conventional-commit-review` | Kakashi | ECC (commit 159e3899) | `escaneos/construccion/conventional-commit-review.md`, riesgo 0 | 2026-11-03 |
 | `estudio-y-metodo:bitacora-aloio` | ANBU 15 | Propia | `escaneos/estudio-y-metodo/bitacora-aloio.md`, riesgo 0 | 2026-11-02 |
 
 Gregory aprobó la forma de adaptarlas al ver `ego:chief-of-staff` (2026-10-30).

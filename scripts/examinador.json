@@ -1,0 +1,21 @@
+{
+  "_nota": "Examinador aparte de otro modelo (D-0170 (WEB), D-0173). Los modelos se prueban en orden, cada uno de otra familia que Claude. Gratis por decisión de Gregory: NVIDIA directo (API oficial) y Groq por omniroute (túnel). Nada de suscripciones de otras herramientas ni caminos de voluntarios. Las claves viven fuera del repositorio.",
+  "caminos": {
+    "nvidia": {
+      "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "archivo_clave": "~/.aloio/nvidia.key"
+    },
+    "omniroute": {
+      "url": "http://127.0.0.1:20128/v1/chat/completions",
+      "archivo_clave": "~/.aloio/omniroute-examinador.key"
+    }
+  },
+  "modelos": [
+    "omniroute:groq/openai/gpt-oss-120b",
+    "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia:mistralai/mistral-large-4-1t-a52b",
+    "omniroute:groq/qwen/qwen3.8-27b"
+  ],
+  "max_tokens": 12000,
+  "espera_segundos": 120
+}

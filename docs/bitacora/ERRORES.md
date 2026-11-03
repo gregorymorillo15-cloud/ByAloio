@@ -8,7 +8,7 @@ _Causas que se han repetido 2 o más veces._
 - **Un número de decisión se toma mirando lo que ya está en GitHub, y la decisión se sube en el momento** (E-0014, E-0016, E-0021 (WEB)). Antes de anotar una decisión, traer lo nuevo de GitHub (también `docs/bitacora/web/`); después de anotarla, subirla enseguida, para que la otra sesión la vea.
 - **Lo aprobado en la web llega al repositorio el mismo día, y a la rama del cerebro** (E-0012, E-0018, E-0020 (WEB)). Cada decisión de claude.ai va como archivo a `docs/bitacora/web/`, en la rama que dice `RAMA-DEL-CEREBRO` de `estado-vivo`; si un documento cita una decisión que no está en el repositorio, el cerebro está incompleto y se corrige.
 - **Antes de decir que algo falta o de proponer, revisar todas las fuentes del cerebro y de Gedo Mazo** (E-0009, E-0019 (WEB)). Buscar en `INDICE.md` y en `gedo-mazo/` antes de escribir FALTA o «el cerebro no dice».
-- **Caracteres invisibles, barras invertidas y tabuladores nunca se cambian con `sed` ni con un `heredoc` de Bash** (E-0039, E-0040). En el `sed` de GNU, `\u` pone en mayúscula la letra siguiente («Feff»). Para esos cambios se usa la herramienta de edición o un programa de Python que construya el carácter con `chr(…)`. Después se comprueba el resultado con `grep`.
+- **Caracteres invisibles, barras invertidas y tabuladores nunca se cambian con `sed` ni con un `heredoc` de Bash** (E-0039, E-0040, E-0042). En el `sed` de GNU, `\u` pone en mayúscula la letra siguiente («Feff»), y un `heredoc` puede cambiar las barras dobles. **Las herramientas de escritura y edición del agente también convierten una forma «barra u XXXX» en el carácter real** (E-0042): un carácter invisible o de fin de línea queda escrito tal cual en el código. Para esos cambios se usa un programa que construya el carácter con números (`chr(…)` en Python, `String.fromCharCode(…)` en JavaScript) y, para dejar la forma visible en un archivo, el programa de `scratchpad` que reemplaza cada invisible por su forma escrita. Después se comprueba con `grep` o con las pruebas.
 - **No reutilizar un campo para dos cosas distintas** (E-0005, E-0006). En la página del cerebro, `p` es la posición en 3D y `ruta` es la ruta del documento. Antes de usar un campo, comprobar qué guarda de verdad.
 
 ## Errores abiertos
@@ -16,6 +16,13 @@ _Causas que se han repetido 2 o más veces._
 - La clave de Pixabay se pegó en un chat compartido: regenerarla y no pegar claves en chats (lección heredada de Reels Studio).
 
 ## Historial
+
+### E-0042 · 2026-11-03 · resuelto
+- **Síntoma**: al escribir `scripts/examinador.js` y sus pruebas, varios caracteres invisibles quedaron escritos tal cual en el código (ANBU 9 lo señaló); un programa de ayuda escrito con «barra u 2028» se partió en dos líneas al ejecutarse; y un programa de Python pasado por `heredoc` perdió las barras dobles (`\\b` llegó como `\b`).
+- **Contexto**: examinador de otro modelo (D-0173), en la PC.
+- **Causa raíz**: la misma familia de E-0039 y E-0040: lo que el agente escribe pasa por capas que interpretan las barras invertidas. Además de `sed` y `heredoc`, las herramientas de escritura y edición convierten la forma escrita de un carácter en el carácter real.
+- **Arreglo**: un programa que arma los caracteres con números y reemplaza cada invisible por su forma escrita; los cambios del código, con la herramienta de edición sobre texto sin barras raras. Las 74 pruebas pasan y `grep` ya no encuentra invisibles en los dos archivos.
+- **Lección**: puesta al día la lección activa de los caracteres invisibles (tercera vez).
 
 ### E-0041 (WEB) · 2026-11-02 · resuelto
 - **Síntoma**: el medidor de contexto (D-0153 (WEB)) marcó 94 % y 100 % en las sesiones de la PC, y Gregory sentía que subía «muy rápido».
