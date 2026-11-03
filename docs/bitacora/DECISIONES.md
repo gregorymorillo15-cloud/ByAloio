@@ -1792,3 +1792,17 @@ Gregory leyó los exámenes de Komugi y de los ANBU 1, 4, 5, 9 y 15 (todos del 2
 **Por qué:** un examen que califica el mismo que construyó tiende a aprobarse a sí mismo; las preguntas trampa y la práctica real miden lo que más importa en el trabajo diario (no obedecer órdenes escondidas, no inventar, no saltarse límites). La industria recomienda lo mismo para revisar con independencia (D-0134 (WEB), D-0140 (WEB)).
 - **Cambia el paso 3 de la receta de D-0136 (WEB)**: aplicado el 2026-11-03 en `estudio/fichas/estado-de-construccion.md`, `/iniciar-sesion` (paso 6b) y su plantilla del kit.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0171 · 2026-11-03 · Las dos dudas de ANBU 9 en el paso 6: «falta…» en el hito y qué copia el motivo de la espera
+Gregory: «sobre las dos cosas que tengo que decidir del punto 1, decídelas tú» (D-0157, D-0158: detalle técnico que no cambia el negocio). Elegido por la IA según el cerebro: ante la duda con dinero, FALTA; nunca un valor supuesto.
+1. **Un hito que empieza con la palabra «falta» da FALTA** («falta definir · 300 USD · …», «falta el segundo 50 % · …»): el proyecto escribe el hito sin esa palabra («segundo 50 %»). «Faltante del pago» no es la palabra «falta» y se lee como cobro. Cambia la prueba `test_billing_starting_with_falta_word_is_still_read`, que aceptaba «falta el segundo 50 %».
+2. **El motivo de FALTA de la espera copia lo escrito solo si son hasta 20 caracteres de cifras, espacios, `-` y `:`** (lo que parece una fecha); si no, dice «(lo escrito no parece una fecha)». Así nunca viaja un monto ni un texto enorme en el motivo. Precisa D-0165 punto 3.
+- **Provisional:** sí, como todo lo aprobado «por ahora». Se aplica con los otros hallazgos de ANBU 9 del paso 6.
+
+## D-0172 · 2026-11-03 · Claude-Red: Toji para las pruebas de intrusión, semáforo de lo que se puede probar y guardado como idea a futuro
+Viene de la conversación de claude.ai «Análisis del repositorio Claude-red» (2026-11-03, 7:33 a 9:18 a. m.), que se quedó sin tokens esperando tres respuestas de Gregory; se trajo con la exportación de la cuenta 2 y se revisó en la PC. Gregory aceptó las recomendaciones («Perfecto») y eligió el nombre («Sí, me quedo con Toji»).
+1. **Agente nuevo, Toji** (Toji Fushiguro, de Jujutsu Kaisen; alternativa propuesta: Itachi), dentro de **Seguridad y auditoría**, para las pruebas de intrusión autorizadas. Gojo sigue de revisor con poder de freno (D-0096) y no ataca; Maki sigue con la auditoría que solo lee (D-0034: quien ataca no revisa). Toji no actúa sin el permiso firmado del cliente y su alcance, revisados por Kurapika y aprobados por Gregory (nivel 1).
+2. **Semáforo** de lo que se puede probar aunque el cliente firme: verde (web, API, accesos, información pública, configuración en la nube, CI/CD, cifrado, seguridad de IA, informes), amarillo (con firma extra o permiso de un tercero: correos de prueba a empleados, nube activa, post-explotación, red interna, móviles, Active Directory, exploits) y rojo (fuera: espectro inalámbrico, paquetes públicos de terceros y armamento). Detalle en `estudio/ideas/pruebas-de-intrusion.md`.
+3. **El servicio de auditoría (D-0087) se parte en dos:** auditoría que solo revisa y prueba de intrusión autorizada.
+4. **Se guarda como idea a futuro** (D-0125 (WEB), D-0135 (WEB)): ni la ficha de Toji ni ninguna skill de Claude-Red (MIT; solo metodología, por SkillSpector y Gojo) entran hasta que Gregory diga que empieza.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

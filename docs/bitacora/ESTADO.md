@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-03 · por: cierre de la sesión que pasó las decisiones de la web D-0167 a D-0170 (WEB), en la PC (Claude)_
+_Última actualización: 2026-11-03 · por: sesión de la mañana en la PC (Claude): D-0171, Claude-Red y Toji (D-0172), antes de construir a Kakashi_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
@@ -14,8 +14,8 @@ _Última actualización: 2026-11-03 · por: cierre de la sesión que pasó las d
 - **Foco (D-0135 (WEB)):** terminó la etapa de agregar revisiones de repositorios, skills y herramientas. Ahora se construye Ego v1 y se prueba con el trabajo real: Best Vacations Tours (su aplicación), J-ROD (la ampliación de Basket Stats) y ADJUDICADO (cuando lleguen las pruebas de empresas reales).
 
 ## Qué funciona hoy
-- Cerebro con reglas, metas, decisiones D-0001 a D-0170 (las de la web llevan «(WEB)»; D-0119 (WEB) y D-0120 (WEB) pasaron a D-0149 (WEB) y D-0150 (WEB)), método ALOIO v4 y su kit (desde D-0159, cada sesión trabaja en una rama `trabajo/…` y se une a `main` al cerrar si está probada).
-- **Ideas a futuro** (D-0125 (WEB)) en `estudio/ideas/`: Kage Bunshin, Domvicio (antes de nada, la pregunta legal de las apuestas; 3 de 7 piezas encontradas en el historial de Gemini), ALOIO Academy (por entregas: formación interna, clientes y academia abierta, D-0168 (WEB)), auditoría de agentes de IA, preparación ISO para clientes, modelos de IA propios y, desde D-0167 (WEB), «¿Qué pasó?» (canal de noticias), canales de contenido con IA y videos de producto para comercios. El radar las compara con todo lo nuevo.
+- Cerebro con reglas, metas, decisiones D-0001 a D-0172 (las de la web llevan «(WEB)»; D-0119 (WEB) y D-0120 (WEB) pasaron a D-0149 (WEB) y D-0150 (WEB)), método ALOIO v4 y su kit (desde D-0159, cada sesión trabaja en una rama `trabajo/…` y se une a `main` al cerrar si está probada).
+- **Ideas a futuro** (D-0125 (WEB)) en `estudio/ideas/`: Kage Bunshin, Domvicio (antes de nada, la pregunta legal de las apuestas; 3 de 7 piezas encontradas en el historial de Gemini), ALOIO Academy (por entregas: formación interna, clientes y academia abierta, D-0168 (WEB)), auditoría de agentes de IA, preparación ISO para clientes, modelos de IA propios y, desde D-0167 (WEB), «¿Qué pasó?» (canal de noticias), canales de contenido con IA y videos de producto para comercios; desde D-0172, pruebas de intrusión autorizadas (agente Toji, con el semáforo de lo que se puede probar). El radar las compara con todo lo nuevo.
 - **Listo para ISO 27001, 42001 y 27701** (D-0145 (WEB)): mapa en `estudio/cumplimiento-iso.md`, con su lista de políticas (D-0147 (WEB)). Construir alineado no es estar certificado.
 - **Registro de agentes construidos** (D-0136 (WEB)): `estudio/fichas/estado-de-construccion.md`. **Komugi activo desde el 2026-11-02** (`.claude/agents/komugi.md`, seis skills en `gedo-mazo/skills/estudio-y-metodo/`, examen en `estudio/fichas/examenes/komugi.md`). **ANBU 1, 4, 5, 9 y 15 construidos el 2026-11-02** (`.claude/agents/anbu-*.md`, ocho skills en `gedo-mazo/skills/construccion/` y `bitacora-aloio` en `estudio-y-metodo/`, exámenes en `estudio/fichas/examenes/`): 4 y 15 activos; 1 devuelto; 5 y 9 sin examen. Los demás en papel salvo Ego.
 - **Ego, la base (fase 0, D-0113):** en `central/` (Python 3.12 con uv, sin bibliotecas de terceros para funcionar). `uv run python -m ego --config config.example.toml` arranca y dice «Ego listo: 5 proyectos», o dice en español por qué no. Tiene configuración validada, memoria SQLite con búsqueda por palabras, llaves desde `systemd-creds` o variables de entorno sin mostrarlas, personalidad aprobada (D-0114) y detector de llaves. Todavía no lee, no calcula ni habla por Telegram: eso llega en las fases 1 a 4.
@@ -37,6 +37,7 @@ _Última actualización: 2026-11-03 · por: cierre de la sesión que pasó las d
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- Sesión del 2026-11-03, mañana, segunda parte (exportación de claude.ai con la conversación de Claude-Red revisada y guardada en `aloio-historial`; D-0171 y D-0172, Toji; en la PC): ver `docs/bitacora/sesiones/2026-11-03-0932.md`.
 - Sesión del 2026-11-03, mañana (lo nuevo de GitHub; decisiones de la web D-0167 a D-0170 y E-0041 (WEB) pasadas y aplicadas; ventana de 1 millón confirmada, en la PC): ver `docs/bitacora/sesiones/2026-11-03-0927.md`.
 - Sesión del 2026-11-02, tarde (paso 6 de la fase 2 de Ego, `ego/status_file.py`, en revisión; D-0165 y D-0166; Kakashi sigue en papel, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1500.md`.
 - Sesión del 2026-11-02, tarde (kit v4 a los cuatro proyectos; paso 5 de la fase 2 de Ego, `ego/plan.py`; D-0163 y D-0164; pruebas del paso 6, en la PC): ver `docs/bitacora/sesiones/2026-11-02-1421.md`.
@@ -91,7 +92,8 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Resuelto el 2026-11-02: la llave de GitHub de Ego (D-0155). Las fases 3, 4 y 6 necesitan el bot de Telegram, la clave de omniroute y el servidor; está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
-- **Nuevo (2026-11-02), paso 6, dos preguntas de ANBU 9:** a) si «falta definir · 300 USD · …» es un hito válido (hoy se lee como cobro, a propósito: «falta el segundo 50 %»); b) qué se copia en el motivo de FALTA de la espera (D-0165 punto 3 pide copiar lo escrito; ANBU 9 recomienda copiarlo solo si son hasta unos 20 caracteres de cifras, espacios, `-` y `:`, para que un monto o un texto enorme no viajen en el motivo).
+- Resuelto el 2026-11-03: las dos preguntas de ANBU 9 en el paso 6 (D-0171, las eligió la IA por encargo de Gregory); se aplican en el código con los otros 4 hallazgos.
+- Resuelto el 2026-11-03: Claude-Red (D-0172): Toji, el semáforo y la auditoría en dos; guardado como idea a futuro.
 - **Nuevo (2026-11-02), de D-0167 y D-0168 (WEB):** si los Gems «AUDIT.PRO» y «PROYECTO TECHI» pasan a skills por SkillSpector (servirían al diagnóstico de 50 USD y a examinar ideas); si la conversación «Catálogo de productos catering en Excel» fue un encargo (FALTA); si la entrega 2 de ALOIO Academy se cobra aparte o va incluida (FALTA); si se suman a `historia.md` los antecedentes ALIO-CERBERO y el gestor de proyectos de mayo.
 - **Nuevo (2026-11-02), Kakashi:** sigue en papel; sus aprobaciones las hizo a mano el agente de cada sesión siguiendo su ficha. Recomendación: construirlo con la receta de D-0136 (WEB).
 - **Nuevo (2026-11-02), ramas viejas:** `trabajo/2026-11-02-1401-paso5` y `trabajo/2026-11-02-1421-paso6` ya no hacen falta (lo útil está en `main`); el sistema de permisos no dejó borrarlas: Gregory las borra o da permiso.
