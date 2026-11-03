@@ -1,6 +1,6 @@
 # Idea a futuro: ALOIO Academy
 
-_Guardada el 2026-10-31 (D-0125 (WEB)). Nombre: «ALOIO Academy»; el 2026-11-02 Gregory la llamó también «ByAloio Academy» (dictado: «Bayaloyo Academy») y se corrigió a «ALOIO Academy». FALTA: cuál de los dos queda._
+_Guardada el 2026-10-31 (D-0125 (WEB)). Nombre confirmado por Gregory el 2026-11-02: **ALOIO Academy** («ByAloio» es la firma, no el nombre del producto)._
 
 ## La idea (Gregory, 2026-10-31)
 Un proyecto propio en el que lleva tiempo pensando, sin nada redactado todavía. Una **academia viva** que evoluciona, **totalmente impulsada por IA**: estudia las nuevas tendencias, crea lecciones con ellas y arma currículums completos, tipo universidad, con diplomados. Ejemplo de Gregory: si mañana sale un modelo de IA totalmente nuevo (por ejemplo, que calcule con luz en vez de con un procesador), la academia, sola y con sus agentes, investiga todo lo que sale sobre él y prepara lecciones bien estructuradas para enseñar su lógica. Es una **universidad activa de agentes**: los profesores son agentes que elaboran clases continuamente en distintos formatos. También serviría a la comunidad.

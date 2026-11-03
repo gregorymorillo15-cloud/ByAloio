@@ -11,7 +11,9 @@ Gregory: «Quiero que la primera versión sea meramente empresarial: un método 
 4. **Encaja con la ISO:** la entrega 1 cubre la pieza 12 de `estudio/cumplimiento-iso.md` (capacitar a las personas que se contraten), y su registro sirve de evidencia.
 5. Sigue siendo **idea a futuro**: no se construye hasta que Gregory diga que empieza.
 
-**FALTA:** el nombre definitivo («ALOIO Academy» o «ByAloio Academy»); si la entrega 2 se cobra aparte o va incluida en cada proyecto.
+**Nombre (Gregory, 21:57):** «Puede ser ALOIO ACADEMY; el ByAloio es una firma». Queda **ALOIO Academy**.
+
+**FALTA:** si la entrega 2 se cobra aparte o va incluida en cada proyecto.
 
 **Ficha:** `estudio/ideas/aloio-academy.md` (sección «Las entregas», piezas E1 y E2).
 

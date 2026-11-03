@@ -305,7 +305,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 
 ## estudio/ideas
 - `estudio/ideas/LEEME.md` (7) · **Ideas a futuro (D-0125 (WEB))** · Ideas de Gregory que todavía no son proyecto: no tienen fecha ni plan, pero el cerebro las tiene presentes. Cada vez que llega algo nuevo (un repositorio, un v…
-- `estudio/ideas/aloio-academy.md` (8) · FALTA 3 · **Idea a futuro: ALOIO Academy** · Guardada el 2026-10-31 (D-0125 (WEB)). Nombre: «ALOIO Academy»; el 2026-11-02 Gregory la llamó también «ByAloio Academy» (dictado: «Bayaloyo Academy») y se cor…
+- `estudio/ideas/aloio-academy.md` (8) · FALTA 2 · **Idea a futuro: ALOIO Academy** · Guardada el 2026-10-31 (D-0125 (WEB)). Nombre confirmado por Gregory el 2026-11-02: ALOIO Academy («ByAloio» es la firma, no el nombre del producto).
   → `CLAUDE.md`, `estudio/empresa.md`, `estudio/organigrama-empresa.md`, `estudio/metodologia.md`, `estudio/cumplimiento-iso.md`
 - `estudio/ideas/auditoria-de-agentes-de-ia.md` (3) · FALTA 2 · **Idea a futuro: servicio de auditoría de agentes de IA para empresas** · Guardada el 2026-11-01 (D-0144 (WEB)). Nombre de trabajo; Gregory no lo ha elegido (suele nombrar las piezas con personajes de anime).
 - `estudio/ideas/canal-de-noticias-que-paso.md` (0) · FALTA 1 · **Idea a futuro: «¿Qué pasó?», canal de noticias automatizado** · Guardada el 2026-11-02 (D-0167 (WEB)) a partir de sus conversaciones con Gemini. El nombre «¿Qué pasó?» es de Gregory.
