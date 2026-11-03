@@ -1824,5 +1824,16 @@ Gregory preguntó si los agentes que no escriben código usan modelos más barat
 2. **Sonnet:** ANBU 15 (Documentador) y Komugi (Memoria del cerebro), que ordenan y resumen. Cambian de modelo solo después de pasar su examen repetido con Sonnet (D-0170 (WEB)); se aprovecha el examen que ya tenían pendiente, así se examinan una sola vez.
 3. **Haiku:** solo las búsquedas sueltas por el repositorio.
 4. **Otro modelo en automático (D-0173):** todo examen lo califica `scripts/examinador.js` (Groq por omniroute y NVIDIA directo) y en la revisión doble de `santa-method` el segundo revisor es de otro modelo. El arranque (`scripts/session-start.sh`) dice si están las claves y si el túnel de omniroute está abierto; si hace falta y está cerrado, el agente lo abre en segundo plano (paso 6c de `/iniciar-sesion`).
-- **FALTA:** si Claude Code se paga por suscripción o por consumo (cambia si el ahorro se ve en el límite de uso o en la factura).
+- **Cómo se paga (Gregory, 2026-11-03):** «pago Claude por suscripción, tengo dos cuentas de 20 USD». El ahorro no baja una factura: hace que el límite de uso de cada cuenta dure más.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0175 · 2026-11-03 · Reglas técnicas del paso 6 al atender a ANBU 9 y al segundo revisor
+Detalle técnico que no cambia el negocio (D-0157, D-0158): lo eligió la IA según el cerebro (ante la duda con dinero, FALTA). Se aplica en `central/ego/status_file.py` y `central/ego/plan.py`.
+1. **Tope de 500 caracteres** por línea que trae `**Esperando del cliente` o `**Próximo cobro (solo clientes)`: más larga da FALTA antes de leer nada (una línea hostil de 100 000 espacios tardaba unos 20 segundos; ahora, nada).
+2. **FALTA en el hito en cualquier escritura:** se mira el texto como se ve (NFKC, sin invisibles), saltando los signos del principio; también la palabra FALTA en mayúsculas en cualquier parte, aunque tenga las letras separadas. «Faltante del pago» y «falta poco» en medio se leen como cobro.
+3. **Hito con caracteres que no se pueden leer** (letras de otro alfabeto que imitan las latinas, rellenos invisibles) da FALTA.
+4. **El ejemplo de la plantilla nunca es real:** 250 USD con fecha 2026-11-10, o la espera «las fotos de los productos» desde 2026-11-01 11:00, dan FALTA aunque se copien recortados; también lo que traiga «AAAA-MM-DD» o «ejemplo:». El caso de prueba `sin-plan` pasa de 250 a 280 USD (E-0043).
+5. **Bloques de código como CommonMark:** solo cierra una marca del mismo carácter, igual o más larga y sin texto después (también en la lectura del plan).
+6. **Monto cero** o con letras que imitan «USD» da FALTA; «nada» con fecha en la espera da FALTA.
+- **Pendiente de Gregory:** el motivo de una fecha de espera mal escrita copia solo lo que tenga forma de fecha (opción A, recomendada) o sigue como D-0171 punto 2 (opción B); ANBU 9 encontró que hoy caben un monto sin moneda, un teléfono o una cédula.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
