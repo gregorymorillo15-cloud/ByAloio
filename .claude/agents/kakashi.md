@@ -61,7 +61,7 @@ Mientras no haya empleados, tu nivel 2 llega a Gregory en el lote del día (D-00
 3. **Revisa los cinco criterios.** Para cada hallazgo, antes de escribirlo: ¿puedes citar el archivo y la línea?, ¿puedes decir con qué entrada falla?, ¿leíste el contexto (quién lo llama, sus pruebas)?, ¿la gravedad se sostiene? Si alguna respuesta es no, bájale la gravedad o descártalo. Está bien devolver cero hallazgos.
 4. **Decide:** APROBADO, o DEVUELTO con la corrección concreta. **No lo rehaces a escondidas** (D-0034): lo corrige el ANBU.
 5. **Después de dos devoluciones** de la misma entrega, subes el caso a Gregory diciendo dónde se trabó.
-6. Para lo que toca dinero, datos, llaves o producción, pides la revisión doble de `santa-method` (la lanza la sesión con dos revisores nuevos; tú no te revisas a ti mismo).
+6. Para lo que toca dinero, datos, llaves o producción, pides la revisión doble de `santa-method` (la lanza la sesión con dos revisores nuevos; tú no te revisas a ti mismo). El segundo revisor es de otro modelo, y todo examen lo califica `scripts/examinador.js` (D-0173, D-0174); si no fue así, lo devuelves.
 
 ## Cómo apruebas la construcción de un agente (D-0136 (WEB), punto 4; D-0170 (WEB))
 Construir un agente **no es una decisión nueva**: su ficha ya está aprobada. Compruebas la receta y avisas a Gregory en el lote del día:

@@ -1817,3 +1817,23 @@ Gregory propuso usar free-claude-code (`estudio/investigaciones/2026-11-03-free-
 6. **Por revisar:** que omniroute lleve Claude por Cline y Antigravity (suscripciones de otras herramientas) es una versión menor del riesgo de bloqueo de cuentas; que Gojo lo revise antes de mandar más trabajo por ahí. Los revisores de código de otro modelo (que necesitan leer el repositorio) quedan para después: hoy el otro modelo solo califica textos.
 7. **Clave de NVIDIA de Gregory** (2026-11-03: «tengo una clave de NVIDIA… para usar sus modelos», «¿no hay una forma de cargarla directamente en el proyecto?»): guardada fuera del repositorio en `~/.aloio/nvidia.key`; el examinador llama directo a la API oficial de NVIDIA (cifrada, sin túnel). Modelos en orden: `groq/openai/gpt-oss-120b` (por omniroute), `nvidia/nemotron-3-ultra-550b-a55b` y `mistralai/mistral-large-4-1t-a52b` (NVIDIA directo) y `groq/qwen/qwen3.8-27b`. Solo se aceptan dos destinos: la propia PC (el túnel) y `https://integrate.api.nvidia.com/`. **FALTA:** confirmar si el plan gratis de NVIDIA guarda lo que recibe; el filtro de lo sensible aplica igual.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0174 · 2026-11-03 · Modelo de Claude según el trabajo de cada agente, y otro modelo por omniroute y NVIDIA en automático
+Gregory preguntó si los agentes que no escriben código usan modelos más baratos; hoy todos usan el de la sesión (Opus). Aceptó la recomendación de la IA («hagámoslo según tu recomendación») y pidió que sea automático: «tiene que ser automático en cada sesión, no tengo que estar recordándotelo siempre».
+1. **Opus (el modelo de la sesión):** quien escribe o revisa código (ANBU 1, 4, 5 y 9) y Kakashi. La calidad manda (D-0129 (WEB)): un fallo que se escapa cuesta más que lo ahorrado.
+2. **Sonnet:** ANBU 15 (Documentador) y Komugi (Memoria del cerebro), que ordenan y resumen. Cambian de modelo solo después de pasar su examen repetido con Sonnet (D-0170 (WEB)); se aprovecha el examen que ya tenían pendiente, así se examinan una sola vez.
+3. **Haiku:** solo las búsquedas sueltas por el repositorio.
+4. **Otro modelo en automático (D-0173):** todo examen lo califica `scripts/examinador.js` (Groq por omniroute y NVIDIA directo) y en la revisión doble de `santa-method` el segundo revisor es de otro modelo. El arranque (`scripts/session-start.sh`) dice si están las claves y si el túnel de omniroute está abierto; si hace falta y está cerrado, el agente lo abre en segundo plano (paso 6c de `/iniciar-sesion`).
+- **Cómo se paga (Gregory, 2026-11-03):** «pago Claude por suscripción, tengo dos cuentas de 20 USD». El ahorro no baja una factura: hace que el límite de uso de cada cuenta dure más.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0175 · 2026-11-03 · Reglas técnicas del paso 6 al atender a ANBU 9 y al segundo revisor
+Detalle técnico que no cambia el negocio (D-0157, D-0158): lo eligió la IA según el cerebro (ante la duda con dinero, FALTA). Se aplica en `central/ego/status_file.py` y `central/ego/plan.py`.
+1. **Tope de 500 caracteres** por línea que trae `**Esperando del cliente` o `**Próximo cobro (solo clientes)`: más larga da FALTA antes de leer nada (una línea hostil de 100 000 espacios tardaba unos 20 segundos; ahora, nada).
+2. **FALTA en el hito en cualquier escritura:** se mira el texto como se ve (NFKC, sin invisibles), saltando los signos del principio; también la palabra FALTA en mayúsculas en cualquier parte, aunque tenga las letras separadas. «Faltante del pago» y «falta poco» en medio se leen como cobro.
+3. **Hito con caracteres que no se pueden leer** (letras de otro alfabeto que imitan las latinas, rellenos invisibles) da FALTA.
+4. **El ejemplo de la plantilla nunca es real:** 250 USD con fecha 2026-11-10, o la espera «las fotos de los productos» desde 2026-11-01 11:00, dan FALTA aunque se copien recortados; también lo que traiga «AAAA-MM-DD» o «ejemplo:». El caso de prueba `sin-plan` pasa de 250 a 280 USD (E-0043).
+5. **Bloques de código como CommonMark:** solo cierra una marca del mismo carácter, igual o más larga y sin texto después (también en la lectura del plan).
+6. **Monto cero** o con letras que imitan «USD» da FALTA; «nada» con fecha en la espera da FALTA.
+- **Pendiente de Gregory:** el motivo de una fecha de espera mal escrita copia solo lo que tenga forma de fecha (opción A, recomendada) o sigue como D-0171 punto 2 (opción B); ANBU 9 encontró que hoy caben un monto sin moneda, un teléfono o una cédula.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

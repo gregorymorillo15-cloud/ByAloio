@@ -17,6 +17,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0043 · 2026-11-03 · resuelto
+- **Síntoma**: al aplicar la regla nueva del paso 6 (el ejemplo de la plantilla nunca es un cobro real), fallaron dos casos del repositorio de prueba: `sin-plan` tenía como cobro «primer 50 % · 250 USD · 2026-11-10», el ejemplo exacto de la plantilla; y la primera versión de la regla de la espera («contiene "fotos de los productos"») atrapaba la espera real de `cliente-quieto` («las fotos de los productos de la ferretería»).
+- **Contexto**: segunda ronda de ANBU 9 y del segundo revisor en el paso 6 de la fase 2, en la PC.
+- **Causa raíz**: los casos de prueba del paso 4 se escribieron copiando los ejemplos de la plantilla del kit, y la regla de la espera comparaba por «contiene» en vez de por igualdad.
+- **Arreglo**: el monto de `sin-plan` pasa a 280 USD (misma fecha, el cálculo de días no cambia) en `ESTADO.md`, `LEEME.md` y `tests/esperados.py`; la regla de la espera compara el «qué» exacto. Guardia nueva de ANBU 4 para la espera real. 621 pruebas pasan.
+- **Lección**: los datos de prueba no copian los ejemplos de una plantilla; si una regla nueva los toca, se cambia el dato, nunca se apaga la prueba.
+
 ### E-0042 · 2026-11-03 · resuelto
 - **Síntoma**: al escribir `scripts/examinador.js` y sus pruebas, varios caracteres invisibles quedaron escritos tal cual en el código (ANBU 9 lo señaló); un programa de ayuda escrito con «barra u 2028» se partió en dos líneas al ejecutarse; y un programa de Python pasado por `heredoc` perdió las barras dobles (`\\b` llegó como `\b`).
 - **Contexto**: examinador de otro modelo (D-0173), en la PC.

@@ -413,6 +413,23 @@ def test_code_blocks_are_ignored() -> None:
 
 
 @pytest.mark.parametrize(
+    "block",
+    [
+        ["````", "```js", "- [x] dentro · 2026-11-01", "````"],  # a shorter mark with text never closes
+        ["```", "x", "```python", "- [x] dentro · 2026-11-01", "```"],  # a mark with text never closes
+        ["````", "- [x] dentro · 2026-11-01", "`````"],  # a longer bare mark closes
+    ],
+    ids=["shorter-with-info", "same-with-info", "longer-bare"],
+)
+def test_code_block_closes_only_with_a_bare_mark_as_long(block: list[str]) -> None:
+    """CommonMark (second review of 2026-11-03): same character, as long or longer, nothing after."""
+    text = "### Fase 1 · Base\n- [x] antes · 2026-11-01\n" + "".join(f"{line}\n" for line in block)
+    text += "- [ ] después\n"
+    plan = parse_plan(text, TODAY)
+    assert [t.done for t in plan.phases[0].tasks] == [True, False]
+
+
+@pytest.mark.parametrize(
     ("heading", "name"),
     [
         ("   ### Fase 1 · Base", "Fase 1 · Base"),  # up to three spaces before

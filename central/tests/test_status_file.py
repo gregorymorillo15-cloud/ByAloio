@@ -14,6 +14,7 @@ date order, another separator than «·», two different lines) gives `Missing`.
 «propuesta» are not written in the plan: ANBU 4 left them as doubts in its report.
 """
 
+import time
 from dataclasses import FrozenInstanceError
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -447,9 +448,10 @@ def test_lines_inside_code_blocks_are_ignored() -> None:
 
 @pytest.mark.parametrize(
     "value",
-    ["falta el segundo 50 % · 250 USD · 2026-11-20", "Faltante del pago · 250 USD · 2026-11-20"],
+    ["Faltante del pago · 250 USD · 2026-11-20", "Segundo pago, falta poco · 250 USD · 2026-11-20"],
 )
-def test_billing_starting_with_falta_word_is_still_read(value: str) -> None:
+def test_billing_word_like_falta_is_still_read(value: str) -> None:
+    """«Faltante» is not the word «falta», and «falta» later in the milestone is not its start (D-0171)."""
     result = parse_billing(estado(BILL + value))
     assert isinstance(result, Billing) and result.amount == "250 USD"
 
@@ -519,3 +521,333 @@ def test_billing_amount_without_currency_is_missing(amount: str) -> None:
     """300 USD and RD$ 300 are very different: without its currency the amount is FALTA (D-0166)."""
     result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-11-13"))
     assert isinstance(result, Missing) and "moneda" in result.reason
+
+
+# --- ANBU 9 review of 2026-11-02 and D-0171 ------------------------------------------------------
+
+ZWSP, BOM, WJ = chr(0x200B), chr(0xFEFF), chr(0x2060)  # invisible characters, built with chr (E-0042)
+FAST = 1.0  # seconds: a hostile line must never stall the reading of every project
+
+
+def _line_of(prefix: str, suffix: str, total: int) -> str:
+    """A line `prefix + filler + suffix` of exactly `total` characters (filler of «x»)."""
+    line = prefix + "x" * (total - len(prefix) - len(suffix)) + suffix
+    assert len(line) == total
+    return line
+
+
+def test_wait_line_too_long_is_missing() -> None:
+    result = parse_wait(estado(WAIT + "x" * 501 + " · desde 2026-11-01 11:00"), RD)
+    assert isinstance(result, Missing) and "larga" in result.reason
+
+
+def test_billing_line_too_long_is_missing() -> None:
+    result = parse_billing(estado(BILL + "x" * 501 + " · 300 USD · 2026-11-13"))
+    assert isinstance(result, Missing) and "larga" in result.reason
+
+
+def test_wait_line_of_exactly_500_is_read_and_501_is_not() -> None:
+    """The limit is the whole line: 500 characters is still read, one more is FALTA."""
+    suffix = " · desde 2026-11-01 11:00"
+    at_limit = parse_wait(estado(_line_of(WAIT, suffix, 500)), RD)
+    assert isinstance(at_limit, ClientWait)
+    assert at_limit.since == datetime(2026, 11, 1, 11, 0, tzinfo=RD)
+    over = parse_wait(estado(_line_of(WAIT, suffix, 501)), RD)
+    assert isinstance(over, Missing) and "larga" in over.reason
+
+
+def test_billing_line_of_exactly_500_is_read_and_501_is_not() -> None:
+    suffix = " · 300 USD · 2026-11-13"
+    at_limit = parse_billing(estado(_line_of(BILL, suffix, 500)))
+    assert isinstance(at_limit, Billing)
+    assert at_limit.amount == "300 USD" and at_limit.due == date(2026, 11, 13)
+    over = parse_billing(estado(_line_of(BILL, suffix, 501)))
+    assert isinstance(over, Missing) and "larga" in over.reason
+
+
+HOSTILE_VALUES = [
+    "nada " + "_( " * 30000,  # many hint openings, never closed
+    "nada" + " " * 100000 + "x",  # a long run of spaces before the end
+    ("· " + " " * 98 + "desde") * 1000,  # «· desde» repeated
+    "las fotos · desde " + "1" * 100000,  # a huge «desde»
+]
+HOSTILE_IDS = ["open-hints", "spaces", "repeated-desde", "huge-desde"]
+
+
+@pytest.mark.parametrize("value", HOSTILE_VALUES, ids=HOSTILE_IDS)
+def test_wait_hostile_long_line_is_fast_and_missing(value: str) -> None:
+    start = time.perf_counter()
+    result = parse_wait(estado(WAIT + value), RD)
+    elapsed = time.perf_counter() - start
+    assert isinstance(result, Missing) and "larga" in result.reason
+    assert elapsed < FAST, f"{elapsed:.2f} s"
+
+
+@pytest.mark.parametrize(
+    "value",
+    [*HOSTILE_VALUES, "anticipo · 300 USD · " + "2026-11-13 " * 10000],
+    ids=[*HOSTILE_IDS, "repeated-date"],
+)
+def test_billing_hostile_long_line_is_fast_and_missing(value: str) -> None:
+    start = time.perf_counter()
+    result = parse_billing(estado(BILL + value))
+    elapsed = time.perf_counter() - start
+    assert isinstance(result, Missing) and "larga" in result.reason
+    assert elapsed < FAST, f"{elapsed:.2f} s"
+
+
+def test_long_line_without_label_does_not_block_the_real_line() -> None:
+    """A huge line elsewhere in ESTADO.md is not ours: the real lines are still read."""
+    text = estado("_(" * 200000, WAIT + "nada", BILL + "no aplica")
+    start = time.perf_counter()
+    assert parse_wait(text, RD) is None
+    assert parse_billing(text) == "no aplica"
+    assert time.perf_counter() - start < FAST
+
+
+@pytest.mark.parametrize(
+    "milestone",
+    [
+        "FALTA.",
+        "**FALTA**",
+        "_FALTA_",
+        "FALTA (hito)",
+        "FALTA: segundo pago",
+        ZWSP + "FALTA",
+        BOM + "FALTA",
+        WJ + "FALTA",
+        "F" + ZWSP + "ALTA",
+        "FAL" + WJ + "TA",
+        "FA" + BOM + "LTA",
+    ],
+)
+def test_billing_milestone_written_as_falta_in_other_forms_is_missing(milestone: str) -> None:
+    """FALTA with punctuation, bold, a note or invisible characters is still FALTA (ANBU 9)."""
+    assert_missing(parse_billing(estado(BILL + f"{milestone} · 300 USD · 2026-11-13")))
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["falta el segundo 50 % · 250 USD · 2026-11-20", "falta definir · 300 USD · 2026-11-13"],
+)
+def test_billing_milestone_starting_with_falta_is_missing(value: str) -> None:
+    """A milestone that starts with the word «falta» is FALTA, never a billing (D-0171 point 1)."""
+    assert_missing(parse_billing(estado(BILL + value)))
+
+
+@pytest.mark.parametrize("value", ["**FALTA**", "FALTA.", "_FALTA_", "F" + ZWSP + "ALTA"])
+def test_billing_whole_value_falta_in_other_forms_is_missing(value: str) -> None:
+    assert_missing(parse_billing(estado(BILL + value)))
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "(o: hito · monto USD · AAAA-MM-DD, ejemplo: primer 50 % · 250 USD · 2026-11-10",
+        "o: hito · monto USD · AAAA-MM-DD, ejemplo: primer 50 % · 250 USD · 2026-11-10",
+        "segundo pago (aaaa-mm-dd) · 300 USD · 2026-11-13",  # the placeholder in any case
+        "ejemplo: primer 50 % · 250 USD · 2026-11-10",
+    ],
+)
+def test_billing_template_hint_cut_on_both_sides_is_missing(value: str) -> None:
+    """The kit hint without `_(` nor `)_` must never become the 250 USD of its example (ANBU 9)."""
+    result = parse_billing(estado(BILL + value))
+    assert isinstance(result, Missing) and "plantilla" in result.reason
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "(o: qué · desde AAAA-MM-DD HH:MM, en hora de RD; "
+        "ejemplo: las fotos de los productos · desde 2026-11-01 11:00",
+        "o: qué · desde AAAA-MM-DD HH:MM, en hora de RD; "
+        "ejemplo: las fotos de los productos · desde 2026-11-01 11:00",
+        "las fotos (desde aaaa-mm-dd) · desde 2026-11-01 11:00",
+        "ejemplo: las fotos de los productos · desde 2026-11-01 11:00",
+    ],
+)
+def test_wait_template_hint_cut_on_both_sides_is_missing(value: str) -> None:
+    result = parse_wait(estado(WAIT + value), RD)
+    assert isinstance(result, Missing) and "plantilla" in result.reason
+
+
+def test_kit_template_lines_as_they_are_still_read() -> None:
+    """Lines 12 and 13 of the kit ESTADO.md template, copied whole, read as «nada» and «no aplica»."""
+    text = estado(
+        WAIT + "nada _(o: qué · desde AAAA-MM-DD HH:MM, en hora de RD; ejemplo: las fotos de los productos · "
+        "desde 2026-11-01 11:00)_",
+        BILL + "no aplica _(o: hito · monto USD · AAAA-MM-DD, "
+        "ejemplo: primer 50 % · 250 USD · 2026-11-10; o FALTA)_",
+    )
+    assert parse_wait(text, RD) is None
+    assert parse_billing(text) == "no aplica"
+
+
+@pytest.mark.parametrize(
+    "since",
+    ["2026-11-01", "2026-11-01 11", "2026-11-01 11:00:000"],  # the last one: exactly 20 characters
+)
+def test_wait_reason_copies_what_looks_like_a_date(since: str) -> None:
+    result = parse_wait(estado(WAIT + f"las fotos · desde {since}"), RD)
+    assert isinstance(result, Missing) and since in result.reason
+
+
+@pytest.mark.parametrize(
+    ("since", "hidden"),
+    [
+        ("ayer en la tarde", "ayer"),
+        ("300 USD el lunes", "300"),
+        ("1" * 25, "1" * 21),  # only figures, but more than 20
+        ("2026-11-01 11:00:0000", "2026-11-01 11:00:0000"),  # 21 characters
+    ],
+)
+def test_wait_reason_never_copies_what_is_not_a_date(since: str, hidden: str) -> None:
+    """The reason copies at most 20 characters of figures, spaces, `-` and `:` (D-0171 point 2)."""
+    result = parse_wait(estado(WAIT + f"las fotos · desde {since}"), RD)
+    assert isinstance(result, Missing)
+    assert hidden not in result.reason
+    assert "no parece una fecha" in result.reason
+
+
+def test_wait_reason_copies_a_date_that_does_not_exist() -> None:
+    result = parse_wait(estado(WAIT + "las fotos · desde 2026-02-30 10:00"), RD)
+    assert isinstance(result, Missing) and "2026-02-30 10:00" in result.reason
+
+
+# --- second review of 2026-11-03 (ANBU 9 and Sonnet) --------------------------------------------
+
+NBSP = chr(0xA0)
+FULLWIDTH_FALTA = "".join(chr(code) for code in (0xFF26, 0xFF21, 0xFF2C, 0xFF34, 0xFF21))
+
+
+@pytest.mark.parametrize(
+    "milestone",
+    [
+        "**" + NBSP + "FALTA**",  # no-break space inside the bold
+        "FA" + chr(0x34F) + "LTA",  # combining grapheme joiner
+        "FA" + chr(0xFE0F) + "LTA",  # variation selector
+        chr(0x3164) + "FALTA",  # Hangul filler (looks empty)
+        chr(0x2800) + "FALTA",  # blank Braille pattern
+        FULLWIDTH_FALTA,  # full-width letters
+        "`FALTA`",
+        "~~FALTA~~",
+        "«FALTA»",
+        '"FALTA"',
+        "[FALTA]",
+        "(FALTA)",
+        "<b>FALTA</b>",
+        "> FALTA",
+        "- FALTA",
+        "Hito: FALTA",  # the uppercase word anywhere
+        "F A L T A",  # spaces between the letters
+        "F" + chr(0x410) + "LTA",  # Cyrillic A
+    ],
+)
+def test_billing_milestone_falta_in_any_writing_is_missing(milestone: str) -> None:
+    """FALTA hidden by signs, look-alike letters or invisible characters is still FALTA (second review)."""
+    assert_missing(parse_billing(estado(BILL + f"{milestone} · 300 USD · 2026-12-01")))
+
+
+@pytest.mark.parametrize(
+    "milestone",
+    ["FA" + chr(0x34F) + "LTA", chr(0x3164) + "FALTA", chr(0x2800) + "FALTA", "F" + chr(0x410) + "LTA"],
+)
+def test_billing_milestone_with_strange_characters_says_so(milestone: str) -> None:
+    """A character outside printable ASCII, Latin letters and `¡¿«»“”‘’–—·°ºª€£` is named in the reason."""
+    result = parse_billing(estado(BILL + f"{milestone} · 300 USD · 2026-12-01"))
+    assert isinstance(result, Missing) and "caracteres" in result.reason
+
+
+@pytest.mark.parametrize(
+    "milestone",
+    ["Faltante del pago", "Segundo pago, falta poco", "Anticipo del diseño", "Señal del 50 % (año 2026)"],
+)
+def test_billing_ordinary_milestones_are_still_read(milestone: str) -> None:
+    result = parse_billing(estado(BILL + f"{milestone} · 300 USD · 2026-12-01"))
+    assert result == Billing(milestone=milestone, amount="300 USD", due=date(2026, 12, 1))
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "primer 50 % · 250 USD · 2026-11-10",  # the example alone
+        "ejemplo" + ZWSP + ": primer 50 % · 250 USD · 2026-11-10",
+        "ejemplo" + NBSP + ": primer 50 % · 250 USD · 2026-11-10",
+        "Ejemplo : primer 50 % · 250 USD · 2026-11-10",
+        "emplo: primer 50 % · 250 USD · 2026-11-10",
+        "ej.: primer 50 % · 250 USD · 2026-11-10",
+        "anticipo · 250 USD · 2026-11-10",  # 250 USD on 2026-11-10 is the example, whatever the milestone
+    ],
+)
+def test_billing_template_example_is_missing(value: str) -> None:
+    result = parse_billing(estado(BILL + value))
+    assert isinstance(result, Missing) and "plantilla" in result.reason
+
+
+def test_billing_like_the_example_on_another_day_is_read() -> None:
+    result = parse_billing(estado(BILL + "primer 50 % · 250 USD · 2026-11-17"))
+    assert result == Billing(milestone="primer 50 %", amount="250 USD", due=date(2026, 11, 17))
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "las fotos de los productos · desde 2026-11-01 11:00",
+        "emplo: las fotos de los productos · desde 2026-11-01 11:00",
+    ],
+)
+def test_wait_template_example_is_missing(value: str) -> None:
+    result = parse_wait(estado(WAIT + value), RD)
+    assert isinstance(result, Missing) and "plantilla" in result.reason
+
+
+def test_wait_real_photos_of_the_fixture_are_still_read() -> None:
+    """The fixture `cliente-quieto` waits «las fotos de los productos de la ferretería» on the same hour."""
+    value = "las fotos de los productos de la ferretería · desde 2026-11-01 11:00"
+    assert parse_wait(estado(WAIT + value), RD) == ClientWait(
+        what="las fotos de los productos de la ferretería", since=datetime(2026, 11, 1, 11, 0, tzinfo=RD)
+    )
+
+
+REAL_BILL = BILL + "h · 300 USD · 2026-12-01"
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        ["````", "```js", REAL_BILL, "````"],  # a shorter mark with text never closes
+        ["```", "x", "```python", REAL_BILL, "```"],  # a mark with text after it never closes
+    ],
+    ids=["shorter-with-info", "same-with-info"],
+)
+def test_fence_closes_only_with_a_bare_mark_as_long(lines: list[str]) -> None:
+    """CommonMark: only a mark of the same character, as long or longer, with nothing after, closes."""
+    assert_missing(parse_billing(estado(*lines)))
+
+
+def test_longer_bare_mark_closes_the_block() -> None:
+    text = estado("````", REAL_BILL, "`````", BILL + "no aplica")
+    assert parse_billing(text) == "no aplica"
+
+
+@pytest.mark.parametrize("amount", ["300 U" + chr(0x17F) + "D", "0 USD", "000 USD", "0,00 USD"])
+def test_billing_odd_or_zero_amount_is_missing(amount: str) -> None:
+    """A long «s» is not USD, and a billing of zero is not a billing (second review)."""
+    assert_missing(parse_billing(estado(BILL + f"anticipo · {amount} · 2026-12-01")))
+
+
+@pytest.mark.parametrize("amount", ["10 USD", "0,50 USD"])
+def test_billing_small_amount_is_read(amount: str) -> None:
+    result = parse_billing(estado(BILL + f"anticipo · {amount} · 2026-12-01"))
+    assert isinstance(result, Billing) and result.amount == amount
+
+
+@pytest.mark.parametrize("what", ["nada", "Nada"])
+def test_wait_nada_as_what_is_missing(what: str) -> None:
+    assert_missing(parse_wait(estado(WAIT + f"{what} · desde 2026-11-01 11:00"), RD))
+
+
+def test_long_line_naming_the_label_without_bold_does_not_block() -> None:
+    """Only a long line with `**Esperando del cliente` is blocked; a long note that names it is not ours."""
+    note = _line_of("Nota: seguimos con «Esperando del cliente» ", "", 600)
+    assert parse_wait(estado(note, WAIT + "nada"), RD) is None
