@@ -24,10 +24,10 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 ### Fase 1 · Motor de render
 - [x] Esquemas de plantilla, EDL, proyecto y marca (zod + pydantic) (2026-11-03)
 - [x] Piezas, tomas, cámara (zoom a 3×, sin tmix) y audio (-14 LUFS por frase, música con ducking, efectos) · 2026-11-03 (P1; probado con el test golden real)
-- [ ] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos · P1 hecha y probada el 2026-11-03; faltan P2 y P3
-- [ ] Marca desde `brand.json` (colores, fuentes y reglas del logo) · reabierta 2026-11-03 (E-0015)
-- [ ] Test golden de render · P1 hecho el 2026-11-03 (renderiza y compara con referencia/plantilla-1-v4: fotogramas, subtítulos, LUFS por pieza y cortes; comprobado que falla si se estropea la plantilla); falta el fixture de la P2
-- [ ] Botón «Render de prueba» con progreso en la app · reabierta 2026-11-03 (E-0015)
+- [ ] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos · P1 y P2 hechas y probadas el 2026-11-03 (D-0030); falta la P3
+- [ ] Marca desde `brand.json` (colores, fuentes y reglas del logo) · reabierta 2026-11-03 (E-0015); textos y colores de BVT siguen en `p1_ass.py` y `p2_ass.py`
+- [x] Test golden de render · 2026-11-03: P1 (referencia/plantilla-1-v4) y P2 (referencia/plantilla-2-v1.5/japon, Japón v6). Comparan fotogramas, subtítulos, volumen por pieza o tramo, audio restado del aprobado, cortes y fuentes. Se comprobó que fallan con cada sabotaje (E-0017); APROBADO por Kakashi
+- [ ] Botón «Render de prueba» con progreso en la app · 2026-11-03: pide la carpeta del video y el motor elige P1 o P2 por el plan; probado por el canal del motor (P2 idéntica a la aprobada), **falta probarlo con la app abierta** (E-0018)
 
 **Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final. (Marcada como completada el 2026-11-03 sin cumplirse; reabierta el mismo día, E-0015).
 

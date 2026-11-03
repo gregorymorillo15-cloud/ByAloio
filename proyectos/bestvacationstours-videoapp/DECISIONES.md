@@ -162,3 +162,29 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Contexto**: Gregory aprobó la P1 v4 de Japón (confirmado en esta sesión: «la P1 v4 la aprobé yo»). El método pide pasar lo aprobado a `template.json`.
 - **Decisión**: `templates/plantilla-1/template.json` sube a la 1.5 con `metodo_1_5` (transiciones y sonidos de la P2, sello, pop en fecha y precio, subtítulos y logo en la zona segura), `audio.sfx_compartidos` y `title_styles_from: plantilla-2`. La referencia del test golden pasa de la v3 a `referencia/plantilla-1-v4/` (EDL, ASS y medidas en git; video fuera de git). El video aprobado se conserva como `…_aprobado-2026-11-03.mp4`; el de referencia solo añade los 2 fotogramas finales que faltaban (E-0016).
 - **Consecuencias**: el motor de la app lee solo la plantilla de la P1. El test golden de la v3 queda sustituido por el de la v4.
+
+### D-0030 · 2026-11-03 · La P2 entra al motor por su camino oficial (v1.5) y el plan del video decide la plantilla
+- **Contexto**: cerrar la fase 1 pide que un video de la P2 del carril B salga igual con el motor. La receta manual (`tools/recetas/p2_render.py`) reproduce Japón v6 bit a bit, así que es el modelo.
+- **Decisión** (Gregory: «sí, como recomiendas»):
+  - Referencia oficial: Japón v6 (D-0016), en `referencia/plantilla-2-v1.5/japon/` (EDL, ASS y medidas en git; el video, fuera).
+  - El motor porta solo lo que usa la v1.5: entrada «limpia» del header y sello de destino obligatorio. La entrada con barrido de luz y las opciones de título de las pruebas viejas no se reproducen.
+  - El plan de la P2 es estricto: si faltan fechas o ciudad de salida, se para (nunca «None» en pantalla), y un campo desconocido se rechaza (por ejemplo, efectos propios que el motor no hace).
+  - El motor elige la plantilla por el campo `template` del plan; el botón de la app pide la carpeta del video.
+- **Revisión**: ANBU 5 devolvió con 4 hallazgos altos y 8 medios. Se aplicaron: datos que faltan, campos desconocidos, plantilla comprobada, medida de volumen que no inventa un valor, función de gráficos partida y pruebas rápidas. Quedan para después, con motivo:
+  - **Sello común P1/P2:** las dos recetas aprobadas difieren en detalles (fundido, giro y espaciado), y unirlas pide banderas para cada diferencia.
+  - **Tipos estrictos en todo el render y menos parámetros:** se hará al entrar la P3, para no cambiar la P1 aprobada a la vez.
+  - **Textos y colores de BVT en el código** (RESERVAS ABIERTAS, PP, Montserrat, naranja): son la tarea abierta «marca desde `brand.json`» de la fase 1.
+- **Consecuencias**: el test golden de la P2 compara fotogramas, subtítulos, volumen por tramo, audio restado y cortes con el video aprobado.
+
+### D-0031 · 2026-11-03 · Los agentes construidos en el cerebro se instalan solos en cualquier proyecto
+- **Contexto**: E-0019. Gregory: «lo que quiero es que el método esté actualizado para que cuando abra un proyecto nuevo, si ya tengo 10 agentes creados, los importe… así sabremos si nuestros agentes con sus skills son valiosos o no».
+- **Decisión** (aprobada por Gregory): al iniciar cualquier sesión de Claude Code, un programa (`~/.claude/hooks/aloio-agentes.mjs`):
+  - trae el cerebro al día;
+  - copia sus agentes a `~/.claude/agents/`, con un aviso de que sus fichas y skills están en `~/.aloio/cerebro` y de que mandan las reglas de cada proyecto;
+  - quita las copias de agentes que ya no estén en el cerebro, sin tocar los agentes propios de Gregory.
+
+  Así valen también para proyectos nuevos que todavía no tienen el kit del método.
+- **Consecuencias**:
+  - Sustituye la copia por proyecto de D-0038 en lo que toca a los agentes.
+  - El cerebro debe recogerla en el kit y en `/iniciar-sesion` (paso 6b: usar los agentes, no solo nombrarlos).
+  - El enganche al arranque lo añade Gregory con `/hooks`.

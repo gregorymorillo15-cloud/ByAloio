@@ -25,6 +25,23 @@ _Causas que se han repetido 2 o más veces._
 
 <!-- Añadir entradas nuevas arriba. Siguiente id: E-0017 -->
 
+### E-0019 · 2026-11-03 · resuelto a medias (falta el arranque automático)
+- **Síntoma**: Gregory: «no veo que estén trabajando los agentes de ALOIO». Al abrir el proyecto no estaba ninguno de los 7 agentes construidos (Kakashi, Komugi, ANBU 1, 4, 5, 9 y 15); hubo que llamarlos a mano con su ficha.
+- **Causa raíz**: los agentes solo existen en `.claude/agents/` del cerebro. D-0038 dice que el kit del método los copia a cada proyecto, pero esa pieza nunca se hizo.
+- **Arreglo** (D-0031): `~/.claude/hooks/aloio-agentes.mjs` instala los agentes del cerebro en `~/.claude/agents/` (disponibles en todos los proyectos), con un aviso de dónde están sus fichas y skills. Probado: instala los 7. **Falta**: engancharlo al arranque de cada sesión. El control de seguridad de Claude Code no deja que un agente se añada tareas automáticas; Gregory lo añade con `/hooks`.
+- **Lección**: si se construye un agente y no se usa en los proyectos, no sirve para nada. Al iniciar sesión, el paso 6b debe usar los agentes de verdad, no solo nombrarlos.
+
+### E-0018 · 2026-11-03 · resuelto
+- **Síntoma**: el botón «Renderizar video» de la app siempre renderizaba Japón P1 (ruta escrita en `main/index.ts`). Fuera de la app de escritorio, además, simulaba una barra de progreso y un «¡Video listo!» sin hacer nada.
+- **Causa raíz**: parte de E-0015 (trabajo de Gemini): una demo fingida y datos fijos de un cliente en el código.
+- **Arreglo**: el botón pide la carpeta del video y el motor elige la plantilla según el plan (`work/edl.json`). La simulación se quitó: fuera de la app se avisa de que el render solo funciona en el escritorio. El comando de render rechaza un nombre de plantilla que no existe.
+
+### E-0017 · 2026-11-03 · resuelto
+- **Síntoma**: al subir **toda** la voz 3 dB (sabotaje a propósito), la prueba de volumen por tramo de la P2 seguía pasando. ANBU 4 midió que tampoco detectaba la música 6 dB más alta, y que en la P1 pasaba lo mismo.
+- **Causa raíz**: el master pasa por `loudnorm` de una sola pasada, que funciona como un control automático de volumen (ventana de ~3 s) y devuelve cada trozo a -14 LUFS. El LUFS por tramo del video final no ve un cambio parejo de balance.
+- **Arreglo**: prueba nueva en las dos golden. Se resta el audio aprobado del render y se mide lo que sobra: si son idénticos queda silencio (-70 LUFS), y salta a partir de un cambio de ~0,7 dB. También se corrigió la tolerancia de los cortes (era de 2 fotogramas, no de 1), se añadió la comprobación de fuentes (libass ponía otra sin avisar) y, si está el material del cliente, que falte el video aprobado hace fallar la prueba en vez de saltarla.
+- **Lección**: el sabotaje de comprobación tiene que probar cada tipo de error (parejo, local, de imagen, de texto), no solo uno.
+
 ### E-0016 · 2026-11-03 · resuelto
 - **Síntoma**: la P1 v4 salía con 1000 o 1002 fotogramas en vez de 1004 (la suma de sus piezas), y en otra prueba el logo desaparecía después del primer segundo.
 - **Causa raíz**: el logo es una sola imagen. Como entrada aparte repetida (`-loop 1`), el filtro overlay descartaba cuadros al cuadrar los relojes; como imagen suelta, dejaba de repetirse.
