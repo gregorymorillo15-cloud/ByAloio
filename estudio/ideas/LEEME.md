@@ -6,7 +6,7 @@ Ideas de Gregory que todavía no son proyecto: no tienen fecha ni plan, pero el 
 
 | Idea | Archivo | Desde | Piezas imprescindibles con algo encontrado | Estado |
 | --- | --- | --- | --- | --- |
-| ALOIO Academy | `aloio-academy.md` | 2026-10-31 | 8 de 9: 7 encontradas y 1 lista como regla (ninguna probada); falta la validez de los títulos | Juntando piezas |
+| ALOIO Academy (primero formación interna de ALOIO, después clientes, al final abierta; D-0168 (WEB)) | `aloio-academy.md` | 2026-10-31 | Entrega 1: 4 de 6 (1 lista, 3 encontradas); faltan acceso interno y registro de formación. Academia abierta: 8 de 9; falta la validez de los títulos | Juntando piezas |
 | Kage Bunshin (replicar el sistema de ALOIO en otras empresas) | `kage-bunshin.md` | 2026-10-30 | 3 de 6 (ninguna probada) | Juntando piezas |
 | Domvicio (apuestas con juegos tradicionales dominicanos de mesa) | `domvicio.md` | 2026-10-31 | 3 de 7 (ninguna probada; lo avanzado en abril, encontrado el 2026-11-02); falta lo legal, que puede bloquearla | Juntando piezas |
 | Auditoría de agentes de IA para empresas (servicio) | `auditoria-de-agentes-de-ia.md` | 2026-11-01 | 3 de 5 (ninguna probada); faltan contrato, manejo de datos y precio | Juntando piezas |
