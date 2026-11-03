@@ -12,7 +12,7 @@ Fichas completas: `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`.
 | Agente | Puesto | Departamento | Estado | Fecha | Tarea que lo pidió | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
 | Ego (Sukuna) | Agente central | — | en construcción (fase 0 cerrada el 2026-10-30) | | | |
-| Kakashi | Jefe de Construcción | Construcción | en papel | | | |
+| Kakashi | Jefe de Construcción | Construcción | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Pedido por Gregory para que las aprobaciones de Construcción las haga él y no el agente de la sesión; `.claude/agents/kakashi.md`, skills `verification-loop`, `santa-method` y `conventional-commit-review` | (este commit) |
 | ANBU 1 · Planificador | Agente | Construcción | activo (examen 3 de 4 y la 1 repetida: APROBADO, 2026-11-02) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); `.claude/agents/anbu-1-planificador.md`, skills `blueprint` y `search-first` | (este commit) |
 | ANBU 2 · Arquitecto | Agente | Construcción | en papel | | | |
 | ANBU 3 · Explorador | Agente | Construcción | en papel | | | |
