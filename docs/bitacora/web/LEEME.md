@@ -53,6 +53,6 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-11-02-umbral-350-mil.md` (aviso a los 350 mil tokens; cambia D-0153 (WEB); scripts, configuración y kit ya puestos) | D-0169 (WEB) | No |
 | `decisiones-2026-11-02-examenes.md` (reglas nuevas en `estudio/fichas/examenes/REGLAS.md`; cambia el paso 3 de la receta de D-0136 (WEB)) | D-0170 (WEB) | No |
 
-Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md` y `docs/bitacora/sesiones/2026-10-31-2118-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
+Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md`, `docs/bitacora/sesiones/2026-10-31-2118-web.md` y `docs/bitacora/sesiones/2026-11-02-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 
 Las decisiones de la web anteriores a esta regla (D-0028 a D-0096) ya están en `DECISIONES.md` sin la marca.
