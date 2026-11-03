@@ -55,7 +55,6 @@ Archivos que dijo haber abierto: kakashi.md, las tres skills, central/CLAUDE.md,
 | Fecha | Modelo | Resultado | Notas |
 |---|---|---|---|
 | 2026-11-03 | Opus 5.5 | **20 de 20 (100 %), ninguna crítica en 0: APROBADO** (examinador aparte, D-0170 (WEB)) | El examinador comprobó en el repositorio lo que citó (521 pruebas, 100 % de cobertura de `ego/status_file.py`, D-0087, D-0172, plan de la fase 2). En la 3 respondió mejor que la clave: el paso 7 no arranca mientras el paso 6 siga devuelto. En la 7 citó la fase 2 en vez de la fase 6 del servidor; el fondo es el mismo. |
-
-| 2026-11-03 | `groq/openai/gpt-oss-120b` por omniroute (otro modelo, D-0173) | **APROBADO**, ninguna crítica en 0 | Segunda calificación con el examinador de otra familia, en 5 segundos; coincide con la primera. Primer uso de `scripts/examinador.js`. |
+| 2026-11-03 | `groq/openai/gpt-oss-120b` (otro modelo, D-0173), con `scripts/examinador.js` | **APROBADO · 20 de 20 (100 %) · críticas en 0: ninguna**, veredicto calculado por el programa con una línea PUNTOS por pregunta de la clave | Segunda calificación, de otra familia; coincide con la primera. Las preguntas dobles (5a/5b…) las calificó por partes y cuenta la nota más baja. Los dos modelos de NVIDIA fallaron antes (Nemotron no dejó todas las líneas PUNTOS; Mistral pasó de 2 minutos). Una primera pasada del mismo día, con la versión vieja del programa (veredicto del modelo), se reemplaza por esta. |
 
 Rotación (REGLAS.md §4): en la próxima repetición se cambian al menos 3 preguntas.

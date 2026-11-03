@@ -4,7 +4,7 @@ description: "Cómo Kakashi (jefe de Construcción) revisa que cada guardado (co
 origen: "ECC (affaan-m/ECC), skill conventional-commit-review, commit 159e3899 del 2026-10-16 (salió después de la v2.2.3)"
 licencia: "MIT, Copyright (c) 2026 Affaan Mustafa (gedo-mazo/licencias/ECC.txt)"
 fuentes: "git log del cerebro (costumbre real de los mensajes), D-0159 (rama de trabajo por sesión y «Une trabajo/…» al unir), CLAUDE.md (nada de claves ni direcciones de servidores en el repositorio)"
-limites: "Kakashi propone el texto; guarda (git commit) solo dentro de la autorización que ya existe en la sesión, y nunca sube (git push) ni reescribe la historia ya subida sin el «sí» de Gregory."
+limites: "Kakashi propone el texto; guardar (git commit) lo hace la sesión, dentro de la autorización que ya existe, y nunca se sube (git push) ni se reescribe la historia ya subida sin el «sí» de Gregory."
 escaneo: "gedo-mazo/escaneos/construccion/conventional-commit-review.md (primer escaneo del 2026-10-30; segundo escaneo de esta versión el 2026-11-03)"
 allowed-tools: "Read, Grep, Glob, Bash"
 ---

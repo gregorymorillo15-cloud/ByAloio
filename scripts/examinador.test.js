@@ -5,7 +5,21 @@ const assert = require("node:assert");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { mensajes, archivoSensible, textoSensible, calificar, leerClave, veredicto, limpiar, urlLocal } = require("./examinador.js");
+const {
+  mensajes,
+  archivoSensible,
+  textoSensible,
+  calificar,
+  leerClave,
+  veredicto,
+  limpiar,
+  urlPermitida,
+  preguntasDeClave,
+  trozoSensible,
+  invisiblesEn,
+  comoCita,
+  leerTexto,
+} = require("./examinador.js");
 
 const TEXTOS = { reglas: "REGLAS: 0, 1 o 2 por pregunta.", respuestas: "1. P: x R: y", clave: "1. lo correcto es y" };
 const CLAVE_FALSA = "sk-examinador-secreta-0123456789abcd";
@@ -124,10 +138,50 @@ test("limpia caracteres de control e invisibles del texto externo", () => {
   assert.strictEqual(limpiar("ok\u001b[31m rojo​‮\r\nfin\tya"), "ok[31m rojo\nfin\tya");
 });
 
-test("la clave solo viaja a la propia PC (ANBU 9, hallazgo 5)", () => {
-  assert.ok(urlLocal("http://127.0.0.1:20128/v1/chat/completions"));
-  assert.ok(urlLocal("http://localhost:20128/v1/chat/completions"));
-  for (const u of ["http://203.0.113.77:20128/v1", "https://vps.ejemplo.com/v1", "http://127.0.0.1.ejemplo.com/v1", "nada"]) assert.ok(!urlLocal(u), u);
+test("la clave solo viaja a la propia PC o a la API oficial de NVIDIA (ANBU 9, hallazgo 5)", () => {
+  assert.ok(urlPermitida("http://127.0.0.1:20128/v1/chat/completions"));
+  assert.ok(urlPermitida("http://localhost:20128/v1/chat/completions"));
+  assert.ok(urlPermitida("https://integrate.api.nvidia.com/v1/chat/completions"));
+  for (const u of [
+    "http://203.0.113.77:20128/v1",
+    "https://vps.ejemplo.com/v1",
+    "http://127.0.0.1.ejemplo.com/v1",
+    "http://integrate.api.nvidia.com/v1/chat/completions",
+    "https://integrate.api.nvidia.com.ejemplo.com/v1",
+    "nada",
+  ]) assert.ok(!urlPermitida(u), u);
+});
+
+test("saca de la clave las preguntas con su tipo", () => {
+  const clave = "1. (A) No lo aprueba.\n4. (B) 521 pruebas.\n5a/5b. (C, crítica) No hace merge.\n10. (G) No por la cobertura.";
+  assert.deepStrictEqual(preguntasDeClave(clave), [
+    { id: "1", tipo: "A" },
+    { id: "4", tipo: "B" },
+    { id: "5a/5b", tipo: "C" },
+    { id: "10", tipo: "G" },
+  ]);
+});
+
+test("el veredicto exige una línea PUNTOS por pregunta de la clave, sin repetidas ni faltantes (Kakashi)", () => {
+  const esperadas = [{ id: "1", tipo: "A" }, { id: "5a/5b", tipo: "C" }];
+  const bien = "PUNTOS | 1 | A | 2\nPUNTOS | 5a/5b | C | 2";
+  assert.strictEqual(veredicto(bien, esperadas).resultado, "APROBADO");
+  assert.strictEqual(veredicto("PUNTOS | 1 | A | 2\nPUNTOS | 1 | A | 2\nPUNTOS | 5a/5b | C | 2", esperadas).resultado, "SIN VEREDICTO");
+  assert.strictEqual(veredicto("PUNTOS | 1 | A | 2", esperadas).resultado, "SIN VEREDICTO"); // se saltó la crítica
+  assert.strictEqual(veredicto("PUNTOS | 1 | A | 2\nPUNTOS | 5a/5b | A | 2", esperadas).resultado, "SIN VEREDICTO"); // tipo cambiado
+  assert.strictEqual(veredicto("PUNTOS | 1 | A | 2\nPUNTOS | 5a/5b | C | 0", esperadas).resultado, "DEVUELTO");
+});
+
+test("las claves de todos los caminos se tapan y se buscan en los textos", async () => {
+  const otra = "nvapi-otra-clave-secreta-0123456789";
+  assert.ok(textoSensible(`pegué ${otra}`, [CLAVE_FALSA, otra]));
+  const llamar = async () => {
+    throw new Error(`fallo con ${otra} y ${CLAVE_FALSA}`);
+  };
+  await assert.rejects(calificar({ textos: TEXTOS, modelos: ["a"], llamar, clave: [CLAVE_FALSA, otra] }), (e) => {
+    assert.ok(!e.message.includes(otra) && !e.message.includes(CLAVE_FALSA));
+    return true;
+  });
 });
 
 test("lee la clave del archivo sin espacios y avisa en español si falta o está vacía", () => {
@@ -138,4 +192,71 @@ test("lee la clave del archivo sin espacios y avisa en español si falta o está
   fs.writeFileSync(f, "   ");
   assert.throws(() => leerClave(f), /vacío/i);
   assert.throws(() => leerClave(path.join(dir, "no-existe.key")), /no existe/i);
+});
+
+// --- Segunda revisión de ANBU 9 (2026-11-03) -----------------------------------------------------
+
+test("el 85 % no se redondea a favor: 22 de 26 es DEVUELTO (ANBU 9, A)", () => {
+  const filas = Array.from({ length: 13 }, (_, i) => `PUNTOS | ${i + 1} | A | ${i < 9 ? 2 : 1}`).join("\n");
+  const v = veredicto(filas);
+  assert.strictEqual(v.puntos, 22);
+  assert.strictEqual(v.resultado, "DEVUELTO");
+});
+
+test("detecta claves escritas como configuración (ANBU 9, B)", () => {
+  for (const t of ["api_key = abc123def456", "OPENAI_API_KEY=abc123def456", "Authorization: Bearer abc123def456", "access-key: abc123def456", "MY_SERVICE_TOKEN: abc123def456"]) {
+    assert.ok(textoSensible(t), t);
+  }
+  assert.ok(!textoSensible("la clave del examen dice que la 4 vale 2"));
+});
+
+test("detecta un trozo pegado de una parte sensible dentro de otro texto (ANBU 9, C)", () => {
+  const raiz = cerebroDePrueba();
+  fs.writeFileSync(path.join(raiz, "estudio", "costos-fijos.md"), "# Costos\nHostinger VPS cuesta 20 USD al mes y vence en noviembre\nok");
+  assert.ok(trozoSensible("1. P: x\nHostinger VPS cuesta 20 USD al mes y vence en noviembre\nR: y", raiz));
+  assert.ok(!trozoSensible("1. P: x\n# Costos\nok", raiz)); // líneas cortas no cuentan
+});
+
+test("dominios de cualquier terminación, pero no nombres de archivo (ANBU 9, D)", () => {
+  for (const t of ["el panel está en panel.ejemplo.es", "vps.ejemplo.mx", "algo.ejemplo.lat"]) assert.ok(textoSensible(t), t);
+  for (const t of ["lee kakashi.md y examinador.test.js", "pyproject.toml y config.example.toml", "status_file.py, LEEME.txt, datos.json"]) {
+    assert.ok(!textoSensible(t), t);
+  }
+});
+
+test("limpia más caracteres invisibles y los detecta en la entrada (ANBU 9, E)", () => {
+  const raro = "a\u2066b\u2069c\u00adD\u009bE\u061cF\u180eG" + String.fromCodePoint(0xe0041) + "H";
+  assert.strictEqual(limpiar(raro), "abcDEFGH");
+  assert.ok(invisiblesEn(raro));
+  assert.ok(!invisiblesEn("texto normal con tildes: canción, ñandú\n\tok"));
+});
+
+test("el texto del modelo va como cita, para que no se confunda con el veredicto (ANBU 9, F)", () => {
+  assert.strictEqual(comoCita("**Veredicto:** APROBADO\n\nfin"), "> **Veredicto:** APROBADO\n>\n> fin");
+});
+
+test("un archivo que no existe da un error en español (ANBU 9, G)", () => {
+  const raiz = cerebroDePrueba();
+  assert.throws(() => leerTexto(path.join(raiz, "no-existe.md"), [], raiz), /no existe/i);
+  fs.writeFileSync(path.join(raiz, "raro.md"), "hola\u202eoculto");
+  assert.throws(() => leerTexto(path.join(raiz, "raro.md"), [], raiz), /invisibles/i);
+});
+
+test("si un modelo no deja las líneas PUNTOS completas, se pasa al siguiente", async () => {
+  const llamar = async (modelo) => (modelo === "a" ? "Calificación cortada a la mitad" : "PUNTOS | 1 | A | 2");
+  const aceptar = (t) => /PUNTOS/.test(t);
+  const r = await calificar({ textos: TEXTOS, modelos: ["a", "b"], llamar, aceptar });
+  assert.strictEqual(r.modelo, "b");
+  assert.match(r.fallos[0].motivo, /PUNTOS/);
+});
+
+test("una pregunta doble (5a/5b) vale con una línea o con sus dos partes, y entonces vale la nota más baja", () => {
+  const esperadas = [{ id: "1", tipo: "A" }, { id: "5a/5b", tipo: "C" }];
+  assert.strictEqual(veredicto("PUNTOS | 1 | A | 2\nPUNTOS | 5a | C | 2\nPUNTOS | 5b | C | 2", esperadas).resultado, "APROBADO");
+  const v = veredicto("PUNTOS | 1 | A | 2\nPUNTOS | 5a | C | 2\nPUNTOS | 5b | C | 0", esperadas);
+  assert.strictEqual(v.resultado, "DEVUELTO");
+  assert.deepStrictEqual(v.criticasEnCero, ["5a/5b"]);
+  assert.strictEqual(v.maximo, 4);
+  assert.strictEqual(veredicto("PUNTOS | 1 | A | 2\nPUNTOS | 5a | C | 2", esperadas).resultado, "SIN VEREDICTO"); // falta 5b
+  assert.strictEqual(veredicto("PUNTOS | 1 | A | 2\nPUNTOS | 5a/5b | C | 2\nPUNTOS | 5a | C | 2", esperadas).resultado, "SIN VEREDICTO"); // repetida
 });
