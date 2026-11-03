@@ -86,3 +86,5 @@ No security issues detected.
 ## Informe del segundo escaneo
 
 `skillspector scan gedo-mazo/skills/construccion/conventional-commit-review --no-llm` (2026-11-03): Score 0/100, Severity LOW, Recommendation CAUTION, Coverage 100.0 %, sin hallazgos.
+
+Tercer escaneo (2026-11-03, versión con la línea de límites corregida por la revisión de Kakashi: guardar lo hace la sesión): `skillspector scan gedo-mazo/skills/construccion/conventional-commit-review --no-llm`, Score 0/100, Coverage 100.0 %, sin hallazgos.
