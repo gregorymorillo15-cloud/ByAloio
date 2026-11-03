@@ -5,7 +5,11 @@ const assert = require("node:assert");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { porcentaje, barra, aviso, archivoDe } = require("./contexto.js");
+// Keep the test state apart from the real one (os.tmpdir reads these on every call).
+const aparte = fs.mkdtempSync(path.join(os.tmpdir(), "ctx-estado-"));
+process.env.TMPDIR = process.env.TEMP = process.env.TMP = aparte;
+delete process.env.ALOIO_VENTANA_CONTEXTO;
+const { porcentaje, barra, aviso, archivoDe, archivoVentanas } = require("./contexto.js");
 
 let n = 0;
 const sesionNueva = () => {
@@ -68,4 +72,31 @@ test("el aviso funciona sin la barra, leyendo el transcript", () => {
   const s = sesionNueva();
   const ruta = transcript([{ type: "assistant", message: { usage: { input_tokens: 130000 } } }]);
   assert.match(aviso({ session_id: s, transcript_path: ruta }), /va en 65 %/);
+});
+
+test("como Claude Code, no cuenta los tokens de salida", () => {
+  const ruta = transcript([
+    { type: "assistant", message: { model: "m-salida", usage: { input_tokens: 100000, output_tokens: 60000 } } },
+  ]);
+  assert.strictEqual(porcentaje({ transcript_path: ruta }), 50);
+});
+
+test("la variable ALOIO_VENTANA_CONTEXTO fija el tamaño de la ventana", () => {
+  const ruta = transcript([{ type: "assistant", message: { model: "m-var", usage: { input_tokens: 100000 } } }]);
+  process.env.ALOIO_VENTANA_CONTEXTO = "1000000";
+  try {
+    assert.strictEqual(porcentaje({ transcript_path: ruta }), 10);
+  } finally {
+    delete process.env.ALOIO_VENTANA_CONTEXTO;
+  }
+});
+
+test("un modelo que pasó de 200 mil tokens queda aprendido con la ventana de 1 millón", () => {
+  const grande = transcript([{ type: "assistant", message: { model: "m-grande", usage: { input_tokens: 250000 } } }]);
+  assert.strictEqual(porcentaje({ transcript_path: grande }), 25);
+  const despues = transcript([{ type: "assistant", message: { model: "m-grande", usage: { input_tokens: 120000 } } }]);
+  assert.strictEqual(porcentaje({ transcript_path: despues }), 12, "antes habría dicho 60 %");
+  const otro = transcript([{ type: "assistant", message: { model: "m-chico", usage: { input_tokens: 120000 } } }]);
+  assert.strictEqual(porcentaje({ transcript_path: otro }), 60, "otro modelo sigue con 200 mil");
+  assert.ok(fs.existsSync(archivoVentanas()));
 });

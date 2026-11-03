@@ -49,6 +49,7 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-11-02-contexto.md` (barra de contexto y aviso al 50 %; scripts y configuración ya puestos) | D-0153 (WEB) | Sí, el 2026-11-02 (VS Code); el medidor entra en el método v3 (D-0152). |
 | `decisiones-2026-11-02-historial-gemini.md` (tres ideas nuevas y Domvicio al día en `estudio/ideas/`; CERTV como trayectoria) | D-0167 (WEB) | No |
 | `decisiones-2026-11-02-aloio-academy.md` (entregas de ALOIO Academy en `estudio/ideas/aloio-academy.md`) | D-0168 (WEB) | No |
+| `errores-2026-11-02-medidor.md` (medidor de contexto corregido en `scripts/contexto.js` y en el kit) | E-0041 (WEB) | No |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md` y `docs/bitacora/sesiones/2026-10-31-2118-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 

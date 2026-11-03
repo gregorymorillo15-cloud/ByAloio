@@ -34,16 +34,47 @@ function guardarEstado(sesion, estado) {
   }
 }
 
-// Window size: what Claude Code reported, else 1M for "[1m]" models, else 200k.
-function tamanoVentana(entrada, estado) {
-  const dado = entrada?.context_window?.context_window_size || estado.ventana;
-  if (dado) return dado;
-  const modelo = String(entrada?.model?.id || estado.modelo || "");
-  return /\[1m\]/i.test(modelo) ? 1000000 : VENTANA_POR_DEFECTO;
+// Window size, best source first: what Claude Code reported to the status line, the
+// ALOIO_VENTANA_CONTEXTO variable, a "[1m]" model, what was learned before for this model
+// (a model that ever went past 200k tokens has the 1M window), else 200k.
+// The VS Code panel never runs the status line, so there the fallback is what counts.
+const VENTANA_GRANDE = 1000000;
+const archivoVentanas = () => path.join(carpeta(), "ventanas.json");
+
+function leerVentanas() {
+  try {
+    return JSON.parse(fs.readFileSync(archivoVentanas(), "utf8"));
+  } catch {
+    return {};
+  }
 }
 
-// Fallback: tokens of the last model reply in the transcript (what the next call re-reads).
-function tokensDelTranscript(ruta) {
+function aprenderVentana(modelo, tokens) {
+  if (!modelo || !(tokens > VENTANA_POR_DEFECTO)) return;
+  const ventanas = leerVentanas();
+  if (ventanas[modelo] === VENTANA_GRANDE) return;
+  ventanas[modelo] = VENTANA_GRANDE;
+  try {
+    fs.mkdirSync(carpeta(), { recursive: true });
+    fs.writeFileSync(archivoVentanas(), JSON.stringify(ventanas));
+  } catch {
+    /* best effort */
+  }
+}
+
+function tamanoVentana(entrada, estado, modeloDelTranscript) {
+  const dado = entrada?.context_window?.context_window_size || estado.ventana;
+  if (dado) return dado;
+  const variable = Number(process.env.ALOIO_VENTANA_CONTEXTO);
+  if (variable > 0) return variable;
+  const modelo = String(entrada?.model?.id || estado.modelo || modeloDelTranscript || "");
+  if (/\[1m\]/i.test(modelo)) return VENTANA_GRANDE;
+  return leerVentanas()[modelo] || VENTANA_POR_DEFECTO;
+}
+
+// Fallback: what the last model reply re-read, counted like Claude Code does
+// (input + cache writes + cache reads; output tokens are not counted).
+function ultimoUsoDelTranscript(ruta) {
   if (!ruta) return null;
   let lineas;
   try {
@@ -60,23 +91,23 @@ function tokensDelTranscript(ruta) {
     }
     const u = fila?.message?.usage;
     if (fila?.isSidechain || !u) continue;
-    return (
-      (u.input_tokens || 0) +
-      (u.cache_creation_input_tokens || 0) +
-      (u.cache_read_input_tokens || 0) +
-      (u.output_tokens || 0)
-    );
+    const tokens =
+      (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
+    return { tokens, modelo: fila?.message?.model || "" };
   }
   return null;
 }
+
+const tokensDelTranscript = (ruta) => ultimoUsoDelTranscript(ruta)?.tokens ?? null;
 
 // Percent used (0-100, integer) or null if unknown.
 function porcentaje(entrada, estado = {}) {
   const directo = entrada?.context_window?.used_percentage;
   if (typeof directo === "number") return Math.round(directo);
-  const tokens = tokensDelTranscript(entrada?.transcript_path);
-  if (tokens == null) return null;
-  return Math.min(100, Math.round((tokens / tamanoVentana(entrada, estado)) * 100));
+  const uso = ultimoUsoDelTranscript(entrada?.transcript_path);
+  if (uso == null) return null;
+  aprenderVentana(entrada?.model?.id || uso.modelo, uso.tokens);
+  return Math.min(100, Math.round((uso.tokens / tamanoVentana(entrada, estado, uso.modelo)) * 100));
 }
 
 function barra(entrada) {
@@ -134,4 +165,4 @@ if (require.main === module) {
   process.exit(0);
 }
 
-module.exports = { porcentaje, barra, aviso, tokensDelTranscript, archivoDe, UMBRAL };
+module.exports = { porcentaje, barra, aviso, tokensDelTranscript, archivoDe, archivoVentanas, UMBRAL };
