@@ -42,7 +42,7 @@ Ego se construye; no se reemplaza por Hermes. Ego no debe tener **nada que envid
 **Lo que no se trae, por la regla de «privado y controlado»:** terminal libre, manejar la computadora, navegador con tus sesiones y ejecutar código para Ego (lo hacen los agentes de Construcción con Claude Code, con sus propias reglas); las plataformas de mensajería que no usamos (chinas, Discord, Slack); y los extras de juego (mascotas, temas, Spotify).
 
 ## Cómo se vigila Hermes
-- **Cada lunes, una tarea programada** revisa los cambios de Hermes desde la última vez, sus versiones y sus fallos de seguridad nuevos, y deja una nota en `estudio/vigilancia/hermes/` con qué hay de nuevo y qué le conviene a Ego. Solo lee: no instala ni ejecuta nada.
+- **Cada quince días (días 1 y 15 de cada mes; antes, cada lunes; cambio del 2026-11-03), una tarea programada** revisa los cambios de Hermes desde la última vez, sus versiones y sus fallos de seguridad nuevos, y deja una nota en `estudio/vigilancia/hermes/` con qué hay de nuevo y qué le conviene a Ego. Solo lee: no instala ni ejecuta nada.
 - **Cada mes, Kite** (Investigador, Estudio y método) revisa esas notas, igual que con ECC (D-0074), y propone qué se suma al plan de Ego. Gregory aprueba.
 - Última revisión: `088f657e` (29-oct-2026).
 
