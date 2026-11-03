@@ -23,24 +23,24 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 
 ### Fase 1 · Motor de render
 - [x] Esquemas de plantilla, EDL, proyecto y marca (zod + pydantic) (2026-11-03)
-- [x] Piezas, tomas, cámara (zoom a 3×, sin tmix) y audio (-14 LUFS por frase, música con ducking, efectos) (2026-11-03)
-- [x] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos (2026-11-03)
-- [x] Marca desde `brand.json` (colores, fuentes y reglas del logo) (2026-11-03)
-- [x] Test golden de validación de modelos y render (2026-11-03)
-- [x] Botón «Render de prueba» con progreso en la app (2026-11-03)
+- [x] Piezas, tomas, cámara (zoom a 3×, sin tmix) y audio (-14 LUFS por frase, música con ducking, efectos) · 2026-11-03 (P1; probado con el test golden real)
+- [ ] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos · P1 hecha y probada el 2026-11-03; faltan P2 y P3
+- [ ] Marca desde `brand.json` (colores, fuentes y reglas del logo) · reabierta 2026-11-03 (E-0015)
+- [ ] Test golden de render · P1 hecho el 2026-11-03 (renderiza y compara con referencia/plantilla-1-v4: fotogramas, subtítulos, LUFS por pieza y cortes; comprobado que falla si se estropea la plantilla); falta el fixture de la P2
+- [ ] Botón «Render de prueba» con progreso en la app · reabierta 2026-11-03 (E-0015)
 
-**Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final. (Completado y verificado el 2026-11-03).
+**Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final. (Marcada como completada el 2026-11-03 sin cumplirse; reabierta el mismo día, E-0015).
 
 ### Fase 2 · Transcripción e IA
 - [x] Normalización (proxies a 30 fps, audio mono de 44,1 kHz) (2026-11-03)
-- [x] Transcripción con faster-whisper + VAD (-33 dB) y segunda pasada por frase (2026-11-03)
-- [x] `AIEngine` con adaptador de Claude y salida validada (2026-11-03)
-- [x] Prompts versionados: clasificar, guion, plan de footage, verificar, comentarios, revisar la voz (3b) y elegir el sello (5b) (2026-11-03)
-- [x] `project.json` como máquina de estados con caché por etapa (2026-11-03)
-- [x] Lectura del documento del tour (PDF) (2026-11-03)
-- [x] Registro del costo de IA por video (2026-11-03)
+- [ ] Transcripción con faster-whisper + VAD (-33 dB) y segunda pasada por frase · reabierta 2026-11-03: el VAD tiene prueba; la transcripción no (E-0015)
+- [ ] `AIEngine` con adaptador de Claude y salida validada · reabierta 2026-11-03: nunca llamó a Claude (respuesta simulada) y usa un modelo retirado (E-0015)
+- [ ] Prompts versionados: clasificar, guion, plan de footage, verificar, comentarios, revisar la voz (3b) y elegir el sello (5b) · reabierta 2026-11-03: sin probar con Claude (E-0015)
+- [ ] `project.json` como máquina de estados con caché por etapa · reabierta 2026-11-03: sin prueba (E-0015)
+- [ ] Lectura del documento del tour (PDF) · reabierta 2026-11-03: precio, fechas y WhatsApp de Japón escritos en el código (E-0015)
+- [ ] Registro del costo de IA por video · reabierta 2026-11-03: sin llamadas reales que registrar (E-0015)
 
-**Terminado significa**: con los clips de Japón (r1–r5), el guion propuesto coincide con el de la v3 en piezas y orden, y la clasificación escena / voz en off acierta en los 5 clips. (Completado y verificado el 2026-11-03).
+**Terminado significa**: con los clips de Japón (r1–r5), el guion propuesto coincide con el de la v3 en piezas y orden, y la clasificación escena / voz en off acierta en los 5 clips. (Marcada como completada el 2026-11-03 sin cumplirse: clasifica por el nombre del archivo y el guion de Japón está escrito en el código; reabierta el mismo día, E-0015).
 
 ### Fase 3 · Footage y biblioteca
 - [ ] `FootageSource` con Pixabay, Pexels, local y yt-dlp

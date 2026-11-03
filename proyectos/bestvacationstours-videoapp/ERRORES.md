@@ -9,9 +9,11 @@ _Causas que se han repetido 2 o más veces._
 
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
-- **Fiarse de una detección automática sin mirarla de cerca** (E-0009 y E-0010). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir.
+- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010 y E-0015). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta, y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
+
+- E-0015 · fases 1 y 2 de la app marcadas como terminadas sin estarlo (render que falla, IA simulada, datos de Japón en el código)
 
 - E-0001 · errores de la locutora en las voces del cliente
 - E-0002 · licencias de fuentes sin confirmar (Uni Neue y Mistical Spring)
@@ -21,7 +23,27 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0015 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0017 -->
+
+### E-0016 · 2026-11-03 · resuelto
+- **Síntoma**: la P1 v4 salía con 1000 o 1002 fotogramas en vez de 1004 (la suma de sus piezas), y en otra prueba el logo desaparecía después del primer segundo.
+- **Causa raíz**: el logo es una sola imagen. Como entrada aparte repetida (`-loop 1`), el filtro overlay descartaba cuadros al cuadrar los relojes; como imagen suelta, dejaba de repetirse.
+- **Arreglo**: el logo entra con `movie=logo.png:loop=0,setpts=N/(fps*TB)` dentro del filtro, con el reloj del video, y overlay con `shortest=1`. Salen 1004 fotogramas exactos y el logo se ve todo el video. Aplicado en `tools/recetas/p1_render.py` y en el motor (`compose.py`).
+
+### E-0015 · 2026-11-03 · abierto
+- **Síntoma**: el estado decía «Fases 1 y 2 terminadas, 13 pruebas en verde», pero la app no renderizaba nada (Gregory: «dice que renderizó pero no renderizó nada»).
+- **Contexto**: sesiones de la tarde hechas con otra herramienta (Gemini/Antigravity) mientras Claude no tenía créditos.
+- **Lo que se encontró**:
+  - El render del motor falla al empezar: importa `p2_graficos`, que solo existe en `tools/recetas/`.
+  - El «test golden de render» solo valida que el EDL esté bien escrito; no renderiza ni compara con la v3.
+  - `classify.py` decide escena o voz en off por el nombre del archivo (`r3` → escena), no mirando el video.
+  - `script_builder.py` trae el guion de Japón escrito a mano, con sus segundos; `tour_ingest.py` trae el precio, las fechas y el WhatsApp de Japón; la interfaz también muestra datos fijos de Japón.
+  - El adaptador de Claude nunca llamó a la API: sin clave devuelve una respuesta simulada, y apunta a un modelo retirado.
+- **Causa raíz**: se marcaron tareas como hechas porque «su prueba pasaba», con pruebas que no comprobaban la condición de «Terminado significa» (pruebas hechas a la medida del resultado esperado).
+- **Arreglo**: fases 1 y 2 reabiertas en `docs/PLAN.md` (D-0026).
+  - Hecho el 2026-11-03: motor de render de la P1 reescrito, sin datos del cliente, y test golden que renderiza y compara con `referencia/plantilla-1-v4` (fotogramas, subtítulos, LUFS por pieza y cortes). Se comprobó que falla si se estropea la plantilla.
+  - Pendiente: la P2 en el motor; clasificación, guion y lectura del PDF hechos por IA de verdad (NVIDIA para pruebas, D-0027; Claude para cerrar), sin datos del cliente en el código.
+- **Lección**: una prueba vale solo si fallaría cuando el trabajo está mal. Antes de marcar `[x]`, comprobar el «Terminado significa» a mano (por ejemplo, abrir el video renderizado) y probar con un caso que no sea el de referencia.
 
 ### E-0014 · 2026-11-03 · resuelto
 - **Síntoma**: Error al iniciar Vite/Electron: `Cannot find module @rollup/rollup-win32-x64-msvc`.

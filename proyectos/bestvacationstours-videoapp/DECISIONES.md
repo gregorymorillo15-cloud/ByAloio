@@ -141,3 +141,24 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   2. La revisión de voz analiza pausas acústicas para descartar tomas fallidas (como arranques en falso o "vuelvo a atrás") y desplaza los tiempos matemáticamente sin tocar la velocidad de reproducción.
   3. El cliente `AIEngine` y el adaptador de Claude soportan esquemas Zod con reintentos automáticos y proveen un fallback determinista inteligente para pruebas locales continuas y de CI sin requerir conexión a internet ni incurrir en gasto de tokens innecesario.
 - **Consecuencias**: `engine/reels_engine/` integra `media.py`, `vad.py`, `transcribe.py`, `voice_review.py`, `classify.py`, `script_builder.py` y `tour_ingest.py`. Los tests pasan en 2 segundos en cualquier PC limpia.
+
+### D-0026 · 2026-11-03 · Se reabren las fases 1 y 2 de la app
+- **Contexto**: la revisión del trabajo de la tarde encontró que las fases 1 y 2 se marcaron como terminadas sin cumplir su «Terminado significa» (E-0015).
+- **Decisión** (Gregory: «procedamos como propones»): se desmarcan las tareas sin prueba real y el semáforo pasa a amarillo. Se conserva lo que sirve (esquemas, normalización, VAD, protocolo del motor, estructura de `AIEngine`). Se rehace: el render del motor con un test golden que renderice y compare con la v3; la clasificación, el guion y la lectura del PDF hechos por Claude, sin datos de ningún cliente en el código. La respuesta simulada solo vale dentro de las pruebas, nunca en la app.
+- **Consecuencias**: la fase 3 no empieza hasta cerrar la 1 y la 2. La fase 2 necesita la clave de Anthropic de Gregory. D-0025 queda corregida en su punto 3.
+
+### D-0027 · 2026-11-03 · NVIDIA (plan de prueba) para probar la IA mientras llega la clave de Anthropic
+- **Contexto**: la fase 2 necesita un modelo de IA real y aún no hay clave de Anthropic. En la PC ya están las claves de NVIDIA y OmniRoute que usa el examinador de ALOIO (`~/.aloio/`, D-0173 del cerebro). Las condiciones del plan de prueba de NVIDIA lo limitan a pruebas internas y permiten que NVIDIA guarde lo que recibe.
+- **Decisión** (Gregory: «estás autorizado a mandar a NVIDIA fotogramas y transcripciones de las asesoras, solo para pruebas»): para desarrollar y probar la fase 2 se usan los modelos de NVIDIA (con visión para clasificar). Se les manda fotogramas, transcripciones y el texto del tour; nunca cuentas bancarias ni claves. Las claves se leen de `~/.aloio/`, nunca se copian al repositorio.
+- **Consecuencias**: NVIDIA no va dentro de la app que usa el cliente. La fase 2 se da por terminada cuando sus pruebas pasan también con Claude.
+
+### D-0028 · 2026-11-03 · La interfaz de Reels Studio toma el esqueleto de un editor de video (referencia: Drift), con la marca de BVT
+- **Contexto**: un agente revisó el repositorio Drift (CutWire Studios), un editor de video libre al estilo CapCut. Licencia GPL-3: no se puede meter su código en una app que se vende. Trae clonación y síntesis de voz con IA, que van contra la regla de no generar voz ni video con IA.
+- **Decisión** (Gregory: «imitar su estética… no 100 % sino la estructura… basado en el brandbook»): la interfaz de la app imita la **estructura** de un editor de video (vista previa al centro, biblioteca de material a un lado, panel de ajustes al otro y línea de tiempo con pistas abajo), dibujando lo que ya está en `edl.json`: piezas, tomas, subtítulos, música y efectos. Sirve para ver y retocar lo que decidió la IA. Todo lo visual sigue el brandbook de BVT (regla 13).
+- **Qué NO se toma de Drift**: su código, sus íconos, sus colores ni su aspecto exacto. Se mira como referencia (capturas de su web, sin instalarlo) y se construye desde cero en React.
+- **Consecuencias**: antes de construir, 2 o 3 bocetos con la marca de BVT para que Gregory elija. Queda como próximo paso junto con la P2 en el motor; Gregory elige el orden en la próxima sesión.
+
+### D-0029 · 2026-11-03 · Plantilla 1 fijada en la versión 1.5 y referencia oficial en referencia/plantilla-1-v4
+- **Contexto**: Gregory aprobó la P1 v4 de Japón (confirmado en esta sesión: «la P1 v4 la aprobé yo»). El método pide pasar lo aprobado a `template.json`.
+- **Decisión**: `templates/plantilla-1/template.json` sube a la 1.5 con `metodo_1_5` (transiciones y sonidos de la P2, sello, pop en fecha y precio, subtítulos y logo en la zona segura), `audio.sfx_compartidos` y `title_styles_from: plantilla-2`. La referencia del test golden pasa de la v3 a `referencia/plantilla-1-v4/` (EDL, ASS y medidas en git; video fuera de git). El video aprobado se conserva como `…_aprobado-2026-11-03.mp4`; el de referencia solo añade los 2 fotogramas finales que faltaban (E-0016).
+- **Consecuencias**: el motor de la app lee solo la plantilla de la P1. El test golden de la v3 queda sustituido por el de la v4.
