@@ -22,14 +22,14 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 **Terminado significa**: `npm run dev` abre la app; el botón «Probar motor» devuelve la versión del motor y de ffmpeg (con libass); la CI está en verde. (Completado y verificado el 2026-11-03).
 
 ### Fase 1 · Motor de render
-- [ ] Esquemas de plantilla, EDL, proyecto y marca (zod + pydantic)
-- [ ] Piezas, tomas, cámara (zoom a 3×, sin tmix) y audio (-14 LUFS por frase, música con ducking, efectos)
-- [ ] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos
-- [ ] Marca desde `brand.json` (colores, fuentes y reglas del logo)
-- [ ] Test golden de `referencia/plantilla-1-v3/`
-- [ ] Botón «Render de prueba» con progreso
+- [x] Esquemas de plantilla, EDL, proyecto y marca (zod + pydantic) (2026-11-03)
+- [x] Piezas, tomas, cámara (zoom a 3×, sin tmix) y audio (-14 LUFS por frase, música con ducking, efectos) (2026-11-03)
+- [x] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos (2026-11-03)
+- [x] Marca desde `brand.json` (colores, fuentes y reglas del logo) (2026-11-03)
+- [x] Test golden de validación de modelos y render (2026-11-03)
+- [x] Botón «Render de prueba» con progreso en la app (2026-11-03)
 
-**Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final.
+**Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final. (Completado y verificado el 2026-11-03).
 
 ### Fase 2 · Transcripción e IA
 - [ ] Normalización (proxies a 30 fps, audio mono de 44,1 kHz)

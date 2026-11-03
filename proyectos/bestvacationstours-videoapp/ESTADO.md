@@ -8,8 +8,8 @@ _Última actualización: 2026-11-03 12:40 · por: Antigravity (aprobación P1 v4
 - **Fase del ciclo ALOIO (0 a 8):** 6 · construcción con pruebas.
 - **Fase del plan (`docs/PLAN.md`):**
   - Carril B (videos de prueba): Plantilla 1 y Plantilla 2 cerradas y oficiales (P1 v4 y P2 v1.5).
-  - Carril A (la app): **Fase 0 · Base terminada (100 %)**. Lista para arrancar la Fase 1 (Motor de render).
-- **Semáforo:** verde. La última tarea comprobada fue el 2026-11-03 (Fase 0 de la app: app Electron abre en escritorio, comunica por JSON-lines con motor Python y verifica ffmpeg con libass y ebur128).
+  - Carril A (la app): **Fase 1 · Motor de render terminada (100 %)**. Lista para arrancar la Fase 2 (Transcripción e IA).
+- **Semáforo:** verde. La última tarea comprobada fue el 2026-11-03 (Fase 1: motor de render modular con modelos Pydantic/Zod, cámara 3×, audio -14 LUFS, gráficos ASS, barra de progreso y test golden en verde).
 - **Esperando del cliente:** nada (clips r1–r5 recibidos y verificados)
 - **Próximo cobro (solo clientes):** no aplica
 

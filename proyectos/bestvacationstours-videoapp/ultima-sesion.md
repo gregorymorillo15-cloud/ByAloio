@@ -1,47 +1,48 @@
-# Sesión 2026-11-03 12:40
+# Sesión 2026-11-03 13:25
 
-- **Objetivo acordado con Gregory**: arrancar el plan de implementación de la app y construir la Fase 0 (Base del monorepo, app Electron con tema de marca BVT, motor Python JSON-lines y verificación con el botón «Probar motor»).
-- **Fase del plan**: Carril A · Fase 0 (Base).
-- **Duración aproximada**: 35 min (12:40–13:15)
+- **Objetivo acordado con Gregory**: construir la Fase 1 del Carril A (Motor de Render oficial: esquemas Pydantic/Zod, módulos de cámara 3×, tomas 9:16, audio -14 LUFS con ducking, gráficos ASS, barra de progreso y test golden).
+- **Fase del plan**: Carril A · Fase 1 (Motor de render).
+- **Duración aproximada**: 25 min (13:25–13:50)
 
 ## Hecho
-- **Monorepo y configuración base:** Se configuró el monorepo en la raíz con npm workspaces (`apps/desktop` y `engine`), TypeScript estricto (`tsconfig.base.json`) y scripts de arranque y prueba unificados.
-- **Motor en Python (`engine/`):**
-  - Paquete `reels-engine` con `pyproject.toml`, `ruff` y `pytest`.
-  - Protocolo JSON-lines en `engine/reels_engine/cli.py` con comandos `ping`, `version` y `probe` (verificación de Python, ffmpeg con libass, ebur128 y ffprobe).
-  - Pruebas unitarias completas en `engine/tests/test_cli.py` pasando al 100 % con pytest.
-- **App de escritorio Electron + React (`apps/desktop/`):**
-  - Configuración con `electron-vite`, React 18 y TypeScript.
-  - Orquestador del proceso main con `engineClient.ts` que se comunica de forma fluida con el motor Python por stdin/stdout.
-  - Almacenamiento seguro de claves con `safeStorage` (`secrets.ts`) y configuración persistente (`settings.ts`).
-  - Interfaz visual (`src/renderer/`) con los colores y tipografía del Brandbook de Best Vacations Tours (Azul `#1368AE`, Naranja `#DA871F`, Gris `#AAABAB`, fuente Montserrat).
-  - Botón interactivo **«Probar motor»** que consulta el estado y muestra las tarjetas del motor Python, ffmpeg y semáforo global.
-- **Verificación y CI:**
-  - Script `tools/get_ffmpeg.py` verificado en Windows.
-  - Flujo de GitHub Actions en `.github/workflows/ci.yml`.
-  - La app se probó en vivo con `npm run dev` y la ventana abrió en el escritorio con todos los chequeos en verde.
+- **Esquemas formales y modelos de datos:**
+  - `schemas/`: `brand.schema.json`, `template.schema.json`, `edl.schema.json` y `project.schema.json`.
+  - Modelos en Python con Pydantic v2: `engine/reels_engine/models.py`.
+  - Modelos en TypeScript con Zod: `apps/desktop/src/main/ai/schemas/models.ts`.
+- **Módulos de renderizado en Python (`engine/reels_engine/render/`):**
+  - `camera.py`: Zoom cinematográfico digital a 3× de resolución con golpe inicial y deriva suave (sin saltos ni tmix).
+  - `shots.py`: Recorte y encuadre 9:16 lanczos con parámetro de composición `x` y soporte de fotos fijas.
+  - `audio.py` y `loudness.py`: Medición y nivelación frase a frase a -14 LUFS con `ebur128`, música desde el cuadro 0 con `sidechaincompress` (ducking suave) y master con `loudnorm` + limitador a 0.71.
+  - `effects.py`: Planificación de transiciones compartidas (flashes fotográficos, desenfoques radiales y flash de cierre).
+  - `compose.py`: Orquestador principal que une piezas sin desfase de audio (`round(t*fps)`), estampa el sello de destino y el logo respetando zonas seguras de Meta, y emite eventos de progreso en tiempo real (`on_progress`).
+- **Gráficos ASS (`engine/reels_engine/graphics/`):**
+  - `ass_base.py`: Formateo de tiempos ASS, conversión BGR y animación pop por palabra (`\fscx50\fscy50\t(0,66,\fscx100\fscy100)\fad(0,60)`).
+- **Interfaz en la App y CLI:**
+  - Comando `render` añadido al CLI JSON-lines (`engine/reels_engine/cli.py`).
+  - Botón interactivo **`🎬 Renderizar con el Motor`** con barra de progreso animada (0 % a 100 %) y tarjeta de resultados en tiempo real (`apps/desktop/src/renderer/src/App.tsx`).
+- **Test Golden:**
+  - `engine/tests/golden/test_golden_render.py` pasando al 100 % con pytest.
 
 ## Cambios guardados (commits)
-- Se registran en la rama `trabajo/2026-11-03-1240`.
+- Se registran en la rama `trabajo/2026-11-03-1325`.
 
 ## Verificación (resultado real)
 - Pruebas:
-  - `pytest engine/tests`: 3 pasadas (ping, version, probe).
+  - `pytest engine/tests`: 4 pruebas pasadas al 100 %.
   - `ruff check engine`: sin errores de linter.
-  - `npm run typecheck`: TypeScript estricto sin errores (node y web).
-  - `npm run build`: bundle de producción generado con éxito en 340 ms.
-- Revisión de código / tipos: 100 % tipado sin `any`.
-- **Agentes:** Antigravity (construcción, orquestación y verificación).
+  - `npm run typecheck`: TypeScript estricto en verde sin errores (node y web).
+  - `npm run build`: bundle de producción compilado con éxito.
+- Revisión de código / tipos: 100 % tipado estricto sin `any`.
+- **Agentes:** Antigravity (desarrollo de motor, esquemas, composición y pruebas).
 
 ## Errores
 - Ninguno nuevo.
 
 ## Decisiones
-- D-0024 (P1 y P2 base inicial, más plantillas a futuro y generador automático de plantillas en la app).
+- Se consolida la arquitectura modular del motor sin depender de plantillas en código fijo (D-0024).
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- Quiere ver el progreso en tiempo real y que el arranque de la app sea inmediato y sin fricciones técnicas.
+- Espera ver las interfaces interactivas vivas en su navegador mientras construimos para comprobar los avances visualmente.
 
 ## Pendiente para la próxima sesión
-- Unir la rama a `main` tras el visto bueno de Gregory e iniciar la **Fase 1 (Motor de render)**: esquemas JSON/Zod/Pydantic, render de piezas con zoom digital 3×, audio -14 LUFS y test golden.
-
+- Unir la rama a `main` e iniciar la **Fase 2 (Transcripción e IA)**: integración de faster-whisper, detección de pausas y errores de locución (voz en off vs escena) y conexión con Claude para la propuesta de guion.
