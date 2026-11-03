@@ -25,5 +25,8 @@
   "statusLine": {
     "type": "command",
     "command": "node \"$CLAUDE_PROJECT_DIR/scripts/contexto.js\" barra"
+  },
+  "env": {
+    "ALOIO_VENTANA_CONTEXTO": "1000000"
   }
 }

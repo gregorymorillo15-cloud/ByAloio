@@ -43,35 +43,56 @@ test("sin datos no inventa un número", () => {
   assert.strictEqual(porcentaje({ transcript_path: "/no/existe.jsonl" }), null);
 });
 
-test("la barra muestra el porcentaje y marca desde el 50 %", () => {
+const cw = (pct, ventana) => ({ used_percentage: pct, context_window_size: ventana });
+
+test("la barra muestra porcentaje y tokens de la ventana real, y marca desde los 350 mil", () => {
   const s = sesionNueva();
-  assert.match(barra({ session_id: s, context_window: { used_percentage: 20 } }), /Contexto: 20 %$/);
-  assert.match(barra({ session_id: s, context_window: { used_percentage: 51 } }), /51 % · conviene cerrar/);
+  assert.match(barra({ session_id: s, context_window: cw(20, 1000000) }), /Contexto: 20 % \(200 mil de 1 millón\)$/);
+  assert.match(barra({ session_id: s, context_window: cw(36, 1000000) }), /36 % .* conviene cerrar/);
 });
 
-test("no avisa por debajo del 50 %", () => {
+test("con ventana de 1 millón no avisa antes de los 350 mil tokens", () => {
   const s = sesionNueva();
-  barra({ session_id: s, context_window: { used_percentage: 49 } });
+  barra({ session_id: s, context_window: cw(34, 1000000) });
   assert.strictEqual(aviso({ session_id: s }), "");
 });
 
-test("avisa al llegar al 50 % con el porcentaje, una vez por cada tramo de 10", () => {
+test("a los 350 mil avisa con el porcentaje de la ventana real, y repite cada 35 mil más", () => {
   const s = sesionNueva();
-  barra({ session_id: s, context_window: { used_percentage: 52 } });
+  barra({ session_id: s, context_window: cw(35, 1000000) });
   const primero = aviso({ session_id: s });
-  assert.match(primero, /va en 52 %/);
+  assert.match(primero, /lleva 350 mil tokens, el 35 % de su ventana de 1 millón/);
   assert.match(primero, /cerrar-sesion/);
   assert.strictEqual(aviso({ session_id: s }), "", "no repite en el mismo tramo");
-  barra({ session_id: s, context_window: { used_percentage: 58 } });
-  assert.strictEqual(aviso({ session_id: s }), "");
-  barra({ session_id: s, context_window: { used_percentage: 61 } });
-  assert.match(aviso({ session_id: s }), /va en 61 %/);
+  barra({ session_id: s, context_window: cw(38, 1000000) });
+  assert.strictEqual(aviso({ session_id: s }), "", "380 mil sigue en el primer tramo");
+  barra({ session_id: s, context_window: cw(39, 1000000) });
+  assert.match(aviso({ session_id: s }), /el 39 %/);
 });
 
-test("el aviso funciona sin la barra, leyendo el transcript", () => {
+test("con una ventana chica (200 mil) avisa al 50 %, porque nunca llegaría a 350 mil", () => {
   const s = sesionNueva();
-  const ruta = transcript([{ type: "assistant", message: { usage: { input_tokens: 130000 } } }]);
-  assert.match(aviso({ session_id: s, transcript_path: ruta }), /va en 65 %/);
+  barra({ session_id: s, context_window: cw(49, 200000) });
+  assert.strictEqual(aviso({ session_id: s }), "");
+  barra({ session_id: s, context_window: cw(50, 200000) });
+  assert.match(aviso({ session_id: s }), /lleva 100 mil tokens, el 50 % de su ventana de 200 mil/);
+});
+
+test("el umbral de tokens se cambia con ALOIO_UMBRAL_TOKENS", () => {
+  process.env.ALOIO_UMBRAL_TOKENS = "200000";
+  try {
+    const s = sesionNueva();
+    barra({ session_id: s, context_window: cw(20, 1000000) });
+    assert.match(aviso({ session_id: s }), /el 20 %/);
+  } finally {
+    delete process.env.ALOIO_UMBRAL_TOKENS;
+  }
+});
+
+test("el aviso funciona sin la barra (panel de VS Code), leyendo el transcript", () => {
+  const s = sesionNueva();
+  const ruta = transcript([{ type: "assistant", message: { model: "m-vscode", usage: { input_tokens: 130000 } } }]);
+  assert.match(aviso({ session_id: s, transcript_path: ruta }), /lleva 130 mil tokens, el 65 % de su ventana de 200 mil/);
 });
 
 test("como Claude Code, no cuenta los tokens de salida", () => {
