@@ -187,4 +187,11 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Consecuencias**:
   - Sustituye la copia por proyecto de D-0038 en lo que toca a los agentes.
   - El cerebro debe recogerla en el kit y en `/iniciar-sesion` (paso 6b: usar los agentes, no solo nombrarlos).
-  - El enganche al arranque lo añade Gregory con `/hooks`.
+  - El enganche al arranque lo añadió Gregory con `/hooks`, en su configuración general.
+- **Revisión de ANBU 9 (DEVUELTO, corregido el mismo día):** se probaron un cerebro falso y el real.
+  - Solo se instalan fichas con cabecera segura: campos `name`, `description`, `tools` y `model`; `tools` obligatorio y de una lista cerrada; nombre igual al del archivo.
+  - Un agente propio de Gregory con el mismo nombre no se pisa, y solo se borra lo que el programa instaló (lleva un registro).
+  - Los nombres de archivo raros se saltan y hay un tope de tamaño.
+  - Sin red: usa la copia del cerebro que ya mantiene `cerebro.sh`. Arranca en 0,3 s, cuando con `git pull` tardaba de 8 a 17 s.
+  - Durante la prueba con el cerebro real, las 7 copias se quitaron por los finales de línea de Windows; se corrigió y se volvieron a instalar.
+- **Pendiente de Gregory (recomendación de ANBU 9):** que los agentes se instalen solo cuando él apruebe una versión del cerebro (una etiqueta o una huella por ficha), en vez de con cada cambio.

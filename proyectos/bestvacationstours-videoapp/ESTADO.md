@@ -44,7 +44,7 @@ _Última actualización: 2026-11-03 16:01 · por: sesión de Claude Code (P2 en 
   - plantilla 1 a la v1.5 (D-0029);
   - logo sin pérdida de fotogramas (E-0016);
   - decisión de la interfaz tipo editor (D-0028).
-- 15:26–16:01 con Claude (agentes: ANBU 5, ANBU 4, Kakashi APROBADO; ANBU 9 revisa el programa de agentes):
+- 15:26–16:01 con Claude (agentes: ANBU 5, ANBU 4, Kakashi APROBADO; ANBU 9 devolvió el programa de agentes y se corrigió):
   - P2 en el motor con su golden (D-0030);
   - prueba de audio que sí ve cambios parejos de voz o música (E-0017);
   - botón de render sin datos fijos ni éxito falso (E-0018);
@@ -79,7 +79,7 @@ _Última actualización: 2026-11-03 16:01 · por: sesión de Claude Code (P2 en 
 
 ## Riesgos y errores abiertos
 - E-0015 (fases 1 y 2): avanzado; la P2 ya está en el motor; falta toda la IA real.
-- E-0019: hecho; solo queda que ANBU 9 apruebe el programa de agentes.
+- E-0019: hecho y corregido tras la revisión de ANBU 9 (D-0031). Gregory decide si los agentes se instalan solo con una versión aprobada.
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
@@ -94,5 +94,5 @@ _Última actualización: 2026-11-03 16:01 · por: sesión de Claude Code (P2 en 
 
 ## Para el cerebro
 - **D-0031 (método):** los agentes del cerebro se instalan solos en `~/.claude/agents/` al abrir cualquier sesión (`~/.claude/hooks/aloio-agentes.mjs`, enganchado por Gregory en su configuración general). Sustituye la copia por proyecto de D-0038 en lo que toca a los agentes. Hay que llevarlo al kit del método y a `/iniciar-sesion` (paso 6b: usar los agentes de verdad, no solo nombrarlos). Lo pidió Gregory: «así sabremos si nuestros agentes con sus skills son valiosos o no».
-- **Uso real de agentes en esta sesión:** ANBU 5 (DEVUELTO, 12 hallazgos útiles), ANBU 4 (encontró una prueba ciega que nadie había visto), Kakashi (APROBADO) y ANBU 9 (revisando el programa de agentes).
+- **Uso real de agentes en esta sesión:** ANBU 5 (DEVUELTO, 12 hallazgos útiles), ANBU 4 (encontró una prueba ciega que nadie había visto), Kakashi (APROBADO) y ANBU 9 (DEVOLVIÓ el programa de agentes con 3 fallos reales comprobados; corregidos).
 - Historia: `docs/bitacora/historia.md`
