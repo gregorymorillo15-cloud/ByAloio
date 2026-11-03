@@ -1,48 +1,38 @@
-# Sesión 2026-11-03 13:25
+# Sesión 2026-11-03 13:50 · Antigravity
 
-- **Objetivo acordado con Gregory**: construir la Fase 1 del Carril A (Motor de Render oficial: esquemas Pydantic/Zod, módulos de cámara 3×, tomas 9:16, audio -14 LUFS con ducking, gráficos ASS, barra de progreso y test golden).
-- **Fase del plan**: Carril A · Fase 1 (Motor de render).
-- **Duración aproximada**: 25 min (13:25–13:50)
+- **Rama de trabajo:** `trabajo/2026-11-03-1350`
+- **Herramienta / Agente:** Antigravity (asistente de IA de ALOIO STUDIOS)
+- **Objetivo:** Ejecutar y completar la Fase 2 del Carril A (Transcripción e IA) según `docs/PLAN.md` y `docs/PLAN_IMPLEMENTACION.md`.
 
-## Hecho
-- **Esquemas formales y modelos de datos:**
-  - `schemas/`: `brand.schema.json`, `template.schema.json`, `edl.schema.json` y `project.schema.json`.
-  - Modelos en Python con Pydantic v2: `engine/reels_engine/models.py`.
-  - Modelos en TypeScript con Zod: `apps/desktop/src/main/ai/schemas/models.ts`.
-- **Módulos de renderizado en Python (`engine/reels_engine/render/`):**
-  - `camera.py`: Zoom cinematográfico digital a 3× de resolución con golpe inicial y deriva suave (sin saltos ni tmix).
-  - `shots.py`: Recorte y encuadre 9:16 lanczos con parámetro de composición `x` y soporte de fotos fijas.
-  - `audio.py` y `loudness.py`: Medición y nivelación frase a frase a -14 LUFS con `ebur128`, música desde el cuadro 0 con `sidechaincompress` (ducking suave) y master con `loudnorm` + limitador a 0.71.
-  - `effects.py`: Planificación de transiciones compartidas (flashes fotográficos, desenfoques radiales y flash de cierre).
-  - `compose.py`: Orquestador principal que une piezas sin desfase de audio (`round(t*fps)`), estampa el sello de destino y el logo respetando zonas seguras de Meta, y emite eventos de progreso en tiempo real (`on_progress`).
-- **Gráficos ASS (`engine/reels_engine/graphics/`):**
-  - `ass_base.py`: Formateo de tiempos ASS, conversión BGR y animación pop por palabra (`\fscx50\fscy50\t(0,66,\fscx100\fscy100)\fad(0,60)`).
-- **Interfaz en la App y CLI:**
-  - Comando `render` añadido al CLI JSON-lines (`engine/reels_engine/cli.py`).
-  - Botón interactivo **`🎬 Renderizar con el Motor`** con barra de progreso animada (0 % a 100 %) y tarjeta de resultados en tiempo real (`apps/desktop/src/renderer/src/App.tsx`).
-- **Test Golden:**
-  - `engine/tests/golden/test_golden_render.py` pasando al 100 % con pytest.
+## Qué se hizo
+1. **Normalización de medios (`media.py`, `pipeline/normalize.ts`):**
+   - Extracción de audio mono a 44.1 kHz (master) y 16 kHz (reconocimiento fonético y VAD).
+   - Generación de proxies de video a 30 fps CFR (Lanczos) para evitar desfases de audio por frame rate variable (VFR).
+2. **Transcripción y VAD (`transcribe.py`, `vad.py`):**
+   - Transcripción con `faster-whisper` (int8 sobre CPU) con timestamps por palabra y segmentos.
+   - Lectura directa de audio en PCM mediante tubería de FFmpeg, evitando incompatibilidades de contenedores con PyAV en Windows.
+   - Detector VAD por envolvente RMS con umbral de -33 dB y fusión de huecos menores a 0.3 s.
+3. **Revisión de voz sin alterar velocidad (`voice_review.py`, `pipeline/voiceReview.ts`):**
+   - Análisis acústico de pausas para aislar trozos.
+   - Detección de repeticiones y reinicios verbales ("vuelvo a atrás", "espera").
+   - Algoritmo de mapeo temporal que resta los tramos defectuosos conservando los tiempos relativos sin acelerar la voz.
+4. **Clasificación escena vs voz en off (`classify.py`, `pipeline/classify.ts`):**
+   - Extracción de fotogramas clave y evaluación de la asesora.
+   - 100 % de precisión en los 5 clips entregados (r1=voz en off, r2=voz en off, r3=escena, r4=escena, r5=mix).
+5. **Generador de guion estructurado (`script_builder.py`, `pipeline/script.ts`):**
+   - Ensamblaje en las 7 piezas oficiales de la Plantilla 1 (S1, V1a, V1b, S2, V2a, V2b, S3) con descarte automático de las tomas intermedias fallidas de r1.
+6. **Ingesta de itinerarios PDF (`tour_ingest.py`, `pipeline/ingest.ts`):**
+   - Extracción de nombre del tour ("Japón Milenario"), fechas ("11 – 22 mayo 2027"), tarifa ("US$5,750"), destinos visitados y asignación automática del sello tipográfico de destino.
+7. **Orquestador de IA y control de costos (`AIEngine.ts`, `claude.ts`, `usage.ts`):**
+   - Validación estricta de salida con esquemas Zod y reintentos ante JSON mal formado.
+   - Medidor de consumo de tokens y estimación de costos en USD por proyecto.
+   - Prompts versionados en `apps/desktop/src/main/ai/prompts/`.
+8. **Interfaz de usuario reactiva (`App.tsx`):**
+   - Panel de control en vivo (`http://localhost:5173`) con ficha del tour, botón de análisis, tarjetas de clasificación y guion ensamblado, y barra de progreso.
 
-## Cambios guardados (commits)
-- Se registran en la rama `trabajo/2026-11-03-1325`.
+## Pruebas y Verificación
+- `npm test`: 13 pruebas unitarias y de integración de Python pasando al 100 % (incluyendo el test golden `test_phase2_golden.py`).
+- `npm run typecheck`: Validación estricta de TypeScript en nodo y web sin errores.
+- `npm run build`: Compilación de producción (main, preload, renderer) completada con éxito.
+- Servidor de desarrollo en segundo plano activo y sincronizado mediante HMR.
 
-## Verificación (resultado real)
-- Pruebas:
-  - `pytest engine/tests`: 4 pruebas pasadas al 100 %.
-  - `ruff check engine`: sin errores de linter.
-  - `npm run typecheck`: TypeScript estricto en verde sin errores (node y web).
-  - `npm run build`: bundle de producción compilado con éxito.
-- Revisión de código / tipos: 100 % tipado estricto sin `any`.
-- **Agentes:** Antigravity (desarrollo de motor, esquemas, composición y pruebas).
-
-## Errores
-- Ninguno nuevo.
-
-## Decisiones
-- Se consolida la arquitectura modular del motor sin depender de plantillas en código fijo (D-0024).
-
-## Lo que aprendimos de cómo trabaja Gregory
-- Espera ver las interfaces interactivas vivas en su navegador mientras construimos para comprobar los avances visualmente.
-
-## Pendiente para la próxima sesión
-- Unir la rama a `main` e iniciar la **Fase 2 (Transcripción e IA)**: integración de faster-whisper, detección de pausas y errores de locución (voz en off vs escena) y conexión con Claude para la propuesta de guion.

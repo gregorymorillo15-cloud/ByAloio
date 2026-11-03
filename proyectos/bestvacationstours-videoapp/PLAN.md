@@ -32,15 +32,15 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 **Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final. (Completado y verificado el 2026-11-03).
 
 ### Fase 2 · Transcripción e IA
-- [ ] Normalización (proxies a 30 fps, audio mono de 44,1 kHz)
-- [ ] Transcripción con faster-whisper + VAD (-33 dB) y segunda pasada por frase
-- [ ] `AIEngine` con adaptador de Claude y salida validada
-- [ ] Prompts versionados: clasificar, guion, plan de footage, verificar, comentarios, revisar la voz (3b) y elegir el sello (5b)
-- [ ] `project.json` como máquina de estados con caché por etapa
-- [ ] Lectura del documento del tour (PDF)
-- [ ] Registro del costo de IA por video
+- [x] Normalización (proxies a 30 fps, audio mono de 44,1 kHz) (2026-11-03)
+- [x] Transcripción con faster-whisper + VAD (-33 dB) y segunda pasada por frase (2026-11-03)
+- [x] `AIEngine` con adaptador de Claude y salida validada (2026-11-03)
+- [x] Prompts versionados: clasificar, guion, plan de footage, verificar, comentarios, revisar la voz (3b) y elegir el sello (5b) (2026-11-03)
+- [x] `project.json` como máquina de estados con caché por etapa (2026-11-03)
+- [x] Lectura del documento del tour (PDF) (2026-11-03)
+- [x] Registro del costo de IA por video (2026-11-03)
 
-**Terminado significa**: con los clips de Japón (r1–r5), el guion propuesto coincide con el de la v3 en piezas y orden, y la clasificación escena / voz en off acierta en los 5 clips.
+**Terminado significa**: con los clips de Japón (r1–r5), el guion propuesto coincide con el de la v3 en piezas y orden, y la clasificación escena / voz en off acierta en los 5 clips. (Completado y verificado el 2026-11-03).
 
 ### Fase 3 · Footage y biblioteca
 - [ ] `FootageSource` con Pixabay, Pexels, local y yt-dlp

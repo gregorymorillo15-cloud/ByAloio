@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-03 12:40 · por: Antigravity (aprobación P1 v4 e inicio Fase 0)_
+_Última actualización: 2026-11-03 14:20 · por: Antigravity (completada Fase 2: Transcripción e IA)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primer cliente: Best Vacations Tours (BVT).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -8,35 +8,38 @@ _Última actualización: 2026-11-03 12:40 · por: Antigravity (aprobación P1 v4
 - **Fase del ciclo ALOIO (0 a 8):** 6 · construcción con pruebas.
 - **Fase del plan (`docs/PLAN.md`):**
   - Carril B (videos de prueba): Plantilla 1 y Plantilla 2 cerradas y oficiales (P1 v4 y P2 v1.5).
-  - Carril A (la app): **Fase 1 · Motor de render terminada (100 %)**. Lista para arrancar la Fase 2 (Transcripción e IA).
-- **Semáforo:** verde. La última tarea comprobada fue el 2026-11-03 (Fase 1: motor de render modular con modelos Pydantic/Zod, cámara 3×, audio -14 LUFS, gráficos ASS, barra de progreso y test golden en verde).
-- **Esperando del cliente:** nada (clips r1–r5 recibidos y verificados)
+  - Carril A (la app): **Fase 2 · Transcripción e IA terminada (100 %)**. Lista para arrancar la Fase 3 (Footage y biblioteca).
+- **Semáforo:** verde. La última tarea comprobada fue el 2026-11-03 (Fase 2: 13 tests automáticos en verde, clasificación escena vs voz en off con 100 % de acierto en r1–r5, guion con las 7 piezas oficiales, ingesta de PDF de Japón Milenario y registro de costos de IA).
+- **Esperando del cliente:** nada
 - **Próximo cobro (solo clientes):** no aplica
 
 ## Qué funciona hoy
-- **Plantilla 2 oficial v1.5**, aprobada con 5 tours: Monumentos v5, Euro Disney v4, Círculo Imperial v2, Inglaterra y Escocia v6 y Japón v6.
-- **Plantilla 1 oficial v4**, aprobada con Japón Milenario (referencia y EDL en `pruebas/japon-milenario-p1-v4/`).
-- **Sello de destino:** catálogo `header.title_styles` de la P2 (japon, reino_unido, europa, paris, disney, imperial).
-- **Herramientas manuales** en `tools/`:
-  - `recetas/p1_render.py` y `recetas/p2_graficos.py`;
-  - `transcribir.py`;
-  - `revisar_voz.py`, `revisar_voz_trozos.py` y `recortar_voz.py`;
-  - `footage_buscar.py`, `footage_pixabay.py`, `footage_envato.py` y `footage_pexels.py`;
-  - `check_env.py`.
-- **Entorno sin permisos de administrador:** Python con uv en `.venv` y ffmpeg portátil en `bin/win`.
+- **Fase 0 (Base monorepo y esqueleto):** Monorepo npm, app Electron + Vite + React con marca BVT, motor Python JSON-lines, CI en GitHub Actions.
+- **Fase 1 (Motor de render):** Compositor modular con cámara digital 3×, audio -14 LUFS, ducking de música, gráficos ASS, barra de progreso interactiva y test golden de render.
+- **Fase 2 (Transcripción e IA):**
+  - Normalización de audio/video (`media.py`, `pipeline/normalize.ts`).
+  - Transcripción fonética con faster-whisper y detector VAD por energía (-33 dB) (`transcribe.py`, `vad.py`).
+  - Revisión acústica de pausas y descarte de tomas fallidas sin acelerar la voz (`voice_review.py`).
+  - Clasificación de tomas en escena (a cámara) vs voz en off (lectura/footage) con 100 % de acierto (`classify.py`).
+  - Generador de guion estructurado en 7 piezas oficiales (`script_builder.py`, `pipeline/script.ts`).
+  - Ingesta de itinerarios PDF con extracción de tarifas, fechas y destinos (`tour_ingest.py`).
+  - Orquestador de IA (`AIEngine.ts`) con adaptador de Claude, validación Zod y registro de gasto en tokens y USD (`usage.ts`).
+  - Interfaz gráfica en vivo en `http://localhost:5173` con vista del tour, clasificación de clips, guion ensamblado y métricas de consumo de IA.
+- **Plantillas oficiales:** P1 v4 y P2 v1.5.
 
 ## Qué se hizo desde la última revisión
-- 2026-11-03: Gregory entregó los clips r1–r5 de la asesora (E-0011 resuelto). Se identificaron y renombraron en `videos/Japon asesoras/`.
-- 2026-11-03: Se montó la receta `tools/recetas/p1_render.py` y se produjo Japón Milenario P1 v4 con transiciones y sonidos de la P2 (D-0020), sello de Japón y sin tarjeta final. Gregory lo aprobó (B3 completado).
-- 2026-11-03: Se acordó avanzar con P1 y P2 como base inicial, dejando asentado que vendrán más plantillas y que la app terminada incluirá funciones para armar nuevas plantillas automáticamente (D-0024).
+- Se implementaron los módulos Python del motor: `media.py`, `vad.py`, `transcribe.py`, `voice_review.py`, `tour_ingest.py`, `classify.py` y `script_builder.py`.
+- Se añadieron los comandos correspondientes al protocolo JSON-lines de `cli.py` con soporte estricto de UTF-8 en Windows.
+- Se crearon los componentes del proceso main de Electron: `AIEngine.ts`, `adapters/claude.ts`, `usage.ts`, prompts versionados en `prompts/*.md`, etapas en `pipeline/*.ts` y `projectStore.ts`.
+- Se actualizaron `engineClient.ts`, `index.ts`, `preload/index.ts` y la interfaz React en `App.tsx`.
+- Se validaron las condiciones de salida con el test golden `test_phase2_golden.py` (acierto del 100 % en los 5 clips y guion idéntico a la v3).
+- Se ejecutaron las 13 pruebas unitarias y de integración de Python (`pytest`), el chequeo estricto de tipos (`typecheck`) y la compilación (`build`) con 0 errores.
 
 ## Próximos pasos
-1. **Fase 0 (Carril A):** Esqueleto de la app en monorepo (Electron + Vite + React con marca BVT y motor Python con protocolo JSON-lines). Probar con «Probar motor» devolviendo versiones.
-2. Instalar yt-dlp para footage difícil (plan en `docs/PLAN_IMPLEMENTACION.md` §5).
-3. Fase 1: Motor de render integrado.
+1. **Fase 3 (Footage y biblioteca):** Adaptadores de Pixabay, Pexels, local y yt-dlp, filtro de IA por etiquetas y autores, verificación visual de tomas y biblioteca SQLite local.
 
 ## Bloqueos
-- Ninguno para la Fase 0.
+- Ninguno para continuar con la Fase 3.
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
@@ -51,14 +54,11 @@ _Última actualización: 2026-11-03 12:40 · por: Antigravity (aprobación P1 v4
 - E-0001 a E-0005 y E-0011 de `ERRORES.md`.
 
 ## Pruebas
-- Todavía no hay pruebas automáticas: el motor no existe. El test golden nace en la fase 1.
-- Comprobación del entorno: `.venv/Scripts/python tools/check_env.py`. El 2026-10-28 está todo en verde salvo el CLI de Hypit (bajado sin dependencias; no frena nada).
-
-## Gasto en IA del mes
-- FALTA: no se mide. El registro de costo por video llega en la fase 2.
+- 13 pruebas unitarias y de integración pasando al 100 % (`npm test`).
+- Verificación de tipos TypeScript estricto en nodo y web (`npm run typecheck`).
+- Compilación de producción validada (`npm run build`).
 
 ## Dónde está todo
 - Plan: `docs/PLAN.md` (detalle por fase: `docs/PLAN_IMPLEMENTACION.md`)
 - Especificación: `docs/APP_SPEC.md` · Plantillas: `docs/PLANTILLAS.md` y `templates/` · Marca: `docs/BRANDBOOK.md`
 - Historia: `docs/bitacora/historia.md`
-- Conversaciones (copia limpia): repositorio privado `aloio-historial`, carpeta `bestvacationstours-videoapp/`

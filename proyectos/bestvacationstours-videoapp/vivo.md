@@ -1,7 +1,7 @@
 # bestvacationstours-videoapp · estado en vivo
 
-- **Último aviso:** 2026-11-03 13:48 -0400
+- **Último aviso:** 2026-11-03 14:24 -0400
 - **Rama de trabajo:** main
-- **Último cambio:** 7f0b881 · Añadir dependencia nativa de rollup para Windows x64 · 2026-11-03 13:48
+- **Último cambio:** 9fe35cf · feat(fase-2): implementar transcripcion con faster-whisper, VAD, clasificacion y guion inteligente · 2026-11-03 14:21
 - **Cambios guardados que se estaban subiendo:** 1
 - **Ramas en GitHub sin unir a main:** ninguna
