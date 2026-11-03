@@ -10,7 +10,8 @@ _Última actualización: 2026-10-28 10:55 · por: cierre de sesión de Claude Co
   - Carril B (videos de prueba): la Plantilla 2 está cerrada, oficial en su v1.5. Faltan la P1 con colores de marca (B3) y la P3 (B5).
   - Carril A (la app): la fase 0 no ha empezado (0 %).
 - **Semáforo:** verde. La última tarea comprobada fue el 2026-10-25 (Euro Disney v4, aceptado como referencia de la P2 1.5).
-- **Próximo cobro:** no aplica (Gregory, 2026-10-28).
+- **Esperando del cliente:** los clips r1–r5 de la asesora para la P1 v4 · desde 2026-10-28 10:55
+- **Próximo cobro (solo clientes):** no aplica
 
 ## Qué funciona hoy
 - **Plantilla 2 oficial v1.5**, aprobada con 5 tours: Monumentos v5, Euro Disney v4, Círculo Imperial v2, Inglaterra y Escocia v6 y Japón v6.

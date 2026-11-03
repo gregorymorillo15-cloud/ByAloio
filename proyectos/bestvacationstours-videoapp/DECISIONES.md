@@ -111,3 +111,18 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   Los efectos propios de la P1 (zoom con golpe cuando entra la asesora) se conservan.
 - **Alternativas**: dejar los sonidos actuales de la P1 (solo entrada de la asesora y precio). Gregory los ve insuficientes.
 - **Consecuencias**: no se toca `templates/plantilla-1/template.json` hasta que Gregory apruebe la v4 (D-0004). Para hacerla faltan los clips r1–r5 de la asesora, que no están en la PC.
+
+### D-0021 · 2026-11-03 · Método ALOIO v2 aplicado (línea de agentes en el diario)
+- **Contexto**: llegó de GitHub la actualización del método (cerebro, D-0120).
+- **Decisión**: el diario de cada sesión lleva la línea «Agentes» con quién revisó y su resultado, para el resumen de Ego (D-0054).
+- **Consecuencias**: cambian `docs/bitacora/sesiones/_PLANTILLA.md` y el paso 5 de `/cerrar-sesion`. Los diarios viejos no se tocan.
+
+### D-0022 · 2026-11-03 · Método ALOIO v3 aplicado (agentes al iniciar, AGENTS.md y GEMINI.md, mapa ISO y medidor de contexto)
+- **Contexto**: cerebro, D-0136, D-0141, D-0145 y D-0153 (WEB); D-0152.
+- **Decisión**: el inicio de sesión mira qué agente de ALOIO hace cada tarea (paso 6b). Se añaden `docs/cumplimiento-iso.md` y el medidor de contexto (`scripts/contexto.js`, con su barra y su aviso en `.claude/settings.json`). `AGENTS.md` y `GEMINI.md` ya estaban.
+- **Consecuencias**: el mapa ISO se pone al día al cerrar cada fase; nunca se escribe «certificado».
+
+### D-0023 · 2026-11-03 · Método ALOIO v4 aplicado (rama de trabajo por sesión, unida a `main` al cerrar si está probada)
+- **Contexto**: cerebro, D-0159 y D-0161.
+- **Decisión**: cada sesión trabaja en la rama `trabajo/AAAA-MM-DD-HHMM`, que se une a `main` al cerrar solo si las pruebas pasan. `ESTADO.md` usa las líneas fijas «Esperando del cliente» y «Próximo cobro», y las tareas que se marcan `[x]` en `docs/PLAN.md` llevan su fecha.
+- **Consecuencias**: este cambio va directo a `main`; la regla de la rama empieza en la próxima sesión.
