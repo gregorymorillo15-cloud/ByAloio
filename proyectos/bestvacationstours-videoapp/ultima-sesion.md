@@ -1,50 +1,54 @@
-# Sesión 2026-11-03 15:26
+# Sesión 2026-11-04 10:12
 
-- **Objetivo acordado con Gregory**: meter la plantilla 2 en el motor (que Japón P2 salga igual que el aprobado, con su prueba) y probar el botón de exportar con las dos plantillas.
+- **Objetivo acordado con Gregory**: opción B, que la marca salga de `brand.json` (sacar del motor los colores, las fuentes y los textos de BVT) y nombres de archivo seguros en la P1; después, probar el botón con la P1. La opción A (interfaz tipo editor) queda para la próxima sesión.
 - **Fase del plan**: carril A, fase 1 (motor de render).
-- **Duración aproximada**: 1 h (15:26–16:25).
+- **Duración aproximada**: 1 h 25 min (10:12–11:35).
 
 ## Hecho
-- **Inicio:** las ramas viejas `trabajo/2026-11-03-1240` y `-1325` se borraron con el «sí» de Gregory.
-- **P2 en el motor (D-0030):**
-  - La receta manual reproduce Japón v6 bit a bit, así que se tomó como modelo.
-  - Referencia oficial en `referencia/plantilla-2-v1.5/japon/`.
-  - `compose_p2.py` y `p2_ass.py`, con el plan estricto y el sello obligatorio.
-  - Golden de la P2.
-  - Japón P2 sale idéntico al aprobado (SSIM 1,0, 55,0 s, -14,1 LUFS), primero por el canal del motor y después **con la app abierta (probado por Gregory)**.
-- **Pruebas más duras (E-0017):** subir toda la voz 3 dB no hacía fallar nada. Ahora hay una resta del audio contra el aprobado en P1 y P2, los cortes con tolerancia real de 1 fotograma, la comprobación de fuentes y fallo (no salto) si falta el video aprobado.
-- **App (E-0018):** el botón pide la carpeta del video y el motor elige la plantilla según el plan. Se quitó una simulación de éxito falsa.
-- **Agentes de ALOIO en todos los proyectos (D-0031, E-0019):**
-  - Programa `~/.claude/hooks/aloio-agentes.mjs`, que Gregory enganchó al arranque en su configuración general.
-  - ANBU 9 lo devolvió; se corrigió y se probó con un cerebro falso y con el real.
-  - Solo instala versiones aprobadas por Gregory; las 7 actuales quedan aprobadas.
-- **Agentes que faltan para la app**, anotados en «Para el cerebro» como primer trabajo de la próxima sesión del cerebro.
-- **E-0020:** las transcripciones del cliente que la app dejó en `work/` se sacaron de un guardado antes de subirlo; `/work/` ya está en `.gitignore`.
+- **Inicio, agentes:** el cerebro sí había construido los 9 agentes de Reels Studio (D-0176 del cerebro). Lo detectó Gregory: la copia local del cerebro era de la víspera y no se había traído lo nuevo de GitHub. Con su «sí», se aprobaron e instalaron en la PC (15 agentes) con `node ~/.claude/hooks/aloio-agentes.mjs --aprobar`.
+- **Plan de ANBU 1:** `docs/planes/2026-11-04-marca-desde-brand-json.md`. Gregory respondió D1-a, D2 sí, D3-b y D4 sí.
+- **Paso 0:** la Montserrat-ExtraBold de la marca y la de la P2 solo difieren en sus tablas internas de cabecera y de nombre; se dibujan igual.
+- **Pruebas primero (ANBU 4):** huellas del archivo de subtítulos completo (en verde) y 42 pruebas en rojo antes del cambio.
+- **La marca sale de `brand.json` (D-0032):**
+  - el perfil `brand.json` lleva `video_tokens` y `reels_engine/brand.py` los valida;
+  - las plantillas usan «marca:<token>»;
+  - los textos salen de la plantilla, no del código;
+  - el kicker es obligatorio; se añadió al EDL de Japón con el mismo texto;
+  - el logo sale de la marca, con su tamaño mínimo;
+  - se borró la copia de `plantilla-1/brand`;
+  - una sola función `nombre_archivo_seguro` común;
+  - recetas adaptadas (la de la P2 da el archivo de subtítulos de Japón idéntico);
+  - esquemas, `BRANDBOOK.md` («Tokens de video») y `PLANTILLAS.md` al día.
+- **Revisión de ANBU 5:** APROBADO con avisos (3 medios y 6 bajos). Se corrigieron M1, M2, M3, B1, B4 y B5 con pruebas; además se bloquearon las rutas de `brand.json` que salían de su carpeta.
+- **Paso 9, sabotajes (ANBU 4):** 7 sabotajes. Ninguna prueba de imagen veía un cambio de logo (E-0021); se añadió `test_logo_igual_al_aprobado`, que con otro logo da SSIM 0,547.
+- **Kakashi:** APROBADO (90 de 90 pruebas, 0 saltadas). Pidió marcar el plan, poner ESTADO al día y mirar los MP4. Se miraron hojas de cuadros de la P1 y la P2 montadas por el motor.
+- **Botón con la P1 (probado por Gregory):** carpeta `BEST VACATIONS TOUR/prueba-boton-p1`, fuera del repositorio. Salió idéntico al aprobado (SSIM 1,0; subtítulos idénticos). Al elegir la carpeta, Windows dio «No se puede abrir esta ubicación» porque estaba en la vista de recientes de Descargas; se resolvió pegando la ruta en la barra de dirección.
 
 ## Cambios guardados (commits)
-- `00c7b30` Fase 1 (P2): motor de render de la plantilla 2 con test golden contra Japón v6
-- `c74c118` D-0031: instalador de agentes corregido tras la revisión de ANBU 9
-- Bitácora: aprobación de agentes por versión, botón probado con la P2 y agentes a construir
-- cierre de sesión 2026-11-03
+- `bbef351` Plan de la marca desde brand.json y pruebas primero: huellas del ASS completo (verdes) y pruebas de marca y nombres (rojas)
+- `547000c` Fase 1: la marca sale de brand.json (D-0032) y nombres de archivo seguros en la P1
+- `d118abd` Revisión de ANBU 5 (APROBADO con avisos): errores claros del perfil de marca, cursiva y tamaño del logo tipados, rutas dentro del perfil
+- `ea6d3b9` Paso 9: siete sabotajes (ANBU 4) y prueba del logo en la golden P1 (E-0021)
+- `391fdaf` Marca desde brand.json: casilla del plan marcada y estado al día (APROBADO por Kakashi)
+- `11ebe37` Botón de render probado por Gregory con la P1: idéntico al aprobado (SSIM 1,0)
+- cierre de sesión 2026-11-04
 
 ## Verificación (resultado real)
-- Pruebas: `pytest` 33 en verde en el cierre (132 s, golden de P1 y P2 incluidos); `npm run build` correcto. Sabotajes que fallaron como debían: subtítulos en minúsculas, imagen en espejo, un tramo de voz +6 dB y toda la voz +3 dB (la resta de audio dio -34,9 LUFS). Resultado del cierre: ver ESTADO.
-- Revisión de código / tipos: `ruff` sin avisos; `npm run typecheck` sin errores.
-- **Agentes:** ANBU 5: DEVUELTO (12 hallazgos); ANBU 4: DEVUELTO (5 hallazgos); Kakashi: APROBADO; ANBU 9: DEVUELTO (8 hallazgos)
+- Pruebas: 90 de 90 en verde, 0 saltadas, en la revisión de Kakashi. 7 sabotajes de ANBU 4; el del logo no lo veía ninguna prueba hasta añadir `test_logo_igual_al_aprobado` (SSIM 0,547 con otro logo). Resultado del cierre: ver ESTADO.
+- Revisión de código / tipos: cierre 11:30: `pytest` 90 en verde (0 saltadas, 168,7 s); `ruff` sin avisos; `npm run typecheck` y `npm run build` sin errores.
+- **Agentes:** ANBU 1: plan (sin veredicto); ANBU 4: pruebas primero y sabotajes (1 hueco encontrado: el logo); ANBU 5: APROBADO (9 avisos); Kakashi: APROBADO
 
 ## Errores
-- E-0017, E-0018, E-0019, E-0020 (resueltos)
+- E-0021 y E-0022 (resueltos)
 
 ## Decisiones
-- D-0030, D-0031
+- D-0032
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- Quiere ver trabajar a los agentes de ALOIO en cada tarea («no veo que estén trabajando los agentes»). Para él, que se usen de verdad en los proyectos es la prueba de que el sistema de ALOIO funciona y de si los agentes valen.
-- Quiere que el método se ocupe solo de las cosas repetidas (agentes en proyectos nuevos), no arreglos a mano por proyecto.
-- Prefiere aprobar versiones antes de que algo se instale solo.
-- Ya quiere ver la app con su forma final (estructura de Drift con la marca de BVT).
-- Prueba él mismo en la app cuando se le pide, y pregunta lo que no entiende de la pantalla.
+- Revisa que se consulte el cerebro actualizado antes de afirmar algo («espera, consulta primero el cerebro, creo que sí se construyeron»).
+- Prefiere ir primero con lo que deja el motor limpio (B) y después con lo visual (A).
+- Prueba él mismo en la app y manda capturas cuando algo de Windows no le deja avanzar.
 
 ## Pendiente para la próxima sesión
-- **Sesión del cerebro primero:** construir ANBU 7, Ging + Dwun y ANBU 13; luego ANBU 2, ANBU 10 y las skills de IA de ANBU 4; después ANBU 8 y ANBU 12 (ver «Para el cerebro» en ESTADO).
-- Reels Studio: probar el botón con la P1 (copia en carpeta de prueba) y empezar los bocetos de la interfaz tipo editor.
+- **Opción A, interfaz tipo editor (D-0028)**, con Ging + Dwun (la estructura de Drift en limpio, sin romper su licencia GPL-3), ANBU 7 y ANBU 13.
+- Fase 1: el área de reserva del logo (D3) y la P3.

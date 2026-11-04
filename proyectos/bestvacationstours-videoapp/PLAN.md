@@ -25,9 +25,9 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 - [x] Esquemas de plantilla, EDL, proyecto y marca (zod + pydantic) (2026-11-03)
 - [x] Piezas, tomas, cámara (zoom a 3×, sin tmix) y audio (-14 LUFS por frase, música con ducking, efectos) · 2026-11-03 (P1; probado con el test golden real)
 - [ ] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos · P1 y P2 hechas y probadas el 2026-11-03 (D-0030); falta la P3
-- [ ] Marca desde `brand.json` (colores, fuentes y reglas del logo) · reabierta 2026-11-03 (E-0015); textos y colores de BVT siguen en `p1_ass.py` y `p2_ass.py`
+- [x] Marca desde `brand.json` (colores, fuentes y reglas del logo) · 2026-11-04 (D-0032): las plantillas nombran la marca con «marca:<token>», sin datos de BVT en el motor; 7 sabotajes vistos fallar y prueba del logo en la imagen (E-0021); APROBADO por Kakashi. El área de reserva del logo queda para después (D3)
 - [x] Test golden de render · 2026-11-03: P1 (referencia/plantilla-1-v4) y P2 (referencia/plantilla-2-v1.5/japon, Japón v6). Comparan fotogramas, subtítulos, volumen por pieza o tramo, audio restado del aprobado, cortes y fuentes. Se comprobó que fallan con cada sabotaje (E-0017); APROBADO por Kakashi
-- [ ] Botón «Render de prueba» con progreso en la app · 2026-11-03: pide la carpeta del video y el motor elige P1 o P2 por el plan; probado por Gregory con la app abierta con la P2 (idéntica a la aprobada, SSIM 1,0); **falta la P1** (E-0018)
+- [x] Botón «Render de prueba» con progreso en la app · 2026-11-04: pide la carpeta del video y el motor elige P1 o P2 por el plan; probado por Gregory con la app abierta: P2 (2026-11-03) y P1 (2026-11-04, ya con la marca desde `brand.json`), las dos idénticas a las aprobadas (SSIM 1,0; ASS idéntico)
 
 **Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final. (Marcada como completada el 2026-11-03 sin cumplirse; reabierta el mismo día, E-0015).
 

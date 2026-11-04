@@ -9,7 +9,7 @@ _Causas que se han repetido 2 o más veces._
 
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
-- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017 y E-0018). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
+- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018 y E-0021). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
 
@@ -24,6 +24,18 @@ _Causas que se han repetido 2 o más veces._
 ## Historial
 
 <!-- Añadir entradas nuevas arriba. Siguiente id: E-0017 -->
+
+### E-0022 · 2026-11-04 · resuelto
+- **Síntoma**: en `/iniciar-sesion`, Claude dio por «en papel» los agentes de Reels Studio (ANBU 7, Ging, Dwun, ANBU 13…) y propuso dejar la interfaz para otra sesión. Gregory lo frenó: «consulta primero el cerebro, creo que sí se construyeron». Ya estaban construidos y aprobados en su examen desde la noche anterior (D-0176 del cerebro).
+- **Causa raíz**: se leyó `~/.aloio/cerebro` tal como lo dejó el arranque (último cambio 2026-11-03 11:37), sin traer antes lo nuevo de GitHub. La sesión del cerebro de la noche no había llegado a esa copia.
+- **Arreglo**: `git fetch` + `git pull --ff-only` del cerebro, comprobación en `estudio/fichas/estado-de-construccion.md` y, con el «sí» de Gregory, aprobación de las versiones nuevas (`aloio-agentes.mjs --aprobar`).
+- **Lección**: antes de afirmar el estado de algo del cerebro (agentes, decisiones), traer lo nuevo de GitHub y mirar la fecha del último cambio. Anotado en «Para el cerebro» para el paso 6b de `/iniciar-sesion`.
+
+### E-0021 · 2026-11-04 · resuelto
+- **Síntoma**: en los sabotajes de la tarea «marca desde `brand.json`», cambiar el logo por otro de la marca no hizo fallar ninguna prueba que mira el video. Antes, cambiar la letra de una caja tampoco lo veían las golden de texto.
+- **Causa raíz**: las golden comparaban el cuadro entero con SSIM (el logo es < 2 % de la imagen y la media seguía > 0,97) y solo las líneas `Dialogue:` del ASS, no sus estilos.
+- **Arreglo**: el ASS se compara completo, estilos incluidos (huellas rápidas y golden de P1 y P2), y la golden P1 compara con SSIM solo la franja del logo (`test_logo_igual_al_aprobado`). Con otro logo da 0,547, frente a un mínimo de 0,95.
+- **Lección**: un SSIM de cuadro entero no ve los elementos pequeños (logo, sol, precio); lo que es pequeño y obligatorio se compara en su recorte.
 
 ### E-0020 · 2026-11-03 · resuelto
 - **Síntoma**: un guardado de la sesión incluyó 18 archivos de `work/proyectos/japon-fase2/`: las transcripciones de las voces de la asesora y un `project.json` con rutas de la PC. Se vio antes de subirlo.
