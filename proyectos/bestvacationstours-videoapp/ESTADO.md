@@ -12,7 +12,7 @@ _Última actualización: 2026-11-04 14:35 · por: cierre de sesión (iniciada en
     - **Fase 1 (motor de render y seguridad base): ~88 %.** Hechos: la P1 y la P2 renderizan de verdad y salen iguales a las aprobadas (test golden); la marca sale de `brand.json` (D-0032); el botón de la app está probado por Gregory con la P1 y la P2; guardado atómico de proyectos, sin pisar proyectos dañados, ventana con `sandbox`, filtro de enlaces y bloqueo de navegación fuera de la app con 36 pruebas automáticas (E-0023). Faltan los pendientes de ANBU 10, la P3 y el área de reserva del logo (D3).
     - **Fase 2 (IA): reabierta** (E-0015).
     - **Fase 4 (interfaz tipo editor): en boceto base elegido** (D-0028, D-0033).
-- **Semáforo:** amarillo · la fase 1 avanza con pruebas reales (90 del motor + 36 de la app) y ya hay boceto base elegido para la interfaz (`boceto-b.html`); la fase 2 (IA) sigue por rehacer (E-0015).
+- **Semáforo:** amarillo · la fase 1 avanza con pruebas reales (90 del motor + 36 de la app) y ya hay boceto base elegido para la interfaz (`boceto-c.html`, ronda 2); la fase 2 (IA) sigue por rehacer (E-0015).
 - **Esperando del cliente:** nada
 - **Próximo cobro (solo clientes):** no aplica
 
@@ -29,7 +29,7 @@ _Última actualización: 2026-11-04 14:35 · por: cierre de sesión (iniciada en
 - **Fase 1, P2 (D-0030):** el motor renderiza la P2 y Japón v6 sale idéntico al aprobado (`referencia/plantilla-2-v1.5/japon/`). El motor elige la plantilla según el plan del video. Las dos golden comparan además el audio restado del aprobado y las fuentes (E-0017).
 - **Fase 1, marca (D-0032):** los colores, las fuentes, los textos y el logo de BVT salen del perfil `brand.json` (con sus `video_tokens`), no del motor. Las plantillas los piden con «marca:<token>». El perfil se valida y no admite rutas que salgan de su carpeta. Nombres de archivo seguros en la P1.
 - **App y seguridad (E-0018, E-0023):** el botón de render pide la carpeta del video; se quitó una simulación de éxito falsa. `ProjectStore` guarda de forma atómica y no pisa un `project.json` dañado o vacío; la ventana corre con `sandbox: true`, filtra enlaces externos (`abrirEnlaceExterno`) y bloquea la navegación fuera de la app (`esNavegacionPropia`). **Probado por Gregory con la app abierta:** la P2 (2026-11-03) y la P1 (2026-11-04, antes y después de `sandbox: true`) salen idénticas a las aprobadas (SSIM 1,0).
-- **Bocetos de la interfaz tipo editor (D-0028, D-0033):** 3 bocetos navegables en `docs/bocetos/2026-11-04-interfaz/` (`index.html`, `boceto-a.html`, `boceto-b.html`, `boceto-c.html`) con los datos y las 20 miniaturas reales de Japón Milenario (P1 v4). Gregory eligió el **Boceto B (Hoja Enmarcada Clara)** como base para hacerle arreglos por rondas.
+- **Bocetos de la interfaz tipo editor (D-0028, D-0033):** 3 bocetos navegables en `docs/bocetos/2026-11-04-interfaz/` (`index.html`, `boceto-a.html`, `boceto-b.html`, `boceto-c.html`) con los datos y las 20 miniaturas reales de Japón Milenario (P1 v4). Gregory eligió primero el B y después el **Boceto C**, que Claude rehízo en dos rondas con la revisión de ANBU 7 (la versión de Gemini queda en `boceto-c-gemini.html`).
 - **Agentes de ALOIO (D-0031):** se instalan solos desde el cerebro al abrir cualquier sesión, en cualquier proyecto (`~/.claude/hooks/aloio-agentes.mjs`). Desde el 2026-11-04, 15 agentes aprobados en esta PC.
 - **Fase 2:** solo la normalización de audio y video y el VAD, con pruebas. La clasificación, el guion, la lectura del PDF y `AIEngine` están por rehacer (E-0015).
 - **Plantillas oficiales:**
@@ -44,10 +44,10 @@ _Última actualización: 2026-11-04 14:35 · por: cierre de sesión (iniciada en
   - Gregory abrió la app de verdad tras activar `sandbox: true` y comprobó que abre normal y el botón de render sigue funcionando con la P1;
   - extracción de datos reales, onda de voz y 20 miniaturas de Japón P1 v4 en `docs/bocetos/2026-11-04-interfaz/` (`datos.js`, `img/`) y guía `framed-sheet` en `.taste-skill/`;
   - construcción de los 3 bocetos interactivos (`boceto-a.html`, `boceto-b.html`, `boceto-c.html`) y el comparador (`index.html`) con la marca oficial de BVT;
-  - Gregory revisó los 3 bocetos en el navegador y eligió el **Boceto B (`boceto-b.html`)** como base para hacerle arreglos por rondas (`D-0033`).
+  - Gregory revisó los 3 bocetos en el navegador y eligió el B y, al verlos de nuevo, el **Boceto C** («se nota a leguas que fue hecho con IA»): Claude lo rehízo en dos rondas, con ANBU 7 DEVUELTO en la primera y sus 9 arreglos aplicados (`D-0033`).
 
 ## Próximos pasos
-1. **Interfaz tipo editor (`D-0028`, `D-0033`):** aplicar sobre `docs/bocetos/2026-11-04-interfaz/boceto-b.html` los arreglos que indique Gregory, ronda por ronda, antes de pasarlo a React en `apps/desktop/`.
+1. **Interfaz tipo editor (`D-0028`, `D-0033`):** aplicar sobre `docs/bocetos/2026-11-04-interfaz/boceto-c.html` los arreglos que indique Gregory, ronda por ronda, antes de pasarlo a React en `apps/desktop/`.
 2. **Fase 1:**
    - pendientes de ANBU 10 en `docs/PLAN.md` (`engineClient.ts`, `titleStyle.ts`, `secrets.ts`, `settings.ts`, `pipelineRunner.ts`, `.prettierignore`);
    - la P3;
@@ -68,7 +68,7 @@ _Última actualización: 2026-11-04 14:35 · por: cierre de sesión (iniciada en
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
-- Arreglos a aplicar sobre el Boceto B (`docs/bocetos/2026-11-04-interfaz/boceto-b.html`).
+- Arreglos a aplicar sobre el Boceto C (`docs/bocetos/2026-11-04-interfaz/boceto-c.html`), ronda 3.
 - Carpeta `.vscode/`: ¿fuera de GitHub para siempre?
 - Ciudades de salida de Círculo Imperial (la ficha solo dice «Salida América»).
 - Waltograph (Disney): conseguir licencia comercial o volver a Parisienne antes de pautar.

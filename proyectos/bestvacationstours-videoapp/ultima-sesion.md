@@ -23,7 +23,7 @@
     - `boceto-b.html`: Hoja Enmarcada Clara (*Framed Sheet*, marco en «L» con hoja blanca central y el guion frase por frase unido a la miniatura exacta de cada toma).
     - `boceto-c.html`: Cabina Mixta BVT (cabecera azul BVT, cuadrícula de tomas con filtro de las 2 provisionales, selector de sello de destino y paquete Meta).
     - `index.html`: comparador para alternar entre los 3 bocetos con un clic o con las teclas `1`, `2` y `3`.
-  - Gregory revisó los 3 bocetos en su navegador y eligió el **Boceto B (`boceto-b.html`)** como base para hacerle arreglos por rondas en la próxima sesión (`D-0033`).
+  - Gregory revisó los 3 bocetos en su navegador y eligió el B; después se quedó con el **Boceto C**. Claude (14:30–15:10) lo rehízo en dos rondas con la revisión de ANBU 7 (DEVUELTO en la ronda 1, 9 arreglos aplicados en la ronda 2), Ging APROBADO el camino en limpio. La versión de Gemini queda en `boceto-c-gemini.html` (`D-0033`).
 
 ## Cambios guardados (commits)
 - `50ff437` App: el proyecto dañado ya no se pisa, guardado atómico, ventana con sandbox y sin navegar fuera, enlaces filtrados y primeras pruebas de la app (E-0023)
@@ -38,12 +38,12 @@
 - E-0023 (resuelto y comprobado por Gregory abriendo la app de verdad)
 
 ## Decisiones
-- D-0033 (Boceto B elegido como base de la interfaz tipo editor para refinarlo por rondas)
+- D-0033 (Boceto C elegido, tras el B, como base de la interfaz tipo editor para refinarlo por rondas)
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- Prefiere elegir primero un boceto base claro (el Boceto B) y luego ir moldeándolo con sus propios arreglos ronda por ronda antes de pasar a código de la app.
+- Prefiere elegir primero un boceto base claro (eligió el B y, al verlos otra vez, el C) y luego ir moldeándolo con sus propios arreglos ronda por ronda antes de pasar a código de la app.
 
 ## Pendiente para la próxima sesión
-- Aplicar sobre `docs/bocetos/2026-11-04-interfaz/boceto-b.html` los arreglos que indique Gregory, ronda por ronda (`D-0033`).
+- Aplicar sobre `docs/bocetos/2026-11-04-interfaz/boceto-c.html` los arreglos que indique Gregory, ronda por ronda (`D-0033`).
 - Fase 1: pendientes de ANBU 10 en `docs/PLAN.md` (`engineClient.ts`, `titleStyle.ts`, `secrets.ts`, `settings.ts`, `pipelineRunner.ts`, `.prettierignore`), la P3 y el área de reserva del logo (D3).
 
