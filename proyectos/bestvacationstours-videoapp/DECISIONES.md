@@ -239,3 +239,7 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Permisos de la asesora**: ella prueba y modifica; puede hacer todo lo que se pueda hacer sin dañar la app (precio, fechas, tomas, textos, música).
 - **Desmontar referencias dentro de la app**: la app tendrá la función que hoy hace la skill `desmontar-referencia` (convertir un reel de referencia en plantilla nueva; antes D-0024 como extra). Ojo: Hypit no puede ir dentro de la app sin licencia comercial (CLAUDE.md); se hace con nuestros propios scripts.
 - **Consecuencias**: el mapa de la app y el plan se ponen al día; la carpeta de trabajo y el desmonte pasan a ser funciones del producto.
+
+### D-0037 · 2026-11-04 · Aprobado el aspecto de la interfaz: boceto C, ronda 3
+- **Decisión** (Gregory: «perfecto, me encanta, ahora sí esta versión, como se ve, queda aprobada»): `docs/bocetos/2026-11-04-interfaz/boceto-c.html` (ronda 3, a semejanza de la referencia de D-0034 con la marca BVT) es el aspecto oficial de la pantalla de edición.
+- **Consecuencias**: la fase 4 construye esa pantalla en React en `apps/desktop/` igual que el boceto; cualquier cambio de aspecto pasa antes por Gregory. Las demás pantallas (proyectos, carpeta de material, plantillas, marca, ajustes) siguen el mismo estilo.

@@ -47,7 +47,7 @@ _Última actualización: 2026-11-04 14:35 · por: cierre de sesión (iniciada en
   - Gregory revisó los 3 bocetos en el navegador y eligió el B y, al verlos de nuevo, el **Boceto C** («se nota a leguas que fue hecho con IA»): Claude lo rehízo en dos rondas, con ANBU 7 DEVUELTO en la primera y sus 9 arreglos aplicados (`D-0033`).
 
 ## Próximos pasos
-1. **Interfaz tipo editor (`D-0028`, `D-0033`):** aplicar sobre `docs/bocetos/2026-11-04-interfaz/boceto-c.html` los arreglos que indique Gregory, ronda por ronda, antes de pasarlo a React en `apps/desktop/`.
+1. **Interfaz tipo editor:** aspecto aprobado (boceto C ronda 3, D-0037). Siguiente: plan de construcción en React (ANBU 1) con la carpeta de trabajo (D-0036), después de los arreglos críticos de ANBU 10 en `engineClient.ts`.
 2. **Fase 1:**
    - pendientes de ANBU 10 en `docs/PLAN.md` (`engineClient.ts`, `titleStyle.ts`, `secrets.ts`, `settings.ts`, `pipelineRunner.ts`, `.prettierignore`);
    - la P3;
