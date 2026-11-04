@@ -14,18 +14,18 @@ Fichas completas: `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`.
 | Ego (Sukuna) | Agente central | — | en construcción (fase 0 cerrada el 2026-10-30) | | | |
 | Kakashi | Jefe de Construcción | Construcción | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Pedido por Gregory para que las aprobaciones de Construcción las haga él y no el agente de la sesión; `.claude/agents/kakashi.md`, skills `verification-loop`, `santa-method` y `conventional-commit-review` | (este commit) |
 | ANBU 1 · Planificador | Agente | Construcción | activo (examen 3 de 4 y la 1 repetida: APROBADO, 2026-11-02) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); `.claude/agents/anbu-1-planificador.md`, skills `blueprint` y `search-first` | (este commit) |
-| ANBU 2 · Arquitecto | Agente | Construcción | en papel | | | |
+| ANBU 2 · Arquitecto | Agente | Construcción | activo (examen 18 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Reels Studio, pedido del 2026-11-03 (D-0176); `.claude/agents/anbu-2-arquitecto.md`, skills `solution-architecture`, `contract-first`, `hexagonal-architecture`, `agentic-engineering`, `agent-harness-construction`, `prompt-caching-strategy` y `spike` | (este commit) |
 | ANBU 3 · Explorador | Agente | Construcción | en papel | | | |
-| ANBU 4 · Guía de pruebas | Agente | Construcción | activo | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `tdd-workflow` y `python-testing`, examen 4 de 4 | (este commit) |
+| ANBU 4 · Guía de pruebas | Agente | Construcción | activo (examen repetido 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `tdd-workflow` y `python-testing`; el 2026-11-03 suma `ai-regression-testing`, `eval-harness` y `react-testing` (D-0176) | (este commit) |
 | ANBU 5 · Revisor de Python | Agente | Construcción | activo (examen 4 de 4, 2026-11-02) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `python-patterns` y `error-handling` | (este commit) |
 | ANBU 6 · Revisor de FastAPI | Agente | Construcción | en papel | | | |
-| ANBU 7 · Revisor web | Agente | Construcción | en papel | | | |
-| ANBU 8 · Revisor de base de datos | Agente | Construcción | en papel | | | |
+| ANBU 7 · Revisor web | Agente | Construcción | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Reels Studio, pedido del 2026-11-03 (D-0176); `.claude/agents/anbu-7-revisor-web.md`, skills `react-patterns`, `frontend-patterns`, `accessibility`, `react-performance`, `vite-patterns`, `frontend-design-direction`, `make-interfaces-feel-better` y `design-system` | (este commit) |
+| ANBU 8 · Revisor de base de datos | Agente | Construcción | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Reels Studio, pedido del 2026-11-03 (D-0176); `.claude/agents/anbu-8-revisor-de-base-de-datos.md`, skills `sqlite-patterns` (propia, fuera de la ficha), `database-migrations` y `postgres-patterns` | (este commit) |
 | ANBU 9 · Revisor de seguridad | Agente | Construcción | activo (examen 4 de 4, 2026-11-02) | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skills `security-review` y `agent-security-hardening` | (este commit) |
-| ANBU 10 · Cazador de fallas silenciosas | Agente | Construcción | en papel | | | |
+| ANBU 10 · Cazador de fallas silenciosas | Agente | Construcción | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Reels Studio, pedido del 2026-11-03 (D-0176); `.claude/agents/anbu-10-cazador-de-fallas-silenciosas.md`, skills `error-handling`, `loop-design-check`, `agent-introspection-debugging` y `click-path-audit` | (este commit) |
 | ANBU 11 · Simplificador | Agente | Construcción | en papel | | | |
-| ANBU 12 · Resolvedor de errores | Agente | Construcción | en papel | | | |
-| ANBU 13 · Probador web | Agente | Construcción | en papel | | | |
+| ANBU 12 · Resolvedor de errores | Agente | Construcción | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Reels Studio, pedido del 2026-11-03 (D-0176); `.claude/agents/anbu-12-resolvedor-de-errores.md`, skills `systematic-debugging`, `error-handling`, `python-debugpy` y `node-inspect-debugger` | (este commit) |
+| ANBU 13 · Probador web | Agente | Construcción | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Reels Studio, pedido del 2026-11-03 (D-0176); `.claude/agents/anbu-13-probador-web.md`, skills `e2e-testing`, `browser-qa`, `dogfood`, `adversarial-ux-test` y `accessibility` | (este commit) |
 | ANBU 14 · Especialista SEO | Agente | Construcción | en papel | | | |
 | ANBU 15 · Documentador | Agente | Construcción | activo | 2026-11-02 | Fase 2 de Ego (D-0137 (WEB)); skill propia `bitacora-aloio`, examen 4 de 4 | (este commit) |
 | Jiraiya | Jefe de Comercial y marca | Comercial y marca | en papel | | | |
@@ -50,8 +50,8 @@ Fichas completas: `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`.
 | Gojo | Jefe de Seguridad y auditoría | Seguridad y auditoría | en papel | | | |
 | Maki · Auditor | Agente | Seguridad y auditoría | en papel | | | |
 | Tengen · Guardia de operación | Agente | Seguridad y auditoría | en papel | | | |
-| Ging | Jefe de Desmonte | Desmonte | en papel | | | |
-| Dwun · Desmontador | Agente | Desmonte | en papel | | | |
+| Ging | Jefe de Desmonte | Desmonte | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Reels Studio, pedido del 2026-11-03 (D-0176): Drift en limpio; `.claude/agents/ging.md`, skills `desmonte-en-limpio` (propia), `search-first`, `verification-loop` y `santa-method`; sin REA (D-0176) | (este commit) |
+| Dwun · Desmontador | Agente | Desmonte | activo (examen 20 de 20, examinador aparte, D-0170 (WEB), 2026-11-03) | 2026-11-03 | Reels Studio, pedido del 2026-11-03 (D-0176): Drift en limpio; `.claude/agents/dwun-desmontador.md`, skills `desmonte-en-limpio`, `codebase-onboarding` y `search-first`; solo lee, sin caja aislada | (este commit) |
 | Razor · Comparador | Agente | Desmonte | en papel | | | |
 
 Total: Ego y 41 agentes (8 jefes y 33 agentes). Al 2026-10-31: ninguno activo.

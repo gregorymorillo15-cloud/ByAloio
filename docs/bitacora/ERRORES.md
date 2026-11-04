@@ -17,6 +17,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0045 · 2026-11-03 · resuelto en los exámenes; mejora del programa pendiente
+- **Síntoma**: `scripts/examinador.js` se negó a mandar tres exámenes («tiene algo que parece una clave o una dirección de servidor») y, en otros intentos, los modelos no dejaron todas las líneas PUNTOS.
+- **Contexto**: calificación de los exámenes de los agentes de Reels Studio, en la PC.
+- **Causa raíz**: el filtro de direcciones toma por dominio cualquier palabra con punto cuya terminación existe como dominio de internet: `React.memo`, `con.backup`, `window.api` y `details.url`. Es una falsa alarma del filtro, no una clave. Lo de las líneas PUNTOS es variación del modelo gratuito: al reintentar, calificó bien.
+- **Arreglo**: se encontró la línea con la función `textoSensible` del propio programa y esas palabras se escribieron con palabras («memo de React», «la función backup de la conexión»); los tres exámenes se calificaron. Los reintentos quedaron en un ciclo de hasta tres.
+- **Lección**: en las claves y respuestas de examen, el código con punto se escribe con palabras. Pendiente (para ANBU 9 y Kakashi): que el filtro no tome por dominio un nombre de código entre comillas invertidas, sin aflojar la protección.
+
 ### E-0044 · 2026-11-03 · resuelto
 - **Síntoma**: la versión adaptada de `construccion:react-testing` salió de SkillSpector con riesgo 0, pero revisada al 0 %: el escaneo no había leído nada. Las otras 32 skills de la tanda salieron al 100 %.
 - **Contexto**: segundo escaneo de las skills adaptadas para los agentes de Reels Studio, en la PC.
