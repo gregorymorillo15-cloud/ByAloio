@@ -23,7 +23,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0024 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0025 -->
+
+### E-0024 · 2026-11-04 · resuelto
+- **Síntoma**: en el cierre, `npm run build` de la app falló con `MODULE_NOT_FOUND` de `@rollup/rollup-win32-x64-msvc`; por la mañana compilaba.
+- **Causa raíz**: a la carpeta de esa pieza en `node_modules` le faltaba su archivo nativo (`rollup.win32-x64-msvc.node`); la carpeta se tocó a las 14:20, mientras trabajaba Gemini (o lo quitó el antivirus). `npm install` no lo repone porque ve la carpeta y la da por instalada.
+- **Arreglo**: borrar solo esa carpeta y `npm install` (misma versión fijada, 4.67.4; nada nuevo). La compilación vuelve a pasar.
+- **Lección**: si la compilación falla tras trabajar con otra herramienta, mirar primero si falta un archivo de `node_modules` antes de tocar código.
 
 ### E-0023 · 2026-11-04 · resuelto
 - **Síntoma**: los exámenes de los agentes del cerebro (D-0176) hallaron que la app podía perder un proyecto sin aviso: si `project.json` estaba dañado o vacío, `updateStage` lo cambiaba por un «Nuevo Proyecto» y lo guardaba encima. Además, la ventana corría sin `sandbox`, abría cualquier enlace (`file:`, `smb:`…) en el sistema, y la orden `format` reescribía el código con `prettier --write`.
