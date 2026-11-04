@@ -226,3 +226,16 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   - fondo claro, tarjetas suaves y un botón de exportar oscuro y claro.
 - **Qué NO se toma** (reglas del proyecto y Ging, D-0028): el panel «Text to Video» y todo lo que genere video o voz con IA (regla «No se genera voz ni video con IA»); sus colores morado y turquesa (van los de BVT, regla 13); su logo, sus textos y su aspecto pixel a pixel, porque es un diseño ajeno.
 - **Consecuencias**: la ronda 3 del boceto C se hace con esta referencia al lado; lo que confunda a alguien que no sabe editar se esconde o se simplifica (lista de ANBU 2 en `docs/diagramas/mapa-de-la-app.html`).
+
+### D-0035 · 2026-11-04 · Siempre video, nunca fotos
+- **Contexto**: las reglas decían que, si no hay video real del lugar, se usa una foto real con zoom lento; D-0009 decía lo contrario (ANBU 2 vio el choque).
+- **Decisión** (Gregory: «quita esa regla de si no hay video, nada de fotos, siempre videos»): el footage es siempre video. Si no existe, se pide el clip; nunca una foto.
+- **Consecuencias**: cambiados CLAUDE.md (regla 6), `docs/APP_SPEC.md`, `docs/PLAN_IMPLEMENTACION.md`, la skill `producir-video-prueba` y `footage_fallback` de `templates/plantilla-1/template.json`. El motor conserva la toma de foto solo para reproducir Japón P2 aprobado (bosque de bambú de Arashiyama) y su test golden; ningún video nuevo la usa. Queda por decidir si ese video aprobado se rehace sin la foto.
+
+### D-0036 · 2026-11-04 · Respuestas de Gregory a las dudas del mapa de la app (ANBU 2)
+- **Para quién**: la app es primero para Cristian, de Best Vacations Tours; más adelante se estandariza para venderla a otras agencias. Funciona en **Windows y Mac**.
+- **Clave de la IA**: la pone y la paga el cliente cuando la app esté terminada; Gregory se la instala y le enseña cómo.
+- **Carpeta de trabajo en la PC**: la app crea una carpeta que usa la asesora. Dentro hay una carpeta por destino (Japón, etc.) con su footage: lo que la app descarga de los bancos y lo que ponga la asesora. También hay una carpeta de música, donde ella puede dejar la que encuentre. Todo ordenado para que se entienda a simple vista. Esto sustituye la idea de una biblioteca escondida en SQLite: la base de datos, si se usa, solo lleva la ficha de cada archivo (fuente, enlace y licencia) y la carpeta es lo que se ve.
+- **Permisos de la asesora**: ella prueba y modifica; puede hacer todo lo que se pueda hacer sin dañar la app (precio, fechas, tomas, textos, música).
+- **Desmontar referencias dentro de la app**: la app tendrá la función que hoy hace la skill `desmontar-referencia` (convertir un reel de referencia en plantilla nueva; antes D-0024 como extra). Ojo: Hypit no puede ir dentro de la app sin licencia comercial (CLAUDE.md); se hace con nuestros propios scripts.
+- **Consecuencias**: el mapa de la app y el plan se ponen al día; la carpeta de trabajo y el desmonte pasan a ser funciones del producto.
