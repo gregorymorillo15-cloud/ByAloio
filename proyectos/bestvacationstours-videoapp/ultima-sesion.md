@@ -26,16 +26,16 @@
 - `50ff437` App: el proyecto dañado ya no se pisa, guardado atómico, ventana con sandbox… (E-0023)
 - `ac53efe` Interfaz: boceto C elegido por Gregory (D-0033) y rehecho en dos rondas con la revisión de ANBU 7
 - `8e1a3e5` Bitácora: el boceto base es el C (Gemini había dejado el B)
-- Mapa de la app (ANBU 2) y referencia visual del editor guardada (D-0034)
+- `733b133` Mapa de la app (ANBU 2) y referencia visual del editor guardada (D-0034)
 - `77caf3b` Boceto C ronda 3 a semejanza de la referencia (D-0034); sin fotos (D-0035); respuestas de Gregory (D-0036)
-- Aspecto de la interfaz aprobado por Gregory (D-0037)
-- cierre de sesión 2026-11-04
+- `ee27967` Aspecto de la interfaz aprobado por Gregory (D-0037)
+- `2283d4d` cierre de sesión 2026-11-04 (revisado por Kakashi: APROBADO para unir a main)
 
 ## Verificación (resultado real)
 - Pruebas: `pytest` 90 en verde, 0 saltadas (142,7 s, con las golden de P1 y P2); app 36 en verde. Sabotajes: deshacer los arreglos del proyecto y los enlaces hizo fallar 6 pruebas; deshacer el bloqueo de navegación y de credenciales, 3.
 - Revisión de código / tipos: `ruff` sin avisos; `npm run typecheck` sin errores; `npm run build` falló al cerrar por una pieza de compilación borrada (E-0024) y pasó tras restaurarla.
 - Bocetos: revisión de la skill de diseño en un navegador real; 0 fallos a tamaño de escritorio (quedan los de tableta y celular, anchos que la app no usa).
-- **Agentes:** ANBU 4: pruebas primero (11 en rojo); ANBU 10: 15 hallazgos (solo reporta); ANBU 7: APROBADO (4 avisos, código); ANBU 9: APROBADO (4 hallazgos, 1 medio); Kakashi: APROBADO (3 avisos); Ging: APROBADO con condiciones; ANBU 7: DEVUELTO (9 hallazgos, boceto C ronda 1); ANBU 2: mapa de la app
+- **Agentes:** ANBU 4: pruebas primero (11 en rojo); ANBU 10: 15 hallazgos (solo reporta); ANBU 7: APROBADO (4 avisos, código); ANBU 9: APROBADO (4 hallazgos, 1 medio); Kakashi: APROBADO (3 avisos); Ging: APROBADO con condiciones; ANBU 7: DEVUELTO (9 hallazgos, boceto C ronda 1); ANBU 2: mapa de la app; Kakashi: APROBADO (unir a main, 3 avisos menores)
 
 ## Errores
 - E-0023 (resuelto), E-0024 (resuelto)
