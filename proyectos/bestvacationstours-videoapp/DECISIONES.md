@@ -214,3 +214,15 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Decisión** (Gregory: «por ahora me gusta el boceto B, pero se le harán muchos arreglos»): se toma el Boceto B (`docs/bocetos/2026-11-04-interfaz/boceto-b.html`) como base única y se refina por rondas sobre ese archivo antes de pasarlo a React en `apps/desktop/`.
 - **Alternativas**: Boceto A (sala oscura NLE) y Boceto C (contraste mixto con cuadrícula de tomas). Quedan guardados en la misma carpeta como referencia por si se toma alguna pieza puntual de ellos.
 - **Consecuencias**: en la próxima sesión se aplican sobre `boceto-b.html` los arreglos que indique Gregory, cambiando en cada ronda solo lo pedido.
+
+### D-0034 · 2026-11-04 · Imagen de referencia del panel del editor: «mientras más se parezca, mejor»
+- **Contexto**: Gregory compartió la captura de un editor de video web (un diseño tipo CapCut publicado como muestra, en `cutcut.com`) y pidió guardarla: «mientras más se parezca este panel, mejor». Guardada en `docs/referencias/interfaz/2026-11-04-editor-referencia.png`. Antes, ANBU 2 recordó que la app es para personas que no saben editar.
+- **Decisión**: el Boceto C (D-0033) se acerca a esa referencia en organización y sensación:
+  - barra de iconos a la izquierda con las secciones de la app;
+  - material en cuadrícula de miniaturas con buscador;
+  - vista previa grande con el reloj y los controles debajo;
+  - panel derecho con pestañas;
+  - línea de tiempo con pistas de color redondeadas (efectos, textos, tomas y música), con los textos de los subtítulos dentro y la onda de la música;
+  - fondo claro, tarjetas suaves y un botón de exportar oscuro y claro.
+- **Qué NO se toma** (reglas del proyecto y Ging, D-0028): el panel «Text to Video» y todo lo que genere video o voz con IA (regla «No se genera voz ni video con IA»); sus colores morado y turquesa (van los de BVT, regla 13); su logo, sus textos y su aspecto pixel a pixel, porque es un diseño ajeno.
+- **Consecuencias**: la ronda 3 del boceto C se hace con esta referencia al lado; lo que confunda a alguien que no sabe editar se esconde o se simplifica (lista de ANBU 2 en `docs/diagramas/mapa-de-la-app.html`).
