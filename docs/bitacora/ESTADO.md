@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-03 · por: cierre de la sesión del paso 6 y los modelos por agente (D-0174, D-0175), en la PC (Claude)_
+_Última actualización: 2026-11-04 · por: cierre de la sesión de los agentes de Reels Studio (D-0176), en la PC (Claude), con Gregory fuera_
 
 - **Proyecto:** ALOIO HQ: el cerebro de ALOIO STUDIOS y la central (Ego)
 - **Repositorio:** `gregorymorillo15-cloud/ByAloio`
 - **Tipo:** interno de la empresa
 - **Agente del proyecto:** Ego (el central), en construcción (fases 0 y 1 cerradas)
 - **Fase del ciclo ALOIO (0 a 8):** **etapa 1, construcción** (D-0107). La etapa cero de la central se cerró el 2026-10-30: organigrama, fichas, skills y espectro de servicios aprobados por ahora
-- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; **fase 2 (cálculos) en construcción: pasos 1 a 5 de 11 hechos el 2026-11-02**; paso 6 en revisión: el 2026-11-03 se atendieron dos rondas de ANBU 9 y del segundo revisor con Sonnet (D-0171, D-0175); falta una decisión de Gregory, la última revisión y Kakashi
+- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; **fase 1 de Ego v1 cerrada el 2026-11-02 con la lectura real (D-0119, D-0155)**; **fase 2 (cálculos) en construcción: pasos 1 a 5 de 11 hechos el 2026-11-02**; paso 6 en revisión: el 2026-11-03 se atendieron dos rondas de ANBU 9 y del segundo revisor con Sonnet (D-0171, D-0175); falta una decisión de Gregory, la última revisión y Kakashi. **2026-11-03 a 11-04:** ocho agentes más activos para Reels Studio (D-0176)
 - **Semáforo:** verde (avance: fase 2 de Ego con los pasos 1 a 5 hechos y el 6 escrito, en revisión)
 - **Esperando del cliente:** nada
 - **Próximo cobro (solo clientes):** no aplica
@@ -39,6 +39,7 @@ _Última actualización: 2026-11-03 · por: cierre de la sesión del paso 6 y lo
 - Ego: especificación aprobada (`docs/especificacion/ego-v1.md`), plan por fases (`docs/PLAN.md`) y reglas del código (`central/CLAUDE.md`).
 
 ## Qué se hizo desde la última revisión
+- Sesión del 2026-11-03 tarde al 2026-11-04 mañana (Gregory dejó la PC sola: ANBU 2, 7, 8, 10, 12 y 13, Ging y Dwun construidos y aprobados en examen; ANBU 4 con tres skills más; 33 skills adaptadas; D-0176; E-0044 y E-0045; en la PC): ver `docs/bitacora/sesiones/2026-11-03-1631.md`.
 - Sesión del 2026-11-03, final de la mañana (paso 6 de la fase 2: dos rondas de arreglos con ANBU 4, ANBU 9 y un segundo revisor con Sonnet; modelos por agente en automático, D-0174 y D-0175; en la PC): ver `docs/bitacora/sesiones/2026-11-03-1125.md`.
 - Sesión del 2026-11-03, mañana, tercera parte (Kakashi construido; free-claude-code no; examinador de otro modelo por omniroute y NVIDIA, D-0173; en la PC): ver `docs/bitacora/sesiones/2026-11-03-0948.md`.
 - Sesión del 2026-11-03, mañana, segunda parte (exportación de claude.ai con la conversación de Claude-Red revisada y guardada en `aloio-historial`; D-0171 y D-0172, Toji; en la PC): ver `docs/bitacora/sesiones/2026-11-03-0932.md`.
@@ -75,7 +76,8 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 1d. **Índice del cerebro y verificación (D-0083):** `INDICE.md` (se rehace con `node scripts/indice-cerebro.js`) y `scripts/verificar-cerebro.sh` al iniciar cada sesión. Mantener: al cerrar sesión, rehacer el índice.
 1e. **Decisiones de la web (2026-11-02):** pasadas a `DECISIONES.md` y aplicada la parte «Primero» de `docs/bitacora/web/lo-que-cambia-en-el-plan.md`. Faltan sus secciones 1 a 6 (plan, especificación de Ego, fichas, otros documentos y otros proyectos), en su orden.
 1g. **Medidor de contexto:** corregido en la web (E-0041 (WEB)) y aviso a los 350 mil tokens (D-0169 (WEB)); Gregory confirmó el 2026-11-03 la ventana de 1 millón. Comprobar en la próxima sesión que el aviso llega en el panel de VS Code al pasar de 350 mil; llevar el kit corregido a los proyectos en la próxima versión del método.
-1h. **Exámenes nuevos (D-0170 (WEB)):** repetir a ciegas, con examinador aparte y de 8 a 10 preguntas (`estudio/fichas/examenes/REGLAS.md`), los exámenes de Komugi y de los ANBU 1, 4, 5, 9 y 15; siguen trabajando mientras tanto. Si alguno sale DEVUELTO, vuelve a «construido, sin aprobar».
+0. **Agentes de Reels Studio (D-0176, 2026-11-04):** activos y unidos a `main` ANBU 2, 7, 8, 10, 12 y 13, Ging y Dwun (exámenes APROBADO con otro modelo). Falta: aprobarlos para todos los proyectos con `node ~/.claude/hooks/aloio-agentes.mjs --aprobar` si no se pudo en el cierre; que Gregory revise las ocho elecciones de D-0176; borrar las ramas `trabajo/2026-11-02-1401-paso5` y `trabajo/2026-11-02-1421-paso6` (bloqueado por permisos); arreglar el filtro del examinador (E-0045). Reels Studio tiene cinco hallazgos en `proyectos/reels-studio.md` (uno crítico: puede perder un proyecto sin aviso).
+1h. **Exámenes nuevos (D-0170 (WEB)):** repetir a ciegas, con examinador aparte y de 8 a 10 preguntas (`estudio/fichas/examenes/REGLAS.md`), los exámenes de Komugi y de los ANBU 1, 5, 9 y 15 (ANBU 4 ya lo repitió el 2026-11-03: 20 de 20); siguen trabajando mientras tanto. Si alguno sale DEVUELTO, vuelve a «construido, sin aprobar».
 1f. **Hecho el 2026-11-02: Komugi activo** (D-0151, D-0156). Pendiente: adaptar `diagram-design` cuando un agente tenga que dibujar un mapa; que Gregory diga si se suma al plan maestro la línea de D-0154 que propuso Komugi en su examen.
 2. **Etapa 1 (D-0107, D-0108):** especificación de Ego v1 y plan por entregas aprobados por ahora. **Pieza 0 en curso (D-0109, D-0110); fase 0 de Ego cerrada (D-0113).** Lo siguiente, en orden:
    - a. **Fase 2 de Ego v1 (cálculos):** **en construcción** con el plan `docs/planes/2026-11-02-fase-2.md` (11 pasos). **Hechos el 2026-11-02:** paso 1 (cobertura con ramas, 95 % de partida; la revisión de cada sesión exige 95 % a los cálculos) y paso 2 (candado de escritura: `:`, nombres reservados de Windows y caracteres prohibidos, igual en Linux; ANBU 4 y 9 APROBADO). Paso 4 hecho el mismo día (siete casos en `central/tests/casos/`, resultados fijos en `central/tests/esperados.py`). Paso 3 aplicado el mismo día con el «sí» de Gregory (D-0161) y subido con el kit v4. Paso 5 hecho el mismo día (`central/ego/plan.py`, ANBU 5 APROBADO con sus 7 avisos atendidos; D-0163 y D-0164). **Paso 6 escrito el 2026-11-02** (`central/ego/status_file.py`, D-0165 y D-0166; ANBU 5 APROBADO tras dos rondas). **Hecho el 2026-11-03:** los 4 hallazgos de ANBU 9 y una segunda ronda (ANBU 9 y segundo revisor con Sonnet), con las pruebas de ANBU 4 antes (D-0171, D-0175; 621 pruebas). **Siguiente:** la respuesta de Gregory (A o B, motivo de la espera, D-0175), aplicarla con su prueba, tercera revisión de ANBU 9 y del segundo revisor y aprobación de Kakashi. Después 7 a 11. `safety-guard` (ANBU 9) queda para la puerta única de Ego v2: sola no frena nada (sin ganchos, D-0049).
@@ -96,6 +98,7 @@ _Plan maestro con todo lo decidido (2026-10-29): `estudio/plan-sistema-aloio.md`
 - Resuelto el 2026-11-02: la llave de GitHub de Ego (D-0155). Las fases 3, 4 y 6 necesitan el bot de Telegram, la clave de omniroute y el servidor; está anotado en cada fase.
 
 ## Decisiones pendientes de Gregory
+- **Nuevo (2026-11-04), D-0176 (provisional):** revisar lo que la IA eligió con tu autorización: `sqlite-patterns` propia para ANBU 8 y `accessibility` también para ANBU 13 (fuera de sus fichas); Razor sin construir; Ging y Dwun sin REA; los dos avisos altos de SkillSpector revisados por la IA; y confirmar el borrado de las dos ramas viejas.
 - **Nuevo (2026-11-03), de D-0175, cierra el paso 6:** el motivo de una fecha de espera mal escrita copia solo lo que tenga forma de fecha (A, recomendada) o sigue como D-0171 punto 2 (B). ANBU 9 encontró que hoy caben un monto sin moneda, un teléfono o una cédula.
 - Resuelto el 2026-11-03: modelo de los agentes (D-0174), según la recomendación.
 - Resuelto el 2026-11-03: las dos preguntas de ANBU 9 en el paso 6 (D-0171, las eligió la IA por encargo de Gregory); se aplican en el código con los otros 4 hallazgos.
