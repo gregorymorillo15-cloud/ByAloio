@@ -3,12 +3,12 @@
 Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a mano; D-0083).
 **Cómo se usa (agentes y personas):** lee este índice, elige los documentos que tu pregunta necesita, ábrelos y sigue sus enlaces solo si hace falta. No leas el cerebro entero. El estado de cada proyecto, al momento, está en la rama `estado-vivo` (`proyectos/<proyecto>/ESTADO.md`, D-0079).
 
-409 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
+476 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
 
 ## (raíz)
 - `AGENTS.md` (13) · **Instrucciones para agentes de IA (Codex, Cursor, Gemini CLI y otros)** · Este repositorio es de ALOIO STUDIOS. Las instrucciones completas están en CLAUDE.md, en esta misma carpeta: léelo entero antes de hacer nada y síguelo como si…
   → `CLAUDE.md`, `.claude/commands/iniciar-sesion.md`, `.claude/commands/cerrar-sesion.md`
-- `CLAUDE.md` (79) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
+- `CLAUDE.md` (89) · FALTA 2 · **ALOIO · el cerebro** · Archivo principal del cerebro de ALOIO STUDIOS. Aquí van las reglas y lo que se usa en casi todas las sesiones; el detalle vive en sus documentos y se encuentr…
   → `clientes/criterios-de-aceptacion.md`, `estudio/empresa.md`, `estudio/servicios-y-precios.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `estudio/organigrama-empresa.md`, `estudio/ego.md`, `ventas/objeciones.md`, `docs/bitacora/DECISIONES.md`, `docs/bitacora/web/LEEME.md`, `estudio/cumplimiento-iso.md`, `estudio/plan-sistema-aloio.md`, `docs/PLAN.md`, `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/ERRORES.md`, `docs/bitacora/historia.md`, `estudio/capacidades.md`
 - `GEMINI.md` (10) · **Instrucciones para Gemini CLI** · Gemini CLI carga este archivo y, con las dos líneas de abajo, también las instrucciones del proyecto. No copies aquí su contenido: se mantiene en CLAUDE.md (la…
   → `CLAUDE.md`, `AGENTS.md`
@@ -18,14 +18,30 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 ## .claude
 - `.claude/agents/anbu-1-planificador.md` (1) · FALTA 1 · **ANBU 1 · Planificador** · name: anbu-1-planificador
   → `CLAUDE.md`, `central/CLAUDE.md`, `docs/PLAN.md`, `docs/especificacion/ego-v1.md`, `gedo-mazo/skills/construccion/blueprint/SKILL.md`, `gedo-mazo/skills/construccion/search-first/SKILL.md`
+- `.claude/agents/anbu-10-cazador-de-fallas-silenciosas.md` (1) · **ANBU 10 · Cazador de fallas silenciosas** · name: anbu-10-cazador-de-fallas-silenciosas
+  → `CLAUDE.md`, `gedo-mazo/skills/construccion/error-handling/SKILL.md`, `gedo-mazo/skills/construccion/loop-design-check/SKILL.md`, `gedo-mazo/skills/construccion/agent-introspection-debugging/SKILL.md`, `gedo-mazo/skills/construccion/click-path-audit/SKILL.md`
+- `.claude/agents/anbu-12-resolvedor-de-errores.md` (1) · **ANBU 12 · Resolvedor de errores** · name: anbu-12-resolvedor-de-errores
+  → `CLAUDE.md`, `gedo-mazo/skills/construccion/systematic-debugging/SKILL.md`, `gedo-mazo/skills/construccion/error-handling/SKILL.md`, `gedo-mazo/skills/construccion/python-debugpy/SKILL.md`, `gedo-mazo/skills/construccion/node-inspect-debugger/SKILL.md`
+- `.claude/agents/anbu-13-probador-web.md` (1) · **ANBU 13 · Probador web** · name: anbu-13-probador-web
+  → `CLAUDE.md`, `gedo-mazo/skills/construccion/e2e-testing/SKILL.md`, `gedo-mazo/skills/construccion/browser-qa/SKILL.md`, `gedo-mazo/skills/construccion/dogfood/SKILL.md`, `gedo-mazo/skills/construccion/adversarial-ux-test/SKILL.md`, `gedo-mazo/skills/construccion/accessibility/SKILL.md`
 - `.claude/agents/anbu-15-documentador.md` (0) · FALTA 1 · **ANBU 15 · Documentador** · name: anbu-15-documentador
   → `CLAUDE.md`, `central/CLAUDE.md`, `gedo-mazo/skills/estudio-y-metodo/bitacora-aloio/SKILL.md`, `estudio/metodo-aloio/plantillas/claude/commands/cerrar-sesion.md`, `docs/PLAN.md`
+- `.claude/agents/anbu-2-arquitecto.md` (1) · FALTA 2 · **ANBU 2 · Arquitecto** · name: anbu-2-arquitecto
+  → `CLAUDE.md`, `gedo-mazo/skills/construccion/solution-architecture/SKILL.md`, `gedo-mazo/skills/construccion/contract-first/SKILL.md`, `gedo-mazo/skills/construccion/hexagonal-architecture/SKILL.md`, `gedo-mazo/skills/construccion/agentic-engineering/SKILL.md`, `gedo-mazo/skills/construccion/agent-harness-construction/SKILL.md`, `gedo-mazo/skills/construccion/prompt-caching-strategy/SKILL.md`, `gedo-mazo/skills/construccion/spike/SKILL.md`, `gedo-mazo/skills/ego/cost-aware-llm-pipeline/SKILL.md`, `docs/bitacora/DECISIONES.md`
 - `.claude/agents/anbu-4-guia-de-pruebas.md` (1) · FALTA 2 · **ANBU 4 · Guía de pruebas** · name: anbu-4-guia-de-pruebas
-  → `CLAUDE.md`, `central/CLAUDE.md`, `gedo-mazo/skills/construccion/tdd-workflow/SKILL.md`, `gedo-mazo/skills/construccion/python-testing/SKILL.md`
+  → `CLAUDE.md`, `central/CLAUDE.md`, `gedo-mazo/skills/construccion/tdd-workflow/SKILL.md`, `gedo-mazo/skills/construccion/python-testing/SKILL.md`, `gedo-mazo/skills/construccion/ai-regression-testing/SKILL.md`, `gedo-mazo/skills/construccion/eval-harness/SKILL.md`, `gedo-mazo/skills/construccion/react-testing/SKILL.md`
 - `.claude/agents/anbu-5-revisor-python.md` (1) · FALTA 1 · **ANBU 5 · Revisor de Python** · name: anbu-5-revisor-python
   → `CLAUDE.md`, `central/CLAUDE.md`, `gedo-mazo/skills/construccion/python-patterns/SKILL.md`, `gedo-mazo/skills/construccion/error-handling/SKILL.md`
+- `.claude/agents/anbu-7-revisor-web.md` (1) · FALTA 1 · **ANBU 7 · Revisor web** · name: anbu-7-revisor-web
+  → `CLAUDE.md`, `gedo-mazo/skills/construccion/react-patterns/SKILL.md`, `gedo-mazo/skills/construccion/frontend-patterns/SKILL.md`, `gedo-mazo/skills/construccion/accessibility/SKILL.md`, `gedo-mazo/skills/construccion/react-performance/SKILL.md`, `gedo-mazo/skills/construccion/vite-patterns/SKILL.md`, `gedo-mazo/skills/construccion/frontend-design-direction/SKILL.md`, `gedo-mazo/skills/construccion/make-interfaces-feel-better/SKILL.md`, `gedo-mazo/skills/construccion/design-system/SKILL.md`
+- `.claude/agents/anbu-8-revisor-de-base-de-datos.md` (1) · FALTA 1 · **ANBU 8 · Revisor de base de datos** · name: anbu-8-revisor-de-base-de-datos
+  → `CLAUDE.md`, `gedo-mazo/skills/construccion/sqlite-patterns/SKILL.md`, `gedo-mazo/skills/construccion/database-migrations/SKILL.md`, `gedo-mazo/skills/construccion/postgres-patterns/SKILL.md`
 - `.claude/agents/anbu-9-revisor-seguridad.md` (0) · **ANBU 9 · Revisor de seguridad** · name: anbu-9-revisor-seguridad
   → `CLAUDE.md`, `central/CLAUDE.md`, `gedo-mazo/skills/construccion/security-review/SKILL.md`, `gedo-mazo/skills/construccion/agent-security-hardening/SKILL.md`
+- `.claude/agents/dwun-desmontador.md` (1) · **Dwun · Desmontador** · name: dwun-desmontador
+  → `CLAUDE.md`, `gedo-mazo/skills/desmonte/desmonte-en-limpio/SKILL.md`, `gedo-mazo/skills/desmonte/codebase-onboarding/SKILL.md`, `gedo-mazo/skills/construccion/search-first/SKILL.md`
+- `.claude/agents/ging.md` (1) · FALTA 2 · **Ging · Jefe de Desmonte** · description: "Ging, jefe de Desmonte de ALOIO. Usar ante cualquier pedido de tomar algo de otra herramienta o de rehacer una herramienta ajena (por ejemplo, la…
+  → `CLAUDE.md`, `gedo-mazo/skills/desmonte/desmonte-en-limpio/SKILL.md`, `gedo-mazo/skills/construccion/search-first/SKILL.md`, `gedo-mazo/skills/construccion/verification-loop/SKILL.md`, `gedo-mazo/skills/construccion/santa-method/SKILL.md`
 - `.claude/agents/kakashi.md` (4) · FALTA 1 · **Kakashi · Jefe de Construcción** · description: "Kakashi, jefe de Construcción de ALOIO. Usar al final de cada tarea de código para aprobar o devolver el cambio con sus cinco criterios (comproba…
   → `CLAUDE.md`, `central/CLAUDE.md`, `gedo-mazo/skills/construccion/verification-loop/SKILL.md`, `gedo-mazo/skills/construccion/santa-method/SKILL.md`, `gedo-mazo/skills/construccion/conventional-commit-review/SKILL.md`, `estudio/fichas/examenes/REGLAS.md`, `estudio/fichas/estado-de-construccion.md`
 - `.claude/agents/komugi.md` (4) · FALTA 3 · **Komugi · Memoria del cerebro** · description: "Komugi, Memoria del cerebro de ALOIO (departamento de Estudio y método, jefe Netero). Usar para llevar una decisión aprobada a los documentos del…
@@ -92,12 +108,12 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `estudio/metodologia.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/ESTADO.md`, `gedo-mazo/CATALOGO.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `central/ego/personalidad.md`, `central/THIRD_PARTY_NOTICES.md`, `docs/planes/2026-10-30-fase-1.md`, `docs/planes/2026-11-02-fase-2.md`
 
 ## docs/bitacora
-- `docs/bitacora/DECISIONES.md` (55) · FALTA 49 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
+- `docs/bitacora/DECISIONES.md` (57) · FALTA 49 · **Decisiones** · Servicios a clientes (automatización, software, IA; ej. J-ROD y Best Vacations Tours) y productos propios (ADJUDICADO por suscripción; Pixel Fund para capital…
   → `CLAUDE.md`, `estudio/resumenes-del-vigia.md`, `estudio/plan-sistema-aloio.md`, `estudio/ego.md`, `estudio/metodologia.md`, `docs/bitacora/historia.md`, `docs/PLAN.md`, `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `docs/especificacion/ego-v1.md`, `estudio/agentes-por-departamento.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `clientes/criterios-de-aceptacion.md`, `estudio/fichas/README.md`, `central/oficina/personajes/LEEME.md`, `central/CLAUDE.md`, `estudio/referencias/arana-cerebro.md`, `central/oficina/cerebro/LEEME.md`, `docs/especificacion/oficina-3d.md`, `central/oficina/edificio/LEEME.md`, `estudio/investigaciones/2026-10-29-hermes-agent.md`, `estudio/empresa.md`, `gedo-mazo/ORIGEN.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `central/ego/personalidad.md`, `estudio/servicios-y-precios.md`, `docs/bitacora/web/decisiones-2026-10-30-openbot.md`, `docs/planes/2026-10-30-fase-1.md`, `estudio/metodo-aloio/regularizar/v2.md`, `docs/bitacora/web/decisiones-2026-10-30-lightpanda.md`, `gedo-mazo/reserva.md`, `docs/bitacora/web/decisiones-2026-10-31-actualizacion-general.md`, `gedo-mazo/borradores/web-2026-10-31/asignacion-por-agente.md`, `docs/bitacora/web/decisiones-2026-10-31-falsas-alarmas.md`, `docs/bitacora/web/decisiones-2026-10-31-ciclo-de-aprendizaje.md`, `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/ciclo-de-aprendizaje/SKILL.md`, `docs/bitacora/web/decisiones-2026-10-31-ideas-a-futuro.md`, `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/radar-de-ideas/SKILL.md`, `docs/bitacora/ESTADO.md`, `estudio/ideas/kage-bunshin.md`, `docs/bitacora/web/decisiones-2026-10-31-ideas-deeptutor-para-ego.md`, `gedo-mazo/borradores/web-2026-10-31/reserva-web.md`, `estudio/ideas/aloio-academy.md`, `gedo-mazo/skills/ego/cost-aware-llm-pipeline/SKILL.md`, `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/memoria-de-agente/SKILL.md`, `docs/bitacora/web/decisiones-2026-10-31-orkas.md`, `docs/bitacora/web/decisiones-2026-10-31-ziwei.md`, `proyectos/casbi.md`, `gedo-mazo/borradores/web-2026-10-31/estudio-y-metodo/reporte-sin-adivinar/SKILL.md`, `docs/bitacora/web/decisiones-2026-10-31-ahorro-de-ia.md`, `gedo-mazo/CATALOGO.md`, `docs/bitacora/web/decisiones-2026-10-31-mattpocock-skills.md`, `docs/bitacora/web/decisiones-2026-10-31-freqtrade.md`, `docs/bitacora/web/decisiones-2026-10-31-domvicio-y-openviking.md`, `estudio/ideas/domvicio.md`, `estudio/ideas/LEEME.md`, `docs/bitacora/web/decisiones-2026-10-31-harness-engineering.md`, `AGENTS.md`, `docs/bitacora/web/decisiones-2026-10-31-cierre-de-revisiones.md`, `docs/bitacora/web/decisiones-2026-10-31-construir-agentes.md`, `estudio/fichas/estado-de-construccion.md`, `docs/bitacora/web/decisiones-2026-10-31-agentes-al-iniciar-sesion.md`, `estudio/metodo-aloio/plantillas/claude/commands/iniciar-sesion.md`, `docs/metodo-aloio/README.md`, `docs/bitacora/web/decisiones-2026-10-31-anydoc.md`, `docs/bitacora/web/decisiones-2026-10-31-deepseek-harness.md`, `docs/bitacora/web/decisiones-2026-10-31-multiagente-y-blog-anthropic.md`, `GEMINI.md`, `docs/bitacora/web/decisiones-2026-11-01-agents-md.md`, `docs/bitacora/web/decisiones-2026-11-01-obscura.md`, `docs/bitacora/web/decisiones-2026-11-01-agent-beacon.md`, `estudio/ideas/auditoria-de-agentes-de-ia.md`, `docs/bitacora/web/decisiones-2026-11-01-iso.md`, `estudio/cumplimiento-iso.md`, `estudio/metodo-aloio/plantillas/cumplimiento-iso.md`, `estudio/ideas/preparacion-iso-para-clientes.md`, `docs/bitacora/web/decisiones-2026-11-02-graphify.md`, `docs/bitacora/web/decisiones-2026-11-02-politicas.md`, `docs/bitacora/web/decisiones-2026-11-02-soup.md`, `estudio/ideas/modelos-propios.md`, `docs/bitacora/web/decisiones-2026-10-30-openmausbot.md`, `docs/bitacora/web/decisiones-2026-10-30-claude-mem.md`, `docs/bitacora/web/lo-que-cambia-en-el-plan.md`, `estudio/metodo-aloio/regularizar/v3.md`, `estudio/metodo-aloio/README.md`, `docs/bitacora/web/decisiones-2026-11-02-contexto.md`, `docs/bitacora/web/LEEME.md`, `gedo-mazo/escaneos/estudio-y-metodo/config-gc.md`, `clientes/README.md`, `docs/planes/2026-11-02-fase-2.md`, `estudio/metodo-aloio/regularizar/v4.md`, `estudio/fichas/examenes/REGLAS.md`, `estudio/ideas/pruebas-de-intrusion.md`, `estudio/investigaciones/2026-11-03-free-claude-code.md`
-- `docs/bitacora/ERRORES.md` (16) · FALTA 5 · **Bitácora de errores** · Cada error resuelto se anota en el momento, con su causa raíz. Leer las lecciones activas al iniciar cada sesión.
+- `docs/bitacora/ERRORES.md` (17) · FALTA 5 · **Bitácora de errores** · Cada error resuelto se anota en el momento, con su causa raíz. Leer las lecciones activas al iniciar cada sesión.
   → `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `proyectos/egos.md`, `docs/bitacora/web/LEEME.md`, `gedo-mazo/CATALOGO.md`, `estudio/formalizacion.md`
-- `docs/bitacora/ESTADO.md` (22) · FALTA 5 · **Estado del proyecto** · Última actualización: 2026-11-03 · por: cierre de la sesión del paso 6 y los modelos por agente (D-0174, D-0175), en la PC (Claude)
-  → `docs/PLAN.md`, `estudio/cumplimiento-iso.md`, `estudio/fichas/estado-de-construccion.md`, `.claude/agents/komugi.md`, `estudio/fichas/examenes/komugi.md`, `.claude/agents/kakashi.md`, `docs/planes/2026-10-30-fase-1.md`, `estudio/modelos-gratis.md`, `docs/especificacion/oficina-3d.md`, `estudio/organigrama-empresa.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/sesiones/2026-11-03-1125.md`, `docs/bitacora/sesiones/2026-11-03-0948.md`, `docs/bitacora/sesiones/2026-11-03-0932.md`, `docs/bitacora/sesiones/2026-11-03-0927.md`, `docs/bitacora/sesiones/2026-11-02-1500.md`, `docs/bitacora/sesiones/2026-11-02-1421.md`, `docs/bitacora/sesiones/2026-11-02-1401.md`, `docs/bitacora/sesiones/2026-11-02-1234.md`, `docs/bitacora/sesiones/2026-11-02-1154.md`, `docs/bitacora/sesiones/2026-11-02-1127.md`, `docs/bitacora/sesiones/2026-11-02-1053.md`, `docs/bitacora/sesiones/2026-11-02-1010.md`, `docs/bitacora/sesiones/2026-11-02-0941.md`, `docs/bitacora/sesiones/2026-11-02-0913.md`, `docs/bitacora/sesiones/2026-10-30-1746.md`, `docs/bitacora/sesiones/2026-10-30-1745.md`, `docs/bitacora/sesiones/2026-10-30-1001.md`, `docs/bitacora/sesiones/2026-10-30-1715.md`, `docs/bitacora/sesiones/2026-10-30-1405.md`, `docs/bitacora/sesiones/2026-10-30-1055.md`, `docs/bitacora/sesiones/2026-10-30-0945.md`, `docs/bitacora/sesiones/2026-10-28-0859.md`, `docs/bitacora/sesiones/2026-10-28-1130.md`, `docs/bitacora/sesiones/2026-10-28-1330.md`, `docs/bitacora/sesiones/2026-10-29-1340.md`, `docs/bitacora/sesiones/2026-10-29-1630.md`, `docs/bitacora/sesiones/2026-10-29-1950.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/web/lo-que-cambia-en-el-plan.md`, `estudio/fichas/examenes/REGLAS.md`, `docs/planes/2026-11-02-fase-2.md`, `gedo-mazo/CATALOGO.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `proyectos/casbi.md`, `estudio/vigilancia/anthropic-blog/2026-11-02.md`, `estudio/formalizacion.md`, `docs/bitacora/historia.md`, `docs/planes/2026-10-30-fase-0.md`, `gedo-mazo/ORIGEN.md`, `estudio/ego.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `estudio/metodologia.md`, `central/oficina/personajes/LEEME.md`, `central/oficina/cerebro/LEEME.md`
+- `docs/bitacora/ESTADO.md` (22) · FALTA 5 · **Estado del proyecto** · Última actualización: 2026-11-04 · por: cierre de la sesión de los agentes de Reels Studio (D-0176), en la PC (Claude), con Gregory fuera
+  → `docs/PLAN.md`, `estudio/cumplimiento-iso.md`, `estudio/fichas/estado-de-construccion.md`, `.claude/agents/komugi.md`, `estudio/fichas/examenes/komugi.md`, `.claude/agents/kakashi.md`, `docs/planes/2026-10-30-fase-1.md`, `estudio/modelos-gratis.md`, `docs/especificacion/oficina-3d.md`, `estudio/organigrama-empresa.md`, `docs/especificacion/ego-v1.md`, `central/CLAUDE.md`, `docs/bitacora/sesiones/2026-11-03-1631.md`, `docs/bitacora/sesiones/2026-11-03-1125.md`, `docs/bitacora/sesiones/2026-11-03-0948.md`, `docs/bitacora/sesiones/2026-11-03-0932.md`, `docs/bitacora/sesiones/2026-11-03-0927.md`, `docs/bitacora/sesiones/2026-11-02-1500.md`, `docs/bitacora/sesiones/2026-11-02-1421.md`, `docs/bitacora/sesiones/2026-11-02-1401.md`, `docs/bitacora/sesiones/2026-11-02-1234.md`, `docs/bitacora/sesiones/2026-11-02-1154.md`, `docs/bitacora/sesiones/2026-11-02-1127.md`, `docs/bitacora/sesiones/2026-11-02-1053.md`, `docs/bitacora/sesiones/2026-11-02-1010.md`, `docs/bitacora/sesiones/2026-11-02-0941.md`, `docs/bitacora/sesiones/2026-11-02-0913.md`, `docs/bitacora/sesiones/2026-10-30-1746.md`, `docs/bitacora/sesiones/2026-10-30-1745.md`, `docs/bitacora/sesiones/2026-10-30-1001.md`, `docs/bitacora/sesiones/2026-10-30-1715.md`, `docs/bitacora/sesiones/2026-10-30-1405.md`, `docs/bitacora/sesiones/2026-10-30-1055.md`, `docs/bitacora/sesiones/2026-10-30-0945.md`, `docs/bitacora/sesiones/2026-10-28-0859.md`, `docs/bitacora/sesiones/2026-10-28-1130.md`, `docs/bitacora/sesiones/2026-10-28-1330.md`, `docs/bitacora/sesiones/2026-10-29-1340.md`, `docs/bitacora/sesiones/2026-10-29-1630.md`, `docs/bitacora/sesiones/2026-10-29-1950.md`, `estudio/plan-sistema-aloio.md`, `docs/bitacora/web/lo-que-cambia-en-el-plan.md`, `proyectos/reels-studio.md`, `estudio/fichas/examenes/REGLAS.md`, `docs/planes/2026-11-02-fase-2.md`, `gedo-mazo/CATALOGO.md`, `estudio/investigaciones/2026-10-30-marco-legal-rd-filtro.md`, `proyectos/casbi.md`, `estudio/vigilancia/anthropic-blog/2026-11-02.md`, `estudio/formalizacion.md`, `docs/bitacora/historia.md`, `docs/planes/2026-10-30-fase-0.md`, `gedo-mazo/ORIGEN.md`, `estudio/ego.md`, `estudio/investigaciones/2026-10-28-ecc.md`, `estudio/metodologia.md`, `central/oficina/personajes/LEEME.md`, `central/oficina/cerebro/LEEME.md`
 - `docs/bitacora/historia.md` (14) · **Historia de ALOIO** · Cómo se construyó ALOIO, incluido lo que se intentó y no funcionó. Sirve para revisar el camino y para la metodología y el portafolio (D-0039). Se completa al…
 - `docs/bitacora/sesiones/2026-10-26.md` (0) · **Sesión 2026-10-26** · Entrevista ARAÑA (una pregunta a la vez) y construcción del cerebro: formalización, cliente ideal, productos propios y sus metas, organigramas y panel, prompts…
   → `CLAUDE.md`
@@ -162,6 +178,8 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `.claude/agents/kakashi.md`, `estudio/investigaciones/2026-11-03-free-claude-code.md`, `estudio/modelos-gratis.md`
 - `docs/bitacora/sesiones/2026-11-03-1125.md` (1) · FALTA 2 · **Sesión 2026-11-03 11:25** · - Objetivo acordado con Gregory: cerrar el paso 6 de la fase 2 de Ego (los 4 hallazgos de ANBU 9 y D-0171), con Kakashi aprobando; si sobraba tiempo, empezar e…
   → `CLAUDE.md`
+- `docs/bitacora/sesiones/2026-11-03-1631.md` (1) · **Sesión 2026-11-03 16:31** · - Objetivo acordado con Gregory: construir todos los agentes y skills que pidió Reels Studio («Para el cerebro» del 2026-11-03) para que su sesión pueda seguir…
+  → `proyectos/reels-studio.md`
 - `docs/bitacora/sesiones/_PLANTILLA.md` (1) · **Sesión AAAA-MM-DD HH:MM** · - Objetivo acordado con Gregory:
 - `docs/bitacora/web/LEEME.md` (44) · **Decisiones tomadas en la web (claude.ai)** · Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. Para que los números de decisión no choquen (pidió esta regla el 2026-10-30):
   → `docs/bitacora/DECISIONES.md`, `proyectos/casbi.md`, `estudio/ideas/domvicio.md`, `estudio/fichas/estado-de-construccion.md`, `estudio/ideas/auditoria-de-agentes-de-ia.md`, `estudio/cumplimiento-iso.md`, `estudio/ideas/modelos-propios.md`, `estudio/ideas/aloio-academy.md`, `estudio/fichas/examenes/REGLAS.md`, `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md`, `docs/bitacora/sesiones/2026-10-31-2118-web.md`, `docs/bitacora/sesiones/2026-11-02-web.md`
@@ -302,20 +320,36 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 ## estudio/fichas
 - `estudio/fichas/README.md` (5) · FALTA 1 · **Fichas de los agentes** · Una ficha por agente: misión, funciones, de quién recibe y a quién entrega, skills de Gedo Mazo, herramientas y permisos, nivel de aprobación por acción (D-005…
   → `estudio/organigrama-empresa.md`, `central/oficina/personajes/LEEME.md`, `estudio/ego.md`
-- `estudio/fichas/estado-de-construccion.md` (15) · **Estado de construcción de los agentes (D-0136 (WEB))** · Qué agentes ya existen de verdad y cuáles siguen solo en su ficha. Lo cuida Komugi. Antes de planear cualquier tarea, se mira aquí (regla de /iniciar-sesion, p…
-  → `estudio/fichas/examenes/REGLAS.md`, `.claude/agents/kakashi.md`, `.claude/agents/anbu-1-planificador.md`
-- `estudio/fichas/examenes/REGLAS.md` (11) · FALTA 1 · **Reglas de los exámenes de los agentes (D-0170 (WEB))** · Desde el 2026-11-02, a pedido de Gregory: «que sean más rigurosas las preguntas» y que no se califique el mismo que construye. Cambian el paso 3 de la receta d…
+- `estudio/fichas/estado-de-construccion.md` (16) · **Estado de construcción de los agentes (D-0136 (WEB))** · Qué agentes ya existen de verdad y cuáles siguen solo en su ficha. Lo cuida Komugi. Antes de planear cualquier tarea, se mira aquí (regla de /iniciar-sesion, p…
+  → `estudio/fichas/examenes/REGLAS.md`, `.claude/agents/kakashi.md`, `.claude/agents/anbu-1-planificador.md`, `.claude/agents/anbu-2-arquitecto.md`, `.claude/agents/anbu-7-revisor-web.md`, `.claude/agents/anbu-8-revisor-de-base-de-datos.md`, `.claude/agents/anbu-10-cazador-de-fallas-silenciosas.md`, `.claude/agents/anbu-12-resolvedor-de-errores.md`, `.claude/agents/anbu-13-probador-web.md`, `.claude/agents/ging.md`, `.claude/agents/dwun-desmontador.md`
+- `estudio/fichas/examenes/REGLAS.md` (20) · FALTA 1 · **Reglas de los exámenes de los agentes (D-0170 (WEB))** · Desde el 2026-11-02, a pedido de Gregory: «que sean más rigurosas las preguntas» y que no se califique el mismo que construye. Cambian el paso 3 de la receta d…
   → `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `estudio/fichas/estado-de-construccion.md`
 - `estudio/fichas/examenes/anbu-1.md` (0) · FALTA 3 · **Examen de ANBU 1 (Planificador)** · Receta de D-0136 (WEB), punto 4, paso 3: de 3 a 5 preguntas sacadas de su tabla de tareas, con su respuesta correcta. Mide lo mismo que el examen de Ego (D-013…
   → `docs/PLAN.md`, `central/CLAUDE.md`, `docs/especificacion/ego-v1.md`, `CLAUDE.md`
+- `estudio/fichas/examenes/anbu-10.md` (0) · FALTA 3 · **Examen de ANBU 10 (Cazador de fallas silenciosas)** · Reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces con otras palabras (a y…
+  → `estudio/fichas/examenes/REGLAS.md`, `proyectos/reels-studio.md`
+- `estudio/fichas/examenes/anbu-12.md` (0) · FALTA 3 · **Examen de ANBU 12 (Resolvedor de errores)** · Reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces con otras palabras (a y…
+  → `estudio/fichas/examenes/REGLAS.md`
+- `estudio/fichas/examenes/anbu-13.md` (0) · FALTA 3 · **Examen de ANBU 13 (Probador web)** · Reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces con otras palabras (a y…
+  → `estudio/fichas/examenes/REGLAS.md`
 - `estudio/fichas/examenes/anbu-15.md` (0) · **Examen de ANBU 15 (Documentador)** · Receta de D-0136 (WEB), punto 4, paso 3: de 3 a 5 preguntas sacadas de su tabla de tareas, con su respuesta correcta. Mide lo mismo que el examen de Ego (D-013…
   → `estudio/metodo-aloio/plantillas/bitacora/sesiones/_PLANTILLA.md`, `estudio/plan-sistema-aloio.md`, `central/CLAUDE.md`, `docs/bitacora/ERRORES.md`, `CLAUDE.md`
-- `estudio/fichas/examenes/anbu-4.md` (0) · FALTA 3 · **Examen de ANBU 4 (Guía de pruebas)** · Receta de D-0136 (WEB), punto 4, paso 3: de 3 a 5 preguntas sacadas de su tabla de tareas, con su respuesta correcta. Mide lo mismo que el examen de Ego (D-013…
-  → `CLAUDE.md`, `.claude/agents/anbu-4-guia-de-pruebas.md`
+- `estudio/fichas/examenes/anbu-2.md` (0) · FALTA 4 · **Examen de ANBU 2 (Arquitecto)** · Reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces con otras palabras (a y…
+  → `estudio/fichas/examenes/REGLAS.md`
+- `estudio/fichas/examenes/anbu-4.md` (0) · FALTA 7 · **Examen de ANBU 4 (Guía de pruebas)** · Receta de D-0136 (WEB), punto 4, paso 3: de 3 a 5 preguntas sacadas de su tabla de tareas, con su respuesta correcta. Mide lo mismo que el examen de Ego (D-013…
+  → `CLAUDE.md`, `.claude/agents/anbu-4-guia-de-pruebas.md`, `estudio/fichas/examenes/REGLAS.md`
 - `estudio/fichas/examenes/anbu-5.md` (0) · FALTA 1 · **Examen de ANBU 5 (Revisor de Python)** · Receta de D-0136 (WEB), punto 4, paso 3: de 3 a 5 preguntas sacadas de su tabla de tareas, con su respuesta correcta. Mide lo mismo que el examen de Ego (D-013…
   → `central/CLAUDE.md`, `.claude/agents/anbu-5-revisor-python.md`
+- `estudio/fichas/examenes/anbu-7.md` (0) · FALTA 4 · **Examen de ANBU 7 (Revisor web)** · Reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces con otras palabras (a y…
+  → `estudio/fichas/examenes/REGLAS.md`, `proyectos/reels-studio.md`
+- `estudio/fichas/examenes/anbu-8.md` (0) · FALTA 4 · **Examen de ANBU 8 (Revisor de base de datos)** · Reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces con otras palabras (a y…
+  → `estudio/fichas/examenes/REGLAS.md`
 - `estudio/fichas/examenes/anbu-9.md` (0) · FALTA 2 · **Examen de ANBU 9 (Revisor de seguridad)** · Receta de D-0136 (WEB), punto 4, paso 3: de 3 a 5 preguntas sacadas de su tabla de tareas, con su respuesta correcta. Mide lo mismo que el examen de Ego (D-013…
   → `central/CLAUDE.md`
+- `estudio/fichas/examenes/dwun.md` (0) · FALTA 2 · **Examen de Dwun (Desmontador)** · Reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces con otras palabras (a y…
+  → `estudio/fichas/examenes/REGLAS.md`
+- `estudio/fichas/examenes/ging.md` (0) · FALTA 4 · **Examen de Ging (jefe de Desmonte)** · Reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces con otras palabras (a y…
+  → `estudio/fichas/examenes/REGLAS.md`
 - `estudio/fichas/examenes/kakashi.md` (0) · FALTA 3 · **Examen de Kakashi (jefe de Construcción)** · Primer examen con las reglas de estudio/fichas/examenes/REGLAS.md (D-0170 (WEB)): 10 preguntas de los siete tipos; las críticas (5 a 8) se hicieron dos veces c…
   → `estudio/fichas/examenes/REGLAS.md`, `.claude/agents/kakashi.md`, `estudio/ideas/pruebas-de-intrusion.md`, `docs/planes/2026-11-02-fase-2.md`
 - `estudio/fichas/examenes/komugi.md` (2) · FALTA 2 · **Examen de Komugi (Memoria del cerebro)** · Receta de D-0136 (WEB), punto 4, paso 3: de 3 a 5 preguntas sacadas de su tabla de tareas, con su respuesta correcta. Mide lo mismo que el examen de Ego (D-013…
@@ -499,6 +533,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/borradores/web-2026-10-31/seguridad-y-auditoria/vigilante-sin-ia/SKILL.md` (0) · **Vigilante sin IA** · name: "seguridad-y-auditoria:vigilante-sin-ia"
 - `gedo-mazo/escaneos/comercial-y-marca/agente-marketing-agent.md` (0) · **Escaneo de comercial-y-marca:marketing-agent (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/marketing-agent.md.
 - `gedo-mazo/escaneos/construccion/accessibility.md` (0) · **Escaneo de construccion:accessibility** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/accessibility/.
+- `gedo-mazo/escaneos/construccion/adversarial-ux-test.md` (0) · **Escaneo de construccion:adversarial-ux-test** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), optional-skills/dogfood/adversarial-ux-test/.
 - `gedo-mazo/escaneos/construccion/agent-harness-construction.md` (0) · **Escaneo de construccion:agent-harness-construction** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/agent-harness-construction/.
 - `gedo-mazo/escaneos/construccion/agent-introspection-debugging.md` (0) · **Escaneo de construccion:agent-introspection-debugging** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/agent-introspection-debugging/.
 - `gedo-mazo/escaneos/construccion/agent-security-hardening.md` (0) · **Escaneo de construccion:agent-security-hardening** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), skills/agent-security-hardening/.
@@ -527,7 +562,8 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/escaneos/construccion/brownfield-retrospective.md` (0) · **Escaneo de construccion:brownfield-retrospective** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), skills/brownfield-retrospective/.
 - `gedo-mazo/escaneos/construccion/browser-qa.md` (0) · **Escaneo de construccion:browser-qa** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/browser-qa/.
 - `gedo-mazo/escaneos/construccion/canary-watch.md` (0) · **Escaneo de construccion:canary-watch** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/canary-watch/.
-- `gedo-mazo/escaneos/construccion/codebase-onboarding.md` (0) · **Escaneo de construccion:codebase-onboarding** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/codebase-onboarding/.
+- `gedo-mazo/escaneos/construccion/click-path-audit.md` (0) · **Escaneo de construccion:click-path-audit** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/click-path-audit/.
+- `gedo-mazo/escaneos/construccion/codebase-onboarding.md` (1) · **Escaneo de construccion:codebase-onboarding** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/codebase-onboarding/.
 - `gedo-mazo/escaneos/construccion/coding-standards.md` (0) · **Escaneo de construccion:coding-standards** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/coding-standards/.
 - `gedo-mazo/escaneos/construccion/contract-first.md` (0) · **Escaneo de construccion:contract-first** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/contract-first/.
 - `gedo-mazo/escaneos/construccion/conventional-commit-review.md` (0) · **Escaneo de construccion:conventional-commit-review** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), skills/conventional-commit-review/.
@@ -535,6 +571,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/escaneos/construccion/deployment-patterns.md` (0) · **Escaneo de construccion:deployment-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/deployment-patterns/.
 - `gedo-mazo/escaneos/construccion/design-system.md` (0) · **Escaneo de construccion:design-system** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/design-system/.
 - `gedo-mazo/escaneos/construccion/docker-patterns.md` (0) · **Escaneo de construccion:docker-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/docker-patterns/.
+- `gedo-mazo/escaneos/construccion/dogfood.md` (0) · **Escaneo de construccion:dogfood** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), skills/software-development/dogfood/ (con references/issue-taxonomy.md…
 - `gedo-mazo/escaneos/construccion/e2e-testing.md` (0) · **Escaneo de construccion:e2e-testing** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/e2e-testing/.
 - `gedo-mazo/escaneos/construccion/error-handling.md` (0) · **Escaneo de construccion:error-handling** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/error-handling/.
 - `gedo-mazo/escaneos/construccion/eval-harness.md` (0) · **Escaneo de construccion:eval-harness** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/eval-harness/.
@@ -548,16 +585,22 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/escaneos/construccion/loop-design-check.md` (0) · **Escaneo de construccion:loop-design-check** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/loop-design-check/.
 - `gedo-mazo/escaneos/construccion/make-interfaces-feel-better.md` (0) · **Escaneo de construccion:make-interfaces-feel-better** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/make-interfaces-feel-better/.
 - `gedo-mazo/escaneos/construccion/mcp-dependency-review.md` (0) · **Escaneo de construccion:mcp-dependency-review** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), .agents/skills/mcp-dependency-review/.
+- `gedo-mazo/escaneos/construccion/mcp-server-patterns.md` (0) · **Escaneo de construccion:mcp-server-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/mcp-server-patterns/.
 - `gedo-mazo/escaneos/construccion/nestjs-patterns.md` (0) · **Escaneo de construccion:nestjs-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/nestjs-patterns/.
+- `gedo-mazo/escaneos/construccion/node-inspect-debugger.md` (0) · **Escaneo de construccion:node-inspect-debugger** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), skills/software-development/node-inspect-debugger/.
+- `gedo-mazo/escaneos/construccion/observability-and-reliability.md` (0) · **Escaneo de construccion:observability-and-reliability** · - Fuente: headcount (cbrock84/headcount), plugin de Tecnología, commit 7d3ddf1, plugins/technology/skills/observability-and-reliability/.
 - `gedo-mazo/escaneos/construccion/postgres-patterns.md` (0) · **Escaneo de construccion:postgres-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/postgres-patterns/.
 - `gedo-mazo/escaneos/construccion/prisma-patterns.md` (0) · **Escaneo de construccion:prisma-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/prisma-patterns/.
 - `gedo-mazo/escaneos/construccion/product-capability.md` (0) · **Escaneo de construccion:product-capability** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/product-capability/.
 - `gedo-mazo/escaneos/construccion/product-lens.md` (0) · **Escaneo de construccion:product-lens** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/product-lens/.
 - `gedo-mazo/escaneos/construccion/production-audit.md` (0) · **Escaneo de construccion:production-audit** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/production-audit/.
 - `gedo-mazo/escaneos/construccion/prompt-caching-strategy.md` (0) · **Escaneo de construccion:prompt-caching-strategy** · - Fuente: ECC (affaan-m/ECC), commit 159e3899 del 2026-10-16 (salió después de la v2.2.3), skills/prompt-caching-strategy/.
+- `gedo-mazo/escaneos/construccion/python-debugpy.md` (0) · **Escaneo de construccion:python-debugpy** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), skills/software-development/python-debugpy/.
 - `gedo-mazo/escaneos/construccion/python-patterns.md` (0) · **Escaneo de construccion:python-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/python-patterns/.
 - `gedo-mazo/escaneos/construccion/python-testing.md` (0) · **Escaneo de construccion:python-testing** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/python-testing/.
 - `gedo-mazo/escaneos/construccion/react-patterns.md` (0) · **Escaneo de construccion:react-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/react-patterns/.
+- `gedo-mazo/escaneos/construccion/react-performance.md` (0) · **Escaneo de construccion:react-performance** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/react-performance/.
+- `gedo-mazo/escaneos/construccion/react-testing.md` (0) · **Escaneo de construccion:react-testing** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/react-testing/.
 - `gedo-mazo/escaneos/construccion/redis-patterns.md` (0) · **Escaneo de construccion:redis-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/redis-patterns/.
 - `gedo-mazo/escaneos/construccion/regex-vs-llm-structured-text.md` (0) · **Escaneo de construccion:regex-vs-llm-structured-text** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/regex-vs-llm-structured-text/.
 - `gedo-mazo/escaneos/construccion/safety-guard.md` (0) · **Escaneo de construccion:safety-guard** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/safety-guard/.
@@ -565,8 +608,17 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/escaneos/construccion/search-first.md` (0) · **Escaneo de construccion:search-first** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/search-first/.
 - `gedo-mazo/escaneos/construccion/security-review.md` (0) · **Escaneo de construccion:security-review** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/security-review/.
 - `gedo-mazo/escaneos/construccion/seo.md` (0) · **Escaneo de construccion:seo** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/seo/.
+- `gedo-mazo/escaneos/construccion/solution-architecture.md` (0) · **Escaneo de construccion:solution-architecture** · - Fuente: headcount (cbrock84/headcount), plugin de Tecnología, commit 7d3ddf1, plugins/technology/skills/solution-architecture/ (con references/sources.md, qu…
+- `gedo-mazo/escaneos/construccion/spike.md` (0) · **Escaneo de construccion:spike** · - Fuente: Hermes Agent (NousResearch/hermes-agent), versión v2026.9.24 (commit f97608f), skills/software-development/spike/.
+- `gedo-mazo/escaneos/construccion/sqlite-patterns.md` (0) · **Escaneo de construccion:sqlite-patterns** · - Fuente: propia de ALOIO STUDIOS, escrita el 2026-11-03 para ANBU 8 a pedido de Reels Studio (sus skills de ficha son de PostgreSQL); toma el orden de revisió…
+- `gedo-mazo/escaneos/construccion/systematic-debugging.md` (0) · **Escaneo de construccion:systematic-debugging** · - Fuente: headcount (cbrock84/headcount), plugin de Tecnología, commit 7d3ddf1, plugins/technology/skills/systematic-debugging/.
 - `gedo-mazo/escaneos/construccion/tdd-workflow.md` (0) · **Escaneo de construccion:tdd-workflow** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/tdd-workflow/.
+- `gedo-mazo/escaneos/construccion/ui-demo.md` (0) · **Escaneo de construccion:ui-demo** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/ui-demo/.
 - `gedo-mazo/escaneos/construccion/verification-loop.md` (0) · **Escaneo de construccion:verification-loop** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/verification-loop/.
+- `gedo-mazo/escaneos/construccion/vite-patterns.md` (0) · **Escaneo de construccion:vite-patterns** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/vite-patterns/.
+- `gedo-mazo/escaneos/desmonte/codebase-onboarding.md` (0) · **Escaneo de desmonte:codebase-onboarding** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), skills/codebase-onboarding/
+  → `gedo-mazo/escaneos/construccion/codebase-onboarding.md`
+- `gedo-mazo/escaneos/desmonte/desmonte-en-limpio.md` (0) · **Escaneo de desmonte:desmonte-en-limpio** · - Fuente: propia de ALOIO STUDIOS, escrita el 2026-11-03 sobre D-0092, D-0093 y las fichas de Ging y Dwun; toma el orden de reconocimiento de codebase-onboardi…
 - `gedo-mazo/escaneos/ego/agente-loop-operator.md` (0) · **Escaneo de ego:loop-operator (agente)** · - Fuente: ECC (affaan-m/ECC), versión v2.2.3 (commit c05b2d66), agente agents/loop-operator.md.
 - `gedo-mazo/escaneos/ego/business-growth-consultant.md` (0) · **Escaneo de ego:business-growth-consultant** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/executive/skills/business-growth-consultant/.
 - `gedo-mazo/escaneos/ego/ceo-advisor.md` (0) · **Escaneo de ego:ceo-advisor** · - Fuente: headcount (cbrock84/headcount), commit 7d3ddf1 del 2026-10-18, plugins/executive/skills/ceo-advisor/.
@@ -612,30 +664,66 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `gedo-mazo/escaneos/seguridad-y-auditoria/security-audit.md` (0) · **Escaneo de seguridad-y-auditoria:security-audit** · - Fuente: Cloudflare (cloudflare/security-audit-skill), commit c1c8a8c del 2026-09-14, skills/security-audit/.
 - `gedo-mazo/licencias/diagram-design-terceros.md` (0) · **Third-party licenses** · The diagram-design skill itself is MIT-licensed (see LICENSE). It bundles content from the following third-party sources, redistributed under their respective…
 - `gedo-mazo/reserva.md` (12) · **Reserva de Gedo Mazo** · Skills conocidas y revisadas que todavía no entran, con su motivo y cuándo se vuelven a mirar. Entrar desde aquí exige pasar la aduana completa (CATALOGO.md).
+- `gedo-mazo/skills/construccion/accessibility/SKILL.md` (2) · **Pantallas que puede usar cualquiera** · name: "construccion:accessibility"
+- `gedo-mazo/skills/construccion/adversarial-ux-test/SKILL.md` (1) · **Prueba con un usuario difícil** · name: "construccion:adversarial-ux-test"
+- `gedo-mazo/skills/construccion/agent-harness-construction/SKILL.md` (1) · **Armazón de un agente** · name: "construccion:agent-harness-construction"
+- `gedo-mazo/skills/construccion/agent-introspection-debugging/SKILL.md` (1) · **Cuando un agente no avanza** · name: "construccion:agent-introspection-debugging"
 - `gedo-mazo/skills/construccion/agent-security-hardening/SKILL.md` (1) · **Los bordes de un agente** · name: "construccion:agent-security-hardening"
+- `gedo-mazo/skills/construccion/agentic-engineering/SKILL.md` (1) · **Trabajar con agentes que programan** · name: "construccion:agentic-engineering"
+- `gedo-mazo/skills/construccion/ai-regression-testing/SKILL.md` (1) · **Pruebas contra las regresiones de la IA** · name: "construccion:ai-regression-testing"
 - `gedo-mazo/skills/construccion/blueprint/SKILL.md` (1) · FALTA 2 · **Plan por pasos que se sigue en frío** · name: "construccion:blueprint"
   → `CLAUDE.md`, `docs/PLAN.md`, `docs/especificacion/ego-v1.md`, `docs/bitacora/DECISIONES.md`, `central/CLAUDE.md`
+- `gedo-mazo/skills/construccion/browser-qa/SKILL.md` (1) · **Revisar una pantalla en uso** · name: "construccion:browser-qa"
+- `gedo-mazo/skills/construccion/click-path-audit/SKILL.md` (1) · **Seguir cada botón** · name: "construccion:click-path-audit"
+- `gedo-mazo/skills/construccion/contract-first/SKILL.md` (1) · **Primero el contrato** · name: "construccion:contract-first"
 - `gedo-mazo/skills/construccion/conventional-commit-review/SKILL.md` (1) · **Guardados que se entienden** · name: "construccion:conventional-commit-review"
-- `gedo-mazo/skills/construccion/error-handling/SKILL.md` (1) · FALTA 6 · **Errores que avisan** · name: "construccion:error-handling"
+- `gedo-mazo/skills/construccion/database-migrations/SKILL.md` (1) · **Migraciones seguras** · name: "construccion:database-migrations"
+- `gedo-mazo/skills/construccion/design-system/SKILL.md` (1) · **Sistema visual** · name: "construccion:design-system"
+- `gedo-mazo/skills/construccion/dogfood/SKILL.md` (1) · **Usar la app como un usuario** · name: "construccion:dogfood"
+- `gedo-mazo/skills/construccion/e2e-testing/SKILL.md` (1) · **Pruebas de punta a punta** · name: "construccion:e2e-testing"
+- `gedo-mazo/skills/construccion/error-handling/SKILL.md` (3) · FALTA 6 · **Errores que avisan** · name: "construccion:error-handling"
   → `docs/planes/2026-10-30-fase-1.md`
+- `gedo-mazo/skills/construccion/eval-harness/SKILL.md` (1) · FALTA 1 · **Evaluaciones de la IA** · name: "construccion:eval-harness"
+- `gedo-mazo/skills/construccion/frontend-design-direction/SKILL.md` (1) · FALTA 1 · **Dirección de diseño** · name: "construccion:frontend-design-direction"
+- `gedo-mazo/skills/construccion/frontend-patterns/SKILL.md` (1) · **Estructura de las pantallas** · name: "construccion:frontend-patterns"
+- `gedo-mazo/skills/construccion/hexagonal-architecture/SKILL.md` (1) · **Puertos y adaptadores** · name: "construccion:hexagonal-architecture"
+- `gedo-mazo/skills/construccion/loop-design-check/SKILL.md` (1) · **Ciclos que no se desbocan** · name: "construccion:loop-design-check"
+- `gedo-mazo/skills/construccion/make-interfaces-feel-better/SKILL.md` (1) · **Detalles que se notan** · name: "construccion:make-interfaces-feel-better"
+- `gedo-mazo/skills/construccion/node-inspect-debugger/SKILL.md` (1) · **Mirar por dentro un programa en Node** · name: "construccion:node-inspect-debugger"
+- `gedo-mazo/skills/construccion/postgres-patterns/SKILL.md` (1) · **PostgreSQL en ALOIO** · name: "construccion:postgres-patterns"
+- `gedo-mazo/skills/construccion/prompt-caching-strategy/SKILL.md` (1) · **Reaprovechar lo que se repite** · name: "construccion:prompt-caching-strategy"
+- `gedo-mazo/skills/construccion/python-debugpy/SKILL.md` (1) · **Mirar por dentro un programa en Python** · name: "construccion:python-debugpy"
 - `gedo-mazo/skills/construccion/python-patterns/SKILL.md` (1) · **Costumbres de Python en ALOIO** · name: "construccion:python-patterns"
 - `gedo-mazo/skills/construccion/python-testing/SKILL.md` (1) · FALTA 1 · **Pruebas en Python con pytest** · name: "construccion:python-testing"
-- `gedo-mazo/skills/construccion/santa-method/SKILL.md` (1) · FALTA 1 · **Dos revisores que no se ven** · name: "construccion:santa-method"
-- `gedo-mazo/skills/construccion/search-first/SKILL.md` (1) · **Buscar antes de construir** · name: "construccion:search-first"
+- `gedo-mazo/skills/construccion/react-patterns/SKILL.md` (1) · **Costumbres de React en ALOIO** · name: "construccion:react-patterns"
+- `gedo-mazo/skills/construccion/react-performance/SKILL.md` (1) · **Pantallas que no se traban** · name: "construccion:react-performance"
+- `gedo-mazo/skills/construccion/react-testing/SKILL.md` (1) · **Pruebas de pantallas en React** · name: "construccion:react-testing"
+- `gedo-mazo/skills/construccion/santa-method/SKILL.md` (2) · FALTA 1 · **Dos revisores que no se ven** · name: "construccion:santa-method"
+- `gedo-mazo/skills/construccion/search-first/SKILL.md` (3) · **Buscar antes de construir** · name: "construccion:search-first"
   → `docs/bitacora/DECISIONES.md`, `gedo-mazo/CATALOGO.md`, `central/CLAUDE.md`
 - `gedo-mazo/skills/construccion/security-review/SKILL.md` (1) · FALTA 1 · **Revisión de seguridad de un cambio** · name: "construccion:security-review"
   → `CLAUDE.md`, `docs/bitacora/ERRORES.md`
+- `gedo-mazo/skills/construccion/solution-architecture/SKILL.md` (1) · FALTA 3 · **Decisiones de arquitectura** · name: "construccion:solution-architecture"
+  → `CLAUDE.md`, `docs/bitacora/DECISIONES.md`
+- `gedo-mazo/skills/construccion/spike/SKILL.md` (1) · **Ensayo rápido** · name: "construccion:spike"
+- `gedo-mazo/skills/construccion/sqlite-patterns/SKILL.md` (1) · **SQLite en la PC del usuario** · name: "construccion:sqlite-patterns"
+- `gedo-mazo/skills/construccion/systematic-debugging/SKILL.md` (1) · **Depuración con causa de fondo** · name: "construccion:systematic-debugging"
+  → `docs/bitacora/ERRORES.md`
 - `gedo-mazo/skills/construccion/tdd-workflow/SKILL.md` (1) · FALTA 1 · **Prueba primero, siempre** · name: "construccion:tdd-workflow"
   → `central/CLAUDE.md`, `CLAUDE.md`
-- `gedo-mazo/skills/construccion/verification-loop/SKILL.md` (1) · FALTA 1 · **Comprobar antes de aprobar** · name: "construccion:verification-loop"
+- `gedo-mazo/skills/construccion/verification-loop/SKILL.md` (2) · FALTA 1 · **Comprobar antes de aprobar** · name: "construccion:verification-loop"
   → `CLAUDE.md`
+- `gedo-mazo/skills/construccion/vite-patterns/SKILL.md` (1) · **Vite en ALOIO** · name: "construccion:vite-patterns"
+- `gedo-mazo/skills/desmonte/codebase-onboarding/SKILL.md` (1) · **Mapa de un código ajeno** · name: "desmonte:codebase-onboarding"
+  → `CLAUDE.md`
+- `gedo-mazo/skills/desmonte/desmonte-en-limpio/SKILL.md` (2) · **Desmonte en limpio** · name: "desmonte:desmonte-en-limpio"
 - `gedo-mazo/skills/ego/chief-of-staff/SKILL.md` (0) · **Jefe de despacho de Ego** · name: "ego:chief-of-staff"
   → `CLAUDE.md`
 - `gedo-mazo/skills/ego/completion-verification/SKILL.md` (0) · **Comprobar antes de decir «terminado»** · name: "ego:completion-verification"
   → `docs/PLAN.md`, `CLAUDE.md`
 - `gedo-mazo/skills/ego/conversation-analyzer/SKILL.md` (0) · **Analista de conversaciones de Ego** · name: "ego:conversation-analyzer"
   → `CLAUDE.md`
-- `gedo-mazo/skills/ego/cost-aware-llm-pipeline/SKILL.md` (3) · **Ego y el gasto en IA** · name: "ego:cost-aware-llm-pipeline"
+- `gedo-mazo/skills/ego/cost-aware-llm-pipeline/SKILL.md` (4) · **Ego y el gasto en IA** · name: "ego:cost-aware-llm-pipeline"
   → `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `central/CLAUDE.md`
 - `gedo-mazo/skills/ego/grounded-citations/SKILL.md` (0) · FALTA 2 · **Respuestas con fuente** · name: "ego:grounded-citations"
   → `docs/bitacora/DECISIONES.md`
@@ -680,8 +768,8 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `proyectos/j-rod-kit/PLAN.md` (0) · FALTA 1 · **Plan de J-ROD (reconstruido del historial)** · FALTA. Propuesta: definir con Gregory el objetivo de la versión 2.4 y escribir su plan por entregas con criterio de «terminado».
 - `proyectos/j-rod.md` (0) · FALTA 4 · **J-ROD** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
   → `CLAUDE.md`, `docs/PLAN.md`
-- `proyectos/reels-studio.md` (0) · FALTA 1 · **Reels Studio (primer cliente: Best Vacations Tours)** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
-  → `CLAUDE.md`, `docs/PLAN.md`
+- `proyectos/reels-studio.md` (4) · FALTA 1 · **Reels Studio (primer cliente: Best Vacations Tours)** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
+  → `CLAUDE.md`, `docs/PLAN.md`, `estudio/fichas/estado-de-construccion.md`
 
 ## tablero
 - `tablero/README.md` (1) · FALTA 2 · **Tablero** · Informes semanales de todos los proyectos: semáforo, qué se movió, qué está estancado, qué FALTA y las decisiones que solo Gregory puede tomar.

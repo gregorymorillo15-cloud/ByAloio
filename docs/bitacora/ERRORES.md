@@ -9,6 +9,7 @@ _Causas que se han repetido 2 o más veces._
 - **Lo aprobado en la web llega al repositorio el mismo día, y a la rama del cerebro** (E-0012, E-0018, E-0020 (WEB)). Cada decisión de claude.ai va como archivo a `docs/bitacora/web/`, en la rama que dice `RAMA-DEL-CEREBRO` de `estado-vivo`; si un documento cita una decisión que no está en el repositorio, el cerebro está incompleto y se corrige.
 - **Antes de decir que algo falta o de proponer, revisar todas las fuentes del cerebro y de Gedo Mazo** (E-0009, E-0019 (WEB)). Buscar en `INDICE.md` y en `gedo-mazo/` antes de escribir FALTA o «el cerebro no dice».
 - **Caracteres invisibles, barras invertidas y tabuladores nunca se cambian con `sed` ni con un `heredoc` de Bash** (E-0039, E-0040, E-0042). En el `sed` de GNU, `\u` pone en mayúscula la letra siguiente («Feff»), y un `heredoc` puede cambiar las barras dobles. **Las herramientas de escritura y edición del agente también convierten una forma «barra u XXXX» en el carácter real** (E-0042): un carácter invisible o de fin de línea queda escrito tal cual en el código. Para esos cambios se usa un programa que construya el carácter con números (`chr(…)` en Python, `String.fromCharCode(…)` en JavaScript) y, para dejar la forma visible en un archivo, el programa de `scratchpad` que reemplaza cada invisible por su forma escrita. Después se comprueba con `grep` o con las pruebas.
+- **En SkillSpector manda la cobertura, no solo el riesgo** (E-0011, E-0044 y el `raise` largo con tilde del paso de Ego). Un encabezado con dos puntos sin comillas, un ejemplo de código con llaves y expresión regular o una línea larga con tilde dejan el texto sin leer y el riesgo sale en 0. Se mira siempre «revisó el … %»; si no es 100 %, se parte el archivo en copias para encontrar la línea y el ejemplo se escribe con palabras. Lo mismo con el filtro del examinador: los nombres de código con punto se escriben con palabras (E-0045).
 - **No reutilizar un campo para dos cosas distintas** (E-0005, E-0006). En la página del cerebro, `p` es la posición en 3D y `ruta` es la ruta del documento. Antes de usar un campo, comprobar qué guarda de verdad.
 
 ## Errores abiertos
@@ -16,6 +17,20 @@ _Causas que se han repetido 2 o más veces._
 - La clave de Pixabay se pegó en un chat compartido: regenerarla y no pegar claves en chats (lección heredada de Reels Studio).
 
 ## Historial
+
+### E-0045 · 2026-11-03 · resuelto en los exámenes; mejora del programa pendiente
+- **Síntoma**: `scripts/examinador.js` se negó a mandar tres exámenes («tiene algo que parece una clave o una dirección de servidor») y, en otros intentos, los modelos no dejaron todas las líneas PUNTOS.
+- **Contexto**: calificación de los exámenes de los agentes de Reels Studio, en la PC.
+- **Causa raíz**: el filtro de direcciones toma por dominio cualquier palabra con punto cuya terminación existe como dominio de internet: `React.memo`, `con.backup`, `window.api` y `details.url`. Es una falsa alarma del filtro, no una clave. Lo de las líneas PUNTOS es variación del modelo gratuito: al reintentar, calificó bien.
+- **Arreglo**: se encontró la línea con la función `textoSensible` del propio programa y esas palabras se escribieron con palabras («memo de React», «la función backup de la conexión»); los tres exámenes se calificaron. Los reintentos quedaron en un ciclo de hasta tres.
+- **Lección**: en las claves y respuestas de examen, el código con punto se escribe con palabras. Pendiente (para ANBU 9 y Kakashi): que el filtro no tome por dominio un nombre de código entre comillas invertidas, sin aflojar la protección.
+
+### E-0044 · 2026-11-03 · resuelto
+- **Síntoma**: la versión adaptada de `construccion:react-testing` salió de SkillSpector con riesgo 0, pero revisada al 0 %: el escaneo no había leído nada. Las otras 32 skills de la tanda salieron al 100 %.
+- **Contexto**: segundo escaneo de las skills adaptadas para los agentes de Reels Studio, en la PC.
+- **Causa raíz**: una línea de ejemplo con llaves y una expresión regular entre comillas invertidas (`getByRole('button', { name: /renderizar/i })`) traba el lector fijo de SkillSpector, de la misma familia que E-0011 (encabezado con dos puntos sin comillas) y el `raise` largo con tilde del paso de Ego. Se encontró escaneando copias recortadas del archivo en la carpeta temporal (hasta la línea 24, 100 %; hasta la 25, 0 %).
+- **Arreglo**: el ejemplo se escribió con palabras («`getByRole` con el papel «button» y el nombre visible «Renderizar»»); el escaneo volvió a salir al 100 %.
+- **Lección**: el riesgo 0 no basta: se mira siempre la cobertura. Si sale por debajo del 100 %, se parte el archivo en copias para encontrar la línea, y los ejemplos de código raros se escriben con palabras.
 
 ### E-0043 · 2026-11-03 · resuelto
 - **Síntoma**: al aplicar la regla nueva del paso 6 (el ejemplo de la plantilla nunca es un cobro real), fallaron dos casos del repositorio de prueba: `sin-plan` tenía como cobro «primer 50 % · 250 USD · 2026-11-10», el ejemplo exacto de la plantilla; y la primera versión de la regla de la espera («contiene "fotos de los productos"») atrapaba la espera real de `cliente-quieto` («las fotos de los productos de la ferretería»).
