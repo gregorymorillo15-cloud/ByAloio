@@ -4,7 +4,7 @@
 - **Fecha:** 2026-11-03, revisión fija de SkillSpector 2.13.0, sin IA (D-0109).
 - **Resultado de SkillSpector:** riesgo 0 de 100; revisó el 0 % del texto (no pudo leer el encabezado del original, como en E-0011); el original se leyó a mano entero.
 - **Avisos:** ninguno.
-- **Veredicto:** puede entrar a Gedo Mazo.
+- **Veredicto:** el original se revisó al 0 %: entra solo cuando el segundo escaneo de su versión adaptada salga al 100 % (E-0044).
 - **Estado:** escaneada; por adaptar.
 
 ## Informe original de SkillSpector

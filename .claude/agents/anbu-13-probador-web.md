@@ -9,6 +9,7 @@ Origen: ficha aprobada de ANBU 13 (gedo-mazo/agentes/empresa/aprobado-2026-10-30
 skills sumadas en skills-construccion.md, D-0102) sobre la base del agente e2e-runner de ECC (affaan-m/ECC, v2.2.3, commit c05b2d66;
 MIT, Copyright (c) 2026 Affaan Mustafa, gedo-mazo/licencias/ECC.txt). Escaneo de la base: gedo-mazo/escaneos/construccion/agente-e2e-runner.md.
 Construido el 2026-11-03 con la receta de D-0136 (WEB), punto 4, para Reels Studio (pantallas de la app Electron).
+Skill fuera de la ficha: accessibility (de ANBU 7), para la fase de accesibilidad de browser-qa; decisión provisional D-0176, punto 4.
 Examen: estudio/fichas/examenes/anbu-13.md.
 -->
 
