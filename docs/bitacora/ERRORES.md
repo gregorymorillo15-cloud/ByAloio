@@ -17,6 +17,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0044 · 2026-11-03 · resuelto
+- **Síntoma**: la versión adaptada de `construccion:react-testing` salió de SkillSpector con riesgo 0, pero revisada al 0 %: el escaneo no había leído nada. Las otras 32 skills de la tanda salieron al 100 %.
+- **Contexto**: segundo escaneo de las skills adaptadas para los agentes de Reels Studio, en la PC.
+- **Causa raíz**: una línea de ejemplo con llaves y una expresión regular entre comillas invertidas (`getByRole('button', { name: /renderizar/i })`) traba el lector fijo de SkillSpector, de la misma familia que E-0011 (encabezado con dos puntos sin comillas) y el `raise` largo con tilde del paso de Ego. Se encontró escaneando copias recortadas del archivo en la carpeta temporal (hasta la línea 24, 100 %; hasta la 25, 0 %).
+- **Arreglo**: el ejemplo se escribió con palabras («`getByRole` con el papel «button» y el nombre visible «Renderizar»»); el escaneo volvió a salir al 100 %.
+- **Lección**: el riesgo 0 no basta: se mira siempre la cobertura. Si sale por debajo del 100 %, se parte el archivo en copias para encontrar la línea, y los ejemplos de código raros se escriben con palabras.
+
 ### E-0043 · 2026-11-03 · resuelto
 - **Síntoma**: al aplicar la regla nueva del paso 6 (el ejemplo de la plantilla nunca es un cobro real), fallaron dos casos del repositorio de prueba: `sin-plan` tenía como cobro «primer 50 % · 250 USD · 2026-11-10», el ejemplo exacto de la plantilla; y la primera versión de la regla de la espera («contiene "fotos de los productos"») atrapaba la espera real de `cliente-quieto` («las fotos de los productos de la ferretería»).
 - **Contexto**: segunda ronda de ANBU 9 y del segundo revisor en el paso 6 de la fase 2, en la PC.

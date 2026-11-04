@@ -8,7 +8,7 @@
   - RP1 (MEDIUM, 1 vez; `SKILL.md:157`): **Aviso real (menor).** Un ejemplo ejecuta una herramienta con `npx` sin fijar la versión: si esa herramienta fuera atacada, se bajaría la versión mala. Al adaptarla se fija la versión o se quita (regla de versiones fijas).
 - **Veredicto:** puede entrar a Gedo Mazo. Su único aviso real (versiones sin fijar) se corrige al adaptarla. Tiene avisos de nivel alto, todos falsas alarmas: según la aduana (paso 3) los revisa Gojo y Gregory aprueba antes de que entre.
 - **Aprobación:** Gregory aprobó su entrada el 2026-10-30 (D-0110), con los avisos revisados en este informe.
-- **Estado:** escaneada y aprobada; por adaptar.
+- **Estado:** escaneada y aprobada; adaptada el 2026-11-03 para Dwun (Desmontador) como `desmonte:codebase-onboarding`, sin la orden `npx` del aviso RP1 (segundo escaneo en `escaneos/desmonte/codebase-onboarding.md`). La versión para ANBU 3 (Explorador), por adaptar.
 
 ## Informe original de SkillSpector
 

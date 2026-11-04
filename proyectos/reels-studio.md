@@ -15,3 +15,13 @@
 - **Bloqueos y pendientes:** licencia de Uni Neue sin confirmar; Mistical Spring es versión demo; las 3 músicas del cliente son covers con derechos, no aptas para pauta.
 - **Papel en el portafolio:** caso con cliente real; **no mostrar con nombre sin permiso por escrito**.
 - **Método ALOIO:** aplicado el 2026-10-28 desde la PC (bitácora y `docs/PLAN.md`). Fase del ciclo: 6, construcción con pruebas; carril A (la app) en fase 0 sin empezar.
+
+## Del cerebro para la próxima sesión de Reels Studio (2026-11-03)
+Pedido «Para el cerebro» del 2026-11-03, hecho en la sesión del cerebro de esa noche (D-0176):
+- **Agentes listos** (activos si sus exámenes salieron APROBADO; ver `estudio/fichas/estado-de-construccion.md`): ANBU 2 (Arquitecto), ANBU 7 (Revisor web), ANBU 8 (Base de datos, con `sqlite-patterns`), ANBU 10 (Fallas silenciosas), ANBU 12 (Resolvedor de errores), ANBU 13 (Probador web), Ging y Dwun (Desmonte, para Drift en limpio); ANBU 4 suma `ai-regression-testing`, `eval-harness` y `react-testing`. Razor no se construyó: Drift no pide pruebas de equivalencia.
+- **Hallazgos de los exámenes sobre el código del proyecto** (para atender con su ANBU, no se tocó el repositorio):
+  1. **Crítico** · `apps/desktop/src/main/project/projectStore.ts`, `updateStage` (líneas 104 a 108): un `catch` vacío crea un «Nuevo Proyecto» si `project.json` no se puede leer (también si está dañado) y `saveProject` lo escribe encima: se pierde el proyecto sin aviso (ANBU 10).
+  2. **Alto** · `apps/desktop/src/main/index.ts` línea 23: `sandbox: false` sin motivo escrito; y en las líneas 32 y 33 `shell.openExternal` abre cualquier dirección sin revisar que sea `https:` (ANBU 7; pasa también por ANBU 9).
+  3. **Prohibido** · `apps/desktop/package.json` trae la orden `format` con `prettier --write` (CLAUDE.md, sección 5): quitarla o cambiarla por `--check`.
+  4. Las pantallas no tienen herramienta de pruebas (ni Playwright ni Vitest): proponerlas con la regla de oro antes de cerrar fases con pantallas (ANBU 13 y ANBU 4).
+  5. El protocolo de líneas JSON entre la app y el motor no tiene contrato en `schemas/`, y los modelos de zod y pydantic son copias a mano de los esquemas (ANBU 2).
