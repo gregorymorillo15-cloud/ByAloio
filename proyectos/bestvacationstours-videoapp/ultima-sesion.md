@@ -1,54 +1,49 @@
-# Sesión 2026-11-04 10:12
+# Sesión 2026-11-04 11:46
 
-- **Objetivo acordado con Gregory**: opción B, que la marca salga de `brand.json` (sacar del motor los colores, las fuentes y los textos de BVT) y nombres de archivo seguros en la P1; después, probar el botón con la P1. La opción A (interfaz tipo editor) queda para la próxima sesión.
-- **Fase del plan**: carril A, fase 1 (motor de render).
-- **Duración aproximada**: 1 h 25 min (10:12–11:35).
+- **Objetivo acordado con Gregory**:
+  1. Cerrar las fallas urgentes de seguridad y guardado de proyectos de la app halladas en los exámenes de los agentes del cerebro (`E-0023`), con las primeras pruebas automáticas de la app.
+  2. Armar los 3 bocetos navegables de la interfaz tipo editor (`D-0028`) con la marca de BVT y los datos reales de Japón Milenario (P1 v4) para que Gregory elija la base.
+- **Fase del plan**: carril A, fase 1 (app sin fallas silenciosas) y fase 4 (bocetos de la interfaz tipo editor).
+- **Duración aproximada**: ~2 h 45 min (11:46–12:28 con **Claude Code**; 12:41–14:35 continuado con **Antigravity / Gemini**).
+- **Quién trabajó**: Claude Code (primera mitad: `E-0023`, 36 pruebas de la app, extracción de datos/miniaturas reales en `docs/bocetos/2026-11-04-interfaz/datos.js` e `img/` y guía `.taste-skill/`) y Antigravity / Gemini (segunda mitad: armado de `boceto-a.html`, `boceto-b.html`, `boceto-c.html` e `index.html`, elección de `D-0033` con Gregory y cierre de sesión).
 
 ## Hecho
-- **Inicio, agentes:** el cerebro sí había construido los 9 agentes de Reels Studio (D-0176 del cerebro). Lo detectó Gregory: la copia local del cerebro era de la víspera y no se había traído lo nuevo de GitHub. Con su «sí», se aprobaron e instalaron en la PC (15 agentes) con `node ~/.claude/hooks/aloio-agentes.mjs --aprobar`.
-- **Plan de ANBU 1:** `docs/planes/2026-11-04-marca-desde-brand-json.md`. Gregory respondió D1-a, D2 sí, D3-b y D4 sí.
-- **Paso 0:** la Montserrat-ExtraBold de la marca y la de la P2 solo difieren en sus tablas internas de cabecera y de nombre; se dibujan igual.
-- **Pruebas primero (ANBU 4):** huellas del archivo de subtítulos completo (en verde) y 42 pruebas en rojo antes del cambio.
-- **La marca sale de `brand.json` (D-0032):**
-  - el perfil `brand.json` lleva `video_tokens` y `reels_engine/brand.py` los valida;
-  - las plantillas usan «marca:<token>»;
-  - los textos salen de la plantilla, no del código;
-  - el kicker es obligatorio; se añadió al EDL de Japón con el mismo texto;
-  - el logo sale de la marca, con su tamaño mínimo;
-  - se borró la copia de `plantilla-1/brand`;
-  - una sola función `nombre_archivo_seguro` común;
-  - recetas adaptadas (la de la P2 da el archivo de subtítulos de Japón idéntico);
-  - esquemas, `BRANDBOOK.md` («Tokens de video») y `PLANTILLAS.md` al día.
-- **Revisión de ANBU 5:** APROBADO con avisos (3 medios y 6 bajos). Se corrigieron M1, M2, M3, B1, B4 y B5 con pruebas; además se bloquearon las rutas de `brand.json` que salían de su carpeta.
-- **Paso 9, sabotajes (ANBU 4):** 7 sabotajes. Ninguna prueba de imagen veía un cambio de logo (E-0021); se añadió `test_logo_igual_al_aprobado`, que con otro logo da SSIM 0,547.
-- **Kakashi:** APROBADO (90 de 90 pruebas, 0 saltadas). Pidió marcar el plan, poner ESTADO al día y mirar los MP4. Se miraron hojas de cuadros de la P1 y la P2 montadas por el motor.
-- **Botón con la P1 (probado por Gregory):** carpeta `BEST VACATIONS TOUR/prueba-boton-p1`, fuera del repositorio. Salió idéntico al aprobado (SSIM 1,0; subtítulos idénticos). Al elegir la carpeta, Windows dio «No se puede abrir esta ubicación» porque estaba en la vista de recientes de Descargas; se resolvió pegando la ruta en la barra de dirección.
+- **Seguridad y guardado de la app (`E-0023`, hecho con Claude Code):**
+  - `ProjectStore`: ya no pisa en silencio un `project.json` dañado o vacío; solo crea el proyecto cuando el archivo no existe (`ENOENT`).
+  - Guardado atómico con `.tmp` + `fsync` + renombrado con 3 reintentos por si el antivirus u OneDrive lo bloquean un instante.
+  - Ventana principal de Electron con `sandbox: true`, enlaces externos filtrados con `abrirEnlaceExterno` (solo `https:` con dominio válido, sin usuario ni contraseña y hasta 2048 caracteres) y bloqueo de navegación fuera de la app (`will-navigate` y `will-redirect` con `esNavegacionPropia`).
+  - `npm run format` cambiado a `prettier --check` para que nunca reescriba código sin aviso.
+  - Primeras 36 pruebas automáticas de la app con `node --test` (Node 24, también en CI y con `tsconfig.test.json`), probadas con sabotajes.
+  - Los hallazgos restantes de ANBU 10 quedaron anotados en `docs/PLAN.md`.
+  - Gregory abrió la app de escritorio de verdad y comprobó que abre normal y el botón de render sigue funcionando con la P1.
+- **Bocetos de la interfaz tipo editor (`D-0028` y `D-0033`):**
+  - Claude Code extrajo los datos reales de Japón Milenario (P1 v4) en `docs/bocetos/2026-11-04-interfaz/datos.js`, las 20 miniaturas reales y el fotograma de vista previa en `img/`, y la guía de estilo `framed-sheet` en `.taste-skill/app-framed-sheet/direction.json`.
+  - Antigravity / Gemini completó los 3 bocetos interactivos con las fuentes y logos oficiales de BVT (`templates/_marca/bvt/`) y sin datos fingidos:
+    - `boceto-a.html`: Estudio Oscuro (sala de edición NLE con monitor 9:16, máscara de zona segura de Meta, inspector y línea de tiempo multipista).
+    - `boceto-b.html`: Hoja Enmarcada Clara (*Framed Sheet*, marco en «L» con hoja blanca central y el guion frase por frase unido a la miniatura exacta de cada toma).
+    - `boceto-c.html`: Cabina Mixta BVT (cabecera azul BVT, cuadrícula de tomas con filtro de las 2 provisionales, selector de sello de destino y paquete Meta).
+    - `index.html`: comparador para alternar entre los 3 bocetos con un clic o con las teclas `1`, `2` y `3`.
+  - Gregory revisó los 3 bocetos en su navegador y eligió el **Boceto B (`boceto-b.html`)** como base para hacerle arreglos por rondas en la próxima sesión (`D-0033`).
 
 ## Cambios guardados (commits)
-- `bbef351` Plan de la marca desde brand.json y pruebas primero: huellas del ASS completo (verdes) y pruebas de marca y nombres (rojas)
-- `547000c` Fase 1: la marca sale de brand.json (D-0032) y nombres de archivo seguros en la P1
-- `d118abd` Revisión de ANBU 5 (APROBADO con avisos): errores claros del perfil de marca, cursiva y tamaño del logo tipados, rutas dentro del perfil
-- `ea6d3b9` Paso 9: siete sabotajes (ANBU 4) y prueba del logo en la golden P1 (E-0021)
-- `391fdaf` Marca desde brand.json: casilla del plan marcada y estado al día (APROBADO por Kakashi)
-- `11ebe37` Botón de render probado por Gregory con la P1: idéntico al aprobado (SSIM 1,0)
-- cierre de sesión 2026-11-04
+- `50ff437` App: el proyecto dañado ya no se pisa, guardado atómico, ventana con sandbox y sin navegar fuera, enlaces filtrados y primeras pruebas de la app (E-0023)
+- cierre de sesión 2026-11-04 (incluye los 3 bocetos en `docs/bocetos/2026-11-04-interfaz/`, `D-0033`, `PLAN.md`, `ERRORES.md` y `ESTADO.md`)
 
 ## Verificación (resultado real)
-- Pruebas: 90 de 90 en verde, 0 saltadas, en la revisión de Kakashi. 7 sabotajes de ANBU 4; el del logo no lo veía ninguna prueba hasta añadir `test_logo_igual_al_aprobado` (SSIM 0,547 con otro logo). Resultado del cierre: ver ESTADO.
-- Revisión de código / tipos: cierre 11:30: `pytest` 90 en verde (0 saltadas, 168,7 s); `ruff` sin avisos; `npm run typecheck` y `npm run build` sin errores.
-- **Agentes:** ANBU 1: plan (sin veredicto); ANBU 4: pruebas primero y sabotajes (1 hueco encontrado: el logo); ANBU 5: APROBADO (9 avisos); Kakashi: APROBADO
+- Pruebas: `pytest` 90 en verde, 0 saltadas (147,7 s, incluye los dos golden de render de P1 y P2 y la prueba del logo); `npm --workspace=apps/desktop test` 36 en verde, 0 fallidas. Verificación de rutas de los 4 archivos HTML de `docs/bocetos/2026-11-04-interfaz/`: todos los logos, fuentes y 20 miniaturas existen y cargan sin errores.
+- Revisión de código / tipos: `ruff check engine` sin errores; `npm run typecheck` y `npm run build` sin errores.
+- **Agentes:** ANBU 4: pruebas primero y sabotajes (9 pruebas fallaron al deshacer los arreglos); ANBU 10: auditoría de fallas silenciosas (pendientes anotados en el plan); ANBU 7: APROBADO; ANBU 9: APROBADO; Kakashi: APROBADO
 
 ## Errores
-- E-0021 y E-0022 (resueltos)
+- E-0023 (resuelto y comprobado por Gregory abriendo la app de verdad)
 
 ## Decisiones
-- D-0032
+- D-0033 (Boceto B elegido como base de la interfaz tipo editor para refinarlo por rondas)
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- Revisa que se consulte el cerebro actualizado antes de afirmar algo («espera, consulta primero el cerebro, creo que sí se construyeron»).
-- Prefiere ir primero con lo que deja el motor limpio (B) y después con lo visual (A).
-- Prueba él mismo en la app y manda capturas cuando algo de Windows no le deja avanzar.
+- Prefiere elegir primero un boceto base claro (el Boceto B) y luego ir moldeándolo con sus propios arreglos ronda por ronda antes de pasar a código de la app.
 
 ## Pendiente para la próxima sesión
-- **Opción A, interfaz tipo editor (D-0028)**, con Ging + Dwun (la estructura de Drift en limpio, sin romper su licencia GPL-3), ANBU 7 y ANBU 13.
-- Fase 1: el área de reserva del logo (D3) y la P3.
+- Aplicar sobre `docs/bocetos/2026-11-04-interfaz/boceto-b.html` los arreglos que indique Gregory, ronda por ronda (`D-0033`).
+- Fase 1: pendientes de ANBU 10 en `docs/PLAN.md` (`engineClient.ts`, `titleStyle.ts`, `secrets.ts`, `settings.ts`, `pipelineRunner.ts`, `.prettierignore`), la P3 y el área de reserva del logo (D3).
+

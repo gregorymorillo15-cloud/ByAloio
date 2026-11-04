@@ -5,6 +5,6 @@ Se rehace solo cada vez que un proyecto sube algo a GitHub (método ALOIO, D-007
 | Proyecto | Último aviso | Rama | Fase | Semáforo |
 | --- | --- | --- | --- | --- |
 | adjudicado | 2026-10-29 19:37 | main | 6, construcción con pruebas. También hay partes en 8: producción en `adjudicadoapp.com` | amarillo |
-| bestvacationstours-videoapp | 2026-11-04 11:55 | trabajo/2026-11-04-1146 | 6 · construcción con pruebas. | amarillo · la fase 1 avanza con pruebas reales (P1 y P2 id� |
+| bestvacationstours-videoapp | 2026-11-04 14:48 | trabajo/2026-11-04-1146 | 6 · construcción con pruebas. | amarillo · la fase 1 avanza con pruebas reales (90 del moto |
 | egos-pixel-fund | 2026-10-30 17:54 | main | 6 · Construcción con pruebas | verde · los ciclos del 28, 29 y 30 de octubre terminaron bi |
 | j-rod | 2026-10-29 19:38 | main | Basket está en 8, entregado y en uso. La expansión vuelve a la etapa cero (fases 0 a 5): | amarillo |

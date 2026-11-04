@@ -35,7 +35,7 @@ _Causas que se han repetido 2 o más veces._
   - `format` pasa a `--check`.
   - Primeras pruebas de la app con `node --test` (Node 24, sin instalar nada), también en CI, y con revisión de tipos (`tsconfig.test.json`).
   - Sabotajes: deshacer los arreglos del proyecto y los enlaces hace fallar 6 pruebas; deshacer el bloqueo de navegación y el de credenciales, 3.
-  - Límite: `sandbox` y los bloqueos de la ventana solo se comprueban leyendo `index.ts`; falta abrir la app de verdad.
+  - `sandbox` y los bloqueos de la ventana solo se comprueban leyendo `index.ts`; Gregory abrió la app de verdad (2026-11-04): abre normal y el botón de render sigue funcionando con la P1.
 - **Lección**: un `catch` que «arregla» creando algo nuevo es un éxito falso; distinguir siempre «no existe» de «está dañado».
 
 ### E-0022 · 2026-11-04 · resuelto

@@ -57,7 +57,7 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 **Terminado significa**: 3 videos completos sin ninguna toma generada por IA ni de otra ciudad, y cada toma con su licencia registrada.
 
 ### Fase 4 · Interfaz completa
-- [ ] Pantallas: proyectos, nuevo video, clips, guion, footage, textos, render y control de calidad, biblioteca y ajustes
+- [ ] Pantallas: proyectos, nuevo video, clips, guion, footage, textos, render y control de calidad, biblioteca y ajustes · 2026-11-04: 3 bocetos navegables en `docs/bocetos/2026-11-04-interfaz/` con datos reales de Japón P1 v4; Gregory eligió el Boceto C como base (primero dijo el B) para hacerle arreglos por rondas antes de construirlo en la app (D-0028, D-0033); ronda 1 del C hecha el mismo día
 - [ ] Ajustes por comentarios sobre la vista previa (solo se re-renderiza lo que cambia)
 
 **Terminado significa**: Gregory produce un video completo sin tocar código ni la terminal.
