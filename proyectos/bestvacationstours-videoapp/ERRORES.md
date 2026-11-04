@@ -23,7 +23,20 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0017 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0024 -->
+
+### E-0023 · 2026-11-04 · resuelto
+- **Síntoma**: los exámenes de los agentes del cerebro (D-0176) hallaron que la app podía perder un proyecto sin aviso: si `project.json` estaba dañado o vacío, `updateStage` lo cambiaba por un «Nuevo Proyecto» y lo guardaba encima. Además, la ventana corría sin `sandbox`, abría cualquier enlace (`file:`, `smb:`…) en el sistema, y la orden `format` reescribía el código con `prettier --write`.
+- **Causa raíz**: un `catch` vacío que confundía «no existe» con «no se puede leer», escritura directa sobre el archivo (un corte a mitad lo deja roto) y la configuración por defecto heredada de la plantilla de Electron. La app no tenía pruebas propias, así que nada lo vigilaba.
+- **Arreglo**:
+  - Solo se crea el proyecto si no existe; si está dañado, error claro con la ruta y el archivo intacto.
+  - Guardado atómico: `.tmp` asegurado en disco (`fsync`) y renombrado encima, con 3 reintentos si el antivirus u OneDrive lo tienen abierto.
+  - `sandbox: true`. Los enlaces pasan por `abrirEnlaceExterno` (solo `https:` con host, sin usuario ni contraseña, hasta 2048 caracteres, y se abre la dirección ya interpretada). ANBU 9 halló además un hueco anterior: la ventana podía navegar a una página de fuera, que recibiría `window.api` (claves, ajustes, render). Ahora `will-navigate` y `will-redirect` lo bloquean con `esNavegacionPropia`.
+  - `format` pasa a `--check`.
+  - Primeras pruebas de la app con `node --test` (Node 24, sin instalar nada), también en CI, y con revisión de tipos (`tsconfig.test.json`).
+  - Sabotajes: deshacer los arreglos del proyecto y los enlaces hace fallar 6 pruebas; deshacer el bloqueo de navegación y el de credenciales, 3.
+  - Límite: `sandbox` y los bloqueos de la ventana solo se comprueban leyendo `index.ts`; falta abrir la app de verdad.
+- **Lección**: un `catch` que «arregla» creando algo nuevo es un éxito falso; distinguir siempre «no existe» de «está dañado».
 
 ### E-0022 · 2026-11-04 · resuelto
 - **Síntoma**: en `/iniciar-sesion`, Claude dio por «en papel» los agentes de Reels Studio (ANBU 7, Ging, Dwun, ANBU 13…) y propuso dejar la interfaz para otra sesión. Gregory lo frenó: «consulta primero el cerebro, creo que sí se construyeron». Ya estaban construidos y aprobados en su examen desde la noche anterior (D-0176 del cerebro).

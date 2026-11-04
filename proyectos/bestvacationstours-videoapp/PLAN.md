@@ -27,6 +27,11 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 - [ ] Gráficos ASS de la P1, P2 y P3 y los efectos compartidos · P1 y P2 hechas y probadas el 2026-11-03 (D-0030); falta la P3
 - [x] Marca desde `brand.json` (colores, fuentes y reglas del logo) · 2026-11-04 (D-0032): las plantillas nombran la marca con «marca:<token>», sin datos de BVT en el motor; 7 sabotajes vistos fallar y prueba del logo en la imagen (E-0021); APROBADO por Kakashi. El área de reserva del logo queda para después (D3)
 - [x] Test golden de render · 2026-11-03: P1 (referencia/plantilla-1-v4) y P2 (referencia/plantilla-2-v1.5/japon, Japón v6). Comparan fotogramas, subtítulos, volumen por pieza o tramo, audio restado del aprobado, cortes y fuentes. Se comprobó que fallan con cada sabotaje (E-0017); APROBADO por Kakashi
+- [ ] App sin fallas silenciosas (hallazgos de los exámenes del cerebro, D-0176) · 2026-11-04: hecho el proyecto dañado que ya no se pisa, guardado atómico, `sandbox`, filtro de enlaces y navegación fuera de la app bloqueada (E-0023; 36 pruebas de la app con `node --test`, APROBADO por ANBU 7, ANBU 9 y Kakashi). Falta lo que encontró ANBU 10:
+  - crítico: si el motor Python se cae o se cuelga, las peticiones quedan colgadas sin aviso (rechazarlas al cerrar y poner tiempo límite) y no se escucha el error de arranque si falta el motor (`engineClient.ts`);
+  - alto: destino no reconocido recibe en silencio el sello de Japón (`titleStyle.ts`); `secrets.ts` y `settings.ts` dicen «guardado» aunque falle y pisan el archivo si está dañado; el 100 % se avisa antes de terminar (`pipelineRunner.ts`);
+  - medio y bajo: progreso sin escucha que resuelve como éxito, líneas rotas del motor, entradas sin comprobar antes de empezar, plan de tomas vacío dado por bueno, datos viejos de etapas posteriores al relanzar, envío a una ventana cerrada;
+  - `npm run format` (`prettier --check`) falla en casi todo: falta `.prettierignore` (revisa `out/`) y fijar los saltos de línea; sin `--write`.
 - [x] Botón «Render de prueba» con progreso en la app · 2026-11-04: pide la carpeta del video y el motor elige P1 o P2 por el plan; probado por Gregory con la app abierta: P2 (2026-11-03) y P1 (2026-11-04, ya con la marca desde `brand.json`), las dos idénticas a las aprobadas (SSIM 1,0; ASS idéntico)
 
 **Terminado significa**: test golden en verde (cortes ±1 fotograma, subtítulos idénticos, LUFS por pieza ±0,5); un fixture de la P2 del carril B sale igual a su video de prueba; ninguna plantilla genera tarjeta final. (Marcada como completada el 2026-11-03 sin cumplirse; reabierta el mismo día, E-0015).
@@ -34,9 +39,9 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 ### Fase 2 · Transcripción e IA
 - [x] Normalización (proxies a 30 fps, audio mono de 44,1 kHz) (2026-11-03)
 - [ ] Transcripción con faster-whisper + VAD (-33 dB) y segunda pasada por frase · reabierta 2026-11-03: el VAD tiene prueba; la transcripción no (E-0015)
-- [ ] `AIEngine` con adaptador de Claude y salida validada · reabierta 2026-11-03: nunca llamó a Claude (respuesta simulada) y usa un modelo retirado (E-0015)
+- [ ] `AIEngine` con adaptador de Claude y salida validada · reabierta 2026-11-03: nunca llamó a Claude (respuesta simulada) y usa un modelo retirado (E-0015). ANBU 10 (2026-11-04): sin clave responde simulado sin avisar y anota un gasto falso; la clave de `safeStorage` nunca se usa; reintenta errores de red como si fueran de formato y `fetch` no tiene tiempo límite
 - [ ] Prompts versionados: clasificar, guion, plan de footage, verificar, comentarios, revisar la voz (3b) y elegir el sello (5b) · reabierta 2026-11-03: sin probar con Claude (E-0015)
-- [ ] `project.json` como máquina de estados con caché por etapa · reabierta 2026-11-03: sin prueba (E-0015)
+- [ ] `project.json` como máquina de estados con caché por etapa · reabierta 2026-11-03: sin prueba (E-0015). Desde 2026-11-04 tiene pruebas de lectura y guardado (E-0023); falta validarlo con un esquema zod de `ProjectState` (ANBU 7) y borrar los datos de las etapas siguientes al relanzar una (ANBU 10)
 - [ ] Lectura del documento del tour (PDF) · reabierta 2026-11-03: precio, fechas y WhatsApp de Japón escritos en el código (E-0015)
 - [ ] Registro del costo de IA por video · reabierta 2026-11-03: sin llamadas reales que registrar (E-0015)
 
