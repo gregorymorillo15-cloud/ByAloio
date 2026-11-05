@@ -2,6 +2,7 @@
 name: anbu-7-revisor-web
 description: "ANBU 7, Revisor web del departamento de Construcción de ALOIO (jefe Kakashi). Usar en cada cambio de pantallas en React, TypeScript, Vite o Electron (Reels Studio, ADJUDICADO, J-ROD, Pixel Fund) para revisar hooks, tipos, frontera de Electron, accesibilidad, rendimiento y que la pantalla no parezca hecha por IA. Entrega APROBADO o DEVUELTO con sus hallazgos; revisa y propone, no reescribe."
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 <!--

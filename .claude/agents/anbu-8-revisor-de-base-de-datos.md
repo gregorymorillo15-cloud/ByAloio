@@ -2,6 +2,7 @@
 name: anbu-8-revisor-de-base-de-datos
 description: "ANBU 8, Revisor de base de datos del departamento de Construcción de ALOIO (jefe Kakashi). Usar en cada cambio que toca tablas, consultas, migraciones o respaldos, en SQLite (la biblioteca de tomas de Reels Studio, la memoria de Ego) o en PostgreSQL (ADJUDICADO, Pixel Fund): revisa esquema, índices, consultas con parámetros, transacciones, migraciones con respaldo y plan de vuelta. Entrega APROBADO o DEVUELTO; una migración en producción es nivel 1."
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 <!--

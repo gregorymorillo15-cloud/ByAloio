@@ -1875,3 +1875,15 @@ Pendiente de D-0175. Gregory, tras ver las tres opciones con un ejemplo (E-0046)
    - Las letras de otro alfabeto que imitan las latinas se conservan: la copia solo se muestra, no decide nada.
 5. **Condiciones para cuando el motivo salga de Ego** (paso 11 y fase 3, ANBU 9): por Telegram va como texto plano, sin formato y sin vista previa de enlaces; si lo lee la IA, entra por `wrap_external` (`central/ego/injection.py`); varios motivos juntos se reparten para no pasar de 4096 caracteres por mensaje.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0179 · 2026-11-05 · Cada agente lleva su modelo de Claude escrito en su ficha, con una regla para los que vienen
+Gregory: «lo que quiero es no tener que cambiar el modelo y estar seguro de que en automático mis agentes usan el modelo correcto para cada tarea, priorizando la calidad y ahorrándome tokens… que no dependa de que yo lo cambie manualmente sino que cada agente sepa qué modelo usar y lo use automáticamente». Aprobó la regla: «Lo apruebo. Y también para los agentes que ya están construidos». Pone en práctica D-0174, que hasta hoy vivía solo en `/iniciar-sesion` del cerebro y no llegaba a los proyectos.
+1. **Cómo se cumple solo:** el modelo va en la cabecera de la ficha (`model:` en `.claude/agents/<agente>.md`). Claude Code lo usa cada vez que se llama al agente, en cualquier proyecto; el instalador de agentes lo lleva a la PC con la ficha.
+2. **Regla para elegirlo** (parte de la receta de D-0136 (WEB), punto 4):
+   - **Opus:** escribe o revisa código, toca dinero, impuestos, contratos o seguridad, o habla con clientes.
+   - **Sonnet:** ordena, resume, documenta o sigue pasos fijos, **solo si aprueba su examen con Sonnet** (D-0170 (WEB)); si no, Opus.
+   - **Haiku:** solo busca archivos.
+3. **Los 15 agentes de hoy:** todos con `model: opus` desde ya (es el modelo que usaban: no pide examen). ANBU 15, Komugi y ANBU 13 son candidatos a Sonnet: se examinan con Sonnet y pasan a Sonnet solo si aprueban.
+4. **Agentes que trabajarán dentro de Ego** (por ejemplo, Hinata con clientes): usan la IA de Ego, con su tope de 50 USD al mes (D-0042) y «el modelo más barato que alcance» de su ficha. Qué modelo exacto usa cada uno: FALTA, se decide en esa fase de Ego.
+5. Al cambiar las fichas cambia su huella: el instalador pide aprobarlas de nuevo (`node ~/.claude/hooks/aloio-agentes.mjs --aprobar`), con este «sí» de Gregory.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

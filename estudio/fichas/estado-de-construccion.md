@@ -5,6 +5,8 @@ Qué agentes ya existen de verdad y cuáles siguen solo en su ficha. Lo cuida Ko
 - **en papel:** ficha aprobada, todavía sin construir.
 - **activo:** construido con la receta de D-0136 (WEB), punto 4: ficha pasada a `.claude/agents/`, skills revisadas con SkillSpector, examen aprobado según `estudio/fichas/examenes/REGLAS.md` (a ciegas, con examinador aparte, de 8 a 10 preguntas; D-0170 (WEB)). Los exámenes del 2026-11-02 son la primera versión y se repiten con esas reglas. Se queda activo; no se guarda por falta de uso (D-0135 (WEB)).
 
+**Modelo de Claude de cada agente (D-0179), parte de la receta:** va escrito en la cabecera de su ficha (`model:`), así se usa solo en cualquier proyecto. Opus si escribe o revisa código, toca dinero, impuestos, contratos o seguridad, o habla con clientes; Sonnet si ordena, resume, documenta o sigue pasos fijos, solo después de aprobar su examen con Sonnet (si no, Opus); Haiku si solo busca archivos. Kakashi no aprueba la construcción de un agente sin su `model:`. Hoy (2026-11-05) los 15 activos tienen `opus`; ANBU 15, Komugi y ANBU 13 esperan su examen con Sonnet.
+
 Construir un agente **no es una decisión nueva**: lo aprueba Kakashi (nivel 2) y Gregory recibe el aviso. Solo sube a Gregory lo que la ficha no tiene (skill nueva, permiso más alto, herramienta de pago), una tarea que no está en ninguna ficha o un riesgo alto de SkillSpector.
 
 Fichas completas: `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`.

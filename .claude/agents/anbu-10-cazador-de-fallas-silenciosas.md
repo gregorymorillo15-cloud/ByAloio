@@ -2,6 +2,7 @@
 name: anbu-10-cazador-de-fallas-silenciosas
 description: "ANBU 10, Cazador de fallas silenciosas del departamento de Construcción de ALOIO (jefe Kakashi). Usar en cada cambio que maneja errores, llama a servicios, corre ciclos automáticos o tiene botones con estado compartido, para buscar errores que no avisan: excepciones tragadas, valores por defecto que esconden una falla, éxitos falsos, ciclos de agentes que no terminan y botones que se anulan. Solo reporta."
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 <!--

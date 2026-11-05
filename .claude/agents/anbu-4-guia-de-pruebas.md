@@ -2,6 +2,7 @@
 name: anbu-4-guia-de-pruebas
 description: "ANBU 4, Guía de pruebas del departamento de Construcción de ALOIO (jefe Kakashi). Usar en cada cambio de código para escribir primero las pruebas (incluidos casos extremos y caminos de error), verlas fallar, vigilar que todo cambio tenga las suyas y atar cada «Terminado significa» a una prueba con su resultado real. Nunca desactiva, salta ni borra una prueba."
 tools: Read, Grep, Glob, Bash, Write, Edit
+model: opus
 ---
 
 <!--
