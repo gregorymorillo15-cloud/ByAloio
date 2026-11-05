@@ -43,3 +43,19 @@ Días por calendario en hora de RD (medianoche UTC), umbrales de 5, 14 y 72, peo
 
 ## Para la próxima sesión
 Arreglar todo lo de arriba con las pruebas de ANBU 4 primero (que se vea la fase en rojo en su propio commit), revisión de ANBU 5, ANBU 9 y el segundo revisor, y aprobación de Kakashi; recién entonces marcar los pasos 7, 8 y 9 como hechos.
+
+## Segunda ronda (sesión 2026-11-05 15:18, rama `trabajo/2026-11-05-1518`)
+- Pruebas de ANBU 4 primero (`4f8f554`, 46 en rojo) y arreglo (`b7b8955`): 792 pruebas pasan, ruff, formato y mypy limpios, cobertura 97 % (metrics, traffic y report 100 %). Reglas nuevas: D-0185 y D-0186.
+- Revisiones del arreglo: segundo revisor con Sonnet **APROBADO** con observaciones; ANBU 9 **APROBADO** con 3 medios; ANBU 5 **DEVUELTO** (alto A4); ANBU 10: 1 crítico, 2 altos, 8 medios y 7 bajos.
+- Comprobado: el bloque `TYPE_CHECKING` de `db.py` es necesario (si no, importación circular db → traffic → metrics → projects → db); dejarle un comentario.
+
+### Para la próxima sesión (pruebas de ANBU 4 primero, luego arreglo, vuelta corta de ANBU 5 y ANBU 9, y Kakashi)
+1. D-0186 punto 1: fecha aproximada nunca verde (amarillo «fecha aproximada»); actualizar `fechas-raras` en `esperados.py`; quitar la suma de una tarea cerrada por cierre aproximado.
+2. D-0186 (a): casillas mixtas sin fecha de cambio del plan → `UNDATED_WITHOUT_PLAN_CHANGE` (`metrics.py:90`).
+3. D-0186 (b): en propio, ignorar solo la constante de «no está la línea» (crearla en `status_file.py`).
+4. D-0186 punto 2: en el motivo del semáforo, solo motivos fijos de la espera (sin línea copiada); el detalle va a las notas del proyecto; prueba que guarde el semáforo y compruebe que no está el texto.
+5. Metas: fila sin cliente = no se cuenta y nota; nombres normalizados (NFKC, sin `*`/`_`, espacios juntados, sin tildes, minúsculas); quitar el truco `notes_on` de `test_goals.py`; misma firma en `paid_clients` y `paid_notes`.
+6. ANBU 9 medio 1: `last_change` acepta solo partes `[A-Za-z0-9._-]+` (no «.» ni «..»); casos « », «. », salto de línea, barra invertida; la prueba debe comprobar que no se llamó a GitHub.
+7. ANBU 10 medios: error al leer las pruebas → «no se pudo ver» (`projects.py:125-130`); `workflow_runs` ausente o no lista → error (`github.py:186`); diagnósticos: contar solo filas con fecha válida; cambios con fecha futura → nota; casillas fuera de `### Fase` → nota. Posible: la última corrida puede ser de otro flujo (M3).
+8. ANBU 10 bajos: segunda línea «Meta:» → FALTA; fila de guiones; fechas sin zona horaria; corrida «completed» sin resultado → «sin resultado claro»; si fallan metas y tabla a la vez, decir los dos motivos. Para el paso 10: el informe no antepone «FALTA: » al texto de D-0158 punto 7 y marca el cobro vencido.
+9. Docstrings de las funciones privadas de `metrics.py`.

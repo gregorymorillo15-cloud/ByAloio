@@ -1933,3 +1933,11 @@ La revisión de los pasos 7, 8 y 9 (`docs/planes/2026-11-05-revision-pasos-7-9.m
 2. **Proyecto que no se pudo leer (M10):** sus pruebas salen «no se pudo ver», distinto de «no tiene».
 3. **Pruebas paradas esperando aprobación en GitHub (`action_required`, M3):** cuentan como «sin resultado claro», no como fallo; se borra la lista vieja `FAILED` de `report.py`.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0186 · 2026-11-05 · Segunda ronda de los pasos 7 a 9: fecha aproximada nunca verde, frase fija en la base y pruebas al lado del semáforo
+Las cuatro revisiones del arreglo `b7b8955` (Sonnet y ANBU 9: APROBADO con observaciones; ANBU 5: DEVUELTO; ANBU 10: un crítico) dejaron tres preguntas. Gregory eligió las tres recomendaciones de la IA:
+1. **Una fecha aproximada nunca da verde** (crítico de ANBU 10): una casilla vieja sin fecha convertía cualquier cambio del plan en «cierre» y un proyecto parado salía verde. La especificación §2.2 pide para el verde «una tarea comprobada». Con fecha aproximada, el mejor color es amarillo con «fecha aproximada»; el caso `fechas-raras` de la tabla del paso 4 (`central/tests/esperados.py`) pasa de verde a amarillo.
+2. **En la base de Ego se guarda una frase fija** cuando la línea «Esperando del cliente» está mal escrita («la línea «Esperando del cliente» no se entiende»), sin copiar el texto del proyecto; la línea completa solo se ve en el informe del momento (ANBU 9 medio 2, ANBU 5 M14; ISO 27701).
+3. **Las pruebas de GitHub no cambian el color del semáforo** (D-0044 sigue igual): se muestran al lado, como ya hace el informe.
+- **Elegido por la IA (provisional, D-0157 y D-0158), para aplicar en la segunda ronda:** (a) casillas con y sin fecha sin saber cuándo cambió el plan → FALTA sin color, no la fecha escrita (alto A4 de ANBU 5: era un rojo falso); (b) en producto propio solo se ignora que **no exista** la línea «Esperando del cliente»; si está mal escrita, en el futuro o no hay `ESTADO.md`, amarillo; (c) una fila de pago sin nombre de cliente no se cuenta y deja nota con su número; (d) el nombre del cliente se compara sin negritas, espacios dobles, mayúsculas ni tildes, para no contar dos veces al mismo cliente; (e) un cierre aproximado ya no suma una tarea cerrada a la semana.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
