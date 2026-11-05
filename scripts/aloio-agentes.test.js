@@ -1,0 +1,417 @@
+// Pruebas del instalador de agentes del kit (D-0178; estudio/metodo-aloio/pc/aloio-agentes.mjs).
+// Uso (desde la raíz de ByAloio): node --test scripts/*.test.js
+// Cada prueba corre el instalador como proceso aparte, con ALOIO_CEREBRO, ALOIO_AGENTES, ALOIO_APROBADOS,
+// HOME y USERPROFILE apuntando a carpetas temporales nuevas: nunca toca ~/.claude/agents, ~/.aloio ni el cerebro real.
+const { test, after } = require("node:test");
+const assert = require("node:assert");
+const { spawnSync, execFileSync } = require("child_process");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+const INSTALADOR = path.join(__dirname, "..", "estudio", "metodo-aloio", "pc", "aloio-agentes.mjs");
+const MARCA = "<!-- aloio-agentes: copia automática del cerebro; no editar aquí -->";
+
+// Fotografía de las carpetas reales: al final deben seguir igual.
+const reales = [path.join(os.homedir(), ".claude", "agents"), path.join(os.homedir(), ".aloio")];
+const foto = (dir) => {
+  if (!fs.existsSync(dir)) return "no existe";
+  return fs
+    .readdirSync(dir)
+    .map((f) => `${f}:${fs.lstatSync(path.join(dir, f)).mtimeMs}`)
+    .sort()
+    .join("|");
+};
+const fotoAntes = reales.map(foto);
+
+const temporales = [];
+after(() => {
+  for (const d of temporales) fs.rmSync(d, { recursive: true, force: true });
+  assert.deepStrictEqual(reales.map(foto), fotoAntes, "las carpetas reales de agentes y del cerebro cambiaron");
+});
+
+function sandbox() {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "aloio-agentes-"));
+  temporales.push(raiz);
+  const s = {
+    raiz,
+    cerebro: path.join(raiz, "cerebro"),
+    agentes: path.join(raiz, "agentes"),
+    aprobados: path.join(raiz, "aprobados.json"),
+    casa: path.join(raiz, "casa"),
+  };
+  fs.mkdirSync(s.casa);
+  return s;
+}
+
+function git(s, args) {
+  return execFileSync(
+    "git",
+    ["-C", s.cerebro, "-c", "user.name=Prueba", "-c", "user.email=prueba@example.invalid", ...args],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: entorno(s) },
+  );
+}
+
+function cerebroNuevo(s, fichas = {}) {
+  fs.mkdirSync(path.join(s.cerebro, ".claude", "agents"), { recursive: true });
+  git(s, ["init", "-q"]);
+  git(s, ["config", "core.autocrlf", "false"]);
+  fs.writeFileSync(path.join(s.cerebro, "LEEME.md"), "cerebro de prueba\n");
+  escribirFichas(s, fichas);
+  guardar(s, "inicio");
+}
+
+function escribirFichas(s, fichas) {
+  for (const [archivo, texto] of Object.entries(fichas)) {
+    const ruta = path.join(s.cerebro, ".claude", "agents", archivo);
+    if (texto === null) fs.rmSync(ruta);
+    else fs.writeFileSync(ruta, texto);
+  }
+}
+
+function guardar(s, mensaje) {
+  git(s, ["add", "-A"]);
+  git(s, ["commit", "-q", "--allow-empty", "-m", mensaje]);
+}
+
+function entorno(s) {
+  return {
+    ...process.env,
+    ALOIO_CEREBRO: s.cerebro,
+    ALOIO_AGENTES: s.agentes,
+    ALOIO_APROBADOS: s.aprobados,
+    HOME: s.casa,
+    USERPROFILE: s.casa,
+    GIT_CONFIG_NOSYSTEM: "1",
+  };
+}
+
+function correr(s, ...args) {
+  const r = spawnSync(process.execPath, [INSTALADOR, ...args], {
+    encoding: "utf8",
+    env: entorno(s),
+    timeout: 30000,
+  });
+  let contexto = "";
+  if (r.stdout) {
+    const json = JSON.parse(r.stdout);
+    assert.strictEqual(json.hookSpecificOutput.hookEventName, "SessionStart");
+    contexto = json.hookSpecificOutput.additionalContext;
+  }
+  return { codigo: r.status, salida: r.stdout, contexto };
+}
+
+const ficha = (nombre, { tools = "Read, Grep", extra = "", cuerpo = "Cuerpo de la ficha." } = {}) =>
+  `---\nname: ${nombre}\ndescription: Agente de prueba\ntools: ${tools}\n${extra}---\n\n# ${nombre}\n\n${cuerpo}\n`;
+
+const instalado = (s, nombre) => path.join(s.agentes, `${nombre}.md`);
+const leer = (ruta) => fs.readFileSync(ruta, "utf8");
+const registro = (s) => JSON.parse(leer(path.join(s.agentes, ".aloio-instalados.json")));
+
+// 1. Aprobar e instalar
+test("approve installs the card and the next session installs it again with the SessionStart JSON", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+
+  const r1 = correr(s, "--aprobar");
+  assert.strictEqual(r1.codigo, 0);
+  assert.match(r1.contexto, /Agentes de ALOIO disponibles en esta sesión .*: ficha-uno\./);
+  const copia = leer(instalado(s, "ficha-uno"));
+  assert.ok(copia.includes(MARCA), "la copia lleva la marca");
+  assert.ok(copia.includes("Cuerpo de la ficha."));
+  assert.ok(copia.startsWith("---\nname: ficha-uno\n"), "la cabecera queda arriba, intacta");
+  assert.deepStrictEqual(registro(s), ["ficha-uno"]);
+  assert.ok(JSON.parse(leer(s.aprobados))["ficha-uno"], "queda la huella aprobada");
+
+  fs.rmSync(instalado(s, "ficha-uno"));
+  const r2 = correr(s);
+  assert.strictEqual(r2.codigo, 0);
+  assert.match(r2.contexto, /Agentes de ALOIO disponibles en esta sesión .*: ficha-uno\./);
+  assert.doesNotMatch(r2.contexto, /Avisos/);
+  assert.ok(fs.existsSync(instalado(s, "ficha-uno")));
+});
+
+test("Windows line endings in a card are accepted and the approval still matches", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-crlf.md": ficha("ficha-crlf").replace(/\n/g, "\r\n") });
+  assert.match(correr(s, "--aprobar").contexto, /: ficha-crlf\./);
+  assert.match(correr(s).contexto, /: ficha-crlf\./);
+});
+
+// 2. Fichas sin aprobar
+test("a card that arrives later without approval is not installed and the session is warned", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+  correr(s, "--aprobar");
+  escribirFichas(s, { "ficha-nueva.md": ficha("ficha-nueva") });
+  guardar(s, "llega una ficha nueva");
+
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0);
+  assert.match(r.contexto, /: ficha-uno\./);
+  assert.match(r.contexto, /ficha-nueva: hay una versión nueva o sin aprobar .*\(no se instala\)\./);
+  assert.ok(!fs.existsSync(instalado(s, "ficha-nueva")));
+  assert.deepStrictEqual(registro(s), ["ficha-uno"]);
+});
+
+test("a changed card without approval keeps the previously approved copy and warns", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno", { cuerpo: "Versión aprobada." }) });
+  correr(s, "--aprobar");
+  escribirFichas(s, { "ficha-uno.md": ficha("ficha-uno", { cuerpo: "Versión cambiada sin aprobar." }) });
+  guardar(s, "cambia la ficha");
+
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0);
+  assert.match(r.contexto, /: ficha-uno\./);
+  assert.match(r.contexto, /ficha-uno: hay una versión nueva o sin aprobar .*\(sigue la copia ya aprobada\)\./);
+  const copia = leer(instalado(s, "ficha-uno"));
+  assert.ok(copia.includes("Versión aprobada."));
+  assert.ok(!copia.includes("Versión cambiada sin aprobar."));
+  assert.deepStrictEqual(registro(s), ["ficha-uno"]);
+
+  // con el «sí» de Gregory, entra la nueva
+  correr(s, "--aprobar");
+  assert.ok(leer(instalado(s, "ficha-uno")).includes("Versión cambiada sin aprobar."));
+});
+
+test("without any approval file nothing is installed", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0);
+  assert.doesNotMatch(r.contexto, /disponibles/);
+  assert.match(r.contexto, /ficha-uno: .*sin aprobar.*\(no se instala\)/);
+  assert.ok(!fs.existsSync(instalado(s, "ficha-uno")));
+});
+
+// 3. Agentes propios de Gregory
+test("never overwrites Gregory's own agent with the same name, even with approval", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "mi-agente.md": ficha("mi-agente") });
+  fs.mkdirSync(s.agentes, { recursive: true });
+  const propio = "---\nname: mi-agente\ndescription: el mío\ntools: Read\n---\n\nAgente propio de Gregory.\n";
+  fs.writeFileSync(instalado(s, "mi-agente"), propio);
+
+  const r = correr(s, "--aprobar");
+  assert.strictEqual(r.codigo, 0);
+  assert.match(r.contexto, /mi-agente: ya hay un agente propio con ese nombre; no se toca\./);
+  assert.strictEqual(leer(instalado(s, "mi-agente")), propio);
+  assert.deepStrictEqual(registro(s), []);
+
+  // y en la sesión siguiente tampoco
+  correr(s);
+  assert.strictEqual(leer(instalado(s, "mi-agente")), propio);
+});
+
+test("without a registry, only copies with the mark right after the header count as installed by it", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "copia-vieja.md": ficha("copia-vieja"), "con-marca-abajo.md": ficha("con-marca-abajo") });
+  correr(s, "--aprobar");
+  fs.rmSync(path.join(s.agentes, ".aloio-instalados.json"));
+  // un agente propio que menciona la marca en el cuerpo, no justo tras la cabecera
+  const propio = `---\nname: con-marca-abajo\ndescription: el mío\ntools: Read\n---\n\nTexto propio.\n${MARCA}\n`;
+  fs.writeFileSync(instalado(s, "con-marca-abajo"), propio);
+
+  const r = correr(s);
+  assert.match(r.contexto, /: copia-vieja\./);
+  assert.match(r.contexto, /con-marca-abajo: ya hay un agente propio con ese nombre; no se toca\./);
+  assert.strictEqual(leer(instalado(s, "con-marca-abajo")), propio);
+  assert.deepStrictEqual(registro(s), ["copia-vieja"]);
+});
+
+// 4. Borrado solo de lo suyo
+test("removes only what it installed when the card leaves the brain, never a foreign agent", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno"), "ficha-dos.md": ficha("ficha-dos") });
+  correr(s, "--aprobar");
+  const ajeno = path.join(s.agentes, "ajeno.md");
+  fs.writeFileSync(ajeno, "---\nname: ajeno\ntools: Read\n---\n\nAgente de otra persona.\n");
+
+  escribirFichas(s, { "ficha-dos.md": null });
+  guardar(s, "se quita ficha-dos");
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0);
+  assert.match(r.contexto, /: ficha-uno\./);
+  assert.ok(fs.existsSync(instalado(s, "ficha-uno")));
+  assert.ok(!fs.existsSync(instalado(s, "ficha-dos")), "la copia propia del instalador se borra");
+  assert.ok(fs.existsSync(ajeno), "el agente ajeno sigue");
+  assert.deepStrictEqual(registro(s), ["ficha-uno"]);
+});
+
+test("an own agent with the same name as a removed card is not deleted", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "mi-agente.md": ficha("mi-agente") });
+  fs.mkdirSync(s.agentes, { recursive: true });
+  fs.writeFileSync(instalado(s, "mi-agente"), "---\nname: mi-agente\ntools: Read\n---\n\nPropio.\n");
+  correr(s, "--aprobar");
+  escribirFichas(s, { "mi-agente.md": null });
+  guardar(s, "se quita la ficha");
+  correr(s);
+  assert.ok(fs.existsSync(instalado(s, "mi-agente")));
+});
+
+// 5. Cabeceras inseguras
+const inseguras = [
+  ["Mala_Ficha.md", ficha("mala_ficha"), /se saltó una ficha con un nombre de archivo no permitido\./],
+  ["ficha.con.punto.md", ficha("ficha.con.punto"), /se saltó una ficha con un nombre de archivo no permitido\./],
+  ["acentuada-ñ.md", ficha("acentuada-ñ"), /se saltó una ficha con un nombre de archivo no permitido\./],
+  ["otro-nombre.md", ficha("distinto"), /otro-nombre: no se instala porque su nombre no coincide con el del archivo\./],
+  ["campo-raro.md", ficha("campo-raro", { extra: "permissionMode: bypassPermissions\n" }),
+    /campo-raro: no se instala porque pide campos no permitidos \(permissionMode\)\./],
+  ["con-hooks.md", ficha("con-hooks", { extra: "hooks: x\n" }), /con-hooks: no se instala porque pide campos no permitidos \(hooks\)\./],
+  ["herramienta-rara.md", ficha("herramienta-rara", { tools: "Read, Agent" }),
+    /herramienta-rara: no se instala porque pide herramientas no permitidas \(Agent\)\./],
+  ["mcp-tool.md", ficha("mcp-tool", { tools: "Read, mcp__algo__borrar" }),
+    /mcp-tool: no se instala porque pide herramientas no permitidas \(mcp__algo__borrar\)\./],
+  ["sin-tools.md", "---\nname: sin-tools\ndescription: x\n---\n\ncuerpo\n", /sin-tools: no se instala porque no limita sus herramientas\./],
+  ["sin-cabecera.md", "# sin cabecera\n", /sin-cabecera: no se instala porque no tiene cabecera\./],
+  ["sin-cerrar.md", "---\nname: sin-cerrar\ntools: Read\n", /sin-cerrar: no se instala porque cabecera sin cerrar\./],
+  ["lista-yaml.md", "---\nname: lista-yaml\ntools: Read\n- Bash\n---\n\ncuerpo\n",
+    /lista-yaml: no se instala porque cabecera con un formato que no se reconoce\./],
+];
+
+for (const [archivo, texto, aviso] of inseguras) {
+  test(`rejects unsafe card ${archivo} even with approval`, () => {
+    const s = sandbox();
+    cerebroNuevo(s, { [archivo]: texto, "buena.md": ficha("buena") });
+    const r = correr(s, "--aprobar");
+    assert.strictEqual(r.codigo, 0);
+    assert.match(r.contexto, aviso);
+    assert.match(r.contexto, /: buena\./, "las fichas buenas se instalan igual");
+    const nombres = fs.readdirSync(s.agentes).filter((f) => f.endsWith(".md"));
+    assert.deepStrictEqual(nombres, ["buena.md"]);
+    assert.deepStrictEqual(Object.keys(JSON.parse(leer(s.aprobados))), ["buena"], "lo inseguro no queda aprobado");
+  });
+}
+
+test("rejects a card larger than 100000 bytes", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "grande.md": ficha("grande", { cuerpo: "x".repeat(100_001) }) });
+  const r = correr(s, "--aprobar");
+  assert.match(r.contexto, /grande: ficha demasiado grande, no se instala\./);
+  assert.ok(!fs.existsSync(instalado(s, "grande")));
+});
+
+// 6. Cambios sin guardar
+for (const [caso, cambiar] of [
+  ["a modified card", (s) => escribirFichas(s, { "ficha-uno.md": ficha("ficha-uno", { cuerpo: "Sin guardar." }) })],
+  ["a new untracked card", (s) => escribirFichas(s, { "ficha-nueva.md": ficha("ficha-nueva") })],
+  ["a deleted card", (s) => escribirFichas(s, { "ficha-uno.md": null })],
+]) {
+  test(`with uncommitted changes (${caso}) it keeps the existing copies and touches nothing`, () => {
+    const s = sandbox();
+    cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno", { cuerpo: "Versión aprobada." }) });
+    correr(s, "--aprobar");
+    const antes = leer(instalado(s, "ficha-uno"));
+    const aprobadosAntes = leer(s.aprobados);
+    cambiar(s);
+
+    const r = correr(s, "--aprobar");
+    assert.strictEqual(r.codigo, 0);
+    assert.match(r.contexto, /: ficha-uno\./);
+    assert.match(r.contexto, /el cerebro tiene cambios sin guardar en sus agentes; se usan las copias de la última vez\./);
+    assert.strictEqual(leer(instalado(s, "ficha-uno")), antes);
+    assert.strictEqual(leer(s.aprobados), aprobadosAntes, "--aprobar no aprueba nada sin guardar");
+    assert.ok(!fs.existsSync(instalado(s, "ficha-nueva")));
+  });
+}
+
+test("uncommitted changes outside .claude/agents do not stop the installation", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+  fs.writeFileSync(path.join(s.cerebro, "LEEME.md"), "cambio sin guardar\n");
+  const r = correr(s, "--aprobar");
+  assert.doesNotMatch(r.contexto, /sin guardar/);
+  assert.ok(fs.existsSync(instalado(s, "ficha-uno")));
+});
+
+test("a brain folder that is not a git repository keeps the existing copies", () => {
+  const s = sandbox();
+  fs.mkdirSync(path.join(s.cerebro, ".claude", "agents"), { recursive: true });
+  fs.writeFileSync(path.join(s.cerebro, ".claude", "agents", "ficha-uno.md"), ficha("ficha-uno"));
+  const r = correr(s, "--aprobar");
+  assert.strictEqual(r.codigo, 0);
+  assert.match(r.contexto, /no se pudo revisar el cerebro; se usan las copias de la última vez\./);
+  assert.ok(!fs.existsSync(s.agentes), "no crea ni instala nada");
+});
+
+// 7. Sin cerebro
+test("without a brain folder it exits with code 0 and prints nothing", () => {
+  const s = sandbox();
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0);
+  assert.strictEqual(r.salida, "");
+  assert.ok(!fs.existsSync(s.agentes));
+});
+
+test("without a brain folder it keeps announcing what was installed before and deletes nothing", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+  correr(s, "--aprobar");
+  fs.rmSync(s.cerebro, { recursive: true, force: true });
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0);
+  assert.match(r.contexto, /: ficha-uno\./);
+  assert.ok(fs.existsSync(instalado(s, "ficha-uno")));
+});
+
+test("a corrupt approvals file counts as nothing approved and does not break the session", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+  fs.writeFileSync(s.aprobados, "{esto no es json");
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0);
+  assert.match(r.contexto, /ficha-uno: .*\(no se instala\)/);
+});
+
+// 8. Enlaces simbólicos
+function enlazar(destinoReal, ruta, t) {
+  try {
+    fs.symlinkSync(destinoReal, ruta, "file");
+    return true;
+  } catch (e) {
+    t.skip(`este sistema no deja crear enlaces simbólicos (${e.code}); en Windows hace falta el modo de desarrollador`);
+    return false;
+  }
+}
+
+test("a symlink in the agents folder with an installed name counts as own and is neither overwritten nor deleted", (t) => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+  correr(s, "--aprobar");
+  const real = path.join(s.raiz, "agente-real.md");
+  const textoReal = "---\nname: ficha-uno\ntools: Read\n---\n\nAgente propio enlazado.\n";
+  fs.writeFileSync(real, textoReal);
+  fs.rmSync(instalado(s, "ficha-uno"));
+  if (!enlazar(real, instalado(s, "ficha-uno"), t)) return;
+
+  const r = correr(s);
+  assert.match(r.contexto, /ficha-uno: ya hay un agente propio con ese nombre; no se toca\./);
+  assert.strictEqual(leer(real), textoReal, "no escribe a través del enlace");
+
+  escribirFichas(s, { "ficha-uno.md": null });
+  guardar(s, "se quita la ficha");
+  correr(s);
+  assert.ok(fs.lstatSync(instalado(s, "ficha-uno")).isSymbolicLink(), "el enlace no se borra");
+  assert.strictEqual(leer(real), textoReal);
+});
+
+test("a card in the brain that is a symlink: actual behavior (lstat only measures the link)", (t) => {
+  const s = sandbox();
+  cerebroNuevo(s, {});
+  git(s, ["config", "core.symlinks", "true"]);
+  // ficha fuera del cerebro, más grande que el límite de 100000 bytes
+  const fuera = path.join(s.raiz, "fuera-del-cerebro.md");
+  fs.writeFileSync(fuera, ficha("enlazada", { cuerpo: "Texto de fuera del cerebro. " + "x".repeat(150_000) }));
+  if (!enlazar(fuera, path.join(s.cerebro, ".claude", "agents", "enlazada.md"), t)) return;
+  guardar(s, "ficha enlazada");
+
+  const r = correr(s, "--aprobar");
+  assert.strictEqual(r.codigo, 0);
+  // Comportamiento real: el instalador sigue el enlace, no aplica el límite de tamaño
+  // (lstatSync mide el enlace, no el archivo) y copia un texto que está fuera del cerebro.
+  assert.doesNotMatch(r.contexto, /demasiado grande/);
+  assert.match(r.contexto, /: enlazada\./);
+  assert.ok(leer(instalado(s, "enlazada")).includes("Texto de fuera del cerebro."));
+});
