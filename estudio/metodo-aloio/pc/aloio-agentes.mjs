@@ -40,6 +40,12 @@ function salir(instalados) {
   process.exit(0);
 }
 
+/** Escribe y renombra: un corte nunca deja el archivo a medias (segundo revisor, 2026-11-05). */
+function guardar(ruta, datos) {
+  writeFileSync(ruta + ".tmp", JSON.stringify(datos, null, 1));
+  renameSync(ruta + ".tmp", ruta);
+}
+
 function git(args) {
   return execFileSync("git", ["-C", cerebro, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 8000 }).trim();
 }
@@ -87,7 +93,7 @@ if (!existsSync(origen)) salir(instaladosAntes);
 // limpio y llevaría a leer (y a aprobar a ciegas) fichas de otra carpeta (ANBU 9, 2026-11-05)
 try {
   const enlace = [join(cerebro, ".claude"), origen].some((ruta) => lstatSync(ruta).isSymbolicLink());
-  if (enlace || !realpathSync(origen).startsWith(realpathSync(cerebro) + sep)) {
+  if (enlace || !realpathSync.native(origen).startsWith(realpathSync.native(cerebro) + sep)) {
     avisos.push("la carpeta de agentes del cerebro es un enlace o queda fuera del cerebro; se usan las copias de la última vez.");
     salir(instaladosAntes);
   }
@@ -162,18 +168,17 @@ try {
   // la aprobación se guarda antes de instalar: si no se puede guardar, no se instala nada (ANBU 4, 2026-11-05)
   if (aprobar) {
     mkdirSync(dirname(aprobadosRuta), { recursive: true });
-    writeFileSync(aprobadosRuta + ".tmp", JSON.stringify(aprobados, null, 1)); // un corte nunca deja el archivo a medias
-    renameSync(aprobadosRuta + ".tmp", aprobadosRuta);
+    guardar(aprobadosRuta, aprobados);
   }
   // el registro se guarda antes de las copias: si una falla a mitad, las ya escritas siguen siendo suyas
-  writeFileSync(registro, JSON.stringify([...new Set([...previos, ...instalados])], null, 1));
+  guardar(registro, [...new Set([...previos, ...instalados])]);
   for (const [dst, contenido] of escrituras) writeFileSync(dst, contenido);
   // borra solo lo que este programa instaló antes y ya no está en el cerebro
   for (const nombre of previos) {
     const dst = join(destino, `${nombre}.md`);
     if (!instalados.includes(nombre) && existsSync(dst) && !lstatSync(dst).isSymbolicLink()) unlinkSync(dst);
   }
-  writeFileSync(registro, JSON.stringify(instalados, null, 1));
+  guardar(registro, instalados);
   salir(instalados);
 } catch {
   avisos.push("la instalación de agentes falló a medias; revisar en la próxima sesión.");
