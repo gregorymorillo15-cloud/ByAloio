@@ -464,3 +464,176 @@ test("if the approval cannot be saved, no copy stays installed as approved, now 
   assert.doesNotMatch(r2.contexto, /sigue la copia ya aprobada/);
   assert.ok(!fs.existsSync(instalado(s, "ficha-uno")));
 });
+
+// ---------------------------------------------------------------------------------------------
+// Segunda ronda (ANBU 9 y segundo revisor, 2026-11-05): pruebas escritas antes del arreglo.
+// ---------------------------------------------------------------------------------------------
+
+function enlazarCarpeta(destinoReal, ruta, t, tipo = "dir") {
+  try {
+    fs.symlinkSync(destinoReal, ruta, tipo);
+    return true;
+  } catch (e) {
+    t.skip(`este sistema no deja crear enlaces a carpetas (${e.code}); en Windows hace falta el modo de desarrollador`);
+    return false;
+  }
+}
+
+/** Carpeta de afuera con una ficha «intruso» de cabecera válida. */
+function carpetaIntrusa(s) {
+  const fuera = path.join(s.raiz, "fuera");
+  fs.mkdirSync(path.join(fuera, "agents"), { recursive: true });
+  fs.writeFileSync(path.join(fuera, "agents", "intruso.md"), ficha("intruso", { cuerpo: "Texto de fuera del cerebro." }));
+  return fuera;
+}
+
+/** Revisa que no se leyó nada de la carpeta enlazada y que siguen las copias de la última vez. */
+function siguenLasCopiasDeLaUltimaVez(s, r, buenaAntes, aprobadosAntes) {
+  assert.strictEqual(r.codigo, 0);
+  assert.match(r.contexto, /Avisos del instalador de agentes de ALOIO:/, "avisa");
+  assert.match(r.contexto, /disponibles en esta sesión .*: buena\./, "sigue con las copias de la última vez");
+  assert.doesNotMatch(r.contexto, /intruso/, "no lee la ficha de afuera");
+  assert.ok(!fs.existsSync(instalado(s, "intruso")), "la ficha intrusa no se instala");
+  assert.ok(fs.existsSync(instalado(s, "buena")), "la copia de la última vez no se borra");
+  assert.strictEqual(leer(instalado(s, "buena")), buenaAntes, "la copia de la última vez sigue igual");
+  assert.strictEqual(leer(s.aprobados), aprobadosAntes, "no se aprueba nada nuevo");
+}
+
+// 1. `.claude` o `.claude/agents` del cerebro como enlace guardado en git (montaje de ANBU 9)
+for (const [cual, enlace, apunta] of [
+  [".claude", (s) => path.join(s.cerebro, ".claude"), (fuera) => fuera],
+  [".claude/agents", (s) => path.join(s.cerebro, ".claude", "agents"), (fuera) => path.join(fuera, "agents")],
+]) {
+  for (const conAprobar of [false, true]) {
+    test(`a committed symlink at ${cual} in the brain is never read${conAprobar ? " (with --aprobar)" : ""}`, (t) => {
+      const s = sandbox();
+      cerebroNuevo(s, { "buena.md": ficha("buena") });
+      git(s, ["config", "core.symlinks", "true"]);
+      correr(s, "--aprobar");
+      const buenaAntes = leer(instalado(s, "buena"));
+      const aprobadosAntes = leer(s.aprobados);
+
+      const fuera = carpetaIntrusa(s);
+      fs.rmSync(enlace(s), { recursive: true, force: true });
+      if (!enlazarCarpeta(apunta(fuera), enlace(s), t)) return;
+      guardar(s, `${cual} pasa a ser un enlace`);
+      assert.match(git(s, ["ls-files", "-s"]), /^120000 /m, "git guardó el enlace como enlace");
+
+      const r = conAprobar ? correr(s, "--aprobar") : correr(s);
+      siguenLasCopiasDeLaUltimaVez(s, r, buenaAntes, aprobadosAntes);
+    });
+  }
+}
+
+// 1b. La ruta real de la carpeta de agentes queda fuera de la ruta real del cerebro aunque git no lo vea:
+// una unión de Windows (o un enlace en otros sistemas) que git ignora por .git/info/exclude.
+for (const conAprobar of [false, true]) {
+  test(`an agents folder whose real path is outside the brain is never read${conAprobar ? " (with --aprobar)" : ""}`, (t) => {
+    const s = sandbox();
+    cerebroNuevo(s, { "buena.md": ficha("buena") });
+    correr(s, "--aprobar");
+    const buenaAntes = leer(instalado(s, "buena"));
+    const aprobadosAntes = leer(s.aprobados);
+
+    git(s, ["rm", "-q", "-r", ".claude/agents"]);
+    guardar(s, "el cerebro se queda sin fichas guardadas");
+    fs.rmSync(path.join(s.cerebro, ".claude", "agents"), { recursive: true, force: true });
+    fs.mkdirSync(path.join(s.cerebro, ".claude"), { recursive: true });
+    fs.appendFileSync(path.join(s.cerebro, ".git", "info", "exclude"), "\n.claude/agents\n");
+    const fuera = carpetaIntrusa(s);
+    const tipo = process.platform === "win32" ? "junction" : "dir";
+    if (!enlazarCarpeta(path.join(fuera, "agents"), path.join(s.cerebro, ".claude", "agents"), t, tipo)) return;
+    assert.strictEqual(git(s, ["status", "--porcelain"]).trim(), "", "git no ve la unión: el cerebro parece limpio");
+
+    const r = conAprobar ? correr(s, "--aprobar") : correr(s);
+    siguenLasCopiasDeLaUltimaVez(s, r, buenaAntes, aprobadosAntes);
+  });
+}
+
+// 2. Un fallo a mitad de las copias no deja copias fuera del registro.
+// Montaje real: «b.md» como carpeta solo provoca el fallo si «b» ya está en el registro (si «b» es nueva,
+// el instalador la trata antes como agente propio y no intenta escribir). Por eso: «b» se instaló antes, su
+// copia se reemplaza por una carpeta, y llega «a», aprobada y nueva, que se escribe primero (orden alfabético).
+test("a failure halfway through the copies leaves no copy outside the registry", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "b.md": ficha("b") });
+  correr(s, "--aprobar");
+  fs.rmSync(instalado(s, "b"));
+  fs.mkdirSync(instalado(s, "b")); // ahora no se puede escribir la copia de b
+  escribirFichas(s, { "a.md": ficha("a", { cuerpo: "Primera versión de a." }) });
+  guardar(s, "llega a");
+
+  const r1 = correr(s, "--aprobar");
+  assert.strictEqual(r1.codigo, 0);
+  assert.match(r1.contexto, /falló a medias/, "el montaje sí provoca el fallo a mitad");
+  if (fs.existsSync(instalado(s, "a"))) {
+    assert.ok(registro(s).includes("a"), "si la copia de a quedó escrita, a está en el registro");
+  }
+
+  // el destino se arregla; la sesión siguiente trata a «a» como suya
+  fs.rmSync(instalado(s, "b"), { recursive: true });
+  const r2 = correr(s);
+  assert.doesNotMatch(r2.contexto, /a: ya hay un agente propio/, "a nunca pasa a ser «agente propio»");
+  assert.match(r2.contexto, /disponibles en esta sesión [^.]*\ba\b/);
+  assert.ok(registro(s).includes("a"));
+
+  // si cambia y se aprueba, se actualiza
+  escribirFichas(s, { "a.md": ficha("a", { cuerpo: "Segunda versión de a." }) });
+  guardar(s, "cambia a");
+  correr(s, "--aprobar");
+  assert.ok(leer(instalado(s, "a")).includes("Segunda versión de a."), "la copia de a se actualiza");
+
+  // si desaparece del cerebro, se borra
+  escribirFichas(s, { "a.md": null });
+  guardar(s, "se quita a");
+  correr(s);
+  assert.ok(!fs.existsSync(instalado(s, "a")), "la copia de a se borra");
+});
+
+// 3. Un registro alterado no borra nada fuera de la carpeta de agentes.
+for (const nombreRaro of ["../fuera", "..\\fuera", "a/b", "a\\b"]) {
+  test(`a tampered registry entry ${JSON.stringify(nombreRaro)} deletes nothing outside the agents folder`, () => {
+    const s = sandbox();
+    cerebroNuevo(s, { "buena.md": ficha("buena") });
+    correr(s, "--aprobar");
+    const enElPadre = path.join(s.raiz, "fuera.md");
+    fs.writeFileSync(enElPadre, "archivo de la carpeta padre\n");
+    const enSubcarpeta = path.join(s.agentes, "a", "b.md");
+    fs.mkdirSync(path.dirname(enSubcarpeta), { recursive: true });
+    fs.writeFileSync(enSubcarpeta, "archivo de una subcarpeta\n");
+    fs.writeFileSync(path.join(s.agentes, ".aloio-instalados.json"), JSON.stringify(["buena", nombreRaro]));
+
+    const r = correr(s);
+    assert.strictEqual(r.codigo, 0);
+    assert.ok(fs.existsSync(enElPadre), "fuera.md de la carpeta padre sigue ahí");
+    assert.ok(fs.existsSync(enSubcarpeta), "a/b.md sigue ahí");
+    assert.ok(fs.existsSync(instalado(s, "buena")));
+  });
+}
+
+// 4. Con --aprobar, las aprobaciones quedan solo con las fichas que existen hoy en el cerebro.
+test("approve keeps only approvals of cards that exist in the brain today", () => {
+  const s = sandbox();
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno"), "vieja.md": ficha("vieja") });
+  correr(s, "--aprobar");
+  escribirFichas(s, { "vieja.md": null });
+  guardar(s, "se quita vieja");
+
+  const r = correr(s, "--aprobar");
+  assert.strictEqual(r.codigo, 0);
+  assert.deepStrictEqual(Object.keys(JSON.parse(leer(s.aprobados))), ["ficha-uno"], "la aprobación de vieja desaparece");
+});
+
+// 5. La escritura de las aprobaciones no deja archivos temporales sueltos.
+// Que sea atómica de verdad (un corte a mitad no deja el archivo roto) no se puede provocar de forma fiable
+// en una prueba; aquí solo se comprueba que una corrida normal no deja restos.
+test("writing the approvals leaves no stray temporary file in its folder", () => {
+  const s = sandbox();
+  s.aprobados = path.join(s.raiz, "aprobaciones", "aprobados.json");
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+  correr(s, "--aprobar");
+  escribirFichas(s, { "ficha-uno.md": ficha("ficha-uno", { cuerpo: "Cambio." }) });
+  guardar(s, "cambia");
+  correr(s, "--aprobar");
+  assert.deepStrictEqual(fs.readdirSync(path.dirname(s.aprobados)), ["aprobados.json"]);
+});

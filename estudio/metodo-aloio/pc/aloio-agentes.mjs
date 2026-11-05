@@ -4,9 +4,9 @@
 // (lleva un registro de lo que instaló) y, si el cerebro tiene cambios sin guardar, sigue con las copias que ya hay.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, sep } from "node:path";
 
 const cerebro = process.env.ALOIO_CEREBRO || join(homedir(), ".aloio", "cerebro"); // variables solo para probarlo
 const destino = process.env.ALOIO_AGENTES || join(homedir(), ".claude", "agents");
@@ -66,7 +66,8 @@ function cabeceraSegura(texto, nombre) {
 
 let instaladosAntes = [];
 try {
-  instaladosAntes = JSON.parse(readFileSync(registro, "utf8"));
+  // solo nombres válidos: un registro alterado («../fuera») nunca lleva a borrar fuera de la carpeta (ANBU 4, 2026-11-05)
+  instaladosAntes = JSON.parse(readFileSync(registro, "utf8")).filter((n) => typeof n === "string" && NOMBRE.test(n));
 } catch {
   // sin registro (primera vez con esta versión): son suyas solo las copias con la marca justo tras la cabecera
   if (existsSync(destino)) {
@@ -81,6 +82,19 @@ try {
 }
 
 if (!existsSync(origen)) salir(instaladosAntes);
+
+// la carpeta de agentes tiene que estar de verdad dentro del cerebro: un enlace guardado en git deja `git status`
+// limpio y llevaría a leer (y a aprobar a ciegas) fichas de otra carpeta (ANBU 9, 2026-11-05)
+try {
+  const enlace = [join(cerebro, ".claude"), origen].some((ruta) => lstatSync(ruta).isSymbolicLink());
+  if (enlace || !realpathSync(origen).startsWith(realpathSync(cerebro) + sep)) {
+    avisos.push("la carpeta de agentes del cerebro es un enlace o queda fuera del cerebro; se usan las copias de la última vez.");
+    salir(instaladosAntes);
+  }
+} catch {
+  avisos.push("no se pudo revisar la carpeta de agentes del cerebro; se usan las copias de la última vez.");
+  salir(instaladosAntes);
+}
 
 // sin red: el cerebro lo trae al día scripts/cerebro.sh de cada proyecto (D-0079), con la rama que fija el cerebro.
 // Solo se instala desde una copia limpia; con cambios sin guardar en sus agentes se quedan las copias ya instaladas.
@@ -98,6 +112,7 @@ try {
   mkdirSync(destino, { recursive: true });
   const previos = new Set(instaladosAntes.map((n) => n.toLowerCase()));
   const instalados = [];
+  if (aprobar) aprobados = {}; // con --aprobar quedan aprobadas solo las fichas que hoy están en el cerebro
   const escrituras = []; // [destino, contenido]: se escriben solo después de guardar la aprobación
   for (const archivo of readdirSync(origen).filter((f) => f.endsWith(".md"))) {
     const nombre = archivo.slice(0, -3).toLowerCase();
@@ -147,8 +162,11 @@ try {
   // la aprobación se guarda antes de instalar: si no se puede guardar, no se instala nada (ANBU 4, 2026-11-05)
   if (aprobar) {
     mkdirSync(dirname(aprobadosRuta), { recursive: true });
-    writeFileSync(aprobadosRuta, JSON.stringify(aprobados, null, 1));
+    writeFileSync(aprobadosRuta + ".tmp", JSON.stringify(aprobados, null, 1)); // un corte nunca deja el archivo a medias
+    renameSync(aprobadosRuta + ".tmp", aprobadosRuta);
   }
+  // el registro se guarda antes de las copias: si una falla a mitad, las ya escritas siguen siendo suyas
+  writeFileSync(registro, JSON.stringify([...new Set([...previos, ...instalados])], null, 1));
   for (const [dst, contenido] of escrituras) writeFileSync(dst, contenido);
   // borra solo lo que este programa instaló antes y ya no está en el cerebro
   for (const nombre of previos) {
