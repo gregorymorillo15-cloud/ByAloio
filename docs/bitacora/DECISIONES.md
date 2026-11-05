@@ -1915,3 +1915,14 @@ Gregory corrió el prompt de Gemini Deep Research (`estudio/investigaciones/2026
 2. **Ajustes de Claude:** (a) la puerta G1 no es «cero preguntas abiertas» sino «ninguna pregunta abierta cambia el producto» (las cuatro pruebas de cierre de la conversación siguen: nada abierto cambia el producto, investigar más ya no cambia decisiones, cada función con su prueba, prueba en frío); (b) se usan los nombres de documentos de ALOIO (`docs/PLAN.md`, la especificación, `CLAUDE.md`, `AGENTS.md`), no `SPEC.md` ni `PLANS.md`; (c) que el diagnóstico de 50 USD entregue las primeras piezas cambia lo que se vende: decisión aparte de Gregory (nivel 1), sin apuro; (d) el filtro lo escribió el mismo modelo que el informe: antes de fijarlo se comprueban sus datos sin fuente clara (por ejemplo, «al menos 20 pruebas de IA», los años de ISO 27701 y 42005, los límites de tamaño de `CLAUDE.md` y `AGENTS.md`).
 3. **Próxima sesión:** comprobar esas fuentes en el informe y escribir las piezas y puertas en `estudio/metodologia.md` y en las plantillas del kit.
 - **Provisional:** sí, «por ahora».
+
+## D-0184 · 2026-11-05 · Pasos 7, 8 y 9 hechos con Gemini: devueltos, fuera de `main` y cuatro reglas de cálculo
+Gregory construyó con Gemini (Antigravity) los pasos 7, 8 y 9 de la fase 2 de Ego y pidió que Claude revisara. ANBU 5, ANBU 9 y el segundo revisor con Sonnet: DEVUELTO (detalle en `docs/planes/2026-11-05-revision-pasos-7-9.md`). Gregory respondió «sí» a las recomendaciones de la IA:
+1. **La meta cuenta clientes, no pagos:** un cliente que paga anticipo y saldo cuenta una vez.
+2. **Plan con casillas fechadas y sin fecha:** se toma la más reciente entre la última fecha escrita y el último cambio del plan, y se marca «aproximada».
+3. **«Última semana» = hoy y los 6 días anteriores** (7 fechas; hoy Ego cuenta 8).
+4. **Un pago con fecha futura no cuenta para la meta** y deja su nota (sin copiar la celda).
+5. **Registro corregido:** el plan ya no dice «Kakashi APROBADO» para estos pasos: dice que se construyeron con Gemini y se devolvieron, porque en el repositorio no hay constancia de las pruebas primero ni de Kakashi (D-0145 (WEB)).
+6. **El código queda fuera de `main`** (elegido por la IA para cumplir D-0159: a `main` solo entra lo probado y aprobado): está en la rama `trabajo/2026-11-05-pasos-7-9`, junto con las pruebas de la segunda ronda del respaldo de reglas (D-0181), que esperan su arreglo. Los informes de Gemini de la etapa cero sí entran a `main`.
+7. El Word de la investigación (`investigacion de la etapa cero/`) queda solo en la PC de Gregory: su contenido ya está como texto en `estudio/investigaciones/`.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

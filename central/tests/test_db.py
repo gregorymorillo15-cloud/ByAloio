@@ -14,7 +14,6 @@ from ego.db import (
     open_db,
     save_document,
     save_document_with_findings,
-    save_light,
     search,
     set_head,
     stored_shas,
@@ -258,22 +257,3 @@ def test_deleting_a_document_deletes_its_findings(tmp_path: Path) -> None:
     )
     delete_document(conn, "cerebro", "a.md")
     assert conn.execute("SELECT source FROM findings").fetchall() == [("vivo",)]
-
-
-def test_save_light_history(tmp_path: Path) -> None:
-    from ego.traffic import Light
-
-    conn = open_db(tmp_path / "ego.sqlite")
-    light = Light(color="verde", reasons=("al día",), missing=None)
-    save_light(conn, "BestVacations", light, "2026-11-04T19:00:00")
-    rows = conn.execute("SELECT project, color, reason, computed_at FROM traffic_lights").fetchall()
-    assert rows == [("BestVacations", "verde", "al día", "2026-11-04T19:00:00")]
-
-
-def test_falta_not_saved(tmp_path: Path) -> None:
-    from ego.traffic import Light
-
-    conn = open_db(tmp_path / "ego.sqlite")
-    light = Light(color=None, reasons=(), missing="FALTA: no hay PLAN.md")
-    save_light(conn, "sin-plan", light, "2026-11-04T19:00:00")
-    assert conn.execute("SELECT COUNT(*) FROM traffic_lights").fetchone()[0] == 0

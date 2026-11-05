@@ -212,26 +212,6 @@ class GitHubClient:
         except UnicodeDecodeError:
             raise GitHubError(f"el archivo «{path}» de «{repo}» no es texto en UTF-8") from None
 
-    def last_change(self, repo: str, branch: str, path: str) -> datetime | None:
-        """Date of the latest commit touching `path` on `branch`, or None if none."""
-        if any(part in (".", "..") for part in path.split("/")):
-            raise GitHubError(f"«{path}» no es una ruta válida")
-        url = self._url(repo, f"commits?sha={_q(branch)}&path={quote(path, safe='')}&per_page=1")
-        response = self._request(repo, url, raw=False)
-        try:
-            items = json.loads(response.body)
-            if not isinstance(items, list):
-                raise ValueError
-            if not items:
-                return None
-            info = items[0]["commit"]
-            date_str = info.get("committer", {}).get("date") or info.get("author", {}).get("date")
-            if not isinstance(date_str, str):
-                raise ValueError
-            return _parse_date(date_str)
-        except (KeyError, TypeError, ValueError, AttributeError, IndexError):
-            raise _unexpected(repo) from None
-
     # -- internals ---------------------------------------------------------
 
     def _url(self, repo: str, rest: str) -> str:
