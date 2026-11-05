@@ -17,6 +17,17 @@ from ego.projects import ProjectStatus, TeamResult
 from ego.status_file import Billing, Missing
 from tests.esperados import CASES, NOW, RD, VIVO_DIR
 
+# Spanish reasons the fix must use word for word (ANBU 4, 2026-11-05). No «FALTA: » inside a
+# reason: the report adds it once (M1).
+NO_PLAN = "no hay PLAN.md"
+NO_BOXES = "plan sin casillas"
+NO_CLOSED_TASKS = "todavía no hay tareas cerradas en el plan"
+UNDATED_WITHOUT_PLAN_CHANGE = "hay tareas cerradas sin fecha y no se sabe cuándo cambió el PLAN.md"
+PLAN_CHANGE_IN_FUTURE = "la fecha del último cambio del PLAN.md está en el futuro"
+NOT_READ = "no se pudo leer en GitHub"
+NO_ESTADO = "no hay ESTADO.md"
+WAIT_IN_FUTURE = "la fecha de espera está en el futuro"
+
 
 def text_of(path: Path) -> str:
     return path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
@@ -108,7 +119,7 @@ def test_approximate_date_from_plan_change() -> None:
 
 
 def test_no_date_anywhere_is_falta() -> None:
-    """No closed tasks at all or closed tasks with no date and no plan_changed_at gives Missing."""
+    """No closed task at all gives Missing with its reason, without the «FALTA: » prefix (M1)."""
     now = datetime(2026, 11, 4, 19, 0, tzinfo=RD)
     plan_text = "### Fase 1\n- [ ] tarea abierta\n"
     status = make_status()
@@ -121,25 +132,29 @@ def test_no_date_anywhere_is_falta() -> None:
         now=now,
         tz=RD,
     )
-    assert isinstance(m.days_since_close, Missing)
-    assert "no hay tareas cerradas" in m.days_since_close.reason.lower()
+    assert m.days_since_close == Missing(NO_CLOSED_TASKS)
 
 
 def test_changes_vs_closed_7d() -> None:
-    """Out of commits_30d, only those in the last 7 calendar days count in changes_7d."""
+    """Only commits and boxes of the last week count: today and the 6 days before, 7 dates (D-0184 point 3).
+
+    Changed by ANBU 4 on 2026-11-05: it used to count 2026-10-28 (8 dates) as inside the week.
+    """
     now = datetime(2026, 11, 4, 19, 0, tzinfo=RD)
-    # 7 days window: from 2026-10-28 to 2026-11-04
+    # Week window: 2026-10-29 to 2026-11-04, both included (7 dates)
     commits = (
         Commit("sha1", datetime(2026, 11, 3, 10, 0, tzinfo=RD), "c1"),
-        Commit("sha2", datetime(2026, 10, 29, 12, 0, tzinfo=RD), "c2"),
-        Commit("sha3", datetime(2026, 10, 28, 0, 1, tzinfo=RD), "c3"),  # inside (7 days)
-        Commit("sha4", datetime(2026, 10, 27, 23, 59, tzinfo=RD), "c4"),  # outside (8 days)
+        Commit("sha2", datetime(2026, 10, 29, 0, 0, tzinfo=RD), "c2"),  # inside (6 days ago)
+        Commit("sha3", datetime(2026, 10, 28, 23, 59, tzinfo=RD), "c3"),  # outside (7 days ago)
+        Commit("sha4", datetime(2026, 10, 29, 3, 30, tzinfo=UTC), "c4"),  # 2026-10-28 23:30 in RD: outside
+        Commit("sha5", datetime(2026, 10, 27, 23, 59, tzinfo=RD), "c5"),  # outside
     )
     plan_text = (
         "### Fase 1\n"
         "- [x] tarea 1 · 2026-11-02\n"
-        "- [x] tarea 2 · 2026-10-28\n"
-        "- [x] tarea 3 · 2026-10-20\n"  # outside 7 days
+        "- [x] tarea 2 · 2026-10-29\n"  # inside (6 days ago)
+        "- [x] tarea 3 · 2026-10-28\n"  # outside (7 days ago)
+        "- [x] tarea 4 · 2026-10-20\n"  # outside
     )
     status = make_status(commits_30d=commits)
     m = compute_metrics(
@@ -151,7 +166,7 @@ def test_changes_vs_closed_7d() -> None:
         now=now,
         tz=RD,
     )
-    assert m.changes_7d == 3
+    assert m.changes_7d == 2
     assert m.closed_7d == 2
 
 
@@ -168,8 +183,7 @@ def test_unreadable_project_changes_falta() -> None:
         now=now,
         tz=RD,
     )
-    assert isinstance(m.changes_7d, Missing)
-    assert "no se pudo leer" in m.changes_7d.reason.lower()
+    assert m.changes_7d == Missing(NOT_READ)
 
 
 @pytest.mark.parametrize(
@@ -180,7 +194,13 @@ def test_unreadable_project_changes_falta() -> None:
         (RunStatus(conclusion="success", url="http://", finished_at=None), "pasan"),
         (RunStatus(conclusion="failure", url="http://", finished_at=None), "fallan"),
         (RunStatus(conclusion="timed_out", url="http://", finished_at=None), "fallan"),
+        (RunStatus(conclusion="cancelled", url="http://", finished_at=None), "fallan"),
+        (RunStatus(conclusion="startup_failure", url="http://", finished_at=None), "fallan"),
+        # D-0185 point 3: tests waiting for an approval on GitHub are not a failure
         (RunStatus(conclusion="action_required", url="http://", finished_at=None), "sin resultado claro"),
+        (RunStatus(conclusion="neutral", url="http://", finished_at=None), "sin resultado claro"),
+        (RunStatus(conclusion="skipped", url="http://", finished_at=None), "sin resultado claro"),
+        (RunStatus(conclusion="stale", url="http://", finished_at=None), "sin resultado claro"),
     ],
 )
 def test_tests_state(run: RunStatus | None, expected: TestsState) -> None:
@@ -275,8 +295,7 @@ def test_wait_future_date_is_falta() -> None:
         now=now,
         tz=RD,
     )
-    assert isinstance(m.wait_hours, Missing)
-    assert "futuro" in m.wait_hours.reason.lower()
+    assert m.wait_hours == Missing(WAIT_IN_FUTURE)
 
 
 def test_sin_plan_computes_missing_plan() -> None:
@@ -292,9 +311,8 @@ def test_sin_plan_computes_missing_plan() -> None:
         now=now,
         tz=RD,
     )
-    assert isinstance(m.days_since_close, Missing)
-    assert "no hay plan.md" in m.days_since_close.reason.lower()
-    assert isinstance(m.phase_percent, Missing)
+    assert m.days_since_close == Missing(NO_PLAN)
+    assert m.phase_percent == Missing(NO_PLAN)
     assert m.phase_name is None
 
 
@@ -336,4 +354,182 @@ def test_all_fixture_cases_match_expected() -> None:
             assert isinstance(m.billing, Missing), f"case {case} expected Missing billing"
         else:
             assert isinstance(m.billing, Billing), f"case {case} expected Billing"
-            assert expected.billing.startswith(m.billing.milestone), f"case {case} milestone mismatch"
+            shown = f"{m.billing.milestone} · {m.billing.amount} · {m.billing.due.isoformat()}"
+            assert shown == expected.billing, f"case {case} billing mismatch"
+        # M12: every strange date of the case leaves exactly one note, and no case leaves extra notes
+        assert len(m.notes) == len(expected.strange_dates), f"case {case} notes: {m.notes}"
+        for raw in expected.strange_dates:
+            assert sum(f"«{raw}»" in note for note in m.notes) == 1, f"case {case} note for {raw}"
+
+
+def test_done_boxes_without_any_date_is_its_own_falta() -> None:
+    """A2: done boxes without date and no date of the plan change is FALTA with its own reason.
+
+    It is not «todavía no hay tareas cerradas»: there are closed tasks, only their date is unknown.
+    """
+    plan_text = "### Fase 1\n- [x] tarea vieja sin fecha\n- [ ] tarea abierta\n"
+    m = compute_metrics(
+        plan_text=plan_text,
+        estado_text=None,
+        status=make_status(),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.days_since_close == Missing(UNDATED_WITHOUT_PLAN_CHANGE)
+    assert m.close_is_approximate is False
+
+
+def test_no_estado_wait_is_falta_not_nothing() -> None:
+    """A3: without ESTADO.md the wait is FALTA «no hay ESTADO.md», like the billing; never «nada»."""
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea · 2026-11-03\n",
+        estado_text=None,
+        status=make_status(),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.wait_hours == Missing(NO_ESTADO)
+    assert m.wait_what is None
+    assert m.billing == Missing(NO_ESTADO)
+
+
+def test_no_estado_wait_is_falta_for_own_product_too() -> None:
+    """A3: an own product without ESTADO.md does not know its wait either."""
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea · 2026-11-03\n",
+        estado_text=None,
+        status=make_status(),
+        kind="propio",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.wait_hours == Missing(NO_ESTADO)
+    assert m.billing == "no aplica"
+
+
+@pytest.mark.parametrize(
+    ("plan_text", "estado_text", "github_sha", "plan_changed_at"),
+    [
+        (None, None, "", None),  # no plan, no ESTADO, GitHub not read
+        (
+            "### Fase 1\nsin casillas\n",
+            "- **Esperando del cliente:** algo · desde 2026-11-05 10:00\n",
+            "a",
+            None,
+        ),
+        ("### Fase 1\n- [x] sin fecha\n", None, "a", None),
+        ("### Fase 1\n- [x] sin fecha\n", None, "a", datetime(2026, 11, 6, 10, 0, tzinfo=RD)),
+    ],
+)
+def test_reasons_never_start_with_falta(
+    plan_text: str | None, estado_text: str | None, github_sha: str, plan_changed_at: datetime | None
+) -> None:
+    """M1: the reasons of metrics.py never carry «FALTA: », or the report would say «FALTA: FALTA: …»."""
+    m = compute_metrics(
+        plan_text=plan_text,
+        estado_text=estado_text,
+        status=make_status(github_sha=github_sha),
+        kind="cliente",
+        plan_changed_at=plan_changed_at,
+        now=NOW,
+        tz=RD,
+    )
+    values = (m.days_since_close, m.phase_percent, m.changes_7d, m.wait_hours, m.billing)
+    reasons = [value.reason for value in values if isinstance(value, Missing)]
+    assert reasons, "each case must give at least one FALTA"
+    assert all(not reason.upper().startswith("FALTA") for reason in reasons), reasons
+
+
+def test_plan_without_boxes_reason() -> None:
+    """M1: the percent of a plan without boxes says «plan sin casillas», without the prefix."""
+    m = compute_metrics(
+        plan_text="### Fase 1\nsolo texto\n",
+        estado_text=None,
+        status=make_status(),
+        kind="propio",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.phase_percent == Missing(NO_BOXES)
+    assert m.days_since_close == Missing(NO_CLOSED_TASKS)
+
+
+def test_unreadable_project_tests_not_seen() -> None:
+    """M10 (D-0185 point 2): a project that could not be read has tests «no se pudo ver», not «no tiene»."""
+    m = compute_metrics(
+        plan_text=None,
+        estado_text=None,
+        status=make_status(github_sha="", tests=None),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    not_seen: str = "no se pudo ver"
+    assert m.tests == not_seen
+    # A project that was read and has no runs still says «no tiene»
+    read = compute_metrics(
+        plan_text=None,
+        estado_text=None,
+        status=make_status(tests=None),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert read.tests == "no tiene"
+
+
+@pytest.mark.parametrize(
+    ("plan_text", "plan_changed_at", "days"),
+    [
+        # The written date is old (30 days) and the plan changed later: the plan change wins
+        (
+            "### Fase 1\n- [x] con fecha · 2026-10-05\n- [x] sin fecha\n- [ ] abierta\n",
+            datetime(2026, 11, 2, 15, 0, tzinfo=RD),
+            2,
+        ),
+        # The written date is newer than the plan change: the written date wins, still approximate
+        (
+            "### Fase 1\n- [x] con fecha · 2026-11-03\n- [x] sin fecha\n- [ ] abierta\n",
+            datetime(2026, 10, 20, 9, 0, tzinfo=RD),
+            1,
+        ),
+    ],
+)
+def test_dated_and_undated_boxes_take_the_latest(
+    plan_text: str, plan_changed_at: datetime, days: int
+) -> None:
+    """D-0184 point 2 (semáforo falso 2): dated and undated boxes take the latest of the last written
+    date and the last change of the plan, marked «aproximada»."""
+    m = compute_metrics(
+        plan_text=plan_text,
+        estado_text=None,
+        status=make_status(),
+        kind="cliente",
+        plan_changed_at=plan_changed_at,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.days_since_close == days
+    assert m.close_is_approximate is True
+
+
+def test_plan_change_in_future_gives_no_negative_days() -> None:
+    """Menor: a plan change dated after now never gives negative days; it is FALTA with its reason."""
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea vieja sin fecha\n",
+        estado_text=None,
+        status=make_status(),
+        kind="cliente",
+        plan_changed_at=datetime(2026, 11, 6, 10, 0, tzinfo=RD),
+        now=NOW,
+        tz=RD,
+    )
+    assert m.days_since_close == Missing(PLAN_CHANGE_IN_FUTURE)

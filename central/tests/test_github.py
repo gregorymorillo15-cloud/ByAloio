@@ -446,3 +446,74 @@ def test_secondary_rate_limit_asks_to_wait(response: Response) -> None:
     assert "GitHub pide esperar" in message and "no es un problema de la llave" in message
     if "retry-after" in {k.lower() for k in response.headers}:
         assert "60 segundos" in message
+
+
+LAST_CHANGE_URL = f"{API}/commits?sha=main&path=docs%2FPLAN.md&per_page=1"
+
+
+@pytest.mark.parametrize(
+    "path", ["", ".", "..", "../PLAN.md", "docs/../PLAN.md", "docs/./PLAN.md", "docs/.."]
+)
+def test_last_change_rejects_bad_paths_before_any_call(path: str) -> None:
+    """M9 (ANBU 9): an empty path, «.» or «..» would ask for the last change of the whole branch."""
+    client, fake = make({})
+    with pytest.raises(GitHubError) as info:
+        client.last_change(REPO, "main", path)
+    assert f"«{path}» no es una ruta válida" in str(info.value)
+    assert fake.calls == []
+
+
+@pytest.mark.parametrize(
+    ("name", "body"),
+    [
+        ("not a list", json.dumps({"sha": "abc", "commit": {}}).encode()),
+        ("broken json", b"[{"),
+        ("not utf-8", b"\xff\xfe\x00"),
+        ("item without commit", json.dumps([{"sha": "abc"}]).encode()),
+        ("commit without dates", json.dumps([{"sha": "abc", "commit": {"message": "m"}}]).encode()),
+        ("date is not text", json.dumps([{"commit": {"committer": {"date": 5}}}]).encode()),
+        ("date is not a date", json.dumps([{"commit": {"committer": {"date": "ayer"}}}]).encode()),
+        ("item is not an object", json.dumps(["abc"]).encode()),
+    ],
+)
+def test_last_change_weird_bodies_are_spanish_errors(name: str, body: bytes) -> None:
+    """M9: every defense of last_change, with its Spanish message naming the repository."""
+    client, _ = make({LAST_CHANGE_URL: Response(200, {}, body)})
+    with pytest.raises(GitHubError) as info:
+        client.last_change(REPO, "main", "docs/PLAN.md")
+    assert str(info.value) == "respuesta inesperada de GitHub en «aloio/cerebro»", name
+    assert FAKE_TOKEN not in repr(info.value)
+
+
+def test_last_change_uses_author_date_when_no_committer() -> None:
+    """M9: without a committer date it takes the author date."""
+    payload = [{"sha": "abc", "commit": {"author": {"date": "2026-10-31T12:00:00Z"}}}]
+    client, _ = make({LAST_CHANGE_URL: ok(payload)})
+    assert client.last_change(REPO, "main", "docs/PLAN.md") == datetime(2026, 10, 31, 12, 0, tzinfo=UTC)
+
+
+@pytest.mark.parametrize(
+    ("response", "expected"),
+    [
+        (Response(401, {}, b"{}"), "vencida"),
+        (Response(403, {}, b"{}"), "permiso"),
+        (Response(404, {}, b"{}"), "permiso"),
+        (Response(403, RATE, b"{}"), "límite"),
+        (Response(500, {}, b"{}"), "500"),
+        (None, "sin conexión"),
+    ],
+)
+def test_last_change_errors_are_spanish_and_name_the_repo(response: Response | None, expected: str) -> None:
+    """M9: the error test of last_change also looks at the Spanish and the repository, like the others."""
+    if response is None:
+        client = GitHubClient(Secret(FAKE_TOKEN), ConnectionDownTransport())
+    else:
+        client, _ = make({LAST_CHANGE_URL: response})
+    with pytest.raises(GitHubError) as info:
+        client.last_change(REPO, "main", "docs/PLAN.md")
+    message = str(info.value)
+    assert expected in message
+    if response is not None:
+        assert "aloio/cerebro" in message
+    assert FAKE_TOKEN not in message
+    assert FAKE_TOKEN not in repr(info.value)

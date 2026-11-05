@@ -148,3 +148,18 @@ def test_clean_keeps_word_breaks() -> None:
     from ego.report import clean
 
     assert " ".join(clean("foo\nbar baz\x1b[31m").split()) == "foo bar baz[31m"
+
+
+def test_action_required_is_unclear_not_failing() -> None:
+    """M3 (D-0185 point 3): tests waiting for an approval on GitHub say «sin resultado claro»."""
+    waiting = project(name="Reels", tests=RunStatus("action_required", "u", NOW))
+    text = render_report(reports(), [waiting], [], now=NOW)
+    assert "pruebas de GitHub: sin resultado claro" in text
+    assert "fallan" not in text
+
+
+def test_old_failed_list_is_gone() -> None:
+    """M3 (D-0185 point 3): the old list `FAILED` of report.py is deleted; the rule lives in metrics.py."""
+    from ego import report
+
+    assert not hasattr(report, "FAILED")

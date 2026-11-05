@@ -7,8 +7,11 @@ no client names or money figures leaked in notes/logs).
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
+
+import pytest
 
 from ego.goals import (
     Goal,
@@ -32,10 +35,33 @@ from tests.esperados import (
 FIXTURE_CLAUDE = BRAIN_DIR / "CLAUDE.md"
 FIXTURE_CLIENTES = BRAIN_DIR / "clientes" / "README.md"
 REAL_CLAUDE = Path(__file__).resolve().parents[2] / "CLAUDE.md"
+TODAY = NOW.date()  # 2026-11-04
+
+# Spanish notes and reasons the fix must use word for word (ANBU 4, 2026-11-05). A note never copies a
+# cell of the table: it says the row number (ANBU 9 medio 1, D-0184 point 4).
+BAD_DATE_NOTE = "la fila {} de clientes pagados no tiene una fecha de pago válida (no se cuenta)"
+INCOMPLETE_NOTE = "la fila {} de clientes pagados está incompleta (no se cuenta)"
+FUTURE_NOTE = "la fila {} de clientes pagados tiene una fecha de pago en el futuro (no se cuenta)"
+NO_DATE_COLUMN = "la tabla de clientes pagados no tiene la columna «Fecha de pago»"
+GOAL_PART_NOT_UNDERSTOOD = "la línea de metas en CLAUDE.md tiene una parte que no se entiende"
+HEADER = "## Clientes pagados\n\n| Cliente | Proyecto | Fecha de pago | Monto (USD) |\n|---|---|---|---|\n"
+
+
+def notes_on(readme: str | None, test_mode: bool = False) -> tuple[str, ...]:
+    """paid_notes with today's date: a payment dated after today leaves a note (D-0184 point 4).
+
+    The keyword `today` is new in the fix; it is called through a loose type until it exists.
+    """
+    call: Callable[..., tuple[str, ...]] = paid_notes
+    return call(readme, test_mode=test_mode, today=TODAY)
 
 
 def test_goals_from_claude_md() -> None:
-    """The real line from CLAUDE.md gives the three goals with their deadlines."""
+    """The real line from CLAUDE.md gives the three goals with their deadlines.
+
+    It reads the real `CLAUDE.md` of the brain on purpose: if Gregory rewrites the goals line in a way
+    Ego no longer understands, this test fails the same day instead of Ego going quiet.
+    """
     fixture_text = FIXTURE_CLAUDE.read_text(encoding="utf-8")
     goals = parse_goals(fixture_text)
     assert not isinstance(goals, Missing)
@@ -162,9 +188,10 @@ def test_bad_payment_date_not_counted() -> None:
     for bad in BAD_PAYMENT_DATES:
         assert all(p.strftime("%Y-%m-%d") != bad for p in paid)
 
-    notes = paid_notes(text, test_mode=False)
-    assert len(notes) == 1
-    assert "2026-02-30" in notes[0]
+    # Changed by ANBU 4 on 2026-11-05: the note no longer copies the cell «2026-02-30»; it says the row
+    # (ANBU 9 medio 1, D-0184 point 4). The bad date is the third row of the fixture table.
+    notes = notes_on(text)
+    assert notes == (BAD_DATE_NOTE.format(3),)
 
     # ANBU 9 security/privacy check: no client names or money figures in notes
     assert "Mueblería" not in notes[0]
@@ -172,16 +199,15 @@ def test_bad_payment_date_not_counted() -> None:
     assert "450" not in notes[0]
 
     # In test mode or None, paid_notes returns empty tuple
-    assert paid_notes(text, test_mode=True) == ()
-    assert paid_notes(None, test_mode=False) == ()
-    assert paid_notes("Sin tabla", test_mode=False) == ()
+    assert notes_on(text, test_mode=True) == ()
+    assert notes_on(None) == ()
+    assert notes_on("Sin tabla") == ()
 
-    # Incomplete row with fewer than 3 cells
-    incomplete_table = "## Clientes pagados\n\n| Cliente | Proyecto |\n|---|---|\n| Solo dos | columnas |\n"
+    # Incomplete row: fewer cells than the header. Changed by ANBU 4 on 2026-11-05: the table keeps
+    # its «Fecha de pago» header (M7: a table without it is FALTA, see test_table_without_date_column).
+    incomplete_table = HEADER + "| Solo dos | columnas |\n"
     assert paid_clients(incomplete_table, test_mode=False) == ()
-    inc_notes = paid_notes(incomplete_table, test_mode=False)
-    assert len(inc_notes) == 1
-    assert "incompleta" in inc_notes[0]
+    assert notes_on(incomplete_table) == (INCOMPLETE_NOTE.format(1),)
 
     # Table without separator is Missing
     no_sep = "## Clientes pagados\n\n| Cliente | Proyecto | Fecha | Monto |\n| A | B | 2026-11-01 | 100 |\n"
@@ -213,3 +239,117 @@ def test_goal_progress_edge_cases() -> None:
     progress = goal_progress((g,), (date(2026, 11, 20), date(2026, 11, 26)), NOW.date())
     assert not isinstance(progress, Missing)
     assert progress[0].achieved is False  # Only 1 on time, needs 2
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "- **Meta:** 1 cliente pagado antes del 25-nov-2026, 3 antes del 24-ene-2027"
+        " y 5 clientes para marzo de 2027.",
+        "- **Meta:** 1 cliente pagado antes del 25-nov-2026, 3 antes del 24-ene-2027"
+        " y 5 antes de abril de 2027.",
+        "- **Meta:** 1 cliente pagado antes del 25-nov-2026 y además 10 diagnósticos al mes.",
+    ],
+)
+def test_goals_line_with_a_part_not_understood_is_falta(line: str) -> None:
+    """M6: if one part of the goals line is not understood, the whole line is FALTA; a goal is never
+    lost in silence."""
+    assert parse_goals(line) == Missing(GOAL_PART_NOT_UNDERSTOOD)
+
+
+def test_goals_line_without_final_period_still_reads() -> None:
+    """M6: the check for parts not understood does not reject the line as it is written today."""
+    line = (
+        "- **Meta:** 1 cliente pagado antes del 25-nov-2026, 3 antes del 24-ene-2027"
+        " y 5 antes del 26-abr-2027"
+    )
+    assert parse_goals(line) == (
+        Goal(clients=1, deadline=date(2026, 11, 25)),
+        Goal(clients=3, deadline=date(2027, 1, 24)),
+        Goal(clients=5, deadline=date(2027, 4, 26)),
+    )
+
+
+def test_goal_counts_clients_not_payments() -> None:
+    """D-0184 point 1: a client that paid the advance and the balance counts once, from its first payment."""
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas en línea | 2026-10-15 | 300 |\n"
+        + "| Ferretería Tornillo Ejemplo | Inventario | 2026-10-20 | 1,200 |\n"
+        + "| Repostería Dulce Ejemplo | Reservas en línea | 2026-11-03 | 300 |\n"
+    )
+    paid = paid_clients(table, test_mode=False)
+    assert not isinstance(paid, Missing)
+    assert sorted(paid) == [date(2026, 10, 15), date(2026, 10, 20)]
+    goals = (Goal(clients=2, deadline=date(2026, 11, 25)), Goal(clients=3, deadline=date(2026, 11, 25)))
+    progress = goal_progress(goals, paid, TODAY)
+    assert not isinstance(progress, Missing)
+    assert [p.achieved for p in progress] == [True, False]
+
+
+def test_future_payment_not_counted_and_noted() -> None:
+    """M8 (D-0184 point 4): a payment dated after today does not count for a goal and leaves its note,
+    without copying the cell. A payment dated today counts."""
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas en línea | 2026-11-20 | 600 |\n"
+        + "| Ferretería Tornillo Ejemplo | Inventario | 2026-11-04 | 1,200 |\n"
+    )
+    paid = paid_clients(table, test_mode=False)
+    assert not isinstance(paid, Missing)
+    goals = (Goal(clients=1, deadline=date(2026, 11, 25)), Goal(clients=2, deadline=date(2026, 11, 25)))
+    progress = goal_progress(goals, paid, TODAY)
+    assert not isinstance(progress, Missing)
+    assert [p.achieved for p in progress] == [True, False]
+    assert notes_on(table) == (FUTURE_NOTE.format(1),)
+
+
+def test_future_payment_alone_does_not_reach_the_goal() -> None:
+    """M8: the only payment, dated in the future, leaves the first goal not reached."""
+    progress = goal_progress((Goal(clients=1, deadline=date(2026, 11, 25)),), (date(2026, 11, 20),), TODAY)
+    assert not isinstance(progress, Missing)
+    assert progress[0].achieved is False
+
+
+def test_shifted_rows_leave_notes_without_copying_cells() -> None:
+    """ANBU 9 medio 1 / ANBU 5 M5: rows written out of place leave notes with their row number; the note
+    never copies an amount, an ID number, a name or a date from the table."""
+    cedula = "000" + "-0000000-" + "0"  # made-up ID number in the date column
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas en línea | 2026-10-15 | 600 |\n"
+        + "| Mueblería Caoba Ejemplo | 2026-11-01 | 450 |\n"  # Proyecto left out: one cell short
+        + "| Ferretería Tornillo Ejemplo |  | 1,200 | 2026-11-03 |\n"  # empty Proyecto, cells shifted
+        + f"| Colmado Ejemplo | Ventas | {cedula} | 300 |\n"
+    )
+    assert paid_clients(table, test_mode=False) == (date(2026, 10, 15),)
+    notes = notes_on(table)
+    assert notes == (INCOMPLETE_NOTE.format(2), BAD_DATE_NOTE.format(3), BAD_DATE_NOTE.format(4))
+    joined = " ".join(notes)
+    for leaked in ("450", "1,200", cedula, "2026-11-01", "Mueblería", "Ferretería", "Colmado", "«"):
+        assert leaked not in joined
+
+
+def test_payment_date_found_by_header() -> None:
+    """M7: the payment date is found by its header «Fecha de pago», not always in the third column."""
+    table = (
+        "## Clientes pagados\n\n"
+        "| Fecha de pago | Cliente | Proyecto | Monto (USD) |\n|---|---|---|---|\n"
+        "| 2026-10-15 | Repostería Dulce Ejemplo | Reservas en línea | 600 |\n"
+        "| 2026-11-03 | Ferretería Tornillo Ejemplo | Inventario | 1,200 |\n"
+    )
+    paid = paid_clients(table, test_mode=False)
+    assert not isinstance(paid, Missing)
+    assert sorted(paid) == [date(2026, 10, 15), date(2026, 11, 3)]
+    assert notes_on(table) == ()
+
+
+def test_table_without_date_column_is_falta() -> None:
+    """M7: a table without the «Fecha de pago» column is FALTA, never a count of 0."""
+    table = (
+        "## Clientes pagados\n\n"
+        "| Cliente | Proyecto | Monto (USD) |\n|---|---|---|\n"
+        "| Repostería Dulce Ejemplo | Reservas en línea | 600 |\n"
+    )
+    assert paid_clients(table, test_mode=False) == Missing(NO_DATE_COLUMN)
+    assert notes_on(table) == ()
