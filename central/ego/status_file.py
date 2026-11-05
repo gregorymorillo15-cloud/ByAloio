@@ -7,14 +7,18 @@ What is not understood gives `Missing` with its reason in Spanish, never a suppo
 an exception. The template hint `_(…)_` at the end of a line is ignored (D-0165 point 1); lines inside
 code blocks are examples and are ignored, as in `plan.py`. The same line written twice counts once
 when it reads the same. The amount must look like a figure with an optional currency and is kept
-exactly as written: Ego shows it and never computes with it (D-0165 point 2). No reason repeats an
-amount. A wait dated in the future is returned as it is: step 7 checks it (D-0165 point 4).
+exactly as written: Ego shows it and never computes with it (D-0165 point 2). No billing reason
+repeats an amount. A wait dated in the future is returned as it is: step 7 checks it (D-0165 point 4).
 
 A line with its label longer than `MAX_LINE_LENGTH` gives FALTA before any other reading, so a
 hostile line never slows the reading (ANBU 9). The template hint cut on both sides (it still says
 `AAAA-MM-DD` or `ejemplo:`) gives FALTA, never the template's own example. A milestone that starts
-with the word «falta», in any writing, gives FALTA (D-0171 point 1); the reason of a bad wait date
-copies what was written only when it looks like a short date (D-0171 point 2).
+with the word «falta», in any writing, gives FALTA (D-0171 point 1). The reason of a bad wait date
+copies the whole written line, so Gregory sees the context, even if it carries an amount or a cédula
+(D-0177, risk accepted by Gregory). Every written text that reaches a reason or `ClientWait.what`
+is cleaned first (D-0177 point 4): hidden, control, text-direction and invisible-mark characters
+go away (the bad-date reason says so); at most two marks per letter; its « » “ ” become ‹ › so it never
+closes Ego's own quote. A «qué» with no letter or figure once cleaned gives FALTA.
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
+from types import MappingProxyType
 from typing import Literal
 
 from ego.plan import next_fence
@@ -31,8 +36,32 @@ WAIT_LABEL = "Esperando del cliente"
 BILLING_LABEL = "Próximo cobro (solo clientes)"
 
 MAX_LINE_LENGTH = 500
-_DATE_CHARS = frozenset("0123456789 -:")
-_MAX_SHOWN_DATE = 20
+# In a copied line (D-0177): controls and line breaks become a space; hidden and unassigned go away.
+_BREAKING = frozenset({"Cc", "Zl", "Zp"})
+_HIDDEN_IN_COPY = frozenset({"Cf", "Co", "Cs", "Cn"})
+# Marks that draw nothing: variation selectors (they can hide a text only the AI reads), the
+# grapheme joiner and the Khmer and Mongolian invisible ones (ANBU 9, 2026-11-05).
+_INVISIBLE_MARKS = frozenset(
+    map(
+        chr,
+        [
+            *range(0xFE00, 0xFE10),
+            *range(0xE0100, 0xE01F0),
+            0x034F,
+            0x17B4,
+            0x17B5,
+            *range(0x180B, 0x180E),
+            0x180F,
+        ],
+    )
+)
+_MARKS = frozenset({"Mn", "Me"})
+_MAX_MARKS = 2
+# « » “ ” and the look-alikes ≪ ≫ 《 》 (ANBU 9): they never close Ego's own quote.
+_OPENING_QUOTES = ("«", "“", chr(0x226A), chr(0x300A))
+_CLOSING_QUOTES = ("»", "”", chr(0x226B), chr(0x300B))
+_QUOTES = MappingProxyType({**dict.fromkeys(_OPENING_QUOTES, "‹"), **dict.fromkeys(_CLOSING_QUOTES, "›")})
+_HIDDEN_NOTE = "; la línea traía caracteres ocultos que se quitaron"
 # The last «· desde» separates the date; a «·» inside the «qué» stays in it.
 _WAIT_RE = re.compile(r"^(.*)·[ \t]*desde\b[ \t]*(.*)$", re.IGNORECASE)
 _WAIT_SINCE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})[ \t]+([0-9]{1,2}):([0-9]{2})$", re.ASCII)
@@ -143,11 +172,33 @@ def _is_falta(text: str) -> bool:
     return _FALTA_RE.match(plain[start:]) is not None or "FALTA" in letters
 
 
-def _shown_date(since: str) -> str:
-    """What a wait reason may copy: only a short text that looks like a date (D-0171 point 2)."""
-    if since and len(since) <= _MAX_SHOWN_DATE and set(since) <= _DATE_CHARS:
-        return f"dice «{since}»"
-    return "lo escrito no parece una fecha"
+def _cleaned(value: str) -> tuple[str, bool]:
+    """Written text made safe to show (D-0177 point 4), and whether something hidden was taken out.
+
+    NFC first, so a Spanish accent written apart stays on its letter. A control or line-break
+    character becomes a space; a hidden, direction, unassigned or invisible-mark one goes away; a
+    letter keeps at most `_MAX_MARKS` marks on it; the quotes « » “ ” become ‹ › so the copy never
+    closes Ego's own quote; spaces are single. Tabs count as spaces, not as hidden characters."""
+    shown: list[str] = []
+    hidden = False
+    marks = 0
+    for char in unicodedata.normalize("NFC", value):
+        category = unicodedata.category(char)
+        if char == "\t":
+            shown.append(" ")
+        elif category in _BREAKING:
+            shown.append(" ")
+            hidden = True
+        elif category in _HIDDEN_IN_COPY or char in _FILLERS or char in _INVISIBLE_MARKS:
+            hidden = True
+        elif category in _MARKS:
+            marks += 1
+            if marks <= _MAX_MARKS:
+                shown.append(char)
+        else:
+            marks = 0
+            shown.append(_QUOTES.get(char, char))
+    return " ".join("".join(shown).split()), hidden
 
 
 def _one[T](results: list[T], label: str) -> T | Missing:
@@ -177,23 +228,25 @@ def _wait(value: str, tz: timezone) -> ClientWait | None | Missing:
     if found is None:
         return Missing(reason="lo que se espera del cliente no tiene la forma «qué · desde AAAA-MM-DD HH:MM»")
     what, since = found.group(1).strip(), found.group(2).strip()
-    if not what:
+    shown_what = _cleaned(what)[0]
+    if not any(char.isalnum() for char in shown_what):
         return Missing(reason="falta qué se espera del cliente antes de «· desde»")
     if _plain(what).casefold() == "nada":
         return Missing(reason="la línea «Esperando del cliente» dice «nada» y a la vez una fecha")
     when = _WAIT_SINCE_RE.match(since)
     if when is None:
-        shown = _shown_date(since)
-        return Missing(reason=f"la fecha de la espera no tiene la forma AAAA-MM-DD HH:MM ({shown})")
+        shown, hidden = _cleaned(value)
+        reason = f"la fecha de la espera no tiene la forma AAAA-MM-DD HH:MM (la línea dice «{shown}»)"
+        return Missing(reason=reason + (_HIDDEN_NOTE if hidden else ""))
     year, month, day, hour, minute = (int(part) for part in when.groups())
     try:
         start = datetime(year, month, day, hour, minute, tzinfo=tz)
     except ValueError:
-        return Missing(reason=f"la fecha de la espera no existe (dice «{since}»)")
+        return Missing(reason=f"la fecha de la espera no existe (dice «{_cleaned(since)[0]}»)")
     is_example = _plain(what).casefold() == _TEMPLATE_WAIT_WHAT
     if is_example and (year, month, day, hour, minute) == _TEMPLATE_WAIT_SINCE:
         return Missing(reason="la línea «Esperando del cliente» es el ejemplo de la plantilla")
-    return ClientWait(what=" ".join(what.split()), since=start)
+    return ClientWait(what=shown_what, since=start)
 
 
 def parse_billing(text: str) -> Billing | Literal["no aplica"] | Missing:

@@ -2,6 +2,7 @@
 name: anbu-15-documentador
 description: "ANBU 15, Documentador del departamento de Construcción de ALOIO (jefe Kakashi). Usar al cerrar una tarea o una sesión de código para dejar al día la bitácora del método ALOIO (ESTADO, ERRORES, DECISIONES, diario con su línea de agentes, historia), la sección «Para el cerebro» y la documentación que cambió con el código. No toca los documentos del cerebro: los propone."
 tools: Read, Grep, Glob, Write, Edit
+model: opus
 ---
 
 <!--

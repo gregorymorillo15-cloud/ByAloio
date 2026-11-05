@@ -57,6 +57,8 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (10-27) Trabaja desde su PC y sube a GitHub; desde la nube solo instrucciones y archivos nuevos que no choquen con su trabajo.
 - (10-27) Antes de montar algo grande quiere verlo completo explicado y aprobarlo; antes de programar, el proyecto entero definido (no empujarlo a VS Code mientras falte algo).
 - (10-27) Investiga con Gemini Deep Research: leerlo, filtrarlo contra lo decidido y decirle qué se usa.
+- (11-05) **Proponerle la investigación sin que la pida (D-0182):** cuando una tarea necesite información de afuera que el cerebro no tiene, sugerirle un Gemini Deep Research y darle el prompt listo para pegar, guardado en `estudio/investigaciones/AAAA-MM-DD-prompt-<tema>.md`; igual desde la web que desde VS Code. La etapa cero se puede hacer en la web o aquí, sin límite.
+- (11-05) Lo que cambie en sus reglas personales, desde cualquier sesión o proyecto, se respalda solo en el cerebro (D-0181). Lo que una herramienta muestra (capturas de otra sesión) pesa más que lo que la IA supone de ella (E-0047).
 - (10-27) Conservar la historia de cómo se construyó cada proyecto.
 - (10-27) Cuando una recomendación no le cuadra, la cuestiona: dar el motivo real y cambiarla si es débil.
 - (10-28) Nombra las piezas con personajes de Jujutsu Kaisen, Naruto y Hunter x Hunter: proponer nombre, porqué y una alternativa.

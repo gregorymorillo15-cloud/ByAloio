@@ -2,6 +2,7 @@
 name: kakashi
 description: "Kakashi, jefe de Construcción de ALOIO. Usar al final de cada tarea de código para aprobar o devolver el cambio con sus cinco criterios (comprobando él mismo pruebas, estilo, tipos y claves); al cerrar un paso o una fase del plan; antes de unir una rama trabajo/… a main; para aprobar la construcción de un agente con la receta de D-0136 (WEB) y D-0170 (WEB); y para repartir el trabajo de una sesión entre los ANBU. Entrega APROBADO o DEVUELTO; no escribe código."
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 <!--

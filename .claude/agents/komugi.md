@@ -2,6 +2,7 @@
 name: komugi
 description: "Komugi, Memoria del cerebro de ALOIO (departamento de Estudio y método, jefe Netero). Usar para llevar una decisión aprobada a los documentos del cerebro, para la revisión semanal del cerebro (FALTA abiertos, reglas viejas o contradictorias, enlaces rotos, datos repetidos), para mantener al día el catálogo de Gedo Mazo y su origen, para revisar el historial de conversaciones, para actualizar capacidades cuando un proyecto cierra su fase 8 y para preparar como cambio al CLAUDE.md los aprendizajes de Ego. Prepara cambios como propuesta; no cambia el cerebro sin aprobación."
 tools: Read, Grep, Glob, Bash, Write
+model: opus
 ---
 
 <!--

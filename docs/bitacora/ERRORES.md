@@ -10,6 +10,7 @@ _Causas que se han repetido 2 o más veces._
 - **Antes de decir que algo falta o de proponer, revisar todas las fuentes del cerebro y de Gedo Mazo** (E-0009, E-0019 (WEB)). Buscar en `INDICE.md` y en `gedo-mazo/` antes de escribir FALTA o «el cerebro no dice».
 - **Caracteres invisibles, barras invertidas y tabuladores nunca se cambian con `sed` ni con un `heredoc` de Bash** (E-0039, E-0040, E-0042). En el `sed` de GNU, `\u` pone en mayúscula la letra siguiente («Feff»), y un `heredoc` puede cambiar las barras dobles. **Las herramientas de escritura y edición del agente también convierten una forma «barra u XXXX» en el carácter real** (E-0042): un carácter invisible o de fin de línea queda escrito tal cual en el código. Para esos cambios se usa un programa que construya el carácter con números (`chr(…)` en Python, `String.fromCharCode(…)` en JavaScript) y, para dejar la forma visible en un archivo, el programa de `scratchpad` que reemplaza cada invisible por su forma escrita. Después se comprueba con `grep` o con las pruebas.
 - **En SkillSpector manda la cobertura, no solo el riesgo** (E-0011, E-0044 y el `raise` largo con tilde del paso de Ego). Un encabezado con dos puntos sin comillas, un ejemplo de código con llaves y expresión regular o una línea larga con tilde dejan el texto sin leer y el riesgo sale en 0. Se mira siempre «revisó el … %»; si no es 100 %, se parte el archivo en copias para encontrar la línea y el ejemplo se escribe con palabras. Lo mismo con el filtro del examinador: los nombres de código con punto se escriben con palabras (E-0045).
+- **Se afirma solo lo comprobado: una opción, una regla o lo que hace otra herramienta se explica desde su texto, su código o lo que Gregory muestra, nunca de memoria** (E-0046, E-0047). Si una opción remite a otra decisión, se abre esa decisión; si no se puede comprobar, se dice «no lo sé».
 - **No reutilizar un campo para dos cosas distintas** (E-0005, E-0006). En la página del cerebro, `p` es la posición en 3D y `ruta` es la ruta del documento. Antes de usar un campo, comprobar qué guarda de verdad.
 
 ## Errores abiertos
@@ -17,6 +18,20 @@ _Causas que se han repetido 2 o más veces._
 - La clave de Pixabay se pegó en un chat compartido: regenerarla y no pegar claves en chats (lección heredada de Reels Studio).
 
 ## Historial
+
+### E-0047 · 2026-11-05 · resuelto
+- **Síntoma**: la IA le dijo a Gregory que en Gemini sus agentes «no funcionan» porque son una función propia de Claude Code. Gregory mostró capturas de Reels Studio con Gemini 4 Argon donde aparece «Message from Kakashi Jefe de Construcción (kakashi)».
+- **Contexto**: sesión del cerebro en la PC, preguntas de Gregory sobre los modelos de los agentes (D-0179).
+- **Causa raíz**: se respondió de memoria sobre otra herramienta, sin comprobar; la herramienta de Gemini en VS Code sí carga las fichas de `~/.claude/agents/`.
+- **Arreglo**: se corrigió en el momento. Lo que sigue abierto: con qué modelo trabaja el agente en Gemini (probablemente el de Gemini, sin examen con ese modelo, D-0170 (WEB)).
+- **Lección**: lo que hace otra herramienta se comprueba (documentación, una prueba o lo que muestra Gregory) antes de afirmarlo; si no se puede comprobar, se dice «no lo sé».
+
+### E-0046 · 2026-11-05 · resuelto
+- **Síntoma**: al iniciar la sesión, la IA le explicó a Gregory la pregunta pendiente del paso 6 (D-0175) como «A: copiar solo la fecha; B: copiar la línea completa». Gregory eligió B por el contexto, pero B era otra cosa: dejar el filtro de hasta 20 números, espacios y guiones. Ninguna opción copiaba la línea.
+- **Contexto**: inicio de sesión en la PC; la IA resumió la pregunta desde `ESTADO.md` y D-0175 («sigue como D-0171 punto 2») sin abrir D-0171 ni el código.
+- **Causa raíz**: una opción que se define con una referencia («como D-0171») se explicó de memoria y no desde su texto.
+- **Arreglo**: antes de anotar la respuesta se leyó D-0171 y `central/ego/status_file.py`, se le avisó a Gregory del error y se le preguntó de nuevo con las tres opciones reales y un ejemplo; eligió copiar la línea completa (D-0177).
+- **Lección**: una opción que se presenta a Gregory se explica desde su texto y desde el código que la aplica, nunca desde un resumen; si remite a otra decisión, se abre esa decisión antes de explicarla.
 
 ### E-0045 · 2026-11-03 · resuelto en los exámenes; mejora del programa pendiente
 - **Síntoma**: `scripts/examinador.js` se negó a mandar tres exámenes («tiene algo que parece una clave o una dirección de servidor») y, en otros intentos, los modelos no dejaron todas las líneas PUNTOS.

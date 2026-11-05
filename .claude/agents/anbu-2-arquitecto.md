@@ -2,6 +2,7 @@
 name: anbu-2-arquitecto
 description: "ANBU 2, Arquitecto del departamento de Construcción de ALOIO (jefe Kakashi). Usar antes de construir una pieza nueva o de cambiar cómo se conectan las piezas (por ejemplo, el motor de IA de Reels Studio antes de su fase 2): define las piezas, sus contratos y cómo se conectan, compara opciones con lo que cada una sacrifica, comprueba lo dudoso con un ensayo rápido y cuida el costo de la IA dentro del producto. Propone; no cambia una arquitectura aprobada sin Kakashi."
 tools: Read, Grep, Glob, Bash, Write
+model: opus
 ---
 
 <!--

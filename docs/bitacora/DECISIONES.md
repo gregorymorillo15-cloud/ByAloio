@@ -1850,3 +1850,79 @@ Gregory, al empezar la sesión (dejó la PC sola): «quiero que construyas todos
 8. **Unir a `main` y aprobar los agentes para todos los proyectos** (`node ~/.claude/hooks/aloio-agentes.mjs --aprobar`, D-0031 de Reels Studio) al cerrar, solo si las pruebas pasan, los exámenes salen APROBADO y Kakashi aprueba (D-0159); el que salga DEVUELTO no se aprueba para los proyectos.
 - **Para Gregory al volver:** revisar estas ocho elecciones; cualquiera se puede deshacer.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0178 · 2026-11-05 · Lo que dejó Reels Studio «Para el cerebro», incorporado; kit del método v5
+Gregory, al empezar la sesión: «Actualiza el cerebro con lo que se dejó». Reels Studio (bestvacationstours-videoapp) dejó cuatro cosas en su «Para el cerebro» (rama `estado-vivo`, 2026-11-04 y 2026-11-05):
+1. **El cerebro se trae al día antes de mirar qué agentes existen** (E-0022 de Reels Studio): en `/iniciar-sesion` de la plantilla del kit, el paso 6b empieza con `bash scripts/cerebro.sh leer`. En el cerebro ya pasaba (el paso 3 trae GitHub antes del 6b).
+2. **Si Gregory alterna Claude y Gemini en una sesión,** al retomar se revisa qué cambió en la bitácora antes de seguir: agregado al paso 2 de `/iniciar-sesion`, en el cerebro y en la plantilla.
+3. **Uso real de los agentes** (ANBU 9 y Kakashi en el paso 2 de Reels Studio, 2026-11-05): anotado en `proyectos/reels-studio.md` y en una sección nueva, «Uso real en proyectos», de `estudio/fichas/estado-de-construccion.md` (evidencia para la frase acordada de la sección 7).
+4. **D-0031 de Reels Studio (los agentes del cerebro se instalan solos):** el instalador existía solo en la PC de Gregory (`~/.claude/hooks/aloio-agentes.mjs`); ahora tiene copia idéntica en el kit (`estudio/metodo-aloio/pc/aloio-agentes.mjs`) con los pasos para instalarlo en una PC nueva en `estudio/metodo-aloio/README.md`.
+- **Kit v5:** `estudio/metodo-aloio/KIT-VERSION` pasa a `v5` y `regularizar/v5.md` dice a cada proyecto cómo aplicarlo. Los proyectos lo toman cuando Gregory abra cada uno y diga «trae lo nuevo de GitHub»; **Reels Studio no se toca hoy** porque Gregory lo está trabajando en otra sesión.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0177 · 2026-11-05 · El aviso de una fecha de espera mal escrita copia la línea completa
+Pendiente de D-0175. Gregory, tras ver las tres opciones con un ejemplo (E-0046): «C: línea completa». Antes había dicho: «me interesa en estos casos el contexto para saber bien a qué se refiere».
+1. Cuando la fecha de «Esperando del cliente» no tiene la forma AAAA-MM-DD HH:MM, el motivo de FALTA copia **toda la línea escrita** (qué se espera y la fecha), no solo lo que parece una fecha. Reemplaza D-0171 punto 2 y el filtro de 20 caracteres para este aviso.
+2. **Límite:** la línea ya no pasa de 500 caracteres (D-0175 punto 1); más larga da FALTA antes de leer nada.
+3. **Riesgo explicado a Gregory una vez y aceptado:** si alguien escribe en esa línea una cédula, un teléfono o un monto, viaja dentro del informe de Ego, que es solo de Gregory pero pasa por la IA y por Telegram (ANBU 9 lo había encontrado en D-0175).
+4. **Para que la copia no engañe** (lo decidieron ANBU 9, ANBU 5 y el segundo revisor con Sonnet en la tercera revisión, 2026-11-05; todos DEVUELTO con hallazgos medios, sin altos de seguridad):
+   - «Línea completa» es lo escrito tras la etiqueta, sin la pista de la plantilla `_(…)_` y con los espacios juntados.
+   - Se quitan los caracteres de control, de dirección del texto e invisibles, también los selectores de variante (con ellos se puede esconder una orden que la IA lee y Gregory no ve); los saltos de línea pasan a espacio; se normaliza a NFC y cada letra lleva como mucho 2 marcas encima (los acentos del español no se pierden).
+   - Las comillas « » “ ” de dentro de la línea pasan a ‹ ›, para que la línea no cierre la cita y haga pasar una frase como de Ego.
+   - Si se quitó algo oculto, el motivo lo dice («la línea traía caracteres ocultos que se quitaron»), para que una fecha que se ve bien no parezca un error de Ego.
+   - La misma limpieza se aplica a «qué se espera» de una espera bien escrita y a la fecha del aviso «no existe»; por eso unas « » escritas en «qué se espera» se guardan como ‹ › (a propósito: ese texto también saldrá citado en el informe).
+   - Detalles que eligió la sesión (D-0157): el tabulador cuenta como espacio; juntar un acento escrito aparte o quitar marcas de más no da el aviso de ocultos.
+   - Las letras de otro alfabeto que imitan las latinas se conservan: la copia solo se muestra, no decide nada.
+5. **Condiciones para cuando el motivo salga de Ego** (paso 11 y fase 3, ANBU 9): por Telegram va como texto plano, sin formato y sin vista previa de enlaces; si lo lee la IA, entra por `wrap_external` (`central/ego/injection.py`); varios motivos juntos se reparten para no pasar de 4096 caracteres por mensaje.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0179 · 2026-11-05 · Cada agente lleva su modelo de Claude escrito en su ficha, con una regla para los que vienen
+Gregory: «lo que quiero es no tener que cambiar el modelo y estar seguro de que en automático mis agentes usan el modelo correcto para cada tarea, priorizando la calidad y ahorrándome tokens… que no dependa de que yo lo cambie manualmente sino que cada agente sepa qué modelo usar y lo use automáticamente». Aprobó la regla: «Lo apruebo. Y también para los agentes que ya están construidos». Pone en práctica D-0174, que hasta hoy vivía solo en `/iniciar-sesion` del cerebro y no llegaba a los proyectos.
+1. **Cómo se cumple solo:** el modelo va en la cabecera de la ficha (`model:` en `.claude/agents/<agente>.md`). Claude Code lo usa cada vez que se llama al agente, en cualquier proyecto; el instalador de agentes lo lleva a la PC con la ficha.
+2. **Regla para elegirlo** (parte de la receta de D-0136 (WEB), punto 4):
+   - **Opus:** escribe o revisa código, toca dinero, impuestos, contratos o seguridad, o habla con clientes.
+   - **Sonnet:** ordena, resume, documenta o sigue pasos fijos, **solo si aprueba su examen con Sonnet** (D-0170 (WEB)); si no, Opus.
+   - **Haiku:** solo busca archivos.
+3. **Los 15 agentes de hoy:** todos con `model: opus` desde ya (es el modelo que usaban: no pide examen). ANBU 15, Komugi y ANBU 13 son candidatos a Sonnet: se examinan con Sonnet y pasan a Sonnet solo si aprueban.
+4. **Agentes que trabajarán dentro de Ego** (por ejemplo, Hinata con clientes): usan la IA de Ego, con su tope de 50 USD al mes (D-0042) y «el modelo más barato que alcance» de su ficha. Qué modelo exacto usa cada uno: FALTA, se decide en esa fase de Ego.
+5. Al cambiar las fichas cambia su huella: el instalador pide aprobarlas de nuevo (`node ~/.claude/hooks/aloio-agentes.mjs --aprobar`), con este «sí» de Gregory.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0180 · 2026-11-05 · Guía para seguir trabajando en una PC nueva
+Gregory: «si mañana compro una nueva máquina, dime paso a paso cómo continúo mis proyectos o cómo hago un trabajo nuevo en una PC nueva»; eligió hacer la guía primero.
+1. **La guía:** `estudio/metodo-aloio/pc/PC-NUEVA.md`, en PowerShell, un paso a la vez y con lo que debe verse al terminar cada uno: programas, cuentas, cerebro, reglas personales, skills con su envío de datos apagado, llaves, agentes, seguir un proyecto y empezar uno nuevo. Enlazada desde el README del kit.
+2. **Lo que nunca va a GitHub:** las llaves del examinador, la llave y la dirección del servidor y la llave de GitHub de Ego; van a un respaldo de Gregory (gestor de contraseñas o memoria USB).
+3. **Hallazgo:** el `CLAUDE.md` personal de Gregory y su configuración de Claude Code (`~/.claude/settings.json`) viven solo en esta PC. Copiarlos al cerebro lo frenó el control de permisos de Claude Code por venir de la carpeta privada de Claude: queda pendiente del «sí» de Gregory.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0181 · 2026-11-05 · Gemini queda como está; preparar una PC nueva con un «sí»; respaldo automático de las reglas personales
+Gregory: «Dejemos Gemini como está, porque sé que él usa los agentes cuando lo uso con Argon. Lo de la PC nueva con un sí mío como te propuse y decidimos. Y respalda mis reglas personales; no solo eso: siempre que actualice una, de cualquier sesión o proyecto, se debe actualizar en el cerebro».
+1. **Gemini:** sin cambios. Con Gemini 4 Argon en VS Code los agentes de ALOIO se cargan y trabajan (capturas de Reels Studio, E-0047). Riesgo explicado una vez y aceptado: allí trabajan probablemente con el modelo de Gemini, con el que no tienen examen (D-0170 (WEB)), y la línea `model:` de su ficha no aplica.
+2. **PC nueva con un «sí»:** Gregory descarga VS Code, instala GitHub y Claude Code, entra a sus cuentas, clona el cerebro y abre el chat; el arranque detecta que la PC no está preparada, dice qué va a instalar y, con un «sí», instala todo lo demás (programas que falten, skills, instalador y agentes, copia del cerebro, herramientas de Ego). Las llaves no bajan de GitHub: se crean nuevas en cada servicio y el sistema las guarda en su lugar. Que funcione con cualquier IA de VS Code (instrucciones en `AGENTS.md` y `GEMINI.md`). **Se construye en la próxima sesión, con su plan aprobado antes**; pasa por ANBU 9 (instala en la PC).
+3. **Reglas personales:** `~/.claude/CLAUDE.md` y `~/.claude/settings.json` se respaldan en `estudio/metodo-aloio/pc/claude-global/`, sin llaves ni la ruta del usuario de Windows, y se ponen al día solos en cada arranque del cerebro (`scripts/respaldo-reglas.js`), sin importar desde qué sesión o proyecto se cambiaron. Con pruebas de ANBU 4 primero, ANBU 9 y Kakashi.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0182 · 2026-11-05 · La etapa cero, en la web o aquí; la IA propone las investigaciones de Gemini con su prompt
+Gregory: «lo de la web, no quiero límite, o sea puede ser en la web pero también aquí. De hecho, por ejemplo, los informes que busco en Gemini Deep Research, es bueno que me los sugiera de forma automática para lo que se necesite, y que me dé los prompts para buscar en Gemini, como me los ha dado la web antes; no importa si es desde aquí o desde la web».
+1. **Etapa cero (fases 0 a 5) en Claude de la web o en VS Code**, la que Gregory prefiera ese día (cambia D-0037 y la tabla de `estudio/metodologia.md`, que decían «Claude en la nube»).
+2. **Investigaciones sin que las pida:** cuando una tarea necesite información de afuera que el cerebro no tiene (leyes, mercado, sector del cliente, comparar herramientas), la IA lo dice y le da el prompt listo para Gemini Deep Research, con la forma de `estudio/investigaciones/2026-10-30-prompts-leyes-rd.md` (contexto de ALOIO, qué investigar, fuentes oficiales primero, cada dato con su fuente, decir lo que no encuentre). Se guarda como `AAAA-MM-DD-prompt-<tema>.md`; el resultado, como `…-gemini.md`, y su filtro contra lo decidido, como `…-filtro.md`. En los proyectos, en `docs/investigaciones/`.
+3. **Dónde vive para que pase solo:** `CLAUDE.md` del cerebro (sección 7) y la sección del método de cada proyecto (`estudio/metodo-aloio/plantillas/seccion-claude.md`); los proyectos lo reciben con la próxima versión del kit.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0183 · 2026-11-05 · La etapa cero completa: 12 piezas y puertas de cierre, aprobadas por ahora con los ajustes de Claude
+Gregory corrió el prompt de Gemini Deep Research (`estudio/investigaciones/2026-11-05-prompt-etapa-cero.md`); Gemini guardó el informe (`…-gemini.md`) y lo filtró (`…-filtro.md`: 12 piezas y 6 puertas de cierre). Claude revisó el filtro con Gregory. Gregory: «Bien, aprueba por ahora según tu recomendación, y la dejamos para una próxima sesión».
+1. **Se toman** las 12 piezas del filtro (sección 3) y sus aportes: lo que el proyecto no hará, escrito y aprobado por el cliente; línea base con número; estados e invariantes del negocio; cada función con su caso bueno, raro y de error; privacidad con la Ley 172-13 (quién es dueño de los datos, retención y borrado); pruebas de calidad de la IA si el producto la lleva; diseño liviano con los cuatro estados de cada pantalla; paquete corto para proyectos pequeños.
+2. **Ajustes de Claude:** (a) la puerta G1 no es «cero preguntas abiertas» sino «ninguna pregunta abierta cambia el producto» (las cuatro pruebas de cierre de la conversación siguen: nada abierto cambia el producto, investigar más ya no cambia decisiones, cada función con su prueba, prueba en frío); (b) se usan los nombres de documentos de ALOIO (`docs/PLAN.md`, la especificación, `CLAUDE.md`, `AGENTS.md`), no `SPEC.md` ni `PLANS.md`; (c) que el diagnóstico de 50 USD entregue las primeras piezas cambia lo que se vende: decisión aparte de Gregory (nivel 1), sin apuro; (d) el filtro lo escribió el mismo modelo que el informe: antes de fijarlo se comprueban sus datos sin fuente clara (por ejemplo, «al menos 20 pruebas de IA», los años de ISO 27701 y 42005, los límites de tamaño de `CLAUDE.md` y `AGENTS.md`).
+3. **Próxima sesión:** comprobar esas fuentes en el informe y escribir las piezas y puertas en `estudio/metodologia.md` y en las plantillas del kit.
+- **Provisional:** sí, «por ahora».
+
+## D-0184 · 2026-11-05 · Pasos 7, 8 y 9 hechos con Gemini: devueltos, fuera de `main` y cuatro reglas de cálculo
+Gregory construyó con Gemini (Antigravity) los pasos 7, 8 y 9 de la fase 2 de Ego y pidió que Claude revisara. ANBU 5, ANBU 9 y el segundo revisor con Sonnet: DEVUELTO (detalle en `docs/planes/2026-11-05-revision-pasos-7-9.md`). Gregory respondió «sí» a las recomendaciones de la IA:
+1. **La meta cuenta clientes, no pagos:** un cliente que paga anticipo y saldo cuenta una vez.
+2. **Plan con casillas fechadas y sin fecha:** se toma la más reciente entre la última fecha escrita y el último cambio del plan, y se marca «aproximada».
+3. **«Última semana» = hoy y los 6 días anteriores** (7 fechas; hoy Ego cuenta 8).
+4. **Un pago con fecha futura no cuenta para la meta** y deja su nota (sin copiar la celda).
+5. **Registro corregido:** el plan ya no dice «Kakashi APROBADO» para estos pasos: dice que se construyeron con Gemini y se devolvieron, porque en el repositorio no hay constancia de las pruebas primero ni de Kakashi (D-0145 (WEB)).
+6. **El código queda fuera de `main`** (elegido por la IA para cumplir D-0159: a `main` solo entra lo probado y aprobado): está en la rama `trabajo/2026-11-05-pasos-7-9`, junto con las pruebas de la segunda ronda del respaldo de reglas (D-0181), que esperan su arreglo. Los informes de Gemini de la etapa cero sí entran a `main`.
+7. El Word de la investigación (`investigacion de la etapa cero/`) queda solo en la PC de Gregory: su contenido ya está como texto en `estudio/investigaciones/`.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

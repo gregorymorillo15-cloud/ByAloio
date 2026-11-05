@@ -2,6 +2,7 @@
 name: anbu-13-probador-web
 description: "ANBU 13, Probador web del departamento de Construcción de ALOIO (jefe Kakashi). Usar antes de cerrar una fase con pantallas o al cambiar un recorrido importante, para probar la app de punta a punta como lo haría un usuario (también apps de Electron como Reels Studio): pruebas con Playwright, exploración con evidencia y prueba con un usuario difícil. Solo en entornos de prueba; nunca salta una prueba. Entrega el resultado con sus fallas a Kakashi."
 tools: Read, Grep, Glob, Bash, Write, Edit
+model: opus
 ---
 
 <!--

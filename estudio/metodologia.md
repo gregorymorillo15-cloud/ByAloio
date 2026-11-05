@@ -7,7 +7,7 @@ Versión de trabajo diario (v1, 2026-10-27, D-0038; v2, 2026-10-30, D-0120: lín
 ## 1. El ciclo: nueve fases
 | Fase | Qué se hace | Dónde | Entregable |
 | --- | --- | --- | --- |
-| 0. Descubrimiento | Investigar sector, proceso y casos parecidos; revisar materiales; probar en pequeño | Etapa cero (Claude en la nube) | Informe de hallazgos con fuentes y preguntas abiertas |
+| 0. Descubrimiento | Investigar sector, proceso y casos parecidos (con Gemini Deep Research cuando falte información de afuera: la IA lo propone y da el prompt, D-0182); revisar materiales; probar en pequeño | Etapa cero (Claude en la web o en VS Code, D-0182) | Informe de hallazgos con fuentes y preguntas abiertas |
 | 1. Reglas del proyecto | Límites, marca, seguridad, datos | Etapa cero | `CLAUDE.md` del proyecto |
 | 2. Especificación | Funciones, pantallas, flujos, integraciones y lo que queda fuera | Etapa cero | Especificación en lenguaje claro |
 | 3. Decisiones | Puntos abiertos con opciones, pros, contras y recomendación | Etapa cero | `DECISIONES.md` |
@@ -17,7 +17,7 @@ Versión de trabajo diario (v1, 2026-10-27, D-0038; v2, 2026-10-30, D-0120: lín
 | 7. Revisión independiente | Revisión separada de quien construyó: calidad, seguridad, coincidencia con la especificación | VS Code | Informe en español llano |
 | 8. Entrega y memoria | Despliegue confirmado, bitácora e historia completas, mapa de capacidades | VS Code | Sistema, manuales y una fila nueva en `estudio/capacidades.md` |
 
-**Etapa cero (D-0037):** planear y diseñar todo antes de construir (fases 0 a 5) y preparar el repositorio inicial. El repositorio nace al terminarla con todo lo que Claude Code necesita para empezar. Los cambios durante la construcción son normales y se registran en `DECISIONES.md`.
+**Etapa cero (D-0037):** planear y diseñar todo antes de construir (fases 0 a 5) y preparar el repositorio inicial. Se puede hacer en Claude de la web o en VS Code, sin límite (D-0182). El repositorio nace al terminarla con todo lo que Claude Code necesita para empezar. Los cambios durante la construcción son normales y se registran en `DECISIONES.md`.
 
 ## 2. Estructura de cada repositorio
 ```

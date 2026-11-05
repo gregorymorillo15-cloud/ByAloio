@@ -25,3 +25,9 @@ Pedido «Para el cerebro» del 2026-11-03, hecho en la sesión del cerebro de es
   3. **Prohibido** · `apps/desktop/package.json` trae la orden `format` con `prettier --write` (CLAUDE.md, sección 5): quitarla o cambiarla por `--check`.
   4. Las pantallas no tienen herramienta de pruebas (ni Playwright ni Vitest): proponerlas con la regla de oro antes de cerrar fases con pantallas (ANBU 13 y ANBU 4).
   5. El protocolo de líneas JSON entre la app y el motor no tiene contrato en `schemas/`, y los modelos de zod y pydantic son copias a mano de los esquemas (ANBU 2).
+
+## Uso real de los agentes (traído al cerebro el 2026-11-05, D-0178)
+Paso 2 de Reels Studio, 2026-11-05 en la mañana:
+- **ANBU 9** encontró dos fallos de seguridad: desde la ventana se podía cambiar la carpeta de trabajo (`carpetaTrabajo`) con `settings:set` sin pasar por el selector de carpetas del sistema, y el botón «abrir en la PC» (`carpeta:abrir-en-pc`) podía ejecutar un archivo con `shell.openPath` porque no exigía que fuera una carpeta (`isDirectory()`).
+- **Kakashi** vio que una importación de tipos en `src/shared/api.ts` apuntaba a `src/main/project/settings.ts` (la parte compartida dependía de la parte principal).
+- Los tres se cerraron y se probaron antes de aprobar.

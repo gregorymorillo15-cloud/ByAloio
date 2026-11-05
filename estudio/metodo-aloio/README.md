@@ -1,6 +1,6 @@
 # Kit del método ALOIO
 
-**Versión del kit: v4 (2026-11-02, rama de trabajo por sesión, D-0159; v3 del 2026-11-02; v2 del 2026-10-30; v1 del 2026-10-27)**, anotada en `KIT-VERSION`. Qué trae cada versión: `regularizar/v2.md`, `regularizar/v3.md` y `regularizar/v4.md`. Se copian a cada proyecto nuevo, además de lo de siempre, `AGENTS.md`, `GEMINI.md` y `cumplimiento-iso.md` (a `docs/`), que se pone al día al cerrar cada fase. El método completo está en `estudio/metodologia.md` del cerebro (D-0038); en cada proyecto, su copia es `docs/metodo-aloio/METODO.md`.
+**Versión del kit: v5 (2026-11-05, lecciones de Reels Studio e instalador de agentes en el kit, D-0178; v4 del 2026-11-02; v3 del 2026-11-02; v2 del 2026-10-30; v1 del 2026-10-27)**, anotada en `KIT-VERSION`. Qué trae cada versión: `regularizar/v2.md` a `regularizar/v5.md`. Se copian a cada proyecto nuevo, además de lo de siempre, `AGENTS.md`, `GEMINI.md` y `cumplimiento-iso.md` (a `docs/`), que se pone al día al cerrar cada fase. El método completo está en `estudio/metodologia.md` del cerebro (D-0038); en cada proyecto, su copia es `docs/metodo-aloio/METODO.md`.
 
 Este kit es lo que se copia a cada repositorio para que trabaje con el método ALOIO. Lo aplica **el agente de cada proyecto, en la PC de Gregory**, cuando Gregory le dice «trae lo nuevo de GitHub». Desde la nube solo se suben archivos nuevos que no chocan con su trabajo.
 
@@ -15,6 +15,18 @@ Este kit es lo que se copia a cada repositorio para que trabaje con el método A
 | `plantillas/scripts/contexto.js` y `contexto.test.js` | `scripts/contexto.js` y `scripts/contexto.test.js` | Mide cuánto de la ventana de contexto está lleno y, desde el 50 %, hace que el agente recomiende cerrar la sesión (D-0153 (WEB)); necesita Node |
 | `plantillas/seccion-claude.md` | se agrega al final del `CLAUDE.md` del proyecto | Reglas del método |
 | `regularizar/<proyecto>.md` | `REGULARIZAR-METODO-ALOIO.md` en la raíz del proyecto | Instrucciones a la medida de ese proyecto |
+| `pc/aloio-agentes.mjs` | **no va a ningún proyecto:** se instala una sola vez por PC en `~/.claude/hooks/aloio-agentes.mjs` | Al abrir cualquier sesión, instala en Claude Code los agentes construidos en el cerebro (copia de `~/.aloio/cerebro/.claude/agents/`), solo los aprobados por Gregory, sin pisar agentes propios (D-0031 de Reels Studio, revisado por ANBU 9; llevado al kit por D-0178) |
+
+**Guía completa para una PC nueva** (programas, cuentas, cerebro, skills, llaves, agentes y cómo seguir cada proyecto): `pc/PC-NUEVA.md` (D-0180).
+
+## Instalar los agentes del cerebro en una PC nueva (una sola vez)
+1. Tener la copia del cerebro: cualquier proyecto la crea con `bash scripts/cerebro.sh leer` (queda en `~/.aloio/cerebro`).
+2. Copiar `pc/aloio-agentes.mjs` del cerebro a `~/.claude/hooks/aloio-agentes.mjs`.
+3. En `~/.claude/settings.json` (el de la PC, no el del proyecto), dentro de `hooks` → `SessionStart`, agregar una orden que corra `node` con ese archivo (en la PC de Gregory: `"C:/Program Files/nodejs/node.exe" "C:/Users/<usuario>/.claude/hooks/aloio-agentes.mjs"`), sin borrar lo que ya tenga.
+4. Con el «sí» de Gregory, aprobar las fichas actuales: `node ~/.claude/hooks/aloio-agentes.mjs --aprobar`. Lo que llegue después por GitHub no se aprueba solo: hay que repetir este paso.
+5. Al abrir una sesión nueva, el arranque debe decir «Agentes de ALOIO disponibles en esta sesión».
+
+La copia del cerebro en la PC puede quedar vieja: por eso `/iniciar-sesion` trae el cerebro al día antes de mirar qué agentes existen (paso 6b, D-0178). Si el instalador cambia en `~/.claude/hooks/`, se copia de nuevo aquí en la misma sesión.
 
 ## Procedimiento al traer lo nuevo de GitHub
 1. **Revisar antes de traer.** Si hay cambios sin guardar o sin subir, parar y preguntar a Gregory (subirlos primero o apartarlos). Nunca pisarlos.
