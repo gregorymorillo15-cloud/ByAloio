@@ -14,7 +14,6 @@ from ego.projects import WINDOW_DAYS, ProjectStatus
 
 MONTHS = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
 SOURCE_NAMES = {"cerebro": "El cerebro", "historial": "aloio-historial"}
-FAILED = ("failure", "timed_out", "startup_failure", "action_required", "cancelled")
 
 
 def short_date(moment: datetime, tz: timezone = DOMINICAN_TIME) -> str:

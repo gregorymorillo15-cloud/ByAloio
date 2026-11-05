@@ -353,3 +353,24 @@ def test_table_without_date_column_is_falta() -> None:
     )
     assert paid_clients(table, test_mode=False) == Missing(NO_DATE_COLUMN)
     assert notes_on(table) == ()
+
+
+def test_table_without_client_column_is_falta() -> None:
+    """D-0184 point 1: without the «Cliente» column a client cannot be counted once; FALTA, never 0."""
+    table = (
+        "## Clientes pagados\n\n"
+        "| Proyecto | Fecha de pago | Monto (USD) |\n|---|---|---|\n"
+        "| Reservas en línea | 2026-10-15 | 600 |\n"
+    )
+    assert paid_clients(table, test_mode=False) == Missing(
+        "la tabla de clientes pagados no tiene la columna «Cliente»"
+    )
+    assert notes_on(table) == ()
+
+
+def test_rows_without_client_name_are_not_merged() -> None:
+    """Two rows with an empty «Cliente» cell are two payments, never merged into one client."""
+    table = HEADER + "|  | Reservas | 2026-10-15 | 600 |\n" + "|  | Inventario | 2026-10-20 | 900 |\n"
+    paid = paid_clients(table, test_mode=False)
+    assert not isinstance(paid, Missing)
+    assert sorted(paid) == [date(2026, 10, 15), date(2026, 10, 20)]

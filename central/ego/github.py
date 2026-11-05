@@ -214,7 +214,7 @@ class GitHubClient:
 
     def last_change(self, repo: str, branch: str, path: str) -> datetime | None:
         """Date of the latest commit touching `path` on `branch`, or None if none."""
-        if any(part in (".", "..") for part in path.split("/")):
+        if any(part in ("", ".", "..") for part in path.split("/")):
             raise GitHubError(f"«{path}» no es una ruta válida")
         url = self._url(repo, f"commits?sha={_q(branch)}&path={quote(path, safe='')}&per_page=1")
         response = self._request(repo, url, raw=False)
