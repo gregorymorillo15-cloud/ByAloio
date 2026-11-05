@@ -1865,5 +1865,12 @@ Pendiente de D-0175. Gregory, tras ver las tres opciones con un ejemplo (E-0046)
 1. Cuando la fecha de «Esperando del cliente» no tiene la forma AAAA-MM-DD HH:MM, el motivo de FALTA copia **toda la línea escrita** (qué se espera y la fecha), no solo lo que parece una fecha. Reemplaza D-0171 punto 2 y el filtro de 20 caracteres para este aviso.
 2. **Límite:** la línea ya no pasa de 500 caracteres (D-0175 punto 1); más larga da FALTA antes de leer nada.
 3. **Riesgo explicado a Gregory una vez y aceptado:** si alguien escribe en esa línea una cédula, un teléfono o un monto, viaja dentro del informe de Ego, que es solo de Gregory pero pasa por la IA y por Telegram (ANBU 9 lo había encontrado en D-0175).
-4. Lo que haga falta para que la copia no engañe (por ejemplo, caracteres invisibles o que cambian el sentido del texto) lo deciden ANBU 9 y el segundo revisor en la revisión; se anota aquí.
+4. **Para que la copia no engañe** (lo decidieron ANBU 9, ANBU 5 y el segundo revisor con Sonnet en la tercera revisión, 2026-11-05; todos DEVUELTO con hallazgos medios, sin altos de seguridad):
+   - «Línea completa» es lo escrito tras la etiqueta, sin la pista de la plantilla `_(…)_` y con los espacios juntados.
+   - Se quitan los caracteres de control, de dirección del texto e invisibles, también los selectores de variante (con ellos se puede esconder una orden que la IA lee y Gregory no ve); los saltos de línea pasan a espacio; se normaliza a NFC y cada letra lleva como mucho 2 marcas encima (los acentos del español no se pierden).
+   - Las comillas « » “ ” de dentro de la línea pasan a ‹ ›, para que la línea no cierre la cita y haga pasar una frase como de Ego.
+   - Si se quitó algo oculto, el motivo lo dice («la línea traía caracteres ocultos que se quitaron»), para que una fecha que se ve bien no parezca un error de Ego.
+   - La misma limpieza se aplica a «qué se espera» de una espera bien escrita y a la fecha del aviso «no existe».
+   - Las letras de otro alfabeto que imitan las latinas se conservan: la copia solo se muestra, no decide nada.
+5. **Condiciones para cuando el motivo salga de Ego** (paso 11 y fase 3, ANBU 9): por Telegram va como texto plano, sin formato y sin vista previa de enlaces; si lo lee la IA, entra por `wrap_external` (`central/ego/injection.py`); varios motivos juntos se reparten para no pasar de 4096 caracteres por mensaje.
 - **Provisional:** sí, como todo lo aprobado «por ahora».

@@ -35,6 +35,26 @@ MAX_LINE_LENGTH = 500
 # In a copied line (D-0177): controls and line breaks become a space; hidden and unassigned go away.
 _BREAKING = frozenset({"Cc", "Zl", "Zp"})
 _HIDDEN_IN_COPY = frozenset({"Cf", "Co", "Cs", "Cn"})
+# Marks that draw nothing: variation selectors (they can hide a text only the AI reads), the
+# grapheme joiner and the Khmer and Mongolian invisible ones (ANBU 9, 2026-11-05).
+_INVISIBLE_MARKS = frozenset(
+    map(
+        chr,
+        [
+            *range(0xFE00, 0xFE10),
+            *range(0xE0100, 0xE01F0),
+            0x034F,
+            0x17B4,
+            0x17B5,
+            *range(0x180B, 0x180E),
+            0x180F,
+        ],
+    )
+)
+_MARKS = frozenset({"Mn", "Me"})
+_MAX_MARKS = 2
+_QUOTES = {"«": "‹", "»": "›", "“": "‹", "”": "›"}
+_HIDDEN_NOTE = "; la línea traía caracteres ocultos que se quitaron"
 # The last «· desde» separates the date; a «·» inside the «qué» stays in it.
 _WAIT_RE = re.compile(r"^(.*)·[ \t]*desde\b[ \t]*(.*)$", re.IGNORECASE)
 _WAIT_SINCE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})[ \t]+([0-9]{1,2}):([0-9]{2})$", re.ASCII)
@@ -145,17 +165,33 @@ def _is_falta(text: str) -> bool:
     return _FALTA_RE.match(plain[start:]) is not None or "FALTA" in letters
 
 
-def _shown_line(value: str) -> str:
-    """The whole written line for a reason (D-0177), safe to show: a control or line-break character
-    becomes a space, a hidden, direction or unassigned one goes away, and spaces are single."""
-    shown = []
-    for char in value:
+def _cleaned(value: str) -> tuple[str, bool]:
+    """Written text made safe to show (D-0177 point 4), and whether something hidden was taken out.
+
+    NFC first, so a Spanish accent written apart stays on its letter. A control or line-break
+    character becomes a space; a hidden, direction, unassigned or invisible-mark one goes away; a
+    letter keeps at most `_MAX_MARKS` marks on it; the quotes « » “ ” become ‹ › so the copy never
+    closes Ego's own quote; spaces are single. Tabs count as spaces, not as hidden characters."""
+    shown: list[str] = []
+    hidden = False
+    marks = 0
+    for char in unicodedata.normalize("NFC", value):
         category = unicodedata.category(char)
-        if category in _BREAKING:
+        if char == "\t":
             shown.append(" ")
-        elif category not in _HIDDEN_IN_COPY and char not in _FILLERS:
-            shown.append(char)
-    return " ".join("".join(shown).split())
+        elif category in _BREAKING:
+            shown.append(" ")
+            hidden = True
+        elif category in _HIDDEN_IN_COPY or char in _FILLERS or char in _INVISIBLE_MARKS:
+            hidden = True
+        elif category in _MARKS:
+            marks += 1
+            if marks <= _MAX_MARKS:
+                shown.append(char)
+        else:
+            marks = 0
+            shown.append(_QUOTES.get(char, char))
+    return " ".join("".join(shown).split()), hidden
 
 
 def _one[T](results: list[T], label: str) -> T | Missing:
@@ -191,18 +227,18 @@ def _wait(value: str, tz: timezone) -> ClientWait | None | Missing:
         return Missing(reason="la línea «Esperando del cliente» dice «nada» y a la vez una fecha")
     when = _WAIT_SINCE_RE.match(since)
     if when is None:
-        shown = _shown_line(value)
+        shown, hidden = _cleaned(value)
         reason = f"la fecha de la espera no tiene la forma AAAA-MM-DD HH:MM (la línea dice «{shown}»)"
-        return Missing(reason=reason)
+        return Missing(reason=reason + (_HIDDEN_NOTE if hidden else ""))
     year, month, day, hour, minute = (int(part) for part in when.groups())
     try:
         start = datetime(year, month, day, hour, minute, tzinfo=tz)
     except ValueError:
-        return Missing(reason=f"la fecha de la espera no existe (dice «{since}»)")
+        return Missing(reason=f"la fecha de la espera no existe (dice «{_cleaned(since)[0]}»)")
     is_example = _plain(what).casefold() == _TEMPLATE_WAIT_WHAT
     if is_example and (year, month, day, hour, minute) == _TEMPLATE_WAIT_SINCE:
         return Missing(reason="la línea «Esperando del cliente» es el ejemplo de la plantilla")
-    return ClientWait(what=" ".join(what.split()), since=start)
+    return ClientWait(what=_cleaned(what)[0], since=start)
 
 
 def parse_billing(text: str) -> Billing | Literal["no aplica"] | Missing:
