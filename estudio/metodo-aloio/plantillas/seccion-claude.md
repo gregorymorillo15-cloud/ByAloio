@@ -7,6 +7,7 @@ Este proyecto trabaja con el método ALOIO de ALOIO STUDIOS. Si algo de este arc
 - **Plan:** `docs/PLAN.md`, por fases con «Terminado significa». Una tarea se marca `[x]` solo cuando su prueba pasó.
 - **Inicio:** `/iniciar-sesion` (el arranque automático ya carga el estado). No escribir código antes de que Gregory confirme el objetivo.
 - **Durante:** cada error resuelto va a `ERRORES.md` en el momento, con su causa; cada decisión, a `DECISIONES.md`.
+- **Investigaciones con Gemini Deep Research (D-0182 del cerebro):** cuando una tarea necesite información de afuera que no esté en el cerebro ni en el proyecto (leyes, mercado, sector del cliente, comparar herramientas), proponlo sin esperar a que Gregory lo pida y dale el prompt listo para pegar en Gemini, guardado en `docs/investigaciones/AAAA-MM-DD-prompt-<tema>.md` (contexto de ALOIO, qué investigar, fuentes oficiales primero y cada dato con su fuente). Cuando traiga el resultado, se guarda como `…-gemini.md` y se filtra contra lo decidido en `…-filtro.md` (qué se usa y qué no).
 - **Cierre:** `/cerrar-sesion` cuando Gregory lo pida o diga «cerramos». No dar la sesión por cerrada sin completarlo.
 - **«Trae lo nuevo de GitHub»:** revisar cambios sin subir (si los hay, preguntar), traer, y si llegó una actualización del método, seguir `docs/metodo-aloio/README.md`.
 - **Aprobación:** nada sale en nombre de Gregory sin su aprobación (mensajes, precios, publicaciones, dinero, documentos, cierre de proyectos). Confirmación antes de desplegar, borrar o tocar producción.

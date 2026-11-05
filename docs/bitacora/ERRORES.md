@@ -18,6 +18,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0047 · 2026-11-05 · resuelto
+- **Síntoma**: la IA le dijo a Gregory que en Gemini sus agentes «no funcionan» porque son una función propia de Claude Code. Gregory mostró capturas de Reels Studio con Gemini 4 Argon donde aparece «Message from Kakashi Jefe de Construcción (kakashi)».
+- **Contexto**: sesión del cerebro en la PC, preguntas de Gregory sobre los modelos de los agentes (D-0179).
+- **Causa raíz**: se respondió de memoria sobre otra herramienta, sin comprobar; la herramienta de Gemini en VS Code sí carga las fichas de `~/.claude/agents/`.
+- **Arreglo**: se corrigió en el momento. Lo que sigue abierto: con qué modelo trabaja el agente en Gemini (probablemente el de Gemini, sin examen con ese modelo, D-0170 (WEB)).
+- **Lección**: lo que hace otra herramienta se comprueba (documentación, una prueba o lo que muestra Gregory) antes de afirmarlo; si no se puede comprobar, se dice «no lo sé».
+
 ### E-0046 · 2026-11-05 · resuelto
 - **Síntoma**: al iniciar la sesión, la IA le explicó a Gregory la pregunta pendiente del paso 6 (D-0175) como «A: copiar solo la fecha; B: copiar la línea completa». Gregory eligió B por el contexto, pero B era otra cosa: dejar el filtro de hasta 20 números, espacios y guiones. Ninguna opción copiaba la línea.
 - **Contexto**: inicio de sesión en la PC; la IA resumió la pregunta desde `ESTADO.md` y D-0175 («sigue como D-0171 punto 2») sin abrir D-0171 ni el código.
