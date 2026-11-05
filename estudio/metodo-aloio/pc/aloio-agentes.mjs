@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 const cerebro = process.env.ALOIO_CEREBRO || join(homedir(), ".aloio", "cerebro"); // variables solo para probarlo
 const destino = process.env.ALOIO_AGENTES || join(homedir(), ".claude", "agents");
@@ -98,6 +98,7 @@ try {
   mkdirSync(destino, { recursive: true });
   const previos = new Set(instaladosAntes.map((n) => n.toLowerCase()));
   const instalados = [];
+  const escrituras = []; // [destino, contenido]: se escriben solo después de guardar la aprobación
   for (const archivo of readdirSync(origen).filter((f) => f.endsWith(".md"))) {
     const nombre = archivo.slice(0, -3).toLowerCase();
     if (!NOMBRE.test(nombre)) {
@@ -105,7 +106,13 @@ try {
       continue;
     }
     const ruta = join(origen, archivo);
-    if (lstatSync(ruta).size > 100_000) {
+    const info = lstatSync(ruta);
+    if (!info.isFile()) {
+      // un enlace llevaría a leer (y a aprobar) un texto que no está en el cerebro (ANBU 4, 2026-11-05)
+      avisos.push(`${nombre}: la ficha es un enlace o no es un archivo normal; no se instala.`);
+      continue;
+    }
+    if (info.size > 100_000) {
       avisos.push(`${nombre}: ficha demasiado grande, no se instala.`);
       continue;
     }
@@ -134,16 +141,21 @@ try {
 > \`estudio/\`, \`central/\`, \`docs/\`, \`scripts/\`) están dentro de esa carpeta: léelas desde ahí. En cada proyecto mandan su
 > \`CLAUDE.md\` y sus reglas: donde la ficha diga \`central/CLAUDE.md\`, lee el \`CLAUDE.md\` del proyecto en el que trabajas.
 `;
-    writeFileSync(dst, texto.slice(0, corte) + "\n" + aviso + texto.slice(corte));
+    escrituras.push([dst, texto.slice(0, corte) + "\n" + aviso + texto.slice(corte)]);
     instalados.push(nombre);
   }
+  // la aprobación se guarda antes de instalar: si no se puede guardar, no se instala nada (ANBU 4, 2026-11-05)
+  if (aprobar) {
+    mkdirSync(dirname(aprobadosRuta), { recursive: true });
+    writeFileSync(aprobadosRuta, JSON.stringify(aprobados, null, 1));
+  }
+  for (const [dst, contenido] of escrituras) writeFileSync(dst, contenido);
   // borra solo lo que este programa instaló antes y ya no está en el cerebro
   for (const nombre of previos) {
     const dst = join(destino, `${nombre}.md`);
     if (!instalados.includes(nombre) && existsSync(dst) && !lstatSync(dst).isSymbolicLink()) unlinkSync(dst);
   }
   writeFileSync(registro, JSON.stringify(instalados, null, 1));
-  if (aprobar) writeFileSync(aprobadosRuta, JSON.stringify(aprobados, null, 1));
   salir(instalados);
 } catch {
   avisos.push("la instalación de agentes falló a medias; revisar en la próxima sesión.");

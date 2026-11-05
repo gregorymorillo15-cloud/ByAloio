@@ -397,21 +397,70 @@ test("a symlink in the agents folder with an installed name counts as own and is
   assert.strictEqual(leer(real), textoReal);
 });
 
-test("a card in the brain that is a symlink: actual behavior (lstat only measures the link)", (t) => {
+// Arreglo aprobado por Gregory (2026-11-05): una ficha del cerebro que es un enlace se rechaza con aviso,
+// no se instala y --aprobar no la aprueba, apunte fuera o dentro del cerebro (y aunque pase el límite de tamaño).
+const destinosDeEnlace = [
+  ["outside the brain (and larger than the size limit)", (s) => path.join(s.raiz, "fuera-del-cerebro.md"), "x".repeat(150_000)],
+  ["inside the brain", (s) => path.join(s.cerebro, "otra-ficha.md"), ""],
+];
+
+for (const [donde, destinoDe, relleno] of destinosDeEnlace) {
+  test(`a card in the brain that is a symlink to a file ${donde} is rejected with a warning and not approved`, (t) => {
+    const s = sandbox();
+    cerebroNuevo(s, { "buena.md": ficha("buena") });
+    git(s, ["config", "core.symlinks", "true"]);
+    const real = destinoDe(s);
+    fs.writeFileSync(real, ficha("enlazada", { cuerpo: "Texto de la ficha enlazada. " + relleno }));
+    if (!enlazar(real, path.join(s.cerebro, ".claude", "agents", "enlazada.md"), t)) return;
+    guardar(s, "ficha enlazada");
+
+    const r = correr(s, "--aprobar");
+    assert.strictEqual(r.codigo, 0);
+    assert.match(r.contexto, /Avisos del instalador de agentes de ALOIO: .*enlazada/, "avisa de la ficha enlazada");
+    assert.match(r.contexto, /disponibles en esta sesión .*: buena\./, "la ficha buena se instala igual");
+    assert.doesNotMatch(r.contexto, /disponibles en esta sesión [^.]*enlazada/, "no se anuncia como disponible");
+    assert.ok(!fs.existsSync(instalado(s, "enlazada")), "no se instala");
+    assert.deepStrictEqual(registro(s), ["buena"]);
+    assert.deepStrictEqual(Object.keys(JSON.parse(leer(s.aprobados))), ["buena"], "--aprobar no la aprueba");
+  });
+}
+
+// Arreglo aprobado por Gregory (2026-11-05): --aprobar crea la carpeta del archivo de aprobaciones si no existe.
+test("approve creates the missing folder of the approvals file, saves the approvals and installs without the half-done warning", () => {
   const s = sandbox();
-  cerebroNuevo(s, {});
-  git(s, ["config", "core.symlinks", "true"]);
-  // ficha fuera del cerebro, más grande que el límite de 100000 bytes
-  const fuera = path.join(s.raiz, "fuera-del-cerebro.md");
-  fs.writeFileSync(fuera, ficha("enlazada", { cuerpo: "Texto de fuera del cerebro. " + "x".repeat(150_000) }));
-  if (!enlazar(fuera, path.join(s.cerebro, ".claude", "agents", "enlazada.md"), t)) return;
-  guardar(s, "ficha enlazada");
+  s.aprobados = path.join(s.raiz, "no-existe", "todavia", "aprobados.json");
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
 
   const r = correr(s, "--aprobar");
   assert.strictEqual(r.codigo, 0);
-  // Comportamiento real: el instalador sigue el enlace, no aplica el límite de tamaño
-  // (lstatSync mide el enlace, no el archivo) y copia un texto que está fuera del cerebro.
-  assert.doesNotMatch(r.contexto, /demasiado grande/);
-  assert.match(r.contexto, /: enlazada\./);
-  assert.ok(leer(instalado(s, "enlazada")).includes("Texto de fuera del cerebro."));
+  assert.doesNotMatch(r.contexto, /falló a medias/);
+  assert.match(r.contexto, /disponibles en esta sesión .*: ficha-uno\./);
+  assert.ok(JSON.parse(leer(s.aprobados))["ficha-uno"], "la aprobación quedó guardada");
+  assert.ok(fs.existsSync(instalado(s, "ficha-uno")));
+
+  const r2 = correr(s);
+  assert.doesNotMatch(r2.contexto, /Avisos/, "la sesión siguiente la reconoce como aprobada");
+});
+
+// Arreglo aprobado por Gregory (2026-11-05): nunca queda una copia instalada como aprobada si la aprobación no se guardó.
+// Se provoca poniendo un archivo donde debería ir la carpeta: ni mkdir ni writeFile pueden guardar ahí (también en Windows).
+test("if the approval cannot be saved, no copy stays installed as approved, now or in the next session", () => {
+  const s = sandbox();
+  const estorbo = path.join(s.raiz, "es-un-archivo");
+  fs.writeFileSync(estorbo, "no soy una carpeta");
+  s.aprobados = path.join(estorbo, "aprobados.json");
+  cerebroNuevo(s, { "ficha-uno.md": ficha("ficha-uno") });
+
+  const r = correr(s, "--aprobar");
+  assert.strictEqual(r.codigo, 0, "no rompe la sesión");
+  assert.match(r.contexto, /Avisos del instalador de agentes de ALOIO:/, "avisa que algo salió mal");
+  assert.doesNotMatch(r.contexto, /disponibles en esta sesión/);
+  assert.ok(!fs.existsSync(instalado(s, "ficha-uno")), "no queda la copia sin aprobación guardada");
+  const reg = path.join(s.agentes, ".aloio-instalados.json");
+  assert.ok(!fs.existsSync(reg) || !JSON.parse(leer(reg)).includes("ficha-uno"), "no queda en el registro");
+
+  const r2 = correr(s);
+  assert.doesNotMatch(r2.contexto, /disponibles en esta sesión/);
+  assert.doesNotMatch(r2.contexto, /sigue la copia ya aprobada/);
+  assert.ok(!fs.existsSync(instalado(s, "ficha-uno")));
 });
