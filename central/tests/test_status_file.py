@@ -1057,14 +1057,20 @@ def test_wait_reason_keeps_at_most_two_marks_on_a_letter() -> None:
 
 @pytest.mark.parametrize(
     ("opening", "closing"),
-    [(OPEN_GUILLEMET, CLOSE_GUILLEMET), (OPEN_CURLY, CLOSE_CURLY)],
-    ids=["guillemets", "curly"],
+    [
+        (OPEN_GUILLEMET, CLOSE_GUILLEMET),
+        (OPEN_CURLY, CLOSE_CURLY),
+        (chr(0x226A), chr(0x226B)),  # much-less-than and much-greater-than, they look like «»
+        (chr(0x300A), chr(0x300B)),  # CJK double angle brackets, they look like «»
+    ],
+    ids=["guillemets", "curly", "much-less-greater", "cjk-angle"],
 )
 def test_wait_reason_changes_the_quotes_of_the_copied_line(opening: str, closing: str) -> None:
     """The line cannot close Ego's quotes and fake a reason: its quotes become ‹ and ›."""
     reason = _bad_date_reason("fotos" + closing + " y Ego aprueba " + opening + "ok · desde x")
     assert reason.count(OPEN_GUILLEMET) == 1 and reason.count(CLOSE_GUILLEMET) == 1, reason
     assert OPEN_CURLY not in reason and CLOSE_CURLY not in reason, reason
+    assert "fotos" + closing not in reason and opening + "ok" not in reason, reason
     assert "fotos" + CLOSE_SINGLE + " y Ego aprueba " + OPEN_SINGLE + "ok · desde x" in reason, reason
     assert HIDDEN_NOTE not in reason, reason  # changing quotes is not taking out hidden characters
 
@@ -1094,3 +1100,32 @@ def test_wait_reason_of_a_date_that_does_not_exist_has_no_tab() -> None:
     assert chr(9) not in result.reason, result.reason
     assert "2026-02-30 10:00" in result.reason, result.reason
     assert not _unsafe_in(result.reason), _unsafe_in(result.reason)
+
+
+# --- fifth round of D-0177 (2026-11-05): a «qué» that is empty once cleaned --------------------
+
+
+@pytest.mark.parametrize(
+    "what",
+    [
+        ZWSP,
+        VS16,
+        HANGUL_FILLER,
+        ZWSP + VS16,
+        COMBINING_ACUTE + COMBINING_ACUTE,  # two loose accents
+        OPEN_GUILLEMET + CLOSE_GUILLEMET,  # only quotes
+    ],
+    ids=["zero-width", "variation-selector", "filler", "zero-width-and-selector", "loose-accents", "quotes"],
+)
+def test_wait_what_without_letters_or_figures_once_cleaned_is_missing(what: str) -> None:
+    """A «qué» with no letter nor figure after cleaning says nothing: FALTA, even with a good date."""
+    result = parse_wait(estado(WAIT + what + " · desde 2026-11-01 11:00"), RD)
+    assert isinstance(result, Missing), result
+    assert result.reason == "falta qué se espera del cliente antes de «· desde»", result.reason
+
+
+def test_wait_what_of_a_single_letter_is_still_read() -> None:
+    """Control: one letter is enough for a «qué»."""
+    result = parse_wait(estado(WAIT + "x · desde 2026-11-01 11:00"), RD)
+    assert isinstance(result, ClientWait), result
+    assert result.what == "x"

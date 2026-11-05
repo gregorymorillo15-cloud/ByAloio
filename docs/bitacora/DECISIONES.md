@@ -1870,7 +1870,8 @@ Pendiente de D-0175. Gregory, tras ver las tres opciones con un ejemplo (E-0046)
    - Se quitan los caracteres de control, de dirección del texto e invisibles, también los selectores de variante (con ellos se puede esconder una orden que la IA lee y Gregory no ve); los saltos de línea pasan a espacio; se normaliza a NFC y cada letra lleva como mucho 2 marcas encima (los acentos del español no se pierden).
    - Las comillas « » “ ” de dentro de la línea pasan a ‹ ›, para que la línea no cierre la cita y haga pasar una frase como de Ego.
    - Si se quitó algo oculto, el motivo lo dice («la línea traía caracteres ocultos que se quitaron»), para que una fecha que se ve bien no parezca un error de Ego.
-   - La misma limpieza se aplica a «qué se espera» de una espera bien escrita y a la fecha del aviso «no existe».
+   - La misma limpieza se aplica a «qué se espera» de una espera bien escrita y a la fecha del aviso «no existe»; por eso unas « » escritas en «qué se espera» se guardan como ‹ › (a propósito: ese texto también saldrá citado en el informe).
+   - Detalles que eligió la sesión (D-0157): el tabulador cuenta como espacio; juntar un acento escrito aparte o quitar marcas de más no da el aviso de ocultos.
    - Las letras de otro alfabeto que imitan las latinas se conservan: la copia solo se muestra, no decide nada.
 5. **Condiciones para cuando el motivo salga de Ego** (paso 11 y fase 3, ANBU 9): por Telegram va como texto plano, sin formato y sin vista previa de enlaces; si lo lee la IA, entra por `wrap_external` (`central/ego/injection.py`); varios motivos juntos se reparten para no pasar de 4096 caracteres por mensaje.
 - **Provisional:** sí, como todo lo aprobado «por ahora».

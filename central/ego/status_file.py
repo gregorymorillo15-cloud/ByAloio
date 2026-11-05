@@ -15,7 +15,10 @@ hostile line never slows the reading (ANBU 9). The template hint cut on both sid
 `AAAA-MM-DD` or `ejemplo:`) gives FALTA, never the template's own example. A milestone that starts
 with the word «falta», in any writing, gives FALTA (D-0171 point 1). The reason of a bad wait date
 copies the whole written line, so Gregory sees the context, even if it carries an amount or a cédula
-(D-0177, risk accepted by Gregory); hidden, control and text-direction characters never reach it.
+(D-0177, risk accepted by Gregory). Every written text that reaches a reason or `ClientWait.what`
+is cleaned first (D-0177 point 4): hidden, control, text-direction and invisible-mark characters
+go away and the reason says so; at most two marks per letter; its « » “ ” become ‹ › so it never
+closes Ego's own quote. A «qué» with no letter or figure once cleaned gives FALTA.
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
+from types import MappingProxyType
 from typing import Literal
 
 from ego.plan import next_fence
@@ -53,7 +57,10 @@ _INVISIBLE_MARKS = frozenset(
 )
 _MARKS = frozenset({"Mn", "Me"})
 _MAX_MARKS = 2
-_QUOTES = {"«": "‹", "»": "›", "“": "‹", "”": "›"}
+# « » “ ” and the look-alikes ≪ ≫ 《 》 (ANBU 9): they never close Ego's own quote.
+_OPENING_QUOTES = ("«", "“", chr(0x226A), chr(0x300A))
+_CLOSING_QUOTES = ("»", "”", chr(0x226B), chr(0x300B))
+_QUOTES = MappingProxyType({**dict.fromkeys(_OPENING_QUOTES, "‹"), **dict.fromkeys(_CLOSING_QUOTES, "›")})
 _HIDDEN_NOTE = "; la línea traía caracteres ocultos que se quitaron"
 # The last «· desde» separates the date; a «·» inside the «qué» stays in it.
 _WAIT_RE = re.compile(r"^(.*)·[ \t]*desde\b[ \t]*(.*)$", re.IGNORECASE)
@@ -221,7 +228,8 @@ def _wait(value: str, tz: timezone) -> ClientWait | None | Missing:
     if found is None:
         return Missing(reason="lo que se espera del cliente no tiene la forma «qué · desde AAAA-MM-DD HH:MM»")
     what, since = found.group(1).strip(), found.group(2).strip()
-    if not what:
+    shown_what = _cleaned(what)[0]
+    if not any(char.isalnum() for char in shown_what):
         return Missing(reason="falta qué se espera del cliente antes de «· desde»")
     if _plain(what).casefold() == "nada":
         return Missing(reason="la línea «Esperando del cliente» dice «nada» y a la vez una fecha")
@@ -238,7 +246,7 @@ def _wait(value: str, tz: timezone) -> ClientWait | None | Missing:
     is_example = _plain(what).casefold() == _TEMPLATE_WAIT_WHAT
     if is_example and (year, month, day, hour, minute) == _TEMPLATE_WAIT_SINCE:
         return Missing(reason="la línea «Esperando del cliente» es el ejemplo de la plantilla")
-    return ClientWait(what=_cleaned(what)[0], since=start)
+    return ClientWait(what=shown_what, since=start)
 
 
 def parse_billing(text: str) -> Billing | Literal["no aplica"] | Missing:
