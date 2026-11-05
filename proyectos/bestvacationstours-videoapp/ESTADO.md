@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-05 08:55 · por: Antigravity / Gemini_
+_Última actualización: 2026-11-05 10:55 · por: cierre de sesión de Claude Code_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -11,8 +11,8 @@ _Última actualización: 2026-11-05 08:55 · por: Antigravity / Gemini_
   - Carril A (la app): fase 0 terminada.
     - **Fase 1 (motor de render): ~92 %.** Hechos: P1 y P2 iguales a las aprobadas (test golden), marca desde `brand.json` (D-0032), botón probado por Gregory con P1 y P2, app sin las fallas graves de los exámenes (E-0023) y motor sin esperas eternas en `engineClient.ts` (E-0025). Faltan la P3 y el área de reserva del logo (D3).
     - **Fase 2 (IA): reabierta** (E-0015).
-    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). **Pasos 1 y 2 completados y aprobados** (armazón de los bocetos con la marca desde `brand.json`, carpeta de trabajo en Documentos, ajustes atómicos con lista cerrada y lectura de videos en disco).
-- **Semáforo:** amarillo · el motor y la app tienen pruebas reales (90 + 211), el aspecto de todas las pantallas está aprobado y los pasos 1 y 2 de la interfaz están terminados; la IA (fase 2) sigue por rehacer (E-0015).
+    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). **Pasos 1, 2, 3, 4 y 5 completados y aprobados** (armazón de los bocetos con la marca desde `brand.json`, carpeta de trabajo en Documentos, ajustes atómicos con lista cerrada, lectura de videos en disco, núcleo de la cola nocturna con `cola.json`, conexión a Electron con `etapas.ts`, `creadorNoDisponible` y `powerSaveBlocker`, y pantallas Nuevo video, Cola y Videos listos con lectura de plantillas desde `templates/*/template.json` y copia segura de material).
+- **Semáforo:** amarillo · el motor y la app tienen pruebas reales (134 + 243), el aspecto de todas las pantallas está aprobado y los pasos 1 a 5 de la interfaz están terminados; la IA (fase 2) sigue por rehacer (E-0015).
 - **Esperando del cliente:** nada
 - **Próximo cobro (solo clientes):** no aplica
 
@@ -22,7 +22,7 @@ _Última actualización: 2026-11-05 08:55 · por: Antigravity / Gemini_
 - **Fase 1, P2 (D-0030):** Japón v6 sale idéntico al aprobado (`referencia/plantilla-2-v1.5/japon/`). El motor elige la plantilla según el plan. Las golden comparan además el audio restado del aprobado y las fuentes (E-0017).
 - **Fase 1, marca (D-0032):** colores, fuentes, textos y logo de BVT salen de `brand.json`; las plantillas los piden con «marca:<token>».
 - **App (E-0018, E-0023, E-0025):** el botón de render pide la carpeta del video. Un `project.json` dañado ya no se pisa; guardado atómico; ventana con `sandbox: true`, enlaces filtrados y navegación fuera de la app bloqueada. `engineClient.ts` rechaza caídas, cuelgues y motor ausente con mensajes claros en español.
-- **Fase 4, Pasos 1 y 2 construidos y aprobados (D-0043):** armazón de los bocetos con colores, letra y logo leídos de `brand.json` (sin exponer rutas de la PC y con comprobación `realpathSync` del logo); carpeta de trabajo en `Documentos/<NOMBRE_APP>` con `Videos/`, `Música/` y carpetas por destino; ajustes con guardado atómico que no pisan archivos dañados y solo aceptan una lista cerrada de claves; lectura de videos en disco validada con Zod (conservando campos desconocidos) e importación de videos ya preparados. 211 pruebas con `node --test`. **Probado por Gregory con la app abierta:** P2 (2026-11-03), P1 (2026-11-04) y el nuevo armazón de la interfaz (2026-11-05).
+- **Fase 4, Pasos 1 a 5 construidos y aprobados (D-0042, D-0043):** armazón de los bocetos con colores, letra y logo leídos de `brand.json`; carpeta de trabajo en `Documentos/<NOMBRE_APP>` con `Videos/`, `Música/` y carpetas por destino; ajustes con guardado atómico que no pisan archivos dañados y solo aceptan una lista cerrada de claves; lectura de videos en disco validada con Zod e importación de videos ya preparados; cola nocturna (`cola.ts`) que procesa un video a la vez, sigue con el siguiente si uno falla, guarda `cola.json` tras cada cambio sin pisar dañados, retoma tras cortes o cierres según D-0042 y mantiene la PC despierta con `powerSaveBlocker` (`prevent-app-suspension`); etapas reales (`etapas.ts`), hueco honesto de la IA (`creadorNoDisponible`), lectura de plantillas desde `templates/*/template.json` (`plantillas.ts`), copia segura de material (`nuevoVideoDisco.ts`) y pantallas `NuevoVideo.tsx`, `Cola.tsx` y `VideosListos.tsx`. 241 pruebas con `node --test`. **Probado por Gregory con la app abierta:** P2 (2026-11-03), P1 (2026-11-04) y el nuevo armazón de la interfaz (2026-11-05).
 - **Interfaz aprobada (D-0033, D-0034, D-0037, D-0040, D-0041):** `docs/bocetos/2026-11-04-interfaz/boceto-c.html` (ronda 3) y los bocetos de Plantillas, Inicio, Proyectos (cola y videos listos), Nuevo video, Material, Música, Marca y Ajustes. Plan en 12 pasos: `docs/planes/2026-11-04-interfaz-react.md`.
 - **Mapa de la app (ANBU 2):** `docs/diagramas/mapa-de-la-app.html`, con el recorrido de la asesora, las 10 áreas y el estado de cada función.
 - **Agentes de ALOIO (D-0031):** se instalan solos desde el cerebro al abrir cualquier sesión; 15 aprobados en esta PC.
@@ -32,16 +32,20 @@ _Última actualización: 2026-11-05 08:55 · por: Antigravity / Gemini_
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
-- 2026-11-05, 08:32–08:55 (Antigravity / Gemini). Agentes: Kakashi APROBADO (2.ª vuelta, paso 1); ANBU 4 pruebas primero (paso 2); ANBU 9 DEVUELTO (3 hallazgos, paso 2) y APROBADO (2.ª vuelta, paso 2); Kakashi DEVUELTO (2 hallazgos, paso 2) y APROBADO (2.ª vuelta, paso 2).
-  - Cierre del Paso 1: ampliada `sinDatosDeCliente.test.ts` a todo el proceso principal y los términos pedidos por Kakashi; confirmado el aspecto de la app y el logo de la barra por Gregory.
-  - Paso 2 construido y aprobado: `escrituraAtomica.ts`, `carpetaTrabajo.ts`, `settings.ts` (atómico, sin pisar dañados, lista cerrada y bloqueo de cambio directo de carpeta desde la ventana), `proyecto.ts` (esquema Zod con `.passthrough()`) y `videos.ts` (lectura de `Videos/` e importación de videos ya preparados). 211 pruebas de la app en verde.
+- 2026-11-05, 10:10–10:55 (Claude Code). Agentes: ANBU 5 DEVUELTO (1 alto, 5 medios) y APROBADO con 2 avisos (corregidos); ANBU 9 DEVUELTO (2 altos, 2 medios) y APROBADO; Kakashi: revisión bloqueada por un permiso.
+  - E-0028: la app abierta desde el día anterior no tenía los botones del paso 5; se reinició y funcionan.
+  - Paso 6 (D-0044): el motor toma el footage de la carpeta del destino, acepta música por video en la P1 y saca miniaturas; todo archivo del plan, dentro de su carpeta (E-0029). Motor 134 de 134, golden idénticas.
+- 2026-11-05, 09:11–10:07 (Antigravity / Gemini). Agentes: ANBU 4 pruebas primero y 2 sabotajes vistos fallar (pasos 3, 4 y 5); ANBU 7 APROBADO con avisos (1.ª vuelta, paso 5) y APROBADO (2.ª vuelta); ANBU 9 DEVUELTO y APROBADO en pasos 3–4 y paso 5; Kakashi DEVUELTO y APROBADO en pasos 3–4 y paso 5.
+  - Paso 3 construido y aprobado: `src/shared/cola.ts`, `src/main/cola/cola.ts` y `tests/cola.test.ts` (un video a la vez, sigue con el siguiente si uno falla, guarda `cola.json` tras cada cambio, conserva copias `.danado` sin pisar anteriores incluso en archivos vacíos, reanuda o deja interrumpidos según D-0042 y gestiona el bloqueo de suspensión).
+  - Paso 4 construido y aprobado: `src/main/cola/etapas.ts` (`creadorNoDisponible`, validación léxica y `realpathSync` de carpetas en `Videos/`, `work/` y `sources`), `src/main/cola/bloqueoSuspension.ts` (`powerSaveBlocker` con `prevent-app-suspension`), puente IPC `cola:*` en `index.ts` y `preload/index.ts`, exclusión mutua entre render manual, cola y cambio de carpeta.
+  - Paso 5 construido y aprobado: `src/shared/nuevoVideo.ts`, `src/main/plantillas/plantillas.ts`, `src/main/carpeta/nuevoVideoDisco.ts`, pantallas `NuevoVideo.tsx`, `Cola.tsx`, `VideosListos.tsx` y `Proyectos.tsx`, resolución de rutas arrastradas con `webUtils.getPathForFile`, campo `material` en `templates/plantilla-1/template.json` y `templates/plantilla-2/template.json`, y pruebas `tests/nuevoVideo.test.ts` y `tests/plantillas.test.ts`. 241 pruebas de la app en verde.
 
 ## Próximos pasos
-1. **Paso 3 del plan de la interfaz (`docs/planes/2026-11-04-interfaz-react.md`):** el núcleo de la cola nocturna en `src/main/cola/cola.ts` y `src/shared/cola.ts` (un video a la vez, sigue con el siguiente si uno falla, guarda `cola.json` tras cada cambio, reanuda o marca interrumpidos según D-0042 y maneja el bloqueo de suspensión), probado sin Electron (`tests/cola.test.ts`).
-2. **Pasos 4 y 5 del plan de la interfaz:** conectar la cola a Electron (`etapas.ts`, `powerSaveBlocker`) y construir las pantallas Nuevo video, Cola y Videos listos.
-3. **Resto de la fase 1:** demás hallazgos de ANBU 10 (`titleStyle.ts`, `secrets.ts`, `pipelineRunner.ts`, `.prettierignore`), la P3, el área de reserva del logo (D3) y los textos fijos de las recetas (aviso B3 de ANBU 5).
-4. **Fase 2 (IA):** adaptador de NVIDIA en `AIEngine`; clasificación, guion y lectura del PDF por la IA; quitar del código los datos de Japón, el WhatsApp de BVT y los colores del prompt `titleStyle.md`; cambiar el modelo retirado; probar con otro tour; prueba final con Claude.
-5. P1 v4: cambiar las tomas provisionales cuando Gregory baje de Envato la habitación de ryokan.
+1. **Unir la rama `trabajo/2026-11-05-0911` a `main`** (pasos 3 a 6, subida a GitHub sin unir): pedir a Kakashi su revisión y su «sí» (en el cierre del 2026-11-05 la revisión quedó bloqueada por un permiso de Claude Code); después unir, correr las pruebas en `main` y subir.
+2. **Paso 7 del plan de la interfaz:** leer el plan del video para la línea de tiempo y las revisiones de calidad. Cumplir la condición de ANBU 9 del paso 6: `footage_dir`, `musica_dir` y la carpeta de la miniatura los elige el proceso principal desde la carpeta de trabajo, nunca la ventana.
+3. **Pasos 8 a 10:** edición de la asesora, panel de edición en React (boceto C) y exportación. Después, el 11 (resto de pantallas) y el 12 (prueba guiada con Gregory y luego automática).
+4. **Resto de la fase 1:** demás hallazgos de ANBU 10 (`titleStyle.ts`, `secrets.ts`, `pipelineRunner.ts`, `.prettierignore`), la P3, el área de reserva del logo (D3) y los textos fijos de las recetas (aviso B3 de ANBU 5).
+5. **Fase 2 (IA):** adaptador de NVIDIA en `AIEngine`; clasificación, guion y lectura del PDF por la IA; quitar del código los datos de Japón; probar con otro tour; prueba final con Claude.
 
 ## Bloqueos
 - Para cerrar la fase 2: la clave de Anthropic del cliente (D-0036; las pruebas intermedias van con NVIDIA).
@@ -63,7 +67,7 @@ _Última actualización: 2026-11-05 08:55 · por: Antigravity / Gemini_
 
 ## Pruebas
 - `pytest`: 90 en verde, 0 saltadas (cierre 2026-11-04: 90 de 90), con las golden de P1 y P2 y la prueba del logo.
-- `node --test` (`apps/desktop`): 211 en verde, 0 saltadas.
+- `node --test` (`apps/desktop`): 241 en verde, 0 saltadas.
 - **Ojo:** las 2 pruebas de la fase 2 (`test_phase2_golden.py`) pasan pero no comprueban la IA (E-0015).
 - `ruff`, `npm run typecheck` y `npm run build`: sin errores.
 
@@ -76,6 +80,6 @@ _Última actualización: 2026-11-05 08:55 · por: Antigravity / Gemini_
 ## Para el cerebro
 - **Lección para el método (2026-11-04):** `/iniciar-sesion` debe traer el cerebro de GitHub **antes** de mirar el estado de los agentes; en la mañana casi se propuso construir agentes que ya existían (E-0022).
 - **Lección para el método (2026-11-04, tarde):** cuando Gregory alterna Claude y Gemini en la misma sesión, la otra herramienta puede dar la sesión por «cerrada» y escribir decisiones que luego cambian (dejó el boceto B elegido y un diario con cifras inexactas). Al retomar, revisar `git status` y lo que cambió en la bitácora antes de seguir.
-- **Uso real de agentes (2026-11-05, mañana):** ANBU 9 detectó en el Paso 2 que `settings:set` permitía cambiar `carpetaTrabajo` desde la ventana sin pasar por el selector nativo y que `carpeta:abrir-en-pc` podía ejecutar un archivo con `shell.openPath` si no se exigía `isDirectory()`; Kakashi vio que un import de tipos en `src/shared/api.ts` apuntaba a `src/main/project/settings.ts`. Ambos se cerraron y probaron antes de aprobar.
+- **Uso real de agentes (2026-11-05, mañana):** en los Pasos 3 y 4, ANBU 9 detectó que un `cola.json` vacío de 0 bytes no guardaba `.danado`, que un segundo archivo dañado pisaría el `.danado` anterior y que `validarArchivoDentroDeCarpeta` tocaba el disco antes del chequeo léxico; Kakashi detectó que tras cerrar la app (`detenerPorCierre`), al reabrir con D-0042 (`reanudarAlAbrir: true`), `cargarDesdeDisco` no retomaba los elementos guardados como `'interrumpido'`, además de la carrera entre `engine:render` manual y la cola. Todos quedaron corregidos y probados antes de aprobar.
 - **D-0031 (método):** los agentes del cerebro se instalan solos en `~/.claude/agents/`; falta llevarlo al kit del método y a `/iniciar-sesion`.
 - Historia: `docs/bitacora/historia.md`

@@ -24,7 +24,19 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0028 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0030 -->
+
+### E-0029 · 2026-11-05 · resuelto
+- **Síntoma**: ANBU 5 y ANBU 9 vieron que, si el plan de un video trae una ruta de red (`//servidor/…` o `\servidor\…`), el motor la rechazaba *después* de que Windows ya intentara conectarse a ese equipo (lo que entrega una huella de la contraseña de Windows de la asesora). Además, la voz, la transcripción y la música de la P2 y los clips de la asesora de la P1 no estaban limitados a su carpeta.
+- **Causa raíz**: `archivo_dentro` llamaba a `resolve()` antes de mirar si la ruta era absoluta o de red; y el paso 6 solo había limitado el footage y la música de la P1.
+- **Arreglo**: rechazo por el texto (unidad, raíz, ruta de red, `..`) antes de tocar el disco, y después `resolve()` + `is_relative_to` para los enlaces; voz, transcripción, música de la P2 y fuentes de la P1 pasan por la misma comprobación. Prueba que falla si se llama a `resolve()` antes del rechazo; sabotaje: quitar el rechazo por texto hace fallar 6. Golden de P1 y P2 idénticas.
+- **Lección**: en Windows, «resolver» una ruta ya es tocarla; un dato que viene de afuera se valida por su texto antes de cualquier operación de disco.
+
+### E-0028 · 2026-11-05 · resuelto
+- **Síntoma**: Gregory pulsó «Elegir archivo» en Nuevo video y salió `No handler registered for 'nuevo-video:elegir-archivos'`.
+- **Causa raíz**: la ventana abierta era la app de modo desarrollo que Claude arrancó el día anterior (16:47), antes de los cambios del paso 5. Las pantallas se recargaron solas, pero el proceso principal (el que atiende los botones) seguía siendo el viejo.
+- **Arreglo**: cerrar todos los `electron.exe` y volver a abrir con `npm run dev`.
+- **Lección**: después de cambiar el proceso principal o el puente (`src/main`, `src/preload`), reiniciar la app antes de pedirle a Gregory que pruebe; antes de dar por roto un botón, mirar desde cuándo está abierta la app.
 
 ### E-0027 · 2026-11-04 · abierto
 - **Síntoma**: en una corrida completa de `pytest engine/tests` falló una sola vez `test_marca.py::test_falta_un_dato_para_el_render[box_primary]` (89 de 90). Solo quedó el resumen, sin el detalle del fallo.
