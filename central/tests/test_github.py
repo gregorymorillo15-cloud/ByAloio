@@ -191,7 +191,39 @@ def test_rate_limit_message_shows_dominican_time() -> None:
 
 def test_client_has_no_write_methods() -> None:
     public = {name for name in dir(GitHubClient) if not name.startswith("_")}
-    assert public == {"head", "tree", "blob", "commits_since", "latest_run", "file_text"}
+    assert public == {"head", "tree", "blob", "commits_since", "latest_run", "file_text", "last_change"}
+
+
+def test_last_change_url_and_date() -> None:
+    expected_url = f"{API}/commits?sha=main&path=docs%2FPLAN.md&per_page=1"
+    payload = [
+        {
+            "sha": "1234567890abcdef",
+            "commit": {"committer": {"date": "2026-11-01T15:00:00Z"}},
+        }
+    ]
+    client, fake = make({expected_url: ok(payload)})
+    res = client.last_change("aloio/cerebro", "main", "docs/PLAN.md")
+    assert res == datetime(2026, 11, 1, 15, 0, tzinfo=UTC)
+    assert fake.calls == [expected_url]
+
+
+def test_last_change_missing_file() -> None:
+    expected_url = f"{API}/commits?sha=main&path=no-existe.md&per_page=1"
+    client, fake = make({expected_url: ok([])})
+    res = client.last_change("aloio/cerebro", "main", "no-existe.md")
+    assert res is None
+    assert fake.calls == [expected_url]
+
+
+def test_last_change_error_hides_token() -> None:
+    expected_url = f"{API}/commits?sha=main&path=docs%2FPLAN.md&per_page=1"
+    client, _ = make({expected_url: Response(500, {}, b"{}")})
+    with pytest.raises(GitHubError) as info:
+        client.last_change("aloio/cerebro", "main", "docs/PLAN.md")
+    assert "500" in str(info.value)
+    assert FAKE_TOKEN not in str(info.value)
+    assert FAKE_TOKEN not in repr(info.value)
 
 
 def test_transport_only_builds_get_requests(monkeypatch: pytest.MonkeyPatch) -> None:

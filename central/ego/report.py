@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from ego.brain import SyncReport
 from ego.github import DOMINICAN_TIME, RunStatus
 from ego.injection import Finding
+from ego.metrics import tests_state
 from ego.projects import WINDOW_DAYS, ProjectStatus
 
 MONTHS = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
@@ -88,15 +89,8 @@ def _source_line(report: SyncReport, branch: str) -> str:
 
 
 def _tests_text(run: RunStatus | None) -> str:
-    if run is None:
-        return "no tiene"
-    if run.conclusion is None:
-        return "están corriendo"
-    if run.conclusion == "success":
-        return "pasan"
-    if run.conclusion in FAILED:
-        return "fallan"
-    return "sin resultado claro"
+    state = tests_state(run)
+    return "están corriendo" if state == "corriendo" else state
 
 
 def _project_lines(project: ProjectStatus, tz: timezone) -> list[str]:

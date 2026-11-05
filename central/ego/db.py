@@ -6,6 +6,10 @@ import re
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ego.traffic import Light
 
 from ego.injection import Finding
 
@@ -271,3 +275,20 @@ def add_finding(conn: sqlite3.Connection, source: str, finding: Finding, found_a
     """Record a hidden-order finding; the same path, line and phrase is stored only once."""
     with conn:
         _add_finding(conn, source, finding, found_at)
+
+
+def save_light(
+    conn: sqlite3.Connection,
+    project: str,
+    light: Light,
+    computed_at: str,
+) -> None:
+    """Saves a traffic light into traffic_lights; missing (color is None) is not saved."""
+    if light.color is None:
+        return
+    reason = "; además, ".join(light.reasons) if light.reasons else ""
+    with conn:
+        conn.execute(
+            "INSERT INTO traffic_lights (project, color, reason, computed_at) VALUES (?, ?, ?, ?)",
+            (project, light.color, reason, computed_at),
+        )
