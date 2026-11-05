@@ -1850,3 +1850,20 @@ Gregory, al empezar la sesión (dejó la PC sola): «quiero que construyas todos
 8. **Unir a `main` y aprobar los agentes para todos los proyectos** (`node ~/.claude/hooks/aloio-agentes.mjs --aprobar`, D-0031 de Reels Studio) al cerrar, solo si las pruebas pasan, los exámenes salen APROBADO y Kakashi aprueba (D-0159); el que salga DEVUELTO no se aprueba para los proyectos.
 - **Para Gregory al volver:** revisar estas ocho elecciones; cualquiera se puede deshacer.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0178 · 2026-11-05 · Lo que dejó Reels Studio «Para el cerebro», incorporado; kit del método v5
+Gregory, al empezar la sesión: «Actualiza el cerebro con lo que se dejó». Reels Studio (bestvacationstours-videoapp) dejó cuatro cosas en su «Para el cerebro» (rama `estado-vivo`, 2026-11-04 y 2026-11-05):
+1. **El cerebro se trae al día antes de mirar qué agentes existen** (E-0022 de Reels Studio): en `/iniciar-sesion` de la plantilla del kit, el paso 6b empieza con `bash scripts/cerebro.sh leer`. En el cerebro ya pasaba (el paso 3 trae GitHub antes del 6b).
+2. **Si Gregory alterna Claude y Gemini en una sesión,** al retomar se revisa qué cambió en la bitácora antes de seguir: agregado al paso 2 de `/iniciar-sesion`, en el cerebro y en la plantilla.
+3. **Uso real de los agentes** (ANBU 9 y Kakashi en el paso 2 de Reels Studio, 2026-11-05): anotado en `proyectos/reels-studio.md` y en una sección nueva, «Uso real en proyectos», de `estudio/fichas/estado-de-construccion.md` (evidencia para la frase acordada de la sección 7).
+4. **D-0031 de Reels Studio (los agentes del cerebro se instalan solos):** el instalador existía solo en la PC de Gregory (`~/.claude/hooks/aloio-agentes.mjs`); ahora tiene copia idéntica en el kit (`estudio/metodo-aloio/pc/aloio-agentes.mjs`) con los pasos para instalarlo en una PC nueva en `estudio/metodo-aloio/README.md`.
+- **Kit v5:** `estudio/metodo-aloio/KIT-VERSION` pasa a `v5` y `regularizar/v5.md` dice a cada proyecto cómo aplicarlo. Los proyectos lo toman cuando Gregory abra cada uno y diga «trae lo nuevo de GitHub»; **Reels Studio no se toca hoy** porque Gregory lo está trabajando en otra sesión.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0177 · 2026-11-05 · El aviso de una fecha de espera mal escrita copia la línea completa
+Pendiente de D-0175. Gregory, tras ver las tres opciones con un ejemplo (E-0046): «C: línea completa». Antes había dicho: «me interesa en estos casos el contexto para saber bien a qué se refiere».
+1. Cuando la fecha de «Esperando del cliente» no tiene la forma AAAA-MM-DD HH:MM, el motivo de FALTA copia **toda la línea escrita** (qué se espera y la fecha), no solo lo que parece una fecha. Reemplaza D-0171 punto 2 y el filtro de 20 caracteres para este aviso.
+2. **Límite:** la línea ya no pasa de 500 caracteres (D-0175 punto 1); más larga da FALTA antes de leer nada.
+3. **Riesgo explicado a Gregory una vez y aceptado:** si alguien escribe en esa línea una cédula, un teléfono o un monto, viaja dentro del informe de Ego, que es solo de Gregory pero pasa por la IA y por Telegram (ANBU 9 lo había encontrado en D-0175).
+4. Lo que haga falta para que la copia no engañe (por ejemplo, caracteres invisibles o que cambian el sentido del texto) lo deciden ANBU 9 y el segundo revisor en la revisión; se anota aquí.
+- **Provisional:** sí, como todo lo aprobado «por ahora».

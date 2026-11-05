@@ -55,3 +55,6 @@ Fichas completas: `gedo-mazo/agentes/empresa/aprobado-2026-10-30/`.
 | Razor · Comparador | Agente | Desmonte | en papel | | | |
 
 Total: Ego y 41 agentes (8 jefes y 33 agentes). Al 2026-10-31: ninguno activo.
+
+## Uso real en proyectos (evidencia para «mi sistema lo construyeron mis propios agentes, bajo mi dirección»)
+- **2026-11-05, Reels Studio, paso 2:** ANBU 9 encontró dos fallos de seguridad (cambiar la carpeta de trabajo sin el selector del sistema; abrir en la PC podía ejecutar un archivo) y Kakashi, una importación al revés entre la parte compartida y la principal; los tres se cerraron con prueba antes de aprobar. Detalle en `proyectos/reels-studio.md` (D-0178).

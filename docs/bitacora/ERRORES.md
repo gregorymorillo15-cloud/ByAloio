@@ -18,6 +18,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0046 · 2026-11-05 · resuelto
+- **Síntoma**: al iniciar la sesión, la IA le explicó a Gregory la pregunta pendiente del paso 6 (D-0175) como «A: copiar solo la fecha; B: copiar la línea completa». Gregory eligió B por el contexto, pero B era otra cosa: dejar el filtro de hasta 20 números, espacios y guiones. Ninguna opción copiaba la línea.
+- **Contexto**: inicio de sesión en la PC; la IA resumió la pregunta desde `ESTADO.md` y D-0175 («sigue como D-0171 punto 2») sin abrir D-0171 ni el código.
+- **Causa raíz**: una opción que se define con una referencia («como D-0171») se explicó de memoria y no desde su texto.
+- **Arreglo**: antes de anotar la respuesta se leyó D-0171 y `central/ego/status_file.py`, se le avisó a Gregory del error y se le preguntó de nuevo con las tres opciones reales y un ejemplo; eligió copiar la línea completa (D-0177).
+- **Lección**: una opción que se presenta a Gregory se explica desde su texto y desde el código que la aplica, nunca desde un resumen; si remite a otra decisión, se abre esa decisión antes de explicarla.
+
 ### E-0045 · 2026-11-03 · resuelto en los exámenes; mejora del programa pendiente
 - **Síntoma**: `scripts/examinador.js` se negó a mandar tres exámenes («tiene algo que parece una clave o una dirección de servidor») y, en otros intentos, los modelos no dejaron todas las líneas PUNTOS.
 - **Contexto**: calificación de los exámenes de los agentes de Reels Studio, en la PC.
