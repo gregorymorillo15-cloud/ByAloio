@@ -17,7 +17,7 @@ with the word «falta», in any writing, gives FALTA (D-0171 point 1). The reaso
 copies the whole written line, so Gregory sees the context, even if it carries an amount or a cédula
 (D-0177, risk accepted by Gregory). Every written text that reaches a reason or `ClientWait.what`
 is cleaned first (D-0177 point 4): hidden, control, text-direction and invisible-mark characters
-go away and the reason says so; at most two marks per letter; its « » “ ” become ‹ › so it never
+go away (the bad-date reason says so); at most two marks per letter; its « » “ ” become ‹ › so it never
 closes Ego's own quote. A «qué» with no letter or figure once cleaned gives FALTA.
 """
 
