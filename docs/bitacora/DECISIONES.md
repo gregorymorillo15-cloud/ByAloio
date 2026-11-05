@@ -1926,3 +1926,10 @@ Gregory construyó con Gemini (Antigravity) los pasos 7, 8 y 9 de la fase 2 de E
 6. **El código queda fuera de `main`** (elegido por la IA para cumplir D-0159: a `main` solo entra lo probado y aprobado): está en la rama `trabajo/2026-11-05-pasos-7-9`, junto con las pruebas de la segunda ronda del respaldo de reglas (D-0181), que esperan su arreglo. Los informes de Gemini de la etapa cero sí entran a `main`.
 7. El Word de la investigación (`investigacion de la etapa cero/`) queda solo en la PC de Gregory: su contenido ya está como texto en `estudio/investigaciones/`.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0185 · 2026-11-05 · Tres reglas del semáforo y las pruebas que quedaban abiertas en la revisión de los pasos 7 a 9
+La revisión de los pasos 7, 8 y 9 (`docs/planes/2026-11-05-revision-pasos-7-9.md`, M3, M10 y M11) dejó tres casos que ninguna regla resolvía. Gregory eligió las tres recomendaciones de la IA:
+1. **Si falta un dato, el semáforo nunca sale verde (M11):** cambios de GitHub sin leer o la línea «Esperando del cliente» en FALTA dan amarillo, con el motivo que dice qué falta (regla de oro: no dar por bueno lo que no se sabe). Rojo sigue ganando si se cumple.
+2. **Proyecto que no se pudo leer (M10):** sus pruebas salen «no se pudo ver», distinto de «no tiene».
+3. **Pruebas paradas esperando aprobación en GitHub (`action_required`, M3):** cuentan como «sin resultado claro», no como fallo; se borra la lista vieja `FAILED` de `report.py`.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
