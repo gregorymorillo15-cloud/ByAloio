@@ -73,15 +73,20 @@ function sandbox() {
   return s;
 }
 
-function correr(s) {
+// Nombre de usuario inventado: el programa lo toma de ALOIO_USUARIO para no depender de la PC donde corre.
+const USUARIO_FALSO = "gregfalso";
+
+function correr(s, envExtra = {}) {
   const r = spawnSync(process.execPath, [PROGRAMA], {
     encoding: "utf8",
     env: {
       ...process.env,
       ALOIO_CLAUDE_DIR: s.origen,
       ALOIO_RESPALDO_DIR: s.destino,
+      ALOIO_USUARIO: USUARIO_FALSO,
       HOME: s.casa,
       USERPROFILE: s.casa,
+      ...envExtra,
     },
   });
   return { codigo: r.status, salida: (r.stdout || "").trim(), error: (r.stderr || "").trim(), todo: `${r.stdout}\n${r.stderr}` };
@@ -201,7 +206,7 @@ test("hides env values whose name looks secret (KEY, TOKEN, SECRET, PASS, AUTH, 
     apiKey: OCULTO,
     DO_NOT_TRACK: "1",
     DISABLE_TELEMETRY: "1",
-    EDITOR: "code",
+    EDITOR: OCULTO, // desde el arreglo de ANBU 9: en env solo pasa lo seguro (ver pruebas de la segunda ronda)
   });
 });
 
@@ -387,3 +392,298 @@ test("the backup of the example settings has no real user path and no secret val
   // Lo que el programa muestra en pantalla tampoco lleva la llave.
   assert.ok(!r.todo.includes(llave), "la salida del programa muestra la llave");
 });
+
+// ================= Segunda ronda: arreglo pedido a ANBU 9 =================
+
+// ---------- 7. settings.json: solo pasa lo seguro ----------
+
+test("env keeps only known safe names or 0/1/true/false values, at the top and inside mcpServers.*.env", () => {
+  const s = sandbox();
+  const env = {
+    DO_NOT_TRACK: "1",
+    DISABLE_TELEMETRY: "1",
+    DISABLE_AUTOUPDATER: "si",
+    CLAUDE_CODE_TELEMETRY: "apagada",
+    ALGO_NO_TELEMETRY: "si",
+    CTX_FETCH_STRICT: "estricto",
+    FEATURE_FLAG: "true",
+    OTRA_BANDERA: "false",
+    NIVEL: "0",
+    OTRO_NIVEL: "1",
+    EDITOR: "code",
+    PUERTO: "3000",
+    ANTHROPIC_BASE_URL: "https://proxy.ejemplo-falso.com",
+    NOTA_LIBRE: "texto cualquiera",
+  };
+  const esperado = {
+    ...env,
+    EDITOR: OCULTO,
+    PUERTO: OCULTO,
+    ANTHROPIC_BASE_URL: OCULTO,
+    NOTA_LIBRE: OCULTO,
+  };
+  origenCompleto(s, { env, mcpServers: { uno: { command: "npx", env }, dos: { command: "npx", env } } });
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  const limpio = settingsDestino(s);
+  assert.deepStrictEqual(limpio.env, esperado);
+  assert.deepStrictEqual(limpio.mcpServers.uno.env, esperado);
+  assert.deepStrictEqual(limpio.mcpServers.dos.env, esperado);
+  assert.strictEqual(limpio.mcpServers.uno.command, "npx");
+});
+
+test("hides every header value, at the top and inside mcpServers", () => {
+  const s = sandbox();
+  origenCompleto(s, {
+    headers: { Authorization: "Bearer FALSA0000", "X-Cliente": "hola" },
+    mcpServers: { web: { type: "http", headers: { "X-Api": "FALSA-0000", Accept: "application/json" } } },
+  });
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  const limpio = settingsDestino(s);
+  assert.deepStrictEqual(limpio.headers, { Authorization: OCULTO, "X-Cliente": OCULTO });
+  assert.deepStrictEqual(limpio.mcpServers.web.headers, { "X-Api": OCULTO, Accept: OCULTO });
+  assert.strictEqual(limpio.mcpServers.web.type, "http");
+});
+
+test("in args hides the value after an option with key, token, pass, secret or auth, and the --option=value form", () => {
+  const s = sandbox();
+  const args = [
+    "-y", "paquete-falso",
+    "--api-key", "FALSAvalor1",
+    "--token", "FALSAvalor2",
+    "--db-password", "FALSAvalor3",
+    "--client-secret", "FALSAvalor4",
+    "--auth", "FALSAvalor5",
+    "--API-KEY", "FALSAvalor6",
+    "--port", "3000",
+    "--api-key=FALSAvalor7",
+    "--token=FALSAvalor8",
+    "--modo=rapido",
+    "--verbose",
+  ];
+  origenCompleto(s, { mcpServers: { uno: { command: "npx", args } } });
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  assert.deepStrictEqual(settingsDestino(s).mcpServers.uno.args, [
+    "-y", "paquete-falso",
+    "--api-key", OCULTO,
+    "--token", OCULTO,
+    "--db-password", OCULTO,
+    "--client-secret", OCULTO,
+    "--auth", OCULTO,
+    "--API-KEY", OCULTO,
+    "--port", "3000",
+    `--api-key=${OCULTO}`,
+    `--token=${OCULTO}`,
+    "--modo=rapido",
+    "--verbose",
+  ]);
+  assert.ok(!leer(enDestino(s, "settings.json")).includes("FALSAvalor"), "quedó un valor de opción secreta");
+});
+
+test("web addresses lose user and password, the server becomes <servidor>, and IPs too", () => {
+  const s = sandbox();
+  const otros = {
+    conClave: "https://usuarioFALSO:claveFALSA@api.ejemplo-falso.com/v1/datos",
+    simple: "https://api.ejemplo-falso.com/v1",
+    conIp: "http://192.168.10.50:8080/panel",
+    ipSuelta: "conectar a 10.20.30.40 por la noche",
+    enTexto: "ver https://docs.ejemplo-falso.com/guia para más",
+  };
+  origenCompleto(s, { otros });
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  const texto = leer(enDestino(s, "settings.json"));
+  for (const prohibido of ["usuarioFALSO", "claveFALSA", "ejemplo-falso", "192.168.10.50", "10.20.30.40"]) {
+    assert.ok(!texto.includes(prohibido), `quedó «${prohibido}» en el respaldo`);
+  }
+  const limpio = JSON.parse(texto).otros;
+  assert.match(limpio.conClave, /^https:\/\/<servidor>\/v1\/datos$/);
+  assert.match(limpio.simple, /^https:\/\/<servidor>\/v1$/);
+  assert.match(limpio.conIp, /^http:\/\/<servidor>(:8080)?\/panel$/);
+  assert.strictEqual(limpio.ipSuelta, "conectar a <servidor> por la noche");
+  assert.match(limpio.enTexto, /^ver https:\/\/<servidor>\/guia para más$/);
+});
+
+test("hides Stripe, Slack, Google, AWS, GitLab, GitHub OAuth and Hugging Face keys, long hex and UUIDs, without leaving the prefix", () => {
+  const s = sandbox();
+  // El hexadecimal solo admite 0-9 y a-f: «fa15a» hace las veces de «falsa».
+  const llaves = {
+    stripe: "sk_live_FALSA0000PRUEBA0000",
+    slack: "xoxb-FALSA-0000-PRUEBA",
+    google: `AIza${"FALSA0000PRUEBA".padEnd(35, "0")}`,
+    awsId: `AKIA${"FALSA".padEnd(16, "0")}`,
+    awsSecreta: "FALSA/0000PRUEBA/0000FALSA/0000PRUEBA/00",
+    gitlab: "glpat-FALSA0000PRUEBA0000",
+    githubOauth: "gho_FALSA0000PRUEBA0000FALSA0000",
+    huggingface: "hf_FALSA0000PRUEBA0000FALSA0000",
+    hex30: "fa15a".repeat(6),
+    uuid: "fa15a000-0000-4000-8000-00000fa15a00",
+  };
+  assert.strictEqual(llaves.google.length, 39);
+  assert.strictEqual(llaves.awsId.length, 20);
+  assert.strictEqual(llaves.awsSecreta.length, 40);
+  assert.strictEqual(llaves.hex30.length, 30);
+  const hex29 = llaves.hex30.slice(0, 29); // un carácter menos: no cuenta
+  origenCompleto(s, { llaves, hex29, notas: "usar xoxb-FALSA-0000-PRUEBA hoy" });
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  const texto = leer(enDestino(s, "settings.json"));
+  const limpio = JSON.parse(texto);
+  for (const nombre of Object.keys(llaves)) assert.strictEqual(limpio.llaves[nombre], OCULTO, `no se ocultó ${nombre}`);
+  assert.strictEqual(limpio.notas, "usar <oculto> hoy");
+  assert.strictEqual(limpio.hex29, hex29);
+  for (const prefijo of ["sk_live", "xoxb", "AIza", "AKIA", "glpat", "gho_", "hf_", "FALSA/", llaves.uuid, `"${llaves.hex30}"`]) {
+    assert.ok(!texto.includes(prefijo), `quedó «${prefijo}» a la vista`);
+  }
+});
+
+test("final net: if something shaped like a secret survives the cleaning, settings.json is not written and the warning hides the value", () => {
+  const s = sandbox();
+  // Forma de llave de Telegram (central/ego/secret_patterns.py): ninguna regla de limpieza la cubre.
+  const telegram = "123456789:FALSA_0000_PRUEBA_0000_FALSA_000000";
+  assert.strictEqual(telegram.split(":")[1].length, 35);
+  const conLlave = { statusLine: { type: "command", command: `notificar ${telegram}` } };
+
+  // Primera vez: no se crea el respaldo.
+  origenCompleto(s, conLlave);
+  let r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  assert.ok(!fs.existsSync(enDestino(s, "settings.json")), "se escribió un settings.json con forma de secreto");
+  assert.match(r.todo, /settings\.json/);
+  assert.ok(!r.todo.includes("FALSA_0000_PRUEBA"), "el aviso muestra el valor");
+
+  // Con un respaldo anterior bueno: se conserva intacto.
+  origenCompleto(s);
+  correr(s);
+  const previo = fs.readFileSync(enDestino(s, "settings.json"));
+  escribirOrigen(s, "settings.json", JSON.stringify(conLlave, null, 2));
+  r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  assert.ok(fs.readFileSync(enDestino(s, "settings.json")).equals(previo), "el respaldo anterior cambió");
+  assert.ok(!r.salida.includes("settings.json)"), "dijo que actualizó settings.json");
+  assert.ok(!r.todo.includes("FALSA_0000_PRUEBA"), "el aviso muestra el valor");
+});
+
+// ---------- 8. Ruta del usuario en todas sus formas ----------
+
+test("replaces the user path in every form, names with spaces and the real user name, also in object keys; %USERPROFILE% stays", () => {
+  const s = sandbox();
+  const settings = {
+    rutas: [
+      "bash /c/Users/fulano/scripts/a.sh",
+      "C:\\Documents and Settings\\fulano\\datos.txt",
+      "/home/fulano/.claude/x.mjs",
+      "/Users/fulano/.claude/x.mjs",
+      "node C:\\Users\\Luz Ramirez\\.claude\\hooks\\x.mjs",
+      "node C:/Users/Luz Ramirez/.claude/hooks/x.mjs",
+      `la PC de ${USUARIO_FALSO} en casa`,
+      "%USERPROFILE%\\.claude\\hooks\\x.mjs",
+    ],
+    porRuta: { "C:/Users/fulano/proyecto": { ok: true }, [USUARIO_FALSO]: 1, "/home/fulano/otro": 2 },
+  };
+  origenCompleto(s, settings);
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  const texto = leer(enDestino(s, "settings.json"));
+  for (const prohibido of ["fulano", "Luz", "Ramirez", USUARIO_FALSO, "Documents and Settings", "/home/", "/Users/", "Users"]) {
+    assert.ok(!texto.includes(prohibido), `quedó «${prohibido}» en el respaldo`);
+  }
+  const limpio = JSON.parse(texto);
+  const [c, docs, home, mac, espacioWin, espacioUnix, nombre, perfil] = limpio.rutas;
+  assert.match(c, /^bash <usuario>\/?scripts\/a\.sh$/);
+  assert.match(docs, /^<usuario>\\?datos\.txt$/);
+  assert.match(home, /^<usuario>\/?\.claude\/x\.mjs$/);
+  assert.match(mac, /^<usuario>\/?\.claude\/x\.mjs$/);
+  assert.match(espacioWin, /^node <usuario>\\?\.claude\\hooks\\x\.mjs$/);
+  assert.match(espacioUnix, /^node <usuario>\/?\.claude\/hooks\/x\.mjs$/);
+  assert.strictEqual(nombre, "la PC de <usuario> en casa");
+  assert.strictEqual(perfil, "%USERPROFILE%\\.claude\\hooks\\x.mjs");
+  const claves = Object.keys(limpio.porRuta);
+  assert.strictEqual(claves.length, 3);
+  assert.match(claves[0], /^<usuario>\/?proyecto$/);
+  assert.strictEqual(claves[1], USUARIO);
+  assert.match(claves[2], /^<usuario>\/?otro$/);
+  assert.deepStrictEqual(limpio.porRuta[claves[0]], { ok: true });
+});
+
+// ---------- 9. CLAUDE.md se revisa antes de copiarse ----------
+
+const CASOS_CLAUDE = [
+  { tipo: "llave", linea: "- usar ghp_FALSA0000PRUEBA0000FALSA0000 al subir", valor: "ghp_FALSA", palabra: /llave/i },
+  { tipo: "servidor", linea: "- el panel está en https://panel.ejemplo-falso.com/entrar", valor: "ejemplo-falso", palabra: /servidor|direcci[óo]n/i },
+  { tipo: "IP", linea: "- responde en 10.20.30.40 de noche", valor: "10.20.30.40", palabra: /\bIP\b/i },
+  { tipo: "cédula", linea: "- mi cédula es 001-0000000-1", valor: "001-0000000-1", palabra: /c[ée]dula/i },
+  { tipo: "teléfono", linea: "- llamar al 809-555-0100", valor: "809-555-0100", palabra: /tel[ée]fono/i },
+  { tipo: "ruta", linea: "- mis notas en C:\\Users\\fulano\\notas.md", valor: "fulano", palabra: /ruta|usuario/i },
+];
+
+for (const caso of CASOS_CLAUDE) {
+  test(`does not copy CLAUDE.md with a ${caso.tipo}: warns with the kind and line number, never the value, and keeps the old copy`, () => {
+    const s = sandbox();
+    origenCompleto(s);
+    correr(s);
+    const previo = fs.readFileSync(enDestino(s, "CLAUDE.md"));
+    escribirOrigen(s, "CLAUDE.md", `# Reglas\n\n${caso.linea}\n- otra regla\n`);
+    const r = correr(s);
+    assert.strictEqual(r.codigo, 0, r.todo);
+    assert.ok(fs.readFileSync(enDestino(s, "CLAUDE.md")).equals(previo), "se copió un CLAUDE.md con datos sensibles");
+    assert.match(r.todo, caso.palabra, `el aviso no dice el tipo (${caso.tipo})`);
+    assert.match(r.todo, /l[íi]nea 3\b/, "el aviso no dice la línea");
+    assert.ok(!r.todo.includes(caso.valor), "el aviso muestra el valor");
+    assert.ok(!r.salida.includes("(CLAUDE.md"), "dijo que actualizó CLAUDE.md");
+  });
+}
+
+test("does not create the CLAUDE.md backup the first time if the source has a key", () => {
+  const s = sandbox();
+  origenCompleto(s);
+  escribirOrigen(s, "CLAUDE.md", "# Reglas\n- usar ghp_FALSA0000PRUEBA0000FALSA0000\n");
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  assert.ok(!fs.existsSync(enDestino(s, "CLAUDE.md")));
+  assert.match(r.todo, /l[íi]nea 2\b/);
+});
+
+test("still copies byte for byte a CLAUDE.md with dates, versions, advisories and %USERPROFILE% (no false alarms)", () => {
+  const s = sandbox();
+  const inofensivo =
+    [
+      "# Reglas globales de Gregory",
+      "- (10-26) Responder siempre en español, tuteando («tú»).",
+      "- Buscar: `DO_NOT_TRACK=1 DISABLE_TELEMETRY=1 npx -y skills@1.7.2 find <tema>`",
+      "- Pendiente: simple-git 3.x con dos fallos (GHSA-858h-whjf-mvg5, GHSA-g4wm-2vf7-vfgr); revisar con 4.x.",
+      "- Meta: 1 cliente antes del 25-nov-2026; diagnóstico de 50 USD en 48 horas (D-0181).",
+      "- Fecha 2026-11-05 y la carpeta %USERPROFILE%\\.claude.",
+    ].join("\r\n") + "\r\n";
+  escribirOrigen(s, "CLAUDE.md", inofensivo);
+  escribirOrigen(s, "settings.json", JSON.stringify(SETTINGS_SIMPLE));
+  const r = correr(s);
+  assert.strictEqual(r.codigo, 0, r.todo);
+  assert.ok(fs.readFileSync(enDestino(s, "CLAUDE.md")).equals(Buffer.from(inofensivo, "utf8")));
+  assert.strictEqual(r.salida, actualizado("CLAUDE.md", "settings.json"));
+});
+
+// ---------- 10. Nunca escribe a través de un enlace ----------
+
+for (const nombre of ["CLAUDE.md", "settings.json"]) {
+  test(`does not write through ${nombre} when it is a symbolic link in the destination, and warns`, (t) => {
+    const s = sandbox();
+    origenCompleto(s);
+    fs.mkdirSync(s.destino);
+    const fuera = path.join(s.raiz, "fuera.txt");
+    fs.writeFileSync(fuera, "no tocar\n");
+    try {
+      fs.symlinkSync(fuera, enDestino(s, nombre), "file");
+    } catch (e) {
+      t.skip(`esta PC no deja crear enlaces simbólicos (${e.code})`);
+      return;
+    }
+    const r = correr(s);
+    assert.strictEqual(r.codigo, 0, r.todo);
+    assert.strictEqual(leer(fuera), "no tocar\n", "se escribió a través del enlace");
+    assert.ok(fs.lstatSync(enDestino(s, nombre)).isSymbolicLink(), "el enlace se reemplazó");
+    assert.ok(r.todo.includes(nombre) && /enlace/i.test(r.todo), "no avisó del enlace");
+  });
+}
