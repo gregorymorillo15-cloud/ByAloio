@@ -7,6 +7,7 @@ Los errores E-0001 a E-0010 se **reconstruyeron** el 2026-10-28 a partir de las 
 ## Lecciones activas
 _Causas que se han repetido 2 o más veces._
 
+- **Retomar una sesión que no se cerró fiándose de lo escrito** (2026-11-04 con Gemini y E-0031). Al abrir, `git status` y lo que cambió en la bitácora mandan sobre `ESTADO.md`; lo que esté sin guardar se reconstruye y se pregunta antes de tocarlo.
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
 - **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021 y E-0026). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
@@ -21,10 +22,22 @@ _Causas que se han repetido 2 o más veces._
 - E-0004 · las músicas del cliente son covers con derechos
 - E-0005 · origen dudoso de clips de Euro Disney
 - E-0027 · fallo suelto de una prueba de marca del motor, sin reproducir
+- E-0030 · `npm run build` falla en esta PC por una pieza de rollup que falta en `node_modules`
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0030 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0032 -->
+
+### E-0031 · 2026-11-05 · resuelto
+- **Síntoma**: al abrir la sesión de la tarde (15:44) la rama `trabajo/2026-11-05-1101` tenía el paso 7 entero sin guardar (6 archivos cambiados y 5 nuevos, de 11:01 a 11:55), sin diario y sin anotación en `ESTADO.md`.
+- **Causa raíz**: la sesión de las 11:01 se dejó sin `/cerrar-sesion`; el trabajo solo existía en esta PC.
+- **Arreglo**: se reconstruyó desde `git diff` y las fechas de los archivos, se revisó contra el plan del paso 7 y se guarda en el cierre de hoy (diario `sesiones/2026-11-05-1544.md`).
+- **Lección**: (se repite con la del 2026-11-04 sobre retomar tras otra herramienta) al abrir, mirar `git status` antes que el estado escrito; un cambio sin guardar manda sobre lo que dice `ESTADO.md`.
+
+### E-0030 · 2026-11-05 · abierto
+- **Síntoma**: `npm run build` falla con `Cannot find module @rollup/rollup-win32-x64-msvc`. Falla igual sin los cambios de la sesión (comprobado guardándolos aparte), así que no es el código.
+- **Causa probable**: a `node_modules` de esta PC le falta la pieza de Windows de rollup (fallo conocido de npm con dependencias opcionales, npm/cli#4828). No se reinstaló nada: pide el «sí» de Gregory.
+- **Qué hacer**: con su permiso, `npm ci` en la raíz (mismas versiones del `package-lock.json`, nada nuevo) y volver a compilar. Pruebas (260) y tipos pasan mientras tanto.
 
 ### E-0029 · 2026-11-05 · resuelto
 - **Síntoma**: ANBU 5 y ANBU 9 vieron que, si el plan de un video trae una ruta de red (`//servidor/…` o `\servidor\…`), el motor la rechazaba *después* de que Windows ya intentara conectarse a ese equipo (lo que entrega una huella de la contraseña de Windows de la asesora). Además, la voz, la transcripción y la música de la P2 y los clips de la asesora de la P1 no estaban limitados a su carpeta.

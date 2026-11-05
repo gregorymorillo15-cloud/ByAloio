@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-05 10:55 · por: cierre de sesión de Claude Code_
+_Última actualización: 2026-11-05 16:30 · por: cierre de sesión de Claude Code_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -11,8 +11,8 @@ _Última actualización: 2026-11-05 10:55 · por: cierre de sesión de Claude Co
   - Carril A (la app): fase 0 terminada.
     - **Fase 1 (motor de render): ~92 %.** Hechos: P1 y P2 iguales a las aprobadas (test golden), marca desde `brand.json` (D-0032), botón probado por Gregory con P1 y P2, app sin las fallas graves de los exámenes (E-0023) y motor sin esperas eternas en `engineClient.ts` (E-0025). Faltan la P3 y el área de reserva del logo (D3).
     - **Fase 2 (IA): reabierta** (E-0015).
-    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). **Pasos 1, 2, 3, 4 y 5 completados y aprobados** (armazón de los bocetos con la marca desde `brand.json`, carpeta de trabajo en Documentos, ajustes atómicos con lista cerrada, lectura de videos en disco, núcleo de la cola nocturna con `cola.json`, conexión a Electron con `etapas.ts`, `creadorNoDisponible` y `powerSaveBlocker`, y pantallas Nuevo video, Cola y Videos listos con lectura de plantillas desde `templates/*/template.json` y copia segura de material).
-- **Semáforo:** amarillo · el motor y la app tienen pruebas reales (134 + 243), el aspecto de todas las pantallas está aprobado y los pasos 1 a 5 de la interfaz están terminados; la IA (fase 2) sigue por rehacer (E-0015).
+    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). **Pasos 1 a 6 completados y unidos a `main`; paso 7 construido con sus pruebas, sin revisión de agentes todavía (rama `trabajo/2026-11-05-1101`)** (armazón de los bocetos con la marca desde `brand.json`, carpeta de trabajo en Documentos, ajustes atómicos con lista cerrada, lectura de videos en disco, núcleo de la cola nocturna con `cola.json`, conexión a Electron con `etapas.ts`, `creadorNoDisponible` y `powerSaveBlocker`, y pantallas Nuevo video, Cola y Videos listos con lectura de plantillas desde `templates/*/template.json` y copia segura de material).
+- **Semáforo:** amarillo · el motor y la app tienen pruebas reales (134 + 260), los pasos 1 a 6 de la interfaz están en `main` y el paso 7 espera revisión; la compilación de la app falla en esta PC por una pieza que falta (E-0030) y la IA (fase 2) sigue por rehacer (E-0015).
 - **Esperando del cliente:** nada
 - **Próximo cobro (solo clientes):** no aplica
 
@@ -32,6 +32,10 @@ _Última actualización: 2026-11-05 10:55 · por: cierre de sesión de Claude Co
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-05, 15:44–16:30 (Claude Code). Agentes: ninguno.
+  - Se encontró sin cerrar la sesión de las 11:01 (E-0031) y se reconstruyó su diario: unió los pasos 3 a 6 a `main` (`3efea26`) y escribió el paso 7 sin guardarlo.
+  - Paso 7 (D-0045): lectura del plan del video sin perder campos (`src/shared/edl/leerEdl.ts`), vista para la línea de tiempo, la lista y la ficha de tomas (`vista.ts`), revisiones de calidad de las reglas 2, 3, 11 y 12 (`revisiones.ts`) y condición de ANBU 9 cumplida (las carpetas las elige el proceso principal). Sabotajes vistos fallar. Se quitó una función repetida en `index.ts`.
+  - E-0030: `npm run build` falla por una pieza de rollup que falta en `node_modules` (no es del código).
 - 2026-11-05, 10:10–10:55 (Claude Code). Agentes: ANBU 5 DEVUELTO (1 alto, 5 medios) y APROBADO con 2 avisos (corregidos); ANBU 9 DEVUELTO (2 altos, 2 medios) y APROBADO; Kakashi: revisión bloqueada por un permiso.
   - E-0028: la app abierta desde el día anterior no tenía los botones del paso 5; se reinició y funcionan.
   - Paso 6 (D-0044): el motor toma el footage de la carpeta del destino, acepta música por video en la P1 y saca miniaturas; todo archivo del plan, dentro de su carpeta (E-0029). Motor 134 de 134, golden idénticas.
@@ -41,8 +45,8 @@ _Última actualización: 2026-11-05 10:55 · por: cierre de sesión de Claude Co
   - Paso 5 construido y aprobado: `src/shared/nuevoVideo.ts`, `src/main/plantillas/plantillas.ts`, `src/main/carpeta/nuevoVideoDisco.ts`, pantallas `NuevoVideo.tsx`, `Cola.tsx`, `VideosListos.tsx` y `Proyectos.tsx`, resolución de rutas arrastradas con `webUtils.getPathForFile`, campo `material` en `templates/plantilla-1/template.json` y `templates/plantilla-2/template.json`, y pruebas `tests/nuevoVideo.test.ts` y `tests/plantillas.test.ts`. 241 pruebas de la app en verde.
 
 ## Próximos pasos
-1. **Unir la rama `trabajo/2026-11-05-0911` a `main`** (pasos 3 a 6, subida a GitHub sin unir): pedir a Kakashi su revisión y su «sí» (en el cierre del 2026-11-05 la revisión quedó bloqueada por un permiso de Claude Code); después unir, correr las pruebas en `main` y subir.
-2. **Paso 7 del plan de la interfaz:** leer el plan del video para la línea de tiempo y las revisiones de calidad. Cumplir la condición de ANBU 9 del paso 6: `footage_dir`, `musica_dir` y la carpeta de la miniatura los elige el proceso principal desde la carpeta de trabajo, nunca la ventana.
+1. **Revisar y unir el paso 7:** ANBU 7, ANBU 9 y ANBU 10 sobre `trabajo/2026-11-05-1101` (ojo a los `catch` vacíos de `resolverOpcionesRenderSeguras`) y el «sí» de Kakashi; después unir a `main`, correr pruebas y subir. Pedir también a Kakashi que confirme la unión de los pasos 3 a 6 (`3efea26`), hecha en la sesión de las 11:01 sin diario.
+2. **Arreglar la compilación (E-0030):** con el «sí» de Gregory, `npm ci` (mismas versiones del `package-lock.json`) y `npm run build`.
 3. **Pasos 8 a 10:** edición de la asesora, panel de edición en React (boceto C) y exportación. Después, el 11 (resto de pantallas) y el 12 (prueba guiada con Gregory y luego automática).
 4. **Resto de la fase 1:** demás hallazgos de ANBU 10 (`titleStyle.ts`, `secrets.ts`, `pipelineRunner.ts`, `.prettierignore`), la P3, el área de reserva del logo (D3) y los textos fijos de las recetas (aviso B3 de ANBU 5).
 5. **Fase 2 (IA):** adaptador de NVIDIA en `AIEngine`; clasificación, guion y lectura del PDF por la IA; quitar del código los datos de Japón; probar con otro tour; prueba final con Claude.
@@ -63,13 +67,14 @@ _Última actualización: 2026-11-05 10:55 · por: cierre de sesión de Claude Co
 - E-0015 (fases 1 y 2): falta toda la IA real.
 - La fase 2 de la app sigue fijada a Japón P1 en `src/main/pipeline/` y `src/main/ai/` (desconectados de la ventana en el paso 1); se rehacen en la fase 2.
 - E-0027: fallo suelto sin reproducir en `test_marca.py`.
+- E-0030: `npm run build` falla en esta PC (falta `@rollup/rollup-win32-x64-msvc`).
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
-- `pytest`: 90 en verde, 0 saltadas (cierre 2026-11-04: 90 de 90), con las golden de P1 y P2 y la prueba del logo.
-- `node --test` (`apps/desktop`): 241 en verde, 0 saltadas.
+- `pytest engine/tests`: 134 en verde, 0 saltadas (2026-11-05 tarde), con las golden de P1 y P2 y la prueba del logo.
+- `node --test` (`apps/desktop`): 260 en verde, 0 saltadas.
 - **Ojo:** las 2 pruebas de la fase 2 (`test_phase2_golden.py`) pasan pero no comprueban la IA (E-0015).
-- `ruff`, `npm run typecheck` y `npm run build`: sin errores.
+- `ruff check engine` y `npm run typecheck`: sin errores. `npm run build`: **falla** (E-0030, no es del código).
 
 ## Dónde está todo
 - Plan: `docs/PLAN.md` (detalle: `docs/PLAN_IMPLEMENTACION.md`; planes de tarea: `docs/planes/`)
