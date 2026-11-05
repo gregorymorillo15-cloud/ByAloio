@@ -15,6 +15,7 @@ date order, another separator than «·», two different lines) gives `Missing`.
 """
 
 import time
+import unicodedata
 from dataclasses import FrozenInstanceError
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -683,35 +684,144 @@ def test_kit_template_lines_as_they_are_still_read() -> None:
     assert parse_billing(text) == "no aplica"
 
 
+# D-0177 (2026-11-05) replaces D-0171 point 2: the reason of a bad wait date copies the WHOLE line
+# written after the label (what is awaited and the date), so Gregory sees the context. The line is
+# never longer than MAX_LINE_LENGTH (D-0175 point 1). The reason still starts by saying the expected form.
+BAD_DATE_REASON = "la fecha de la espera no tiene la forma AAAA-MM-DD HH:MM"
+
+
+def _squeezed(text: str) -> str:
+    """`text` with its runs of spaces joined, as `ClientWait.what` already does (allowed by D-0177)."""
+    return " ".join(text.split())
+
+
+def _assert_reason_copies_the_line(value: str) -> None:
+    result = parse_wait(estado(WAIT + value), RD)
+    assert isinstance(result, Missing), result
+    assert result.reason.startswith(BAD_DATE_REASON), result.reason
+    assert _squeezed(value) in _squeezed(result.reason), result.reason
+
+
 @pytest.mark.parametrize(
     "since",
     ["2026-11-01", "2026-11-01 11", "2026-11-01 11:00:000"],  # the last one: exactly 20 characters
 )
 def test_wait_reason_copies_what_looks_like_a_date(since: str) -> None:
-    result = parse_wait(estado(WAIT + f"las fotos · desde {since}"), RD)
-    assert isinstance(result, Missing) and since in result.reason
+    """What looked like a date was already copied (D-0171); with D-0177 the whole line comes with it."""
+    _assert_reason_copies_the_line(f"las fotos · desde {since}")
 
 
 @pytest.mark.parametrize(
-    ("since", "hidden"),
+    "value",
     [
-        ("ayer en la tarde", "ayer"),
-        ("300 USD el lunes", "300"),
-        ("1" * 25, "1" * 21),  # only figures, but more than 20
-        ("2026-11-01 11:00:0000", "2026-11-01 11:00:0000"),  # 21 characters
+        "las fotos · desde ayer en la tarde",  # text
+        "el contrato firmado · desde mañana temprano",  # text with accents
+        "el anticipo · desde 300 USD el lunes",  # an amount (risk accepted by Gregory, D-0177 point 3)
+        "la copia de la cédula · desde 001-1234567-8",  # a cédula
+        "la llamada del dueño · desde (809) 555-0123",  # a phone number
+        "los datos del banco · desde " + "1" * 25,  # only figures, but more than 20
+        "las fotos · desde 2026-11-01 11:00:0000",  # date of 21 characters
+        "las fotos · del local · desde la semana pasada",  # a «·» inside what is awaited
+        "las fotos · desde",  # nothing after «desde»
+    ],
+    ids=["text", "accents", "amount", "cedula", "phone", "long-figures", "date-21", "inner-dot", "empty"],
+)
+def test_wait_reason_copies_the_whole_line(value: str) -> None:
+    """D-0177: the reason copies the whole written line, never only what looks like a date.
+
+    Replaces `test_wait_reason_never_copies_what_is_not_a_date` (D-0171 point 2, now superseded).
+    """
+    _assert_reason_copies_the_line(value)
+
+
+def test_wait_reason_copies_a_line_at_the_500_limit() -> None:
+    """A line of exactly MAX_LINE_LENGTH characters is read, and its reason carries all of it."""
+    line = _line_of(WAIT, " · desde ayer en la tarde", 500)
+    _assert_reason_copies_the_line(line.removeprefix(WAIT))
+
+
+def test_wait_reason_joins_repeated_spaces() -> None:
+    """Runs of spaces may be joined (as `ClientWait.what`); the words are all there."""
+    _assert_reason_copies_the_line("la copia   de la cédula ·  desde   ayer   en la tarde")
+
+
+# Characters that must never reach the reason raw: it goes to Telegram and could deceive Gregory
+# (D-0177 point 4: ANBU 9 decides the final treatment). Built with chr, never written escaped (E-0042).
+RLO, LRO, RLI, PDI, PDF = chr(0x202E), chr(0x202D), chr(0x2067), chr(0x2069), chr(0x202C)
+LRM, RLM, ALM = chr(0x200E), chr(0x200F), chr(0x061C)
+LINE_SEP, PARA_SEP = chr(0x2028), chr(0x2029)
+ESC, BEL, NUL, DEL, CR, C1_CSI = chr(0x1B), chr(0x07), chr(0x00), chr(0x7F), chr(0x0D), chr(0x9B)
+UNSAFE_IN_REASON = {"Cc", "Cf", "Zl", "Zp", "Co", "Cs", "Cn"}
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "la cédula · desde ayer " + RLO + "8-7654321-100",  # reversed: it would look like 001-1234567-8
+        "las fotos " + LRO + "· desde ayer " + PDF,
+        "las fotos · desde " + RLI + "ayer" + PDI + " en la tarde",
+        "las fotos · desde ayer " + LRM + RLM + ALM + "en la tarde",
+        "las fotos " + ZWSP + "· desde ayer " + WJ + BOM + "en la tarde",
+        "las fotos · desde ayer " + LINE_SEP + "en la tarde " + PARA_SEP,  # would break the message
+        "las fotos · desde ayer " + ESC + "[31m en la tarde",  # terminal color code
+        "las fotos · desde ayer " + BEL + NUL + DEL + " en la tarde",
+        "las fotos · desde ayer " + CR + " en la tarde",  # a lone carriage return
+        "las fotos · desde ayer " + C1_CSI + " en la tarde",  # a C1 control
+    ],
+    ids=[
+        "rlo",
+        "lro-pdf",
+        "isolates",
+        "marks",
+        "zero-width",
+        "line-separators",
+        "esc",
+        "bel-nul-del",
+        "lone-cr",
+        "c1",
     ],
 )
-def test_wait_reason_never_copies_what_is_not_a_date(since: str, hidden: str) -> None:
-    """The reason copies at most 20 characters of figures, spaces, `-` and `:` (D-0171 point 2)."""
-    result = parse_wait(estado(WAIT + f"las fotos · desde {since}"), RD)
-    assert isinstance(result, Missing)
-    assert hidden not in result.reason
-    assert "no parece una fecha" in result.reason
+def test_wait_reason_never_carries_invisible_or_direction_characters(value: str) -> None:
+    """Invisible, control and text-direction characters never reach the reason raw (D-0177 point 4)."""
+    result = parse_wait(estado(WAIT + value), RD)
+    assert isinstance(result, Missing), result
+    assert result.reason.startswith(BAD_DATE_REASON), result.reason
+    unsafe = [hex(ord(char)) for char in result.reason if unicodedata.category(char) in UNSAFE_IN_REASON]
+    assert not unsafe, unsafe
+    for word in ("desde", "ayer"):
+        assert word in result.reason, result.reason
+
+
+def test_wait_reason_keeps_the_visible_text_around_a_direction_mark() -> None:
+    """Taking out the hidden mark must not take out what was written around it."""
+    result = parse_wait(estado(WAIT + "la cédula · desde " + RLO + "001-1234567-8"), RD)
+    assert isinstance(result, Missing) and "001-1234567-8" in result.reason, result
+    assert "la cédula" in result.reason
 
 
 def test_wait_reason_copies_a_date_that_does_not_exist() -> None:
+    """Unchanged by D-0177: an impossible date still says «no existe» and shows the date."""
     result = parse_wait(estado(WAIT + "las fotos · desde 2026-02-30 10:00"), RD)
-    assert isinstance(result, Missing) and "2026-02-30 10:00" in result.reason
+    assert isinstance(result, Missing)
+    assert "no existe" in result.reason and "2026-02-30 10:00" in result.reason
+    assert not result.reason.startswith(BAD_DATE_REASON)
+
+
+@pytest.mark.parametrize(
+    ("value", "reason_part"),
+    [
+        ("FALTA", "no tiene la forma «qué · desde AAAA-MM-DD HH:MM»"),
+        ("las fotos (desde aaaa-mm-dd) · desde ayer", "plantilla"),
+        ("ejemplo: las fotos de los productos · desde 2026-11-01 11:00", "plantilla"),
+        ("las fotos de los productos · desde 2026-11-01 11:00", "ejemplo de la plantilla"),
+    ],
+)
+def test_wait_other_reasons_unchanged_by_d0177(value: str, reason_part: str) -> None:
+    """D-0177 only changes the bad-date reason: FALTA and the template keep their own reasons."""
+    result = parse_wait(estado(WAIT + value), RD)
+    assert isinstance(result, Missing), result
+    assert reason_part in result.reason
+    assert not result.reason.startswith(BAD_DATE_REASON)
 
 
 # --- second review of 2026-11-03 (ANBU 9 and Sonnet) --------------------------------------------

@@ -7,14 +7,15 @@ What is not understood gives `Missing` with its reason in Spanish, never a suppo
 an exception. The template hint `_(…)_` at the end of a line is ignored (D-0165 point 1); lines inside
 code blocks are examples and are ignored, as in `plan.py`. The same line written twice counts once
 when it reads the same. The amount must look like a figure with an optional currency and is kept
-exactly as written: Ego shows it and never computes with it (D-0165 point 2). No reason repeats an
-amount. A wait dated in the future is returned as it is: step 7 checks it (D-0165 point 4).
+exactly as written: Ego shows it and never computes with it (D-0165 point 2). No billing reason
+repeats an amount. A wait dated in the future is returned as it is: step 7 checks it (D-0165 point 4).
 
 A line with its label longer than `MAX_LINE_LENGTH` gives FALTA before any other reading, so a
 hostile line never slows the reading (ANBU 9). The template hint cut on both sides (it still says
 `AAAA-MM-DD` or `ejemplo:`) gives FALTA, never the template's own example. A milestone that starts
-with the word «falta», in any writing, gives FALTA (D-0171 point 1); the reason of a bad wait date
-copies what was written only when it looks like a short date (D-0171 point 2).
+with the word «falta», in any writing, gives FALTA (D-0171 point 1). The reason of a bad wait date
+copies the whole written line, so Gregory sees the context, even if it carries an amount or a cédula
+(D-0177, risk accepted by Gregory); hidden, control and text-direction characters never reach it.
 """
 
 from __future__ import annotations
@@ -31,8 +32,9 @@ WAIT_LABEL = "Esperando del cliente"
 BILLING_LABEL = "Próximo cobro (solo clientes)"
 
 MAX_LINE_LENGTH = 500
-_DATE_CHARS = frozenset("0123456789 -:")
-_MAX_SHOWN_DATE = 20
+# In a copied line (D-0177): controls and line breaks become a space; hidden and unassigned go away.
+_BREAKING = frozenset({"Cc", "Zl", "Zp"})
+_HIDDEN_IN_COPY = frozenset({"Cf", "Co", "Cs", "Cn"})
 # The last «· desde» separates the date; a «·» inside the «qué» stays in it.
 _WAIT_RE = re.compile(r"^(.*)·[ \t]*desde\b[ \t]*(.*)$", re.IGNORECASE)
 _WAIT_SINCE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})[ \t]+([0-9]{1,2}):([0-9]{2})$", re.ASCII)
@@ -143,11 +145,17 @@ def _is_falta(text: str) -> bool:
     return _FALTA_RE.match(plain[start:]) is not None or "FALTA" in letters
 
 
-def _shown_date(since: str) -> str:
-    """What a wait reason may copy: only a short text that looks like a date (D-0171 point 2)."""
-    if since and len(since) <= _MAX_SHOWN_DATE and set(since) <= _DATE_CHARS:
-        return f"dice «{since}»"
-    return "lo escrito no parece una fecha"
+def _shown_line(value: str) -> str:
+    """The whole written line for a reason (D-0177), safe to show: a control or line-break character
+    becomes a space, a hidden, direction or unassigned one goes away, and spaces are single."""
+    shown = []
+    for char in value:
+        category = unicodedata.category(char)
+        if category in _BREAKING:
+            shown.append(" ")
+        elif category not in _HIDDEN_IN_COPY and char not in _FILLERS:
+            shown.append(char)
+    return " ".join("".join(shown).split())
 
 
 def _one[T](results: list[T], label: str) -> T | Missing:
@@ -183,8 +191,9 @@ def _wait(value: str, tz: timezone) -> ClientWait | None | Missing:
         return Missing(reason="la línea «Esperando del cliente» dice «nada» y a la vez una fecha")
     when = _WAIT_SINCE_RE.match(since)
     if when is None:
-        shown = _shown_date(since)
-        return Missing(reason=f"la fecha de la espera no tiene la forma AAAA-MM-DD HH:MM ({shown})")
+        shown = _shown_line(value)
+        reason = f"la fecha de la espera no tiene la forma AAAA-MM-DD HH:MM (la línea dice «{shown}»)"
+        return Missing(reason=reason)
     year, month, day, hour, minute = (int(part) for part in when.groups())
     try:
         start = datetime(year, month, day, hour, minute, tzinfo=tz)
