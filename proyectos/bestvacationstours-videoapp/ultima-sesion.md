@@ -1,55 +1,49 @@
-# Sesión 2026-11-04 11:46
+# Sesión 2026-11-05 08:32
 
 - **Objetivo acordado con Gregory**:
-  1. Corregir los tres fallos que hallaron los exámenes de los agentes del cerebro (proyecto que se pierde sin aviso, ventana sin protección, orden que reescribía el código), con pruebas primero.
-  2. Empezar la interfaz tipo editor (D-0028): bocetos con la marca de BVT para elegir.
-- **Fase del plan**: carril A, fase 1 (app sin fallas silenciosas) y fase 4 (interfaz).
-- **Duración aproximada**: 3 h 45 min (11:46–15:30). 11:46–12:28 y 14:30–15:30 con Claude Code; 12:41–14:35 Gregory siguió con Antigravity / Gemini.
+  1. Terminar de guardar el cierre que dejó Claude a medias en la rama `trabajo/2026-11-04-1535`, completar el ajuste que pidió Kakashi en el Paso 1 (`sinDatosDeCliente.test.ts`), confirmar el aspecto de la app con Gregory y unir a `main`.
+  2. Construir y aprobar el Paso 2 del plan de la interfaz (`docs/planes/2026-11-04-interfaz-react.md`): carpeta de trabajo en Documentos, ajustes seguros con guardado atómico y lista cerrada, y lectura/importación de videos en disco.
+- **Fase del plan**: carril A, fase 4 (interfaz, pasos 1 y 2) y hallazgos de fase 1/2 (`settings.ts` y esquema Zod de `ProjectState`).
+- **Duración aproximada**: 27 min (08:32–08:59, Antigravity / Gemini).
 
 ## Hecho
-- **App sin fallas graves (E-0023):**
-  - un `project.json` dañado ya no se pisa (error claro con la ruta); guardado atómico (`.tmp` + `fsync` + renombrado con reintentos);
-  - ventana con `sandbox: true`, enlaces filtrados (`abrirEnlaceExterno`) y navegación fuera de la app bloqueada (`esNavegacionPropia`, hueco anterior hallado por ANBU 9);
-  - `format` con `--check`; primeras 36 pruebas de la app con `node --test` (Node 24, sin instalar nada), también en CI;
-  - Gregory abrió la app de verdad: abre normal y el botón de render sigue funcionando con la P1.
-  - ANBU 10 auditó el resto de la app: 15 hallazgos anotados en `docs/PLAN.md` (dos críticos en `engineClient.ts`).
-- **Interfaz (D-0028, D-0033, D-0034, D-0037):**
-  - Ging aprobó el camino en limpio (sin código ni aspecto de Drift).
-  - Datos reales de Japón P1 v4 para los bocetos (`datos.js`, fotogramas y onda de audio del video aprobado).
-  - Gemini hizo 3 bocetos y dejó elegido el B; Gregory cambió al C («se nota a leguas que fue hecho con IA»).
-  - Claude rehízo el C en tres rondas: la 1 (ANBU 7 DEVUELTO, 9 arreglos), la 2 con esos arreglos y la 3 a semejanza de la imagen de referencia de Gregory (`docs/referencias/interfaz/2026-11-04-editor-referencia.png`) con los colores de BVT. **Gregory la aprobó** (D-0037).
-- **Mapa de la app (ANBU 2):** `docs/diagramas/mapa-de-la-app.html`, con el recorrido de la asesora y las pantallas con su estado; puesto al día con las respuestas de Gregory.
-- **Respuestas de Gregory (D-0035, D-0036):** siempre video, nunca fotos; app para Cristian (BVT), luego para otras agencias, Windows y Mac; la clave de IA la pone y paga el cliente; carpeta de trabajo por destino y de música; la asesora puede hacer todo lo que no dañe la app; crear plantillas desde un video de referencia dentro de la app (sin Hypit).
-- **Bitácora corregida:** Gemini había escrito que se eligió el B y había dado la sesión por cerrada; se corrigió al C.
+- **Cierre del Paso 1 (`trabajo/2026-11-04-1535`):**
+  - Gregory confirmó que vio la aplicación abierta y que el aspecto y el logo (`logo_app.png`) están perfectos;
+  - ampliada `apps/desktop/tests/sinDatosDeCliente.test.ts` a `src/main/engine`, `src/main/project`, `src/main/security`, `src/main/files` y `src/main/carpeta`, y a las palabras «Kioto», «Tokio», «5,750» y «r1.mp4» (visto fallar con sabotaje en `externalLinks.ts`);
+  - aprobado por Kakashi en 2.ª vuelta.
+- **Paso 2 del plan de la interfaz construido y aprobado:**
+  - pendientes bajos de ANBU 9 en `apps/desktop/src/main/marca/marcaUi.ts`: errores sin rutas absolutas de la PC y comprobación de enlaces simbólicos y `realpathSync` del logo;
+  - `apps/desktop/src/main/files/escrituraAtomica.ts`: escritura atómica compartida entre proyectos y ajustes;
+  - `apps/desktop/src/main/project/settings.ts` y `apps/desktop/tests/settings.test.ts`: guardado atómico, lanza error si falla en vez de fingir guardado, no pisa un `settings.json` dañado, usa lista cerrada de ajustes (`CLAVES_AJUSTES_PERMITIDAS`) y bloquea cambios directos de `carpetaTrabajo` desde la ventana (`setDesdeVentana`, obligando a usar el selector nativo `carpeta:elegir`);
+  - `apps/desktop/src/main/carpeta/carpetaTrabajo.ts` y `apps/desktop/tests/carpetaTrabajo.test.ts`: crea `Documentos/Reels Studio/` con `Videos/`, `Música/` y carpetas por destino; valida que «Abrir en la PC» solo abra carpetas reales dentro de la carpeta de trabajo (`isDirectory()` y `realpathSync`, evitando ejecutar archivos con `shell.openPath`);
+  - `apps/desktop/src/shared/proyecto.ts`, `apps/desktop/src/main/carpeta/videos.ts` y `apps/desktop/tests/videos.test.ts`: esquema Zod de `ProjectState` que conserva campos desconocidos (`.passthrough()`), lectura de `Videos/` sin tumbar la lista ni pisar proyectos dañados, e importación de videos ya preparados (`work/edl.json`);
+  - puente IPC `carpeta:*` y `videos:*` en `apps/desktop/src/shared/api.ts`, `apps/desktop/src/preload/index.ts` y `apps/desktop/src/main/index.ts`.
 
 ## Cambios guardados (commits)
-- `50ff437` App: el proyecto dañado ya no se pisa, guardado atómico, ventana con sandbox… (E-0023)
-- `ac53efe` Interfaz: boceto C elegido por Gregory (D-0033) y rehecho en dos rondas con la revisión de ANBU 7
-- `8e1a3e5` Bitácora: el boceto base es el C (Gemini había dejado el B)
-- `733b133` Mapa de la app (ANBU 2) y referencia visual del editor guardada (D-0034)
-- `77caf3b` Boceto C ronda 3 a semejanza de la referencia (D-0034); sin fotos (D-0035); respuestas de Gregory (D-0036)
-- `ee27967` Aspecto de la interfaz aprobado por Gregory (D-0037)
-- `2283d4d` cierre de sesión 2026-11-04 (revisado por Kakashi: APROBADO para unir a main)
+- cierre del Paso 1 y construcción del Paso 2 de la interfaz, unidos a `main`.
 
 ## Verificación (resultado real)
-- Pruebas: `pytest` 90 en verde, 0 saltadas (142,7 s, con las golden de P1 y P2); app 36 en verde. Sabotajes: deshacer los arreglos del proyecto y los enlaces hizo fallar 6 pruebas; deshacer el bloqueo de navegación y de credenciales, 3.
-- Revisión de código / tipos: `ruff` sin avisos; `npm run typecheck` sin errores; `npm run build` falló al cerrar por una pieza de compilación borrada (E-0024) y pasó tras restaurarla.
-- Bocetos: revisión de la skill de diseño en un navegador real; 0 fallos a tamaño de escritorio (quedan los de tableta y celular, anchos que la app no usa).
-- **Agentes:** ANBU 4: pruebas primero (11 en rojo); ANBU 10: 15 hallazgos (solo reporta); ANBU 7: APROBADO (4 avisos, código); ANBU 9: APROBADO (4 hallazgos, 1 medio); Kakashi: APROBADO (3 avisos); Ging: APROBADO con condiciones; ANBU 7: DEVUELTO (9 hallazgos, boceto C ronda 1); ANBU 2: mapa de la app; Kakashi: APROBADO (unir a main, 3 avisos menores)
+- Pruebas:
+  - app (`node --test`): 211 de 211 en verde, 0 saltadas;
+  - motor (`pytest engine/tests -k "not golden"`): 73 de 73 en verde (las golden no se tocaron en esta sesión).
+- Sabotajes vistos fallar:
+  - `sinDatosDeCliente.test.ts`: añadir `// Kioto` en `src/main/security/externalLinks.ts` hizo fallar la prueba (revertido);
+  - pruebas nuevas del Paso 2 vistas fallar antes de implementar (`marcaUi.test.ts`, `marcaPerfil.test.ts`, `settings.test.ts`, `carpetaTrabajo.test.ts`, `videos.test.ts`).
+- Revisión de código / tipos:
+  - `npm run typecheck`: 0 errores (`node`, `web` y `test`);
+  - `npm run build`: correcto;
+  - `ruff check engine`: limpio.
+- **Agentes:** Kakashi: APROBADO (2.ª vuelta, paso 1); ANBU 4: pruebas primero (paso 2); ANBU 9: DEVUELTO (3 hallazgos, paso 2); Kakashi: DEVUELTO (2 hallazgos, paso 2); Kakashi: APROBADO (2.ª vuelta, paso 2); ANBU 9: APROBADO (2.ª vuelta, paso 2)
 
 ## Errores
-- E-0023 (resuelto), E-0024 (resuelto)
+- ninguno nuevo (resueltos en el momento los hallazgos de revisión de ANBU 9 y Kakashi antes de aprobar el Paso 2).
 
 ## Decisiones
-- D-0033 (cambiada del B al C), D-0034, D-0035, D-0036, D-0037
+- ninguna nueva (confirmado por Gregory el aspecto del Paso 1 y `logo_app.png`, D-0043).
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- Elige mejor viendo: dijo B, luego C, y lo que de verdad quería se vio cuando trajo una imagen de referencia. Para lo visual, pedir pronto una imagen de lo que le gusta.
-- Le molesta lo que «se nota hecho con IA»: emojis, palabras de programador, demasiados colores.
-- Trabaja también con Gemini en la misma sesión; al volver, revisar lo que dejó escrito (estado, decisiones, diario) antes de seguir.
-- La app es para personas que no saben editar: cada pantalla debe entenderse sin saber de video.
+- Revisa visualmente la aplicación real y confirma de forma directa para avanzar sin rodeos.
 
 ## Pendiente para la próxima sesión
-- Arreglos críticos de ANBU 10 en `engineClient.ts` (motor que se cae o se cuelga sin aviso; motor ausente en una PC nueva).
-- Plan de construcción en React de la pantalla aprobada (ANBU 1), con la carpeta de trabajo (D-0036); luego ANBU 7 y ANBU 13.
-- Decidir con Gregory: música con licencia, si se juntan las pantallas del plan y si se rehace Japón P2 sin la foto de Arashiyama.
+- **Paso 3 del plan de la interfaz (`docs/planes/2026-11-04-interfaz-react.md`):** construir el núcleo de la cola nocturna (`src/main/cola/cola.ts` y `src/shared/cola.ts`), probado sin Electron (`tests/cola.test.ts`).
+- **Pasos 4 y 5:** conectar la cola al motor y al bloqueo de suspensión (`powerSaveBlocker`), y construir las pantallas Nuevo video, Cola y Videos listos.

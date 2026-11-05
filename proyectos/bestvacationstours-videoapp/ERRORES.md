@@ -9,7 +9,7 @@ _Causas que se han repetido 2 o más veces._
 
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
-- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018 y E-0021). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
+- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021 y E-0026). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
 
@@ -20,10 +20,34 @@ _Causas que se han repetido 2 o más veces._
 - E-0003 · Waltograph en Euro Disney: licencia no comercial y parecida a la marca Disney
 - E-0004 · las músicas del cliente son covers con derechos
 - E-0005 · origen dudoso de clips de Euro Disney
+- E-0027 · fallo suelto de una prueba de marca del motor, sin reproducir
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0025 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0028 -->
+
+### E-0027 · 2026-11-04 · abierto
+- **Síntoma**: en una corrida completa de `pytest engine/tests` falló una sola vez `test_marca.py::test_falta_un_dato_para_el_render[box_primary]` (89 de 90). Solo quedó el resumen, sin el detalle del fallo.
+- **Lo que se sabe**: ocurrió mientras otros agentes corrían pruebas y compilaban a la vez, justo después de añadir `ui_tokens.logo_app` a `brand.json`. No se reprodujo: 8 corridas seguidas de `test_marca.py` (44 de 44) y tres corridas completas (90 de 90, una de ellas de Kakashi). La prueba copia `templates/_marca/bvt/` a una carpeta temporal y le quita un dato.
+- **Qué hacer si vuelve**: correr con `-rf --tb=long` y guardar la salida entera para ver el mensaje.
+
+### E-0026 · 2026-11-04 · resuelto
+- **Síntoma**: Kakashi vio que la letra de la app (`apps/desktop/src/renderer/src/estilos/fuentes/Montserrat-wght.ttf`) y su licencia no entraban en el commit; la compilación pasaba solo porque el archivo estaba en esta PC.
+- **Causa raíz**: la regla `FUENTES/` de `.gitignore` (pensada para la carpeta de letras de Gregory en la raíz) también atrapaba `estilos/fuentes/`, porque git en Windows no distingue mayúsculas (`core.ignorecase=true`).
+- **Arreglo**: la regla pasa a `/FUENTES/` (solo la raíz); los dos archivos entran al commit (`git ls-files` los muestra) y `FUENTES/` de la raíz sigue ignorada.
+- **Lección**: después de añadir archivos nuevos, comprobar con `git status` o `git ls-files` que de verdad entraron; una compilación que pasa en esta PC no prueba que el archivo esté guardado.
+
+### E-0025 · 2026-11-04 · resuelto
+- **Síntoma**: ANBU 10 halló que, si el motor Python se caía, se colgaba o no existía (PC nueva con la instalación incompleta), las peticiones de la app quedaban esperando para siempre sin aviso; si faltaba el motor, el error de arranque ni se escuchaba. Al escribir las pruebas apareció otro: un aviso de progreso sin nadie escuchando se tomaba como «terminado» (un video a medio hacer dado por listo).
+- **Causa raíz**: `engineClient.ts` solo resolvía peticiones cuando llegaba su respuesta: el cierre del proceso no rechazaba las pendientes, no había tiempo límite, no había manejador de `error` en el proceso ni en su entrada, y el progreso sin escucha caía en el camino de «respuesta». Kakashi halló además que `kill()` dejaba las pendientes vivas y el vigilante acababa matando el motor nuevo y sano.
+- **Arreglo**:
+  - Al cerrarse el motor se rechazan todas las pendientes con «se cerró de forma inesperada (código N)»; el siguiente comando arranca uno nuevo.
+  - Vigilante único: si el motor no escribe nada durante el mayor límite de las pendientes (rápido 30 s, normal 10 min, largo 30 min), se da por colgado, se mata y se avisa. Cualquier progreso reinicia el reloj, así que un render largo que avanza nunca se corta, ni un ping en cola detrás de él.
+  - Motor ausente: «No se encontró el motor de video en esta PC (ruta). Reinstala la app o avisa a soporte.»
+  - `kill()` rechaza las pendientes; el progreso nunca resuelve.
+  - El arranque del motor no cuenta para el límite del comando: hasta que el motor avisa «ready» rige un plazo de arranque de 2 min (ANBU 7: un Python en frío con el antivirus puede pasar de 30 s).
+  - 15 pruebas nuevas con un motor falso (ANBU 4, escritas antes y vistas fallar); 51 de 51 en verde tres veces. Sabotajes: quitar cada arreglo hace fallar 1 a 3 pruebas. Revisión: Kakashi DEVUELTO (kill), ANBU 7 APROBADO con avisos (atendidos el `any`, el arranque y el margen de las pruebas).
+- **Lección**: una espera sin tiempo límite ni aviso de caída es un fallo silencioso; toda espera a otro proceso necesita las tres salidas (respuesta, caída y cuelgue).
 
 ### E-0024 · 2026-11-04 · resuelto
 - **Síntoma**: en el cierre, `npm run build` de la app falló con `MODULE_NOT_FOUND` de `@rollup/rollup-win32-x64-msvc`; por la mañana compilaba.
