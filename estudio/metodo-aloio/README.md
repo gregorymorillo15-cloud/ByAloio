@@ -17,6 +17,8 @@ Este kit es lo que se copia a cada repositorio para que trabaje con el método A
 | `regularizar/<proyecto>.md` | `REGULARIZAR-METODO-ALOIO.md` en la raíz del proyecto | Instrucciones a la medida de ese proyecto |
 | `pc/aloio-agentes.mjs` | **no va a ningún proyecto:** se instala una sola vez por PC en `~/.claude/hooks/aloio-agentes.mjs` | Al abrir cualquier sesión, instala en Claude Code los agentes construidos en el cerebro (copia de `~/.aloio/cerebro/.claude/agents/`), solo los aprobados por Gregory, sin pisar agentes propios (D-0031 de Reels Studio, revisado por ANBU 9; llevado al kit por D-0178) |
 
+**Guía completa para una PC nueva** (programas, cuentas, cerebro, skills, llaves, agentes y cómo seguir cada proyecto): `pc/PC-NUEVA.md` (D-0180).
+
 ## Instalar los agentes del cerebro en una PC nueva (una sola vez)
 1. Tener la copia del cerebro: cualquier proyecto la crea con `bash scripts/cerebro.sh leer` (queda en `~/.aloio/cerebro`).
 2. Copiar `pc/aloio-agentes.mjs` del cerebro a `~/.claude/hooks/aloio-agentes.mjs`.

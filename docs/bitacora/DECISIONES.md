@@ -1887,3 +1887,10 @@ Gregory: «lo que quiero es no tener que cambiar el modelo y estar seguro de que
 4. **Agentes que trabajarán dentro de Ego** (por ejemplo, Hinata con clientes): usan la IA de Ego, con su tope de 50 USD al mes (D-0042) y «el modelo más barato que alcance» de su ficha. Qué modelo exacto usa cada uno: FALTA, se decide en esa fase de Ego.
 5. Al cambiar las fichas cambia su huella: el instalador pide aprobarlas de nuevo (`node ~/.claude/hooks/aloio-agentes.mjs --aprobar`), con este «sí» de Gregory.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0180 · 2026-11-05 · Guía para seguir trabajando en una PC nueva
+Gregory: «si mañana compro una nueva máquina, dime paso a paso cómo continúo mis proyectos o cómo hago un trabajo nuevo en una PC nueva»; eligió hacer la guía primero.
+1. **La guía:** `estudio/metodo-aloio/pc/PC-NUEVA.md`, en PowerShell, un paso a la vez y con lo que debe verse al terminar cada uno: programas, cuentas, cerebro, reglas personales, skills con su envío de datos apagado, llaves, agentes, seguir un proyecto y empezar uno nuevo. Enlazada desde el README del kit.
+2. **Lo que nunca va a GitHub:** las llaves del examinador, la llave y la dirección del servidor y la llave de GitHub de Ego; van a un respaldo de Gregory (gestor de contraseñas o memoria USB).
+3. **Hallazgo:** el `CLAUDE.md` personal de Gregory y su configuración de Claude Code (`~/.claude/settings.json`) viven solo en esta PC. Copiarlos al cerebro lo frenó el control de permisos de Claude Code por venir de la carpeta privada de Claude: queda pendiente del «sí» de Gregory.
+- **Provisional:** sí, como todo lo aprobado «por ahora».
