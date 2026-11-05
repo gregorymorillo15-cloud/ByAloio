@@ -19,6 +19,20 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0049 · 2026-11-05 · resuelto
+- **Síntoma**: al arreglar los pasos 7 a 9, la IA eligió que un plan con casillas fechadas y sin fecha, sin saber cuándo cambió el plan, usara la última fecha escrita marcada «aproximada». ANBU 5 y el segundo revisor mostraron que daba un rojo falso («30 días quieto»); ANBU 10 mostró que una casilla vieja sin fecha volvía verde un proyecto parado.
+- **Contexto**: sesión 2026-11-05 15:18, arreglo `b7b8955`.
+- **Causa raíz**: un hueco de la regla se llenó con un valor supuesto en vez de FALTA; se miró la letra de D-0184 punto 2 y no la regla de fondo («ante la duda, FALTA») ni la especificación §2.2 (verde = tarea comprobada).
+- **Arreglo**: devuelto por la revisión; D-0186 decide FALTA en ese caso y que una fecha aproximada nunca dé verde. Se aplica en la próxima sesión.
+- **Lección**: cuando una regla no cubre un caso de cálculo, la elección por omisión es FALTA, no el valor más parecido; y se le pide a ANBU 4 la prueba de ese caso antes de escribirlo.
+
+### E-0048 · 2026-11-05 · resuelto
+- **Síntoma**: la rama `trabajo/2026-11-05-pasos-7-9` no tenía el código de los pasos 7 a 9 por encima de `main`: se separó antes del commit que lo sacó de `main` (`38ef55d`). Unirla habría dejado el código borrado.
+- **Contexto**: arranque de la sesión 2026-11-05 15:18.
+- **Causa raíz**: el código se sacó de `main` con un commit de borrado, y la rama de respaldo se había creado antes; la rama no «guarda» el código frente a ese borrado.
+- **Arreglo**: se trajo el código a la rama nueva desde el commit `effbdb6` con `git checkout effbdb6 -- <archivos>` y se comprobó que daba las mismas 714 pruebas.
+- **Lección**: al apartar código de `main` en otra rama, comprobar con `git log main..rama` y `git diff main rama --stat` que la rama de verdad lo tiene por encima de `main`.
+
 ### E-0047 · 2026-11-05 · resuelto
 - **Síntoma**: la IA le dijo a Gregory que en Gemini sus agentes «no funcionan» porque son una función propia de Claude Code. Gregory mostró capturas de Reels Studio con Gemini 4 Argon donde aparece «Message from Kakashi Jefe de Construcción (kakashi)».
 - **Contexto**: sesión del cerebro en la PC, preguntas de Gregory sobre los modelos de los agentes (D-0179).
