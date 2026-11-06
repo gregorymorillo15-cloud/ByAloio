@@ -291,7 +291,7 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   1. **Reloj por fotogramas.** La vista cuenta el tiempo por fotogramas, igual que `compose.py`: cada pieza dura `round((out - in) × fps)` y los cortes de toma se cuentan desde el inicio de su pieza. El Japón P1 dura 33,467 s (1004 fotogramas), no 33,46 como decía `datos.js` del boceto.
   2. **Origen de cada toma.** Una toma de footage cuenta como anotada solo si el plan trae **fuente, enlace y licencia** (campo nuevo `enlace`). El nombre «pix_» solo da la pista «Pixabay (sin anotar…)». Con esta regla, las 21 tomas de footage del Japón P1 aprobado salen sin anotar, y es la verdad.
   3. **Zona segura.** Tiene cuatro estados: `ok`, `problemas`, `parcial` y `sin_revisar`. En la P2 queda `parcial`, porque el sello lo coloca el motor según la letra del título (`sello_layout`). Para medirlo de verdad habrá que pedirle esas posiciones al motor.
-  4. **Límite de lectura del plan.** El proceso principal no lee un `work/edl.json` de más de **5 MB** ni uno que sea un enlace. La cifra es **provisional, pendiente de Gregory**.
+  4. **Límite de lectura del plan.** El proceso principal no lee un `work/edl.json` de más de **5 MB** ni uno que sea un enlace. **Confirmado por Gregory el 2026-11-06.**
   5. **Carpeta `footage/` del video.** Si es real y tiene videos, se envía ya validada. Si es un enlace o un archivo, el render se para. Si no tiene videos, se usa la del destino, con aviso.
 - **Por qué**: ANBU 10 encontró revisiones que daban «bien» sin comprobar, y ANBU 9 una carpeta que el motor podía tomar de fuera (E-0032). CLAUDE.md pide tiempos sin deriva y fuente, enlace y licencia en cada toma.
 - **Consecuencias**:
@@ -302,3 +302,8 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
     - no devolver a la ventana la ruta completa de la miniatura;
     - guardar las miniaturas ya hechas.
   - Los nombres de las piezas deberían salir de `template.json`.
+
+### D-0047 · 2026-11-06 · Método ALOIO v5 aplicado
+- **Decisión**: método ALOIO v5 aplicado (el cerebro se trae al día antes de mirar los agentes; revisar la bitácora si se alternó con otra herramienta). Se copió `.claude/commands/iniciar-sesion.md` desde la plantilla del cerebro; las únicas diferencias con el del proyecto eran esos dos cambios. `VERSION` y `KIT-VERSION` pasan a `v5`.
+- **Por qué**: lecciones E-0022 y la del 2026-11-04 (Gemini) de este proyecto, llevadas al cerebro como D-0178. Aprobado por Gregory el 2026-11-06.
+- **Consecuencias**: ninguna en el código ni en los diarios viejos.
