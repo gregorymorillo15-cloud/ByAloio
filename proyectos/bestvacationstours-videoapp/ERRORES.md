@@ -10,7 +10,7 @@ _Causas que se han repetido 2 o más veces._
 - **Retomar una sesión que no se cerró fiándose de lo escrito** (2026-11-04 con Gemini y E-0031). Al abrir, `git status` y lo que cambió en la bitácora mandan sobre `ESTADO.md`; lo que esté sin guardar se reconstruye y se pregunta antes de tocarlo.
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
-- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021 y E-0026). Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
+- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026 y E-0032). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
 
@@ -26,7 +26,31 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0032 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0033 -->
+
+### E-0032 · 2026-11-06 · resuelto
+- **Síntoma**: la revisión del paso 7 (ANBU 7, ANBU 9 y ANBU 10) encontró revisiones y carpetas que daban «bien» sin haber comprobado:
+  1. la zona segura salía en verde sin plantilla o con medidas que faltaban, y en la P2 medía alturas que el motor no usa;
+  2. un archivo «pix_» recibía «Pixabay · uso comercial permitido» sin licencia anotada;
+  3. la regla 11 solo miraba el primer bloque de precio;
+  4. una carpeta `footage/` del video convertida en enlace se descartaba en silencio y el motor terminaba leyendo esa carpeta de afuera;
+  5. una miniatura de un video inexistente mandaba al motor una ruta sin validar;
+  6. los `catch` vacíos escondían por qué se rechazaba la música o el destino;
+  7. el reloj de la vista sumaba centésimas (33,46 s en vez de los 1004 fotogramas = 33,467 s del motor).
+
+  En la segunda vuelta, ANBU 10 vio además que, sin carpeta del destino, no quedaba aviso o quedaba uno falso, y que un `desktop.ini` hacía parecer llena la carpeta `footage/`.
+- **Causa raíz**: se escribió el «caso feliz» con las referencias aprobadas. Cuando un dato faltaba, la respuesta por defecto era «ok» o «nada» en vez de «no se pudo revisar», y la vista copió los cálculos de `datos.js` del boceto en vez de los del motor.
+- **Arreglo** (`7317e22` y `62f29a8`):
+  - la zona segura tiene ahora los estados `sin_revisar` y `parcial`;
+  - una toma cuenta como anotada solo con fuente, enlace y licencia;
+  - la regla 11 revisa todos los bloques de precio, y hay revisiones nuevas de fotos y de tomas sin video;
+  - una carpeta `footage/` enlazada o que es un archivo para el render con un error en español;
+  - una miniatura sin video existente se para antes de llamar al motor;
+  - los motivos de cada carpeta rechazada van a los avisos, al registro y al error del motor;
+  - el reloj de la vista cuenta por fotogramas, como `compose.py`.
+
+  38 pruebas nuevas (298 en total) y 3 sabotajes vistos fallar.
+- **Lección**: ver lecciones activas («fiarse de un resultado automático»). Una revisión sin datos responde «no se pudo revisar», nunca «bien».
 
 ### E-0031 · 2026-11-05 · resuelto
 - **Síntoma**: al abrir la sesión de la tarde (15:44) la rama `trabajo/2026-11-05-1101` tenía el paso 7 entero sin guardar (6 archivos cambiados y 5 nuevos, de 11:01 a 11:55), sin diario y sin anotación en `ESTADO.md`.

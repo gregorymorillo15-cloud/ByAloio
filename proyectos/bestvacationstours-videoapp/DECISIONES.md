@@ -284,4 +284,21 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 
 ### D-0045 · 2026-11-05 · El paso 7 lee el plan del video sin perder campos y el proceso principal elige las carpetas (técnica, paso 7)
 - **Decisión**: `src/shared/edl/leerEdl.ts` lee P1 y P2 con esquemas que conservan todo campo (conocido o no), así leer y volver a escribir una referencia aprobada da lo mismo. `vista.ts` saca del plan las 5 pistas del boceto C, la lista de tomas con filtros y la ficha de cada toma; `revisiones.ts` revisa en código las reglas 2, 3, 11 y 12, más tomas provisionales y sin fuente. Para cumplir la condición de ANBU 9 del paso 6, `resolverOpcionesRenderSeguras` y `solicitarMiniaturaSegura` (en `cola/etapas.ts`) sacan `footageDir`, `musicaDir` y la carpeta de la miniatura de la carpeta de trabajo y del destino guardado en `project.json`; la ventana solo manda la carpeta del video, que se valida. Se mantiene el trabajo de la sesión de las 11:01 en su rama en vez de rehacerlo (Gregory, «procede»).
-- **Consecuencias**: el panel de edición (pasos 8 y 9) parte de estos datos y no de `datos.js`. Falta revisión de ANBU 7, ANBU 9, ANBU 10 y el «sí» de Kakashi antes de unir a `main`.
+- **Consecuencias**: el panel de edición (pasos 8 y 9) parte de estos datos y no de `datos.js`. Revisado el 2026-11-06 (ver D-0046).
+
+### D-0046 · 2026-11-06 · Revisión del paso 7: tiempos del motor, origen completo de cada toma y revisiones honestas (técnica, paso 7)
+- **Decisión**:
+  1. **Reloj por fotogramas.** La vista cuenta el tiempo por fotogramas, igual que `compose.py`: cada pieza dura `round((out - in) × fps)` y los cortes de toma se cuentan desde el inicio de su pieza. El Japón P1 dura 33,467 s (1004 fotogramas), no 33,46 como decía `datos.js` del boceto.
+  2. **Origen de cada toma.** Una toma de footage cuenta como anotada solo si el plan trae **fuente, enlace y licencia** (campo nuevo `enlace`). El nombre «pix_» solo da la pista «Pixabay (sin anotar…)». Con esta regla, las 21 tomas de footage del Japón P1 aprobado salen sin anotar, y es la verdad.
+  3. **Zona segura.** Tiene cuatro estados: `ok`, `problemas`, `parcial` y `sin_revisar`. En la P2 queda `parcial`, porque el sello lo coloca el motor según la letra del título (`sello_layout`). Para medirlo de verdad habrá que pedirle esas posiciones al motor.
+  4. **Límite de lectura del plan.** El proceso principal no lee un `work/edl.json` de más de **5 MB** ni uno que sea un enlace. La cifra es **provisional, pendiente de Gregory**.
+  5. **Carpeta `footage/` del video.** Si es real y tiene videos, se envía ya validada. Si es un enlace o un archivo, el render se para. Si no tiene videos, se usa la del destino, con aviso.
+- **Por qué**: ANBU 10 encontró revisiones que daban «bien» sin comprobar, y ANBU 9 una carpeta que el motor podía tomar de fuera (E-0032). CLAUDE.md pide tiempos sin deriva y fuente, enlace y licencia en cada toma.
+- **Consecuencias**:
+  - **Para el paso 8:** decidir si importa el orden de los campos al guardar el plan, y hacer que los avisos de la vista y del render lleguen a la ventana.
+  - **Para el paso 9 (ANBU 9):**
+    - limpiar las rutas completas que traen algunos mensajes de error;
+    - validar en el proceso principal lo que mande la ventana al escribir el plan, incluidas las rutas raras en `media`, `src` y `sources`;
+    - no devolver a la ventana la ruta completa de la miniatura;
+    - guardar las miniaturas ya hechas.
+  - Los nombres de las piezas deberían salir de `template.json`.

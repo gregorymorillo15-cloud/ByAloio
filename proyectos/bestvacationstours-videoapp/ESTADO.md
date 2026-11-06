@@ -11,9 +11,9 @@ _Última actualización: 2026-11-05 16:30 · por: cierre de sesión de Claude Co
   - Carril A (la app): fase 0 terminada.
     - **Fase 1 (motor de render): ~92 %.** Hechos: P1 y P2 iguales a las aprobadas (test golden), marca desde `brand.json` (D-0032), botón probado por Gregory con P1 y P2, app sin las fallas graves de los exámenes (E-0023) y motor sin esperas eternas en `engineClient.ts` (E-0025). Faltan la P3 y el área de reserva del logo (D3).
     - **Fase 2 (IA): reabierta** (E-0015).
-    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). **Pasos 1 a 6 completados y unidos a `main`; paso 7 construido con sus pruebas, sin revisión de agentes todavía (rama `trabajo/2026-11-05-1101`)** (armazón de los bocetos con la marca desde `brand.json`, carpeta de trabajo en Documentos, ajustes atómicos con lista cerrada, lectura de videos en disco, núcleo de la cola nocturna con `cola.json`, conexión a Electron con `etapas.ts`, `creadorNoDisponible` y `powerSaveBlocker`, y pantallas Nuevo video, Cola y Videos listos con lectura de plantillas desde `templates/*/template.json` y copia segura de material).
-- **Semáforo:** amarillo · el motor y la app tienen pruebas reales (134 + 260), los pasos 1 a 6 de la interfaz están en `main` y el paso 7 espera revisión; la compilación de la app falla en esta PC por una pieza que falta (E-0030) y la IA (fase 2) sigue por rehacer (E-0015).
-- **Esperando del cliente:** nada
+    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). **Pasos 1 a 7 completados; el 7, revisado y aprobado por ANBU 7, 9 y 10 el 2026-11-06 (D-0046), se une a `main` con el «sí» de Kakashi** (armazón de los bocetos con la marca desde `brand.json`, carpeta de trabajo en Documentos, ajustes atómicos con lista cerrada, lectura de videos en disco, núcleo de la cola nocturna con `cola.json`, conexión a Electron con `etapas.ts`, `creadorNoDisponible` y `powerSaveBlocker`, y pantallas Nuevo video, Cola y Videos listos con lectura de plantillas desde `templates/*/template.json` y copia segura de material).
+- **Semáforo:** amarillo · el motor y la app tienen pruebas reales (134 + 298), los pasos 1 a 7 de la interfaz están revisados; la compilación de la app falla en esta PC por una pieza que falta (E-0030) y la IA (fase 2) sigue por rehacer (E-0015).
+- **Esperando del cliente:** clips de una asesora entrevistada para la P3 (Cristian está de viaje; se pedirán a su vuelta, 2026-11-06)
 - **Próximo cobro (solo clientes):** no aplica
 
 ## Qué funciona hoy
@@ -45,7 +45,7 @@ _Última actualización: 2026-11-05 16:30 · por: cierre de sesión de Claude Co
   - Paso 5 construido y aprobado: `src/shared/nuevoVideo.ts`, `src/main/plantillas/plantillas.ts`, `src/main/carpeta/nuevoVideoDisco.ts`, pantallas `NuevoVideo.tsx`, `Cola.tsx`, `VideosListos.tsx` y `Proyectos.tsx`, resolución de rutas arrastradas con `webUtils.getPathForFile`, campo `material` en `templates/plantilla-1/template.json` y `templates/plantilla-2/template.json`, y pruebas `tests/nuevoVideo.test.ts` y `tests/plantillas.test.ts`. 241 pruebas de la app en verde.
 
 ## Próximos pasos
-1. **Revisar y unir el paso 7:** ANBU 7, ANBU 9 y ANBU 10 sobre `trabajo/2026-11-05-1101` (ojo a los `catch` vacíos de `resolverOpcionesRenderSeguras`) y el «sí» de Kakashi; después unir a `main`, correr pruebas y subir. Pedir también a Kakashi que confirme la unión de los pasos 3 a 6 (`3efea26`), hecha en la sesión de las 11:01 sin diario.
+1. **Terminar la fase 1 (motor de render)** — objetivo de Gregory del 2026-11-06: demás hallazgos de ANBU 10 (`titleStyle.ts`, `secrets.ts`, `pipelineRunner.ts`), `.prettierignore` y saltos de línea, textos fijos de las recetas (B3 de ANBU 5) y el área de reserva del logo (D3). La P3 espera los clips de Cristian (de viaje).
 2. **Arreglar la compilación (E-0030):** con el «sí» de Gregory, `npm ci` (mismas versiones del `package-lock.json`) y `npm run build`.
 3. **Pasos 8 a 10:** edición de la asesora, panel de edición en React (boceto C) y exportación. Después, el 11 (resto de pantallas) y el 12 (prueba guiada con Gregory y luego automática).
 4. **Resto de la fase 1:** demás hallazgos de ANBU 10 (`titleStyle.ts`, `secrets.ts`, `pipelineRunner.ts`, `.prettierignore`), la P3, el área de reserva del logo (D3) y los textos fijos de las recetas (aviso B3 de ANBU 5).
@@ -72,7 +72,7 @@ _Última actualización: 2026-11-05 16:30 · por: cierre de sesión de Claude Co
 
 ## Pruebas
 - `pytest engine/tests`: 134 en verde, 0 saltadas (2026-11-05 tarde), con las golden de P1 y P2 y la prueba del logo.
-- `node --test` (`apps/desktop`): 260 en verde, 0 saltadas.
+- `node --test` (`apps/desktop`): 298 en verde, 0 saltadas (2026-11-06).
 - **Ojo:** las 2 pruebas de la fase 2 (`test_phase2_golden.py`) pasan pero no comprueban la IA (E-0015).
 - `ruff check engine` y `npm run typecheck`: sin errores. `npm run build`: **falla** (E-0030, no es del código).
 
