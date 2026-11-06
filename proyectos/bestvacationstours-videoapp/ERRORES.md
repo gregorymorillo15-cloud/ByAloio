@@ -25,7 +25,22 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0033 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0034 -->
+
+### E-0033 · 2026-11-06 · resuelto
+- **Síntoma** (hallazgos de ANBU 10 en la fase 1 y su segunda vuelta):
+  - `secrets.ts` decía «guardado» aunque no se pudiera escribir y pisaba un archivo de claves dañado;
+  - un destino sin sello recibía el de Japón;
+  - el 100 % se avisaba antes de terminar;
+  - un plan de tomas vacío o con frases mal formadas se daba por bueno;
+  - relanzar una etapa dejaba en `project.json` datos de las siguientes;
+  - «no está» y «lo bloquea el antivirus» daban el mismo mensaje;
+  - al detener el motor, ffmpeg quedaba vivo.
+
+  En la segunda vuelta, ANBU 10 vio que, tras el arreglo de las claves, un archivo bloqueado al abrir la app la dejaría sin ventana y sin aviso, y que un `taskkill` fallido pasaba en silencio. ANBU 9 vio que `taskkill` se buscaba por nombre (podía ejecutarse uno falso), que podía cerrar un proceso ajeno si el motor ya había muerto por una señal, y que el `.tmp` del guardado quedaba al fallar.
+- **Causa raíz**: los mismos atajos de E-0032. Un `catch` o un valor por defecto («japon», `return`, un 100 % adelantado) respondía por la falla en vez de decirla. Además, la prueba del árbol de procesos pasaba sin el arreglo, porque Node cierra solo a sus hijos en Windows y el motor real es Python.
+- **Arreglo**: `3bbe9f8` y la segunda vuelta. Hay 25 pruebas nuevas (323 en total), con sabotajes vistos fallar. El motor falso lanza su hijo con `detached` solo en Windows, para imitar a Python.
+- **Lección**: ver lecciones activas («fiarse de un resultado automático»). Si una prueba pasa antes del arreglo, hay que sospechar de la prueba antes que celebrar.
 
 ### E-0032 · 2026-11-06 · resuelto
 - **Síntoma**: la revisión del paso 7 (ANBU 7, ANBU 9 y ANBU 10) encontró revisiones y carpetas que daban «bien» sin haber comprobado:
