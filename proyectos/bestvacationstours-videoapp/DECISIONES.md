@@ -307,3 +307,13 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Decisión**: método ALOIO v5 aplicado (el cerebro se trae al día antes de mirar los agentes; revisar la bitácora si se alternó con otra herramienta). Se copió `.claude/commands/iniciar-sesion.md` desde la plantilla del cerebro; las únicas diferencias con el del proyecto eran esos dos cambios. `VERSION` y `KIT-VERSION` pasan a `v5`.
 - **Por qué**: lecciones E-0022 y la del 2026-11-04 (Gemini) de este proyecto, llevadas al cerebro como D-0178. Aprobado por Gregory el 2026-11-06.
 - **Consecuencias**: ninguna en el código ni en los diarios viejos.
+
+### D-0048 · 2026-11-06 · Librerías: reinstalar con las mismas versiones y subir Electron y Vite antes del instalador
+- **Decisión**: se reinstalan las librerías con `npm ci`, con las versiones del `package-lock.json` y sin nada nuevo, para arreglar el empaquetado (E-0030). Subir Electron de la versión 33 a la 45 y Vite de la 5 a la 8 queda como **tarea obligatoria antes del instalador** (fase 6).
+- **Por qué**: `npm audit` dio 5 avisos (3 altos y 2 medios), todos en piezas de desarrollo:
+  - **Electron:** se puede saltar la integridad del ASAR (GHSA-vmqv-hx8q-j7mg), lo que importa en la app instalada. Tiene además una inyección de AppleScript, solo en Mac y en `moveToApplicationsFolder`, que no usamos.
+  - **extract-zip:** se usa al descargar Electron.
+  - **Vite, esbuild y launch-editor:** solo actúan con el servidor de desarrollo de esta PC.
+
+  Reinstalar las mismas versiones no añade riesgo. Subirlas son saltos grandes que pueden romper cosas, y van con su propia tarea y sus pruebas. Aprobado por Gregory el 2026-11-06.
+- **Consecuencias**: hasta entonces, `npm run dev` solo se usa en esta PC y la app no se entrega a nadie.

@@ -22,7 +22,6 @@ _Causas que se han repetido 2 o más veces._
 - E-0004 · las músicas del cliente son covers con derechos
 - E-0005 · origen dudoso de clips de Euro Disney
 - E-0027 · fallo suelto de una prueba de marca del motor, sin reproducir
-- E-0030 · `npm run build` falla en esta PC por una pieza de rollup que falta en `node_modules`
 
 ## Historial
 
@@ -58,10 +57,11 @@ _Causas que se han repetido 2 o más veces._
 - **Arreglo**: se reconstruyó desde `git diff` y las fechas de los archivos, se revisó contra el plan del paso 7 y se guarda en el cierre de hoy (diario `sesiones/2026-11-05-1544.md`).
 - **Lección**: (se repite con la del 2026-11-04 sobre retomar tras otra herramienta) al abrir, mirar `git status` antes que el estado escrito; un cambio sin guardar manda sobre lo que dice `ESTADO.md`.
 
-### E-0030 · 2026-11-05 · abierto
+### E-0030 · 2026-11-05 · resuelto (2026-11-06)
 - **Síntoma**: `npm run build` falla con `Cannot find module @rollup/rollup-win32-x64-msvc`. Falla igual sin los cambios de la sesión (comprobado guardándolos aparte), así que no es el código.
-- **Causa probable**: a `node_modules` de esta PC le falta la pieza de Windows de rollup (fallo conocido de npm con dependencias opcionales, npm/cli#4828). No se reinstaló nada: pide el «sí» de Gregory.
-- **Qué hacer**: con su permiso, `npm ci` en la raíz (mismas versiones del `package-lock.json`, nada nuevo) y volver a compilar. Pruebas (260) y tipos pasan mientras tanto.
+- **Causa raíz**: a `node_modules` de esta PC le faltaba la pieza de Windows de rollup (fallo conocido de npm con dependencias opcionales, npm/cli#4828).
+- **Arreglo** (2026-11-06, con el «sí» de Gregory): `npm audit` primero (5 avisos en las versiones fijadas, ver D-0048) y `npm ci` con las mismas versiones del `package-lock.json`. `npm run build` compila; 298 pruebas y tipos en verde. npm no ejecutó los programas de instalación de electron y esbuild (aviso `allowScripts`), y no hicieron falta: Electron quedó completo.
+- **Lección**: ante «Cannot find module @rollup/rollup-<plataforma>», reinstalar con `npm ci` y no tocar el código.
 
 ### E-0029 · 2026-11-05 · resuelto
 - **Síntoma**: ANBU 5 y ANBU 9 vieron que, si el plan de un video trae una ruta de red (`//servidor/…` o `\servidor\…`), el motor la rechazaba *después* de que Windows ya intentara conectarse a ese equipo (lo que entrega una huella de la contraseña de Windows de la asesora). Además, la voz, la transcripción y la música de la P2 y los clips de la asesora de la P1 no estaban limitados a su carpeta.

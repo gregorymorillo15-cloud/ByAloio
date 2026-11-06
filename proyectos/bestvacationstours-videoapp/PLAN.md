@@ -79,6 +79,7 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 - [ ] electron-builder + motor con PyInstaller + ffmpeg incluido
 - [ ] Whisper se descarga en el primer uso; actualización automática
 - [ ] Instalación que no deja la app sin motor (D-0039), obligatorio: un solo instalador con todo dentro (nada se descarga aparte, salvo Whisper); el instalador comprueba cada pieza al terminar y no dice «instalado» si falta algo; revisión del motor cada vez que se abre la app, antes de cargar material o una cola; botón «Reparar»; instalación sin permisos de administrador. Incluye lo pendiente de E-0025: mensaje distinto si el antivirus o los permisos bloquean el motor y, en Windows, cerrar el árbol de procesos (ffmpeg) al detener el motor
+- [ ] **Subir Electron (33 → 45) y Vite (5 → 8) antes de este instalador (D-0048, obligatorio):** quita los 5 avisos de `npm audit` del 2026-11-06 (integridad del ASAR de Electron, entre otros). Con su propia revisión de fallos conocidos, pruebas y la app abierta por Gregory.
 - [ ] Firma de la app (certificado de Windows y notarización de Mac): **opcional por ahora** (D-0039); Gregory lo saca cuando organice su empresa
 
 **Terminado significa**: se instala y produce un video en una PC limpia, sin Python ni ffmpeg.

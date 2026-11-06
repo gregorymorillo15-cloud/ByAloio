@@ -12,7 +12,7 @@ _Última actualización: 2026-11-05 16:30 · por: cierre de sesión de Claude Co
     - **Fase 1 (motor de render): ~92 %.** Hechos: P1 y P2 iguales a las aprobadas (test golden), marca desde `brand.json` (D-0032), botón probado por Gregory con P1 y P2, app sin las fallas graves de los exámenes (E-0023) y motor sin esperas eternas en `engineClient.ts` (E-0025). Faltan la P3 y el área de reserva del logo (D3).
     - **Fase 2 (IA): reabierta** (E-0015).
     - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). **Pasos 1 a 7 completados; el 7, revisado y aprobado por ANBU 7, 9 y 10 el 2026-11-06 (D-0046), se une a `main` con el «sí» de Kakashi** (armazón de los bocetos con la marca desde `brand.json`, carpeta de trabajo en Documentos, ajustes atómicos con lista cerrada, lectura de videos en disco, núcleo de la cola nocturna con `cola.json`, conexión a Electron con `etapas.ts`, `creadorNoDisponible` y `powerSaveBlocker`, y pantallas Nuevo video, Cola y Videos listos con lectura de plantillas desde `templates/*/template.json` y copia segura de material).
-- **Semáforo:** amarillo · el motor y la app tienen pruebas reales (134 + 298), los pasos 1 a 7 de la interfaz están revisados; la compilación de la app falla en esta PC por una pieza que falta (E-0030) y la IA (fase 2) sigue por rehacer (E-0015).
+- **Semáforo:** amarillo · el motor y la app tienen pruebas reales (134 + 298), los pasos 1 a 7 de la interfaz están revisados y la app vuelve a compilar (E-0030 resuelto); la IA (fase 2) sigue por rehacer (E-0015).
 - **Esperando del cliente:** clips de una asesora entrevistada para la P3 (Cristian está de viaje; se pedirán a su vuelta, 2026-11-06)
 - **Próximo cobro (solo clientes):** no aplica
 
@@ -46,7 +46,7 @@ _Última actualización: 2026-11-05 16:30 · por: cierre de sesión de Claude Co
 
 ## Próximos pasos
 1. **Terminar la fase 1 (motor de render)** — objetivo de Gregory del 2026-11-06: demás hallazgos de ANBU 10 (`titleStyle.ts`, `secrets.ts`, `pipelineRunner.ts`), `.prettierignore` y saltos de línea, textos fijos de las recetas (B3 de ANBU 5) y el área de reserva del logo (D3). La P3 espera los clips de Cristian (de viaje).
-2. **Arreglar la compilación (E-0030):** con el «sí» de Gregory, `npm ci` (mismas versiones del `package-lock.json`) y `npm run build`.
+2. **Subir Electron (33 → 45) y Vite (5 → 8)** antes del instalador (D-0048), con revisión de fallos y pruebas.
 3. **Pasos 8 a 10:** edición de la asesora, panel de edición en React (boceto C) y exportación. Después, el 11 (resto de pantallas) y el 12 (prueba guiada con Gregory y luego automática).
 4. **Resto de la fase 1:** demás hallazgos de ANBU 10 (`titleStyle.ts`, `secrets.ts`, `pipelineRunner.ts`, `.prettierignore`), la P3, el área de reserva del logo (D3) y los textos fijos de las recetas (aviso B3 de ANBU 5).
 5. **Fase 2 (IA):** adaptador de NVIDIA en `AIEngine`; clasificación, guion y lectura del PDF por la IA; quitar del código los datos de Japón; probar con otro tour; prueba final con Claude.
@@ -67,14 +67,13 @@ _Última actualización: 2026-11-05 16:30 · por: cierre de sesión de Claude Co
 - E-0015 (fases 1 y 2): falta toda la IA real.
 - La fase 2 de la app sigue fijada a Japón P1 en `src/main/pipeline/` y `src/main/ai/` (desconectados de la ventana en el paso 1); se rehacen en la fase 2.
 - E-0027: fallo suelto sin reproducir en `test_marca.py`.
-- E-0030: `npm run build` falla en esta PC (falta `@rollup/rollup-win32-x64-msvc`).
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
 - `pytest engine/tests`: 134 en verde, 0 saltadas (2026-11-05 tarde), con las golden de P1 y P2 y la prueba del logo.
 - `node --test` (`apps/desktop`): 298 en verde, 0 saltadas (2026-11-06).
 - **Ojo:** las 2 pruebas de la fase 2 (`test_phase2_golden.py`) pasan pero no comprueban la IA (E-0015).
-- `ruff check engine` y `npm run typecheck`: sin errores. `npm run build`: **falla** (E-0030, no es del código).
+- `ruff check engine` y `npm run typecheck`: sin errores. `npm run build`: compila (2026-11-06, E-0030 resuelto).
 
 ## Dónde está todo
 - Plan: `docs/PLAN.md` (detalle: `docs/PLAN_IMPLEMENTACION.md`; planes de tarea: `docs/planes/`)
