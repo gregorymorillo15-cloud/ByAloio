@@ -1,6 +1,6 @@
 # Revisión de los dos kits de diagnóstico y del prompt AEO regalados a Gregory (2026-11-06)
 
-Revisados en claude.ai (WEB) el 2026-11-06. Gregory los recibió de regalo de una empresa (nombre: FALTA) y los subió a la conversación. **Los kits no se copian al repositorio** hasta saber en qué condiciones se pueden usar: no traen licencia propia.
+Revisados en claude.ai (WEB) el 2026-11-06. Gregory los recibió de regalo de **Divisual Project** (Juanpe, youtuber y mentor de IA para empresas, uno de los referentes de Gregory), que los regaló en su comunidad gratuita; Gregory los subió a la conversación el 2026-11-06. **Los kits no se copian al repositorio** hasta saber en qué condiciones se pueden usar: no traen licencia propia.
 
 ## 1. Kit de diagnóstico de procesos (`kit-diagnostico-procesos`)
 **Qué es:** la fase 1 de un diagnóstico de cuatro fases: cómo trabaja hoy la empresa. El cliente llena un cuestionario (un solo HTML, sin internet, 30 a 45 minutos) sobre sus procesos en cuatro áreas: marketing, ventas, entrega y administración, con un catálogo de 32 procesos típicos. Después Claude Code:
@@ -67,6 +67,6 @@ Está bien pensado: avisa de fallos concretos y prohíbe prometer apariciones en
 - **Auditoría de agentes de IA:** las preguntas de IA y seguridad del cuestionario de procesos sirven de base.
 
 ## Lo que decide Gregory
-1. **Condiciones de uso:** ¿qué empresa los regaló y qué dijo sobre usarlos con clientes? Son marca blanca y están hechos para usarse con clientes, pero no traen licencia. Tomar piezas de su código para productos de ALOIO pasa por Ging (Desmonte).
+1. **Condiciones de uso:** vienen de Divisual Project (comunidad gratuita). Son marca blanca y están hechos para usarse con clientes, pero no traen licencia escrita: se usan con clientes, no se revenden ni se publican, y se guarda la nota de origen. Tomar piezas de su código para productos de ALOIO pasa por Ging (Desmonte).
 2. **Cuándo:** recomendación, una prueba ahora con los dos negocios de práctica, en una carpeta aparte de la PC y fuera del cerebro. Tienen relación directa con la meta de 1 cliente pagado antes del 25 de noviembre. Después se adaptan a RD. Es una excepción al cierre de revisiones, porque es para vender, no para el sistema.
 3. **Diagnóstico de 50 USD** (pendiente de D-0183): con estos kits puede entregar P01 (auditoría por fuera y por dentro) y P02 (mapa de procesos). Falta medir cuánto trabajo lleva cada uno con un caso real para ver si cabe en 50 USD y 48 horas.
