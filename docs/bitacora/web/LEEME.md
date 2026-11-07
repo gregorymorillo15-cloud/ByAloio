@@ -55,6 +55,7 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `decisiones-2026-11-06-skills-blender.md` (blender-skills a la reserva; skills propias de Blender después de Ego v1) | D-0187 (WEB) | No |
 | `decisiones-2026-11-06-claude-code-setup.md` (plugin oficial, solo lectura: SkillSpector y una corrida en el cerebro) | D-0188 (WEB) | No |
 | `decisiones-2026-11-06-etapa-cero-aprobada.md` (12 piezas por fase, texto para `estudio/metodologia.md`, cambios del kit y regla de 20 casos de IA; completa D-0183) | D-0189 (WEB) | No |
+| `decisiones-2026-11-07-blender-y-threejs.md` (Blender fabrica, Three.js muestra la oficina en la página; aligerar es requisito antes de ir en vivo) | D-0190 (WEB) | No |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md`, `docs/bitacora/sesiones/2026-10-31-2118-web.md` y `docs/bitacora/sesiones/2026-11-02-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 
