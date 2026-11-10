@@ -1,60 +1,56 @@
-# Sesión 2026-11-06 10:29
+# Sesión 2026-11-06 12:08
 
-- **Objetivo acordado con Gregory**: revisar y unir el paso 7 de la interfaz, aplicar el método ALOIO v5 y terminar la fase 1 (motor de render), empezando por los fallos que no avisan. La P3 espera los clips de Cristian (está de viaje). Después vienen el footage y la interfaz.
-- **Fase del plan**: fase 4, paso 7 (cerrado), y fase 1, ítem «App sin fallas silenciosas» (arreglos hechos, falta la prueba manual).
-- **Duración aproximada**: 10:29–11:58.
+- **Objetivo acordado con Gregory**: lista cerrada de claves (D-0049) y terminar la fase 1 (motor de render): a) su prueba con un render real detenido a mitad; b) `npm run format`; c) los textos fijos de las recetas (B3 de ANBU 5); d) el área de reserva del logo (D3). Además pidió levantar la app, porque `npm run dev` no abría la ventana.
+- **Fase del plan**: fase 1, ítem «App sin fallas silenciosas» (la prueba manual se hizo; falta `npm run format`), y fase 0, ajustes y claves (lista cerrada).
+- **Duración aproximada**: 2026-11-06, 12:08–13:20 (se pausó por el límite de uso de la cuenta), y 2026-11-10, 09:00–09:10.
 
 ## Hecho
-- Inicio: sesión anterior bien cerrada; rama `trabajo/2026-11-05-1101` con el paso 7 sin revisar. El cerebro tenía el kit v5 del método. Pruebas en verde: motor 134 y app 260.
-- Gregory pidió una visión ponderada del plan entero. Le di el avance por fase, unos 35 % del total, y le recomendé empezar pronto con la IA. Eligió cerrar primero la fase 1.
-- **Paso 7:**
-  - revisión de ANBU 7, ANBU 9 y ANBU 10 (E-0032, D-0046);
-  - arreglos con 38 pruebas nuevas y sabotajes vistos fallar;
-  - Kakashi lo devolvió solo por la bitácora y lo aprobó tras ponerla al día;
-  - unido a `main` (`b5206e5`).
-- **Método ALOIO v5** aplicado (D-0047).
-- **E-0030 resuelto:** `npm audit` dio 5 avisos en versiones de desarrollo. Se explicaron a Gregory, se reinstaló con `npm ci` (mismas versiones) y `npm run build` compila. Subir Electron 33 → 45 y Vite 5 → 8 queda obligatorio antes del instalador (D-0048).
-- **Fase 1, fallos que no avisan (E-0033):**
-  - `secrets.ts`, `settings.ts` y `escrituraAtomica.ts`;
-  - `engineClient.ts`: antivirus frente a ausente, y cierre del árbol de procesos con `taskkill` por su ruta completa;
-  - `titleStyle.ts`, `pipelineRunner.ts`, `footagePlan.ts` y `projectStore.ts`;
-  - tres vueltas de revisión;
-  - unido a `main` (`723ceb1`).
-- Mensaje para pedir a Cristian los clips de la P3, preparado y entregado a Gregory (no se envió).
+- **E-0034, la app no abría desde la terminal de VS Code:** esa terminal trae `ELECTRON_RUN_AS_NODE`, y dejarla vacía con `cross-env` no la apaga en Windows. Lanzador nuevo `apps/desktop/scripts/sinRunAsNode.mjs`, que la borra; se quitó `cross-env`. Comprobado: la ventana abre.
+- **D-0049, lista cerrada de claves con tope de tamaño** (`secrets.ts`):
+  - ANBU 9 APROBADO con 2 notas menores, aplicadas;
+  - Kakashi pidió revisión doble: dos revisores nuevos, sin ver el trabajo del otro, ambos APROBADO con 4 notas menores cada uno, aplicadas (`644ded2`).
+- **Prueba manual de Gregory (1a):** render real de la P1 detenido a los 29 s. Quedaron 0 procesos vivos y la cola en «Interrumpido». Tachado en `docs/PLAN.md`.
+- **E-0035, lo destapó esa prueba:** quedó en `out/` un video a medias de 6 MB con nombre de terminado. Se borró a mano con el «sí» de Gregory. Arreglo en cuatro vueltas:
+  - 1.ª: el motor escribe en `work/<nombre>.creandose.mp4` y solo pasa a `out/` si terminó bien;
+  - 2.ª: video abierto en el reproductor, restos que se limpian, «listo» solo si el video está en `out/` (estado nuevo «Falta el video»);
+  - 3.ª: rutas reales (enlaces, unidades de red) y avisos honestos;
+  - 4.ª: la ruta guardada en `project.json` nunca toca el disco; una ruta de red filtraría la huella de la contraseña de Windows (D-0050).
+  - Las pruebas de la 2.ª a la 4.ª vuelta las escribió ANBU 4. Las de la 1.ª vuelta y las de E-0034 y D-0049 las escribió la sesión principal (ver «Lo que aprendimos»).
+- **E-0036:** volvió a faltar la pieza nativa de rollup (se repite E-0030). `npm ci` con las mismas versiones; `npm run build` sale con código 0 y la app abre.
+- **Resúmenes para Gregory:**
+  - avance ponderado del plan, unos 37 %: F0 5/5, F1 19/20, F2 2,5/25, F3 0/15, F4 10/20, F5 0,4/7 y F6 0,8/8;
+  - qué falta para cerrar la fase 1.
+- **Pregunta de Gregory, «¿hay agentes que construyen?»:** se le explicó que ningún ANBU escribe el código de la app. ANBU 1, 2, 4, 12, 13 y 15 hacen trabajo; el resto revisa; ANBU 3, 6, 11 y 14 solo existen en papel. Se le reconoció que, hasta la 1.ª vuelta de E-0035, las pruebas las escribió la sesión principal y no ANBU 4.
+- **No se hicieron:** b) formato (espera la decisión de Gregory), c) recetas y d) logo.
 
 ## Cambios guardados (commits)
-- Paso 7 (`trabajo/2026-11-05-1101`): `7317e22`, `62f29a8` y `f4cef8a`; unión `b5206e5`.
-- Rama `trabajo/2026-11-06-1118`:
-  - método y librerías: `224ced3` y `1ce049d`;
-  - fallos que no avisan: `3bbe9f8`, `4e03ad7`, `033ba18` y `af03bc2`;
-  - unión `723ceb1`.
-- Cierre de sesión 2026-11-06.
+- Rama `trabajo/2026-11-06-1208` (9 commits):
+  - E-0034 y D-0049: `be77fdb`, `fd0600d` y `644ded2`;
+  - E-0035: `455b4c8` (1.ª vuelta), `94bff5b` (2.ª), `e9eb5c8` (3.ª) y `5ba3ea1` (4.ª);
+  - bitácora: `4c2cdad` (E-0035 y D-0050) y `71fa273` (E-0036).
+- Cierre de sesión 2026-11-10 (lo guarda la sesión principal).
 
 ## Verificación (resultado real)
 - Pruebas:
-  - app: 325 de 325 en `main`, 0 saltadas;
-  - motor: 134 de 134 (Kakashi a las 11:00 y otra vez en el cierre);
-  - `npm run build` compila.
-- Revisión de código / tipos: `npm run typecheck` y `ruff check engine` sin errores. `npm run format` sigue fallando en casi todo el proyecto: pendiente de la fase 1, no lo causó la sesión.
-- **Agentes:** ANBU 7: APROBADO con avisos (paso 7, 7 medios y 6 bajos); ANBU 9: DEVUELTO (1 medio y 3 bajos) y APROBADO (paso 7); ANBU 10: DEVUELTO (3 altos, 7 medios y 3 bajos) y APROBADO con 2 arreglos (paso 7); Kakashi: DEVUELTO (1, bitácora) y APROBADO (paso 7, y confirmó la unión `3efea26` de los pasos 3 a 6); ANBU 9: APROBADO con 2 medios y 2 bajos, y APROBADO en la 2.ª vuelta (fase 1); ANBU 10: DEVUELTO (2 medios y 5 bajos), DEVUELTO (1 medio) y APROBADO en la 3.ª vuelta (fase 1); Kakashi: APROBADO (rama `trabajo/2026-11-06-1118`).
+  - motor: 156 en verde, con las golden de P1 y P2;
+  - app: 367 en verde, 0 saltadas;
+  - `npm run build`: código 0, y la app abre.
+- Revisión de código / tipos: `ruff check engine` y `npm run typecheck` limpios. **No comprobado:** mypy, porque no está instalado en el `.venv` (lo marcaron ANBU 5 y Kakashi).
+- **Agentes:** ANBU 9: APROBADO (claves, 2 notas menores); Revisor doble A (general-purpose, Opus): APROBADO (claves, 4 notas menores); Revisor doble B (general-purpose, Sonnet): APROBADO (claves, 4 notas menores); ANBU 5: APROBADO (E-0035 1.ª vuelta, 6 avisos: 4 medios y 2 menores); ANBU 10: DEVUELTO (E-0035 1.ª vuelta, 5 hallazgos: 1 alto, 2 medios y 2 bajos); ANBU 5: APROBADO (2.ª vuelta, 3 avisos); ANBU 10: APROBADO (2.ª vuelta, 3 notas bajas); ANBU 7: DEVUELTO (2.ª vuelta, 2 hallazgos: 1 alto y 1 medio); ANBU 7: APROBADO (3.ª vuelta, 1 detalle menor); ANBU 9: DEVUELTO (3.ª vuelta, 3 hallazgos: 1 alto, 1 medio y 1 bajo); ANBU 9: APROBADO (4.ª vuelta); Kakashi: APROBADO (`be77fdb`; pidió revisión doble para `fd0600d`); Kakashi: APROBADO (rama entera, unión condicionada a que compile; ya compila); ANBU 4: escribió las pruebas de la 2.ª a la 4.ª vuelta de E-0035 (no revisa); ANBU 15: escribió este cierre de la bitácora (revisado por la sesión principal).
 
 ## Errores
-- E-0030 (resuelto), E-0032 y E-0033.
+- E-0034, E-0035 y E-0036 (resueltos). E-0036 repite E-0030: sube a «Lecciones activas».
 
 ## Decisiones
-- D-0046, D-0047 y D-0048.
+- D-0049 y D-0050.
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- Antes de comprometerse con el objetivo quiere ver el plan entero ponderado: qué hay, qué falta y cuánto pesa cada parte.
-- Prefiere terminar una fase (la 1) antes de abrir otras, aunque la IA sea lo más grande que falta.
-- Acepta las recomendaciones marcadas cuando se le explica el riesgo en llano: los 5 MB, el método v5 y reinstalar sin subir de versión.
+- Prueba él mismo con la app abierta, y esa prueba encontró lo que las automáticas no veían (E-0035).
+- Quiere saber quién hace cada cosa: preguntó si hay agentes que construyen y aceptó que se le dijera que las primeras pruebas no las escribió ANBU 4.
+- Pide la foto completa antes de seguir: avance ponderado del plan y lista de lo que falta para cerrar la fase.
 
 ## Pendiente para la próxima sesión
-- **Decisión de Gregory:** ¿lista cerrada de nombres de clave (Anthropic, NVIDIA, Pexels y Pixabay) con tope de tamaño? Lo recomienda ANBU 9.
-- **Prueba con la app abierta (Gregory):** lanzar un render real, detenerlo a mitad y comprobar que no quedan vivos el lanzador del `.venv` ni ffmpeg. Con eso se tacha «App sin fallas silenciosas».
-- **Resto de la fase 1:**
-  - `.gitattributes` y `.prettierignore` para `npm run format`;
-  - los textos fijos de las recetas (B3 de ANBU 5);
-  - el área de reserva del logo (D3).
-- **P3:** pedirle los clips a Cristian cuando vuelva (el mensaje ya está preparado).
-- **Para los pasos 8 y 9:** lo anotado en D-0046.
+- **Decisiones de Gregory:** formato (todo de una vez o solo la regla); mover el video anterior a `out/anterior/` al recrearlo; ignorar en git `engine/reels_engine.egg-info/` y `engine/uv.lock`; borrar algún día de `secrets.enc` las entradas viejas fuera de la lista; instalar mypy en el `.venv` (pasa por la regla de oro).
+- **Resto de la fase 1:** b) formato, c) textos fijos de las recetas (B3), d) área de reserva del logo (D3) y la P3 (clips de Cristian).
+- **Aviso abierto de ANBU 9:** `salida.py` relanza el error original de ffmpeg, que puede llevar rutas con el usuario de Windows. Es anterior a este cambio; va como tarea aparte.
+- Subir Electron (33 → 45) y Vite (5 → 8) antes del instalador (D-0048).

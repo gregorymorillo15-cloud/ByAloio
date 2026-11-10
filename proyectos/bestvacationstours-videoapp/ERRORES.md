@@ -10,7 +10,8 @@ _Causas que se han repetido 2 o más veces._
 - **Retomar una sesión que no se cerró fiándose de lo escrito** (2026-11-04 con Gemini y E-0031). Al abrir, `git status` y lo que cambió en la bitácora mandan sobre `ESTADO.md`; lo que esté sin guardar se reconstruye y se pregunta antes de tocarlo.
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
-- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026 y E-0032). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
+- **Falta la pieza nativa de rollup en `node_modules`** (E-0030 y E-0036). `npm run build` dice «Cannot find module @rollup/rollup-win32-x64-msvc» sin que nadie haya tocado esas piezas; lo probable es que el antivirus aparte el archivo `.node`. No se toca el código: `npm ci` con las mismas versiones del `package-lock.json` (D-0048) y volver a compilar. Antes de unir una rama, compilar siempre. Si pasa una tercera vez, revisar con Gregory si el antivirus lo pone en cuarentena.
+- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026, E-0032 y E-0036). En un informe, mirar el código de salida del programa, no el del filtro que corta su salida (E-0036). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
 
@@ -25,7 +26,30 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0034 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0037 -->
+
+### E-0036 · 2026-11-10 · resuelto (se repite E-0030)
+- **Síntoma**: Kakashi corrió `npm run build` antes de unir la rama y falló con «Cannot find module @rollup/rollup-win32-x64-msvc». En esa carpeta faltaba `rollup.win32-x64-msvc.node`; la carpeta cambió por última vez el 2026-11-06 a las 14:20, sin nadie trabajando.
+- **Causa raíz**: probable, el antivirus aparta ese archivo nativo (es la segunda vez, tras E-0030). No es del código: ningún commit de la rama toca esas piezas desde fd0600d.
+- **Arreglo**: `npm ci` con las mismas versiones del `package-lock.json` (D-0048). `npm run build` vuelve a salir con código 0, Electron sigue en su sitio y la app abre su ventana.
+- **Lección**: en un informe de compilación, mirar el código de salida del programa, no el del filtro que corta la salida (Kakashi se corrigió a sí mismo). Si el archivo desaparece una tercera vez, revisar con Gregory si el antivirus lo pone en cuarentena.
+
+### E-0035 · 2026-11-06 (cerrado 2026-11-10) · resuelto
+- **Síntoma**: en la prueba de Gregory con la app abierta, al detener un render real de la P1 a mitad («Detener y cerrar», 12:45:58 → 12:46:27), no quedó ningún proceso vivo (bien), pero en `out/` quedó `JapónMilenario_P1_9x16_33s.mp4` de 6 MB (el completo pesa 50 MB) con nombre de video terminado. La asesora podría subirlo a Meta sin darse cuenta.
+- **Causa raíz**: P1 y P2 mandaban a ffmpeg escribir directamente la ruta final de `out/`. Al detener, el motor se cierra de golpe (`taskkill /F`) y no le da tiempo a limpiar nada.
+- **Arreglo**: `engine/reels_engine/render/salida.py`: ffmpeg escribe en `work/<nombre>.creandose.mp4` y solo pasa a `out/` (cambio de nombre) si terminó bien y el archivo no está vacío; al fallar se borra el provisional y un resto de un corte anterior se borra al empezar. 9 pruebas en `engine/tests/test_salida.py`, entre ellas una que mira `out/` en el instante del corte; vistas fallar con el sabotaje de escribir directo en `out/`. Golden de P1 y P2 idénticas (143 en verde).
+- **Vueltas de revisión** (pruebas escritas antes por ANBU 4 desde la segunda):
+  - 2.ª (`94bff5b`; ANBU 5 y ANBU 10): si el video anterior está abierto en un reproductor, reintenta y avisa en llano sin rutas; los restos `*.creandose.mp4` se limpian al empezar; «Listo» solo tras medir el video; la pantalla da «listo» solo si el archivo está en `out/` (estado nuevo «Falta el video»), y al volver a crear un video deja de figurar como listo.
+  - 3.ª (`e9eb5c8`; ANBU 7): rutas reales (unidades de red, enlaces); la etapa no se adelanta; aviso honesto («vuelve a crear el video»); otros fallos al guardar, en llano.
+  - 4.ª (`5ba3ea1`; ANBU 9, ALTO): la 3.ª vuelta tocaba el disco con la ruta de `project.json`. Una ruta de red (`\\otra-maquina\...`) haría que Windows entregara la huella de la contraseña sin clic (como CVE-2023-23397). Ahora de esa ruta solo se usa el nombre, dentro de `out/` (D-0050).
+  - Aprobado: ANBU 5, ANBU 7, ANBU 9 y ANBU 10. Motor 156 y app 367 en verde.
+- **Lección**: lo que haya en la carpeta de salida en el instante de un corte es lo que verá la asesora; un archivo solo lleva su nombre final cuando está completo. Y un dato leído de un archivo que puede venir de fuera (como `project.json`) nunca se usa como ruta para tocar el disco sin pasar antes por la carpeta propia.
+
+### E-0034 · 2026-11-06 · resuelto
+- **Síntoma**: `npm run dev` desde la terminal de VS Code compilaba y decía «start electron app», pero nunca se abría la ventana.
+- **Causa raíz**: esa terminal (y Claude Code) traen `ELECTRON_RUN_AS_NODE=1`, que hace que Electron funcione como Node, sin ventana. El arranque usaba `cross-env ELECTRON_RUN_AS_NODE=`, que deja la variable **vacía**, pero en Windows una variable vacía sigue existiendo, y Electron solo mira si existe.
+- **Arreglo**: lanzador `apps/desktop/scripts/sinRunAsNode.mjs`, que **borra** la variable y lanza `electron-vite`. `dev`, `build` y `preview` lo usan. Borra la variable aunque venga con otras mayúsculas (en Windows es la misma; nota de ANBU 9). Se quitó `cross-env`, que ya no se usaba. Cuatro pruebas en `tests/sinRunAsNode.test.ts`, vistas fallar sin el lanzador, con el sabotaje de dejarla vacía y sin el borrado por mayúsculas. Comprobado: `npm run dev` con la variable en 1 abre la ventana «Reels Studio – Best Vacations Tours».
+- **Lección**: para apagar una variable de entorno, borrarla; dejarla vacía no la apaga.
 
 ### E-0033 · 2026-11-06 · resuelto
 - **Síntoma** (hallazgos de ANBU 10 en la fase 1 y su segunda vuelta):

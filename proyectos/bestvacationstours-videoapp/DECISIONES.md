@@ -317,3 +317,13 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 
   Reinstalar las mismas versiones no añade riesgo. Subirlas son saltos grandes que pueden romper cosas, y van con su propia tarea y sus pruebas. Aprobado por Gregory el 2026-11-06.
 - **Consecuencias**: hasta entonces, `npm run dev` solo se usa en esta PC y la app no se entrega a nadie.
+
+### D-0049 · 2026-11-06 · Lista cerrada de claves con tope de tamaño
+- **Decisión**: la app solo guarda claves con nombre de una lista cerrada: Anthropic, NVIDIA, Pexels y Pixabay, cada una con un tope de tamaño. Cualquier otro nombre, o una clave más grande que su tope, se rechaza con un aviso en español y no se guarda.
+- **Por qué**: lo recomendó ANBU 9 en la revisión de la fase 1. Hoy `secrets:set` acepta cualquier nombre y cualquier tamaño, así que un fallo en la pantalla podría llenar el archivo de claves o guardar nombres extraños. Gregory lo aprobó «como propone el agente» el 2026-11-06.
+- **Consecuencias**: añadir otro servicio (por ejemplo, OpenAI o Gemini) obliga a ampliar la lista en el código, con su prueba. Queda pendiente decidir cuándo se suben Electron y Vite (D-0048), que es obligatorio antes de entregarle la app a Cristian.
+
+### D-0050 · 2026-11-10 · La carpeta out/ de un video nunca puede ser un enlace
+- **Decisión**: si `out/` de un video es un enlace (junction o symlink) o no es una carpeta de verdad, la app no da el video por listo («Falta el video»). Además, la ruta del video guardada en `project.json` nunca se usa para tocar el disco: solo se toma su nombre de archivo y se busca dentro de `out/` del propio video.
+- **Por qué**: hallazgos 1 y 2 de ANBU 9 en la cuarta vuelta de E-0035. Un `project.json` puede venir de fuera (al abrir un video preparado se copia tal cual), y una ruta de red haría que Windows se conectara a otra máquina y entregara la huella de la contraseña sin que nadie hiciera clic. Se tomó la opción segura; ANBU 9 pidió dejarla escrita.
+- **Consecuencias**: no se puede apuntar `out/` a otro disco con un enlace. Si algún día hace falta, se cambia la regla con su revisión de seguridad.
