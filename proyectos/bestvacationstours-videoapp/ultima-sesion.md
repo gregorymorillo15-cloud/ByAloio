@@ -1,33 +1,41 @@
-# Sesión 2026-11-13 11:20 (con corte a las 12:09 y reanudación 12:50)
+# Sesión 2026-11-13 11:20
 
-Claude Code, Opus 5.5. Rama `trabajo/2026-11-13-0835`.
+- **Objetivo acordado con Gregory**: arreglar E-0044, pasar la revisión doble y unir la conexión con la IA a `main`; tras el corte del editor, completar la revisión, unir y empezar el paso 8 de la interfaz con la pieza más pequeña.
+- **Fase del plan**: fase 2 (conexión con la IA, unida a `main`) y fase 4 (interfaz, paso 8 en curso).
+- **Duración aproximada**: 11:20–12:09 (corte del editor, E-0046) y 12:50–13:45.
 
 ## Hecho
 - E-0044: si falla el guardado de una clave, la ventana recibe un aviso fijo en español y el detalle va saneado a la consola (`b1cda1c`).
-- E-0045 (hallazgo M1 de la 2.ª revisión doble): los avisos de las claves llegan a Ajustes sin el nombre técnico del error delante (`a42694a`).
-- 3.ª revisión doble con dos revisores nuevos (ANBU 9, uno Sonnet y otro Opus, sin verse).
+- E-0045 (hallazgo M1 de la 2.ª revisión doble): los avisos de las claves llegan a Ajustes sin el nombre técnico delante (`a42694a`).
+- A las 12:09 el editor reinició el complemento de Claude Code y cortó la sesión justo cuando llegaba el informe del revisor B; el revisor A quedó a medias (E-0046). No se perdió nada: los commits estaban guardados. Se relanzó el revisor A con el mismo encargo.
+- 3.ª revisión doble aprobada; Kakashi APROBADO; con el «sí» de Gregory, la rama `trabajo/2026-11-13-0835` se unió a `main` (`fae3359`) y se subió (D-0056).
+- Borrado el archivo suelto `tmp_ai_index.bak` que dejó Kakashi fuera del repositorio (copia vieja de `ai/index.ts`, sin claves), con el «sí» de Gregory.
+- Interfaz, paso 8 (1 de 3): historial de deshacer y rehacer (`apps/desktop/src/shared/edl/historial.ts`, funciones puras, tope de 100 pasos), con la prueba escrita primero y vista fallar (`tests/edlHistorial.test.ts`, 8 pruebas).
 
-## Corte de la sesión
-- A las 12:09 el editor reinició el complemento de Claude Code («Claude Code stopped responding in this tab»). La conversación se cortó justo cuando llegaba el informe del revisor B; el revisor A se cortó a mitad de su trabajo.
-- No se perdió nada: los dos commits ya estaban guardados y no había cambios sueltos. Al reanudar se relanzó el revisor A con las mismas instrucciones.
+## Cambios guardados (commits)
+- `b1cda1c` E-0044 · `a42694a` E-0045 · `d227de4` y `8d8e0ed` bitácora de la revisión y de Kakashi · `fae3359` unión a `main` · `41350ac` bitácora · `cbc7072` paso 8 (historial) · cierre de sesión 2026-11-13.
 
 ## Verificación (resultado real)
-- Revisor B (Sonnet): APROBADO. `npm test` en `apps/desktop`: 774 de 774 en verde.
-- Revisor A (Opus): APROBADO. `npm test`: 774 de 774 en verde, 0 saltadas. Simuló el texto que Electron envía a la ventana y lo pasó por el filtro: los avisos de validación y el mensaje fijo salen limpios; un aviso que empieza por «Errores: …» se conserva entero.
+- Pruebas: `npm test` (`apps/desktop`) 782 de 782 en verde, 0 saltadas; `pytest engine/tests` 180 en verde (2 min 52 s).
+- Revisión de código / tipos: `npm run typecheck` código 0; `npm run build` código 0; formato de lo nuevo bien; `ruff check engine` sin errores.
+- **Agentes:** ANBU 9 (revisión doble B, Sonnet): APROBADO; ANBU 9 (revisión doble A, Opus): APROBADO; Kakashi: APROBADO
+- El historial del paso 8 aún no lo revisó ningún agente: se revisa con el resto del paso 8.
 
-## Agentes
-- ANBU 9 (revisor B, Sonnet): APROBADO.
-- ANBU 9 (revisor A, Opus): APROBADO (relanzado tras el corte).
+## Errores
+- E-0044 y E-0045 (resueltos); E-0046 (corte del editor, resuelto; la lección «Retomar una sesión que no se cerró» suma su 3.ª vez).
 
-- Kakashi: APROBADO para unir a `main` (774 pruebas, compila, formato bien, sin claves ni servidores propios; los cinco criterios cumplen).
+## Decisiones
+- D-0056.
 
-## Unión a `main`
-- Gregory dijo «si unelo» (2026-11-13, tras la revisión doble). Compilación: código 0; tipos: código 0; formato: bien. Rama unida a `main` y subida a GitHub.
-- Kakashi avisa de un archivo suelto suyo fuera del repositorio, sin claves: `C:\Users\lramirez\AppData\Local\Programs\Git\tmp_ai_index.bak` (copia vieja de `ai/index.ts`). Borrado con el «sí» de Gregory (2026-11-13). Gregory deja la tarea de textos para más tarde.
+## Lo que aprendimos de cómo trabaja Gregory
+- Cuando le queda poco uso de la cuenta, prefiere avanzar una pieza pequeña y terminada antes que dejar algo a medias.
+- Quiere seguir el plan de las pantallas que diseñó (la app que se ve) antes que la parte de IA; los textos menores pueden esperar.
 
 ## Pendiente para la próxima sesión
-1. Tarea pequeña de textos: B1 y B2 del revisor A y el mensaje fijo de la clave (abajo). Kakashi pregunta si va antes de la lectura del documento del tour o queda en la cola.
-2. Fase 2: lectura del documento del tour y el archivo de registro de la IA (B5) antes de la etapa de clasificar.
+1. Paso 8 de la interfaz, en orden: `src/shared/edl/cambios.ts` (cambiar, cortar y quitar tomas; precio, fechas y textos; música; con las reglas del proyecto como pruebas) y `src/main/carpeta/guardarPlan.ts` (escritura atómica solo en `Videos/<video>/work/`, copia `edl.creado-por-la-app.json`). Decidir lo que pide D-0046 (orden de los campos al guardar y avisos hacia la ventana). ANBU 9 en `guardarPlan.ts` y Kakashi al cerrar el paso.
+2. Tarea pequeña de textos (para más tarde, D-0056): B1, B2 y el mensaje fijo de la clave (abajo).
+3. Los 2 videos nuevos del cliente, en cuanto llegue el material.
+
 
 ## Pendientes bajos de la 3.ª revisión doble (listas completas, E-0040)
 - Revisor A (Opus):
@@ -39,8 +47,3 @@ Claude Code, Opus 5.5. Rama `trabajo/2026-11-13-0835`.
   - `MENSAJE_FALLO_GUARDAR_CLAVE` habla de «bloqueado o sin permiso» aunque la causa podría ser `encryptString`. Suavizar a «no se pudo guardar la clave».
   - Si `crearMotorIA` lanzara un error al arrancar, los manejadores `ia:*` no se registrarían y la ventana vería «No handler registered…» en inglés. Hoy no ocurre.
 
-## Interfaz, paso 8 (empezado al final, 2026-11-13)
-- Gregory pidió seguir el plan de la interfaz (`docs/planes/2026-11-04-interfaz-react.md`) y hacer lo más pequeño posible antes de que se acabe el uso de la cuenta.
-- Hecho, con la prueba escrita primero y vista fallar (no existía el módulo): `src/shared/edl/historial.ts` (deshacer y rehacer, funciones puras, tope de 100 pasos) y `tests/edlHistorial.test.ts` (8 pruebas, incluida «deshacer tres veces vuelve exactamente al original»). 782 pruebas de la app en verde; tipos y formato bien.
-- Sin revisión de agentes todavía: se revisa junto con el resto del paso 8 (ANBU 9 en `guardarPlan.ts` y Kakashi al cerrar el paso).
-- Siguiente, en orden: `cambios.ts`, `guardarPlan.ts`, revisiones.

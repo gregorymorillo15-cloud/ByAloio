@@ -366,3 +366,12 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   2. El mensaje de un modelo mal escrito se queda como está («La app armó mal el pedido a la IA. Avisa a soporte.»).
   3. Tras la 2.ª devolución: cerrar la sesión y arreglar E-0044 al empezar la próxima, con prueba de ANBU 4 y revisión doble con revisores nuevos; la rama `trabajo/2026-11-13-0835` no se une a `main` hasta entonces (eligió «Cerrar y arreglar mañana (Recomendado)»).
 - **Consecuencias**: `main` queda como estaba; la rama sube a GitHub con todo lo hecho.
+
+### D-0056 · 2026-11-13 · Conexión con la IA unida a `main`; textos menores para más tarde; seguir con el paso 8 de la interfaz
+- **Contexto**: tras el corte del editor (E-0046) se completó la 3.ª revisión doble (A y B APROBADO, 774 pruebas). Kakashi APROBADO para unir. Quedaron bajos de textos (B1, B2 y el mensaje fijo de la clave) y Kakashi dejó un archivo suelto fuera del repositorio.
+- **Decisión** (Gregory, 2026-11-13):
+  1. Unir la rama `trabajo/2026-11-13-0835` a `main` («si unelo»). Cumple lo que pedía D-0055, punto 3.
+  2. Borrar el archivo suelto `tmp_ai_index.bak` («si borralo»).
+  3. Los textos menores de la revisión se dejan para más tarde.
+  4. Avanzar en el plan de la interfaz (`docs/planes/2026-11-04-interfaz-react.md`) antes que en la fase 2 de IA: siguiente, el paso 8. Con poco uso de cuenta restante, hacer solo la pieza más pequeña: el historial de deshacer y rehacer.
+- **Consecuencias**: `main` tiene la conexión con la IA (sigue sin marcarse en `PLAN.md` hasta probar con Claude). El paso 8 queda en curso: faltan `cambios.ts` y `guardarPlan.ts`, con ANBU 9 y Kakashi al cerrarlo.

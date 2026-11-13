@@ -7,7 +7,7 @@ Los errores E-0001 a E-0010 se **reconstruyeron** el 2026-10-28 a partir de las 
 ## Lecciones activas
 _Causas que se han repetido 2 o más veces._
 
-- **Retomar una sesión que no se cerró fiándose de lo escrito** (2026-11-04 con Gemini y E-0031). Al abrir, `git status` y lo que cambió en la bitácora mandan sobre `ESTADO.md`; lo que esté sin guardar se reconstruye y se pregunta antes de tocarlo.
+- **Retomar una sesión que no se cerró fiándose de lo escrito** (2026-11-04 con Gemini, E-0031 y E-0046). Un agente cortado sin informe se relanza con el mismo encargo. Al abrir, `git status` y lo que cambió en la bitácora mandan sobre `ESTADO.md`; lo que esté sin guardar se reconstruye y se pregunta antes de tocarlo.
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006, E-0007 y E-0043). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla. En código: formato solo a los archivos tocados y `git status` antes de cada commit.
 - **La prueba también puede ser la equivocada** (E-0033 y E-0039). Si una prueba pasa antes del arreglo o se cuelga, se revisa primero la prueba; la corrige ANBU 4 sin debilitarla y con sabotaje visto en rojo. Toda prueba con promesas manejadas a mano lleva su propio límite de tiempo.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
@@ -27,7 +27,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0046 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0047 -->
+
+### E-0046 · 2026-11-13 · resuelto
+- **Síntoma**: a las 12:09 la pestaña de Claude Code dijo «Claude Code stopped responding in this tab…». La sesión se cortó sin cierre justo cuando llegaba el informe del revisor B de la 3.ª revisión doble; el revisor A quedó a medias, sin veredicto.
+- **Causa raíz**: el editor reinició su complemento de Claude Code (no fue un fallo del proyecto). Los agentes en segundo plano mueren con la sesión que los lanzó y no se retoman solos.
+- **Arreglo**: al abrir, se leyó el registro de la sesión cortada (último mensaje, informes que llegaron y agentes sin terminar) y `git status`/`git log`: los commits `b1cda1c` y `a42694a` estaban guardados, sin cambios sueltos, pero sin subir. Se relanzó el revisor A con el mismo encargo, sacado tal cual del registro: APROBADO.
+- **Lección**: tras un corte, un agente que no entregó informe no cuenta como revisión hecha; se relanza con el mismo encargo (sin enseñarle el informe del otro revisor). Subir la rama a GitHub después de cada commit importante evita depender de la PC si el corte es peor.
 
 ### E-0045 · 2026-11-13 · resuelto
 - **Síntoma**: la revisión doble (revisor A, Opus) devolvió el arreglo de E-0044: los avisos de validación de las claves («La clave está vacía…») llegaban a Ajustes como «ErrorClaveParaPersona: La clave está vacía…». En `main` salían limpios: el propio arreglo trajo el retroceso.
