@@ -77,13 +77,14 @@ _Última actualización: 2026-11-13 13:00 · por: Claude Code (revisión doble c
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-1. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
-2. **Los 2 videos nuevos del cliente** (carril B, skill `producir-video-prueba`), en cuanto Gregory tenga el contenido.
-3. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
-4. **Fase 2, después de la conexión:** leer el PDF (texto con herramientas, la IA solo interpreta), clasificar clips (visión), guion; quitar los datos de Japón de `pipeline/` y de los `prompts/*.md`; probar con otro tour y la prueba final con Claude.
-5. **Fase 1:** solo queda la P3, que espera los clips de Cristian.
-6. **Subir Electron (33 → 45) y Vite (5 → 8)** antes del instalador (D-0048). Aviso de ANBU 9 sobre `salida.py` (rutas con el usuario de Windows).
-7. **Después:** footage (fase 3) e interfaz (pasos 8 a 12; lo pendiente de los pasos 8 y 9 está en D-0046).
+1. **Interfaz, paso 8 (los cambios de la asesora), en curso** en la rama `trabajo/2026-11-13-1300` (Gregory eligió seguir el plan de la interfaz, 2026-11-13). Hecho: el historial de deshacer y rehacer (`src/shared/edl/historial.ts`, 8 pruebas; 782 en total). Falta, en orden: `src/shared/edl/cambios.ts` (cambiar, cortar y quitar tomas; precio, fechas y textos; música; con las reglas como pruebas), `src/main/carpeta/guardarPlan.ts` (escritura atómica solo en `Videos/<video>/work/` y copia `edl.creado-por-la-app.json`), ANBU 9 y Kakashi. Decidir en ese paso lo que pide D-0046 (orden de los campos al guardar y avisos hacia la ventana). Después, pasos 9 a 12.
+2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
+3. **Los 2 videos nuevos del cliente** (carril B, skill `producir-video-prueba`), en cuanto Gregory tenga el contenido.
+4. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
+5. **Fase 2, después de la conexión:** leer el PDF (texto con herramientas, la IA solo interpreta), clasificar clips (visión), guion; quitar los datos de Japón de `pipeline/` y de los `prompts/*.md`; probar con otro tour y la prueba final con Claude.
+6. **Fase 1:** solo queda la P3, que espera los clips de Cristian.
+7. **Subir Electron (33 → 45) y Vite (5 → 8)** antes del instalador (D-0048). Aviso de ANBU 9 sobre `salida.py` (rutas con el usuario de Windows).
+8. **Después:** footage (fase 3).
 
 ## Bloqueos
 - Para cerrar la fase 1 (P3): los clips de la asesora entrevistada que debe enviar Cristian.

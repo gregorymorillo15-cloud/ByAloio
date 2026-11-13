@@ -38,3 +38,9 @@ Claude Code, Opus 5.5. Rama `trabajo/2026-11-13-0835`.
   - El filtro quita un solo prefijo «Error: »; Proyectos, Nuevo video y App siguen pudiendo mostrar nombres de carpeta y errores de `fs` (por ejemplo `index.ts:444` con `basename(proj)`). Anterior a esta rama.
   - `MENSAJE_FALLO_GUARDAR_CLAVE` habla de «bloqueado o sin permiso» aunque la causa podría ser `encryptString`. Suavizar a «no se pudo guardar la clave».
   - Si `crearMotorIA` lanzara un error al arrancar, los manejadores `ia:*` no se registrarían y la ventana vería «No handler registered…» en inglés. Hoy no ocurre.
+
+## Interfaz, paso 8 (empezado al final, 2026-11-13)
+- Gregory pidió seguir el plan de la interfaz (`docs/planes/2026-11-04-interfaz-react.md`) y hacer lo más pequeño posible antes de que se acabe el uso de la cuenta.
+- Hecho, con la prueba escrita primero y vista fallar (no existía el módulo): `src/shared/edl/historial.ts` (deshacer y rehacer, funciones puras, tope de 100 pasos) y `tests/edlHistorial.test.ts` (8 pruebas, incluida «deshacer tres veces vuelve exactamente al original»). 782 pruebas de la app en verde; tipos y formato bien.
+- Sin revisión de agentes todavía: se revisa junto con el resto del paso 8 (ANBU 9 en `guardarPlan.ts` y Kakashi al cerrar el paso).
+- Siguiente, en orden: `cambios.ts`, `guardarPlan.ts`, revisiones.
