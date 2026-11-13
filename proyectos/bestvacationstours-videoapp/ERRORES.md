@@ -8,15 +8,16 @@ Los errores E-0001 a E-0010 se **reconstruyeron** el 2026-10-28 a partir de las 
 _Causas que se han repetido 2 o más veces._
 
 - **Retomar una sesión que no se cerró fiándose de lo escrito** (2026-11-04 con Gemini y E-0031). Al abrir, `git status` y lo que cambió en la bitácora mandan sobre `ESTADO.md`; lo que esté sin guardar se reconstruye y se pregunta antes de tocarlo.
-- **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
+- **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006, E-0007 y E-0043). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla. En código: formato solo a los archivos tocados y `git status` antes de cada commit.
 - **La prueba también puede ser la equivocada** (E-0033 y E-0039). Si una prueba pasa antes del arreglo o se cuelga, se revisa primero la prueba; la corrige ANBU 4 sin debilitarla y con sabotaje visto en rojo. Toda prueba con promesas manejadas a mano lleva su propio límite de tiempo.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
 - **Falta la pieza nativa de rollup en `node_modules`** (E-0030, E-0036 y E-0038; las dos últimas, a las 14:20). `npm run build` dice «Cannot find module @rollup/rollup-win32-x64-msvc» sin que nadie haya tocado esas piezas; lo probable es que el antivirus aparte el archivo `.node`. No se toca el código: `npm ci` con las mismas versiones del `package-lock.json` (D-0048) y volver a compilar. Antes de unir una rama, compilar siempre. Si pasa una tercera vez, revisar con Gregory si el antivirus lo pone en cuarentena.
-- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026, E-0032 y E-0036). En un informe, mirar el código de salida del programa, no el del filtro que corta su salida (E-0036). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
+- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026, E-0032, E-0036 y E-0041). En un informe, mirar el código de salida del programa, no el del filtro que corta su salida (E-0036, E-0041). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
 
 - E-0015 · fases 1 y 2 de la app marcadas como terminadas sin estarlo (render que falla, IA simulada, datos de Japón en el código)
+- E-0044 · al fallar el guardado de una clave, el aviso puede mostrar la ruta con el usuario de Windows (rama `trabajo/2026-11-13-0835`, sin unir)
 
 - E-0001 · errores de la locutora en las voces del cliente
 - E-0002 · licencias de fuentes sin confirmar (Uni Neue y Mistical Spring)
@@ -27,7 +28,37 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0040 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0045 -->
+
+### E-0044 · 2026-11-13 · abierto
+- **Síntoma**: la revisión doble (2.ª ronda, revisor B con Sonnet) devolvió la rama `trabajo/2026-11-13-0835`: si guardar una clave falla (antivirus, OneDrive, permisos), el aviso en Ajustes puede mostrar la ruta de la caja fuerte con el nombre del usuario de Windows (`EPERM … C:\Users\<nombre>\…\secrets.enc.tmp`).
+- **Causa raíz**: `secrets:set` (`src/main/index.ts`) deja pasar a la ventana el error del sistema que relanza `escribirAtomico`; `mensajeParaPersona` solo quita el prefijo de Electron. ANBU 9 lo había visto por la mañana y lo dejó como bajo («la pantalla del propio usuario»); la regla «nunca rutas a la ventana» no tiene esa excepción.
+- **Arreglo (pendiente, primer paso de la próxima sesión)**: en `secrets:set`, los errores que no son de validación se cambian por un mensaje fijo en español y el detalle va a la consola con `sanear`; prueba de ANBU 4 que fuerce un fallo de escritura; revisión doble con revisores nuevos.
+- **Lección**: un aviso «bajo» que choca con una regla escrita («nunca rutas») no se deja para después: o se arregla o se anota como excepción con el «sí» de Gregory.
+
+### E-0043 · 2026-11-13 · resuelto
+- **Síntoma**: `npx prettier --write src/main/ai` reformateó también 7 archivos `prompts/*.md` que no eran parte de la tarea (15 líneas).
+- **Causa raíz**: se dio formato a una carpeta entera en vez de a los archivos cambiados.
+- **Arreglo**: se vio en `git status` antes de guardar y se devolvieron con `git checkout -- apps/desktop/src/main/ai/prompts`.
+- **Lección**: dar formato solo a los archivos tocados y mirar `git status` antes de cada commit (se repite «cambiar más de lo pedido», E-0006 y E-0007).
+
+### E-0042 · 2026-11-13 · resuelto
+- **Síntoma**: al preguntar Gregory cuánto se podía avanzar, se le dijo que cerrar la conexión llevaba la app a un 42 %; al releer el plan, la tarea `AIEngine` no se marca hasta probarla con Claude (D-0027), así que subía muy poco.
+- **Causa raíz**: se estimó de memoria sin leer la condición escrita de la tarea en `docs/PLAN.md`.
+- **Arreglo**: se corrigió ante Gregory antes de empezar y él eligió con el dato bueno.
+- **Lección**: antes de prometer un avance, leer la línea de la tarea en el plan con sus condiciones.
+
+### E-0041 · 2026-11-13 · resuelto (se repite E-0036)
+- **Síntoma**: `npm run format | tail` mostró `format=0` aunque el revisor de formato había fallado en 2 archivos (`Marco.tsx`, `app.css`).
+- **Causa raíz**: el código de salida era el del filtro (`tail`), no el del programa (igual que E-0036).
+- **Arreglo**: se vio el aviso en la salida, se dio formato a esos dos archivos y se volvió a correr guardando la salida en un archivo y mirando el código real (0).
+- **Lección**: ya activa (E-0036): el código de salida se mira del programa, nunca del filtro.
+
+### E-0040 · 2026-11-13 · resuelto
+- **Síntoma**: los 6 hallazgos bajos de ANBU 10 de la 1.ª vuelta (sesión 08:17) no se pudieron revisar en la 2.ª vuelta: en la bitácora solo decía «5–10 bajos», y el agente no guarda memoria entre corridas.
+- **Causa raíz**: el diario resumió el informe del revisor en vez de copiar su lista.
+- **Arreglo**: ANBU 10 revisó el código actual y no encontró otro error tragado; desde esta sesión su lista completa de pendientes se copia al diario (`sesiones/2026-11-13-0953.md`).
+- **Lección**: toda lista de hallazgos que no se arregla en la misma sesión se copia entera al diario, con archivo y escenario.
 
 ### E-0039 · 2026-11-13 · resuelto
 - **Síntoma**: con el código de la conexión con la IA ya escrito, `node --test tests/iaProbar.test.ts` se quedaba colgado (30 s o más) y la batería entera no terminaba.

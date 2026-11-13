@@ -358,3 +358,11 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   3. La etiqueta verde de una clave dice «Guardada», no «Conectada» (cambio sobre el boceto aprobado: solo se sabe que existe, no que funcione).
   4. En la app instalada, guardar la clave de NVIDIA se rechaza también (doble candado con D-0027).
 - **Consecuencias**: tercera vuelta corta de la conexión con estas cuatro, el hallazgo medio de ANBU 10 (causa de los fallos de antes de llamar) y los avisos de ANBU 7, con pruebas de ANBU 4 primero.
+
+### D-0055 · 2026-11-13 · Prueba real aprobada; la rama de la IA no se une tras la 2.ª devolución de la revisión doble
+- **Contexto**: la prueba real de Gregory salió bien («Funciona. Respondió NVIDIA (modelo mistralai/mistral-large-4-1t-a52b) en 51,1 s.»). La revisión doble (santa-method), pedida por Kakashi porque el cambio toca claves, devolvió dos veces: 1.ª ronda, la pausa del botón se saltaba tras errores que sí llegaron al servicio (arreglado); 2.ª ronda, el aviso de un fallo al guardar la clave puede mostrar una ruta con el usuario de Windows (E-0044). La sesión iba por el 40 % de su ventana.
+- **Decisión** (Gregory, 2026-11-13):
+  1. Con la clave de NVIDIA, la copia la hace Claude desde `~/.aloio/nvidia.key` a la caja fuerte de la versión de pruebas, sin mostrarla («sí, hazlo tú así como dices»).
+  2. El mensaje de un modelo mal escrito se queda como está («La app armó mal el pedido a la IA. Avisa a soporte.»).
+  3. Tras la 2.ª devolución: cerrar la sesión y arreglar E-0044 al empezar la próxima, con prueba de ANBU 4 y revisión doble con revisores nuevos; la rama `trabajo/2026-11-13-0835` no se une a `main` hasta entonces (eligió «Cerrar y arreglar mañana (Recomendado)»).
+- **Consecuencias**: `main` queda como estaba; la rama sube a GitHub con todo lo hecho.
