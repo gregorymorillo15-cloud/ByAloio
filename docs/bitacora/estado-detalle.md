@@ -3,7 +3,10 @@
 _Copia completa, tal cual, del `ESTADO.md` del 2026-11-05 (cierre de la sesión 15:18), hecha el 2026-11-13 al pasar al ESTADO corto (D-0192 (WEB), punto 1). Es historia: lo vigente está en `ESTADO.md`. Desde ahora, lo que deja de estar vigente en `ESTADO.md` se agrega aquí arriba, en «Movido desde ESTADO.md», y nunca se borra; si se cerró una fase, su resumen va a `historia.md`._
 
 ## Movido desde ESTADO.md (lo más nuevo arriba)
-- (nada todavía)
+### Cierre del 2026-11-13 (sesión 08:26)
+_Última actualización: 2026-11-13 · por: sesión 2026-11-13 08:26 (decisiones de la web D-0187 a D-0192 aplicadas; ESTADO corto, D-0192 (WEB)), en la PC (Claude)_
+2. **Kit del método v6 a los cuatro proyectos** (D-0189 y D-0192 (WEB)): falta, con las pruebas de ANBU 4 y la revisión de ANBU 9, los dos ganchos de protección de P11 (frenar si falla una prueba y proteger archivos).
+`trabajo/2026-11-13-0826`: esta sesión · falta Kakashi antes de unir.
 
 ---
 

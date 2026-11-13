@@ -2114,3 +2114,9 @@ En `docs/bitacora/sesiones/_PLANTILLA.md`, debajo de «Duración aproximada»:
 
 **¿Sirve a una idea a futuro?** (D-0125 (WEB)): a ALOIO Academy (D-0168 (WEB)), como parte del método que se enseña, y al kit que se entrega a los clientes.
 - **Pasada desde la web el 2026-11-13** (`docs/bitacora/web/decisiones-2026-11-07-sesiones-sin-perdida.md`); su lista «Para aplicar en VS Code» se aplica en la sesión 2026-11-13 08:26.
+
+## D-0193 · 2026-11-13 · El apartado «Próximos pasos» del ESTADO corto conserva su título
+Al pasar al ESTADO corto (D-0192 (WEB), punto 1), el apartado que la decisión llama «Lo próximo» se escribe como «## Próximos pasos (lo próximo, máximo 3, en orden)», en el cerebro y en la plantilla del kit.
+- **Por qué:** `scripts/cerebro.sh` de los cuatro proyectos muestra los próximos pasos de la empresa buscando en el ESTADO del cerebro el título «## Próximos pasos»; con otro título dejarían de verlos sin aviso.
+- **Elegido por la IA** (provisional, D-0157 y D-0158), avisado a Gregory en la sesión.
+- Además: en `/iniciar-sesion`, paso 8, «otro proyecto» ya no es un tema de la misma sesión: se abre en su propia ventana (E-0051).

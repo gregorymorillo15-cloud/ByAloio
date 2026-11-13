@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-13 · por: sesión 2026-11-13 08:26 (decisiones de la web D-0187 a D-0192 aplicadas; ESTADO corto, D-0192 (WEB)), en la PC (Claude)_
+_Última actualización: 2026-11-13 10:05 · por: cierre de la sesión 2026-11-13 08:26 (D-0187 a D-0192 de la web pasadas y aplicadas, salvo los ganchos de P11 y las dos instalaciones; ESTADO corto; D-0193), en la PC (Claude)_
 
 _ESTADO corto (D-0192 (WEB)). Lo que deja de estar vigente se **mueve** a `estado-detalle.md` (o a `historia.md` si se cerró una fase); nunca se borra. Antes de guardar: `node scripts/comprobar-estado.js` debe decir «0 perdidas»._
 
@@ -18,7 +18,7 @@ _Ego lee «Esperando del cliente» y «Próximo cobro» por su nombre exacto: no
 
 ## Próximos pasos (lo próximo, máximo 3, en orden)
 1. **Tercera vuelta de los pasos 7, 8 y 9 de Ego** en la rama `trabajo/2026-11-05-1518`, con D-0186 y la lista de `docs/planes/2026-11-05-revision-pasos-7-9.md`: pruebas de ANBU 4 primero, arreglo, vuelta corta de ANBU 5 y ANBU 9 y Kakashi; recién entonces el código entra a `main`. Después, pasos 10 y 11.
-2. **Kit del método v6 a los cuatro proyectos** (D-0189 y D-0192 (WEB)): falta, con las pruebas de ANBU 4 y la revisión de ANBU 9, los dos ganchos de protección de P11 (frenar si falla una prueba y proteger archivos).
+2. **Terminar el kit del método v6 y llevarlo a los cuatro proyectos** (D-0189 y D-0192 (WEB)): ya están las plantillas, los comandos y `comprobar-estado.js`; faltan los dos ganchos de P11 (`proteger.js`: frenar si falla una prueba y proteger archivos; contrato en `docs/planes/2026-11-13-ganchos-p11.md`) con las pruebas de ANBU 4 y la revisión de ANBU 9, el README del kit, `KIT-VERSION` v6, `regularizar/v6.md` y el «sí» de Gregory para subirlo.
 3. **Instalaciones aprobadas en la web, con su revisión y el «sí» de Gregory:** `claude-code-setup` por SkillSpector y una corrida en el cerebro (D-0188 (WEB)); `logo-design-skill` por la aduana de Gedo Mazo y SkillSpector, con su primera prueba en una marca propia (D-0191 (WEB)).
 
 ## En espera
@@ -34,18 +34,19 @@ _Ego lee «Esperando del cliente» y «Próximo cobro» por su nombre exacto: no
 - Ninguno para la fase 2. Las fases 3, 4 y 6 de Ego necesitan el bot de Telegram, la clave de omniroute y el servidor.
 
 ## Decisiones pendientes de Gregory
+- **Context Mode y los agentes (E-0050):** apagarlo con `/plugin` para que el modo automático vuelva a lanzar agentes sin preguntar (recomendado), o trabajar en Manual cuando haya agentes.
 - Revisar las ocho elecciones de la IA en D-0176 (agentes de Reels Studio).
 - Orden después de la fase 2: la IA recomienda retomar las plantillas del diagnóstico (D-0115) antes de la fase 3, por la meta del 25 de noviembre.
 - La lista completa, con las de negocio y formalización, sigue en `estado-detalle.md`, «Decisiones pendientes de Gregory».
 
 ## Errores abiertos
+- E-0050: el modo automático rechaza las llamadas a los agentes por el gancho de Context Mode.
 - Clave de Pixabay expuesta en un chat: regenerarla.
 - Hostinger: la renovación de servidores y correo era para la primera semana de noviembre (confirmar).
 
 ## Ramas abiertas
 - `trabajo/2026-11-05-1518`: código de los pasos 7 a 9 de Ego (792 pruebas) · falta la tercera vuelta y Kakashi.
 - `trabajo/2026-11-05-pasos-7-9`: pruebas de la segunda ronda del respaldo de reglas y una copia vieja de los pasos 7 a 9 · falta decidir a qué rama pasa el respaldo.
-- `trabajo/2026-11-13-0826`: esta sesión · falta Kakashi antes de unir.
 - `personajes-oficina`: solo respaldo (D-0154).
 
 El detalle (qué funciona hoy, lo hecho por sesión, todas las pruebas, gasto en IA y dónde está todo) está en `estado-detalle.md`.
