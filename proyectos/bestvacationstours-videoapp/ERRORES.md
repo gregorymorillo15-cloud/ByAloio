@@ -9,8 +9,9 @@ _Causas que se han repetido 2 o más veces._
 
 - **Retomar una sesión que no se cerró fiándose de lo escrito** (2026-11-04 con Gemini y E-0031). Al abrir, `git status` y lo que cambió en la bitácora mandan sobre `ESTADO.md`; lo que esté sin guardar se reconstruye y se pregunta antes de tocarlo.
 - **Cambiar más de lo que Gregory pidió daña lo aprobado** (E-0006 y E-0007). En cada ronda se cambia solo lo pedido, sobre la última versión aprobada, y se conserva el ritmo de la plantilla.
+- **La prueba también puede ser la equivocada** (E-0033 y E-0039). Si una prueba pasa antes del arreglo o se cuelga, se revisa primero la prueba; la corrige ANBU 4 sin debilitarla y con sabotaje visto en rojo. Toda prueba con promesas manejadas a mano lleva su propio límite de tiempo.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
-- **Falta la pieza nativa de rollup en `node_modules`** (E-0030 y E-0036). `npm run build` dice «Cannot find module @rollup/rollup-win32-x64-msvc» sin que nadie haya tocado esas piezas; lo probable es que el antivirus aparte el archivo `.node`. No se toca el código: `npm ci` con las mismas versiones del `package-lock.json` (D-0048) y volver a compilar. Antes de unir una rama, compilar siempre. Si pasa una tercera vez, revisar con Gregory si el antivirus lo pone en cuarentena.
+- **Falta la pieza nativa de rollup en `node_modules`** (E-0030, E-0036 y E-0038; las dos últimas, a las 14:20). `npm run build` dice «Cannot find module @rollup/rollup-win32-x64-msvc» sin que nadie haya tocado esas piezas; lo probable es que el antivirus aparte el archivo `.node`. No se toca el código: `npm ci` con las mismas versiones del `package-lock.json` (D-0048) y volver a compilar. Antes de unir una rama, compilar siempre. Si pasa una tercera vez, revisar con Gregory si el antivirus lo pone en cuarentena.
 - **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026, E-0032 y E-0036). En un informe, mirar el código de salida del programa, no el del filtro que corta su salida (E-0036). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
@@ -26,7 +27,19 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0038 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0040 -->
+
+### E-0039 · 2026-11-13 · resuelto
+- **Síntoma**: con el código de la conexión con la IA ya escrito, `node --test tests/iaProbar.test.ts` se quedaba colgado (30 s o más) y la batería entera no terminaba.
+- **Causa raíz**: un fallo de la propia prueba «una prueba a la vez» (escrita antes del código): el tercer `probar()` creaba un pedido cuyo motor falso nunca respondía. El código estaba bien.
+- **Arreglo**: ANBU 4 corrigió la prueba sin debilitarla (suelta la respuesta cuando el pedido nuevo llegó, comprueba que es una promesa nueva y que sale bien, límite de 5 s) y vio el sabotaje en rojo. Quedan 594 de 594.
+- **Lección**: una prueba que se cuelga se revisa como sospechosa antes que el código (igual que una que pasa antes del arreglo, E-0033); y toda prueba con promesas manejadas a mano lleva un límite de tiempo propio.
+
+### E-0038 · 2026-11-13 · resuelto (tercera vez: E-0030 y E-0036)
+- **Síntoma**: `npm run build` volvió a fallar con «Cannot find module @rollup/rollup-win32-x64-msvc»: faltaba `rollup.win32-x64-msvc.node`. La carpeta cambió el 2026-11-11 a las 14:20, sin nadie trabajando en el proyecto (otra vez a las 14:20, como en E-0036).
+- **Causa raíz**: probable, el antivirus o una tarea programada de Windows aparta ese archivo nativo; la hora repetida apunta a un análisis programado. No es del código.
+- **Arreglo**: `npm ci` con las versiones fijas del `package-lock.json` (sin paquetes nuevos) y compilar de nuevo: código 0.
+- **Lección**: es la tercera vez; toca revisar con Gregory el antivirus (historial de cuarentena a las 14:20 y excluir la carpeta `node_modules` del proyecto si lo confirma).
 
 ### E-0037 · 2026-11-10 · resuelto
 - **Síntoma**: Kakashi devolvió la rama `trabajo/2026-11-10-0920`: `npm test` de la app falló 1 de 367 («format script never rewrites files», `apps/desktop/tests/appConfig.test.ts`).

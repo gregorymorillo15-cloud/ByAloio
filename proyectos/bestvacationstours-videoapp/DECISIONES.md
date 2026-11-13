@@ -332,3 +332,20 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Decisión**: los archivos viejos de la app no se reformatean de una vez. Se deja la regla en `apps/desktop/.prettierrc` (comillas simples, sin punto y coma, líneas de hasta 120, sin coma final, LF), `.prettierignore` (`out/`, `dist/`, `node_modules/`) y `.gitattributes` (un solo salto de línea, LF). `npm run format` revisa solo los archivos de la app que cambian respecto a `main` (`scripts/formatoNuevo.mjs`). Además, git ignora `engine/reels_engine.egg-info/` y `engine/uv.lock`.
 - **Por qué**: medido el 2026-11-10, con cualquier estilo cambiarían 50 de los 51 archivos de código de la app: un cambio así esconde en el historial lo que de verdad cambió. Los dos archivos del motor los crea su instalación y no son trabajo del proyecto. Gregory aceptó las dos recomendaciones («según tu recomendación», 2026-11-10).
 - **Consecuencias**: cada archivo de la app que se toque debe quedar con el formato de la regla (`npx prettier --write <archivo>`); lo viejo se pone parejo poco a poco.
+
+### D-0052 · 2026-11-13 · Conexión con la IA: NVIDIA provisional solo en la versión de pruebas, botón «Probar la conexión» y herramientas antes que IA
+- **Contexto**: la fase 2 necesita una conexión real con la IA y el cliente aún no puede activar su clave de Claude. La conexión de hoy simula respuestas sin clave, usa un modelo retirado y no tiene tiempo límite (E-0015, ANBU 10). Diseño de ANBU 2 en `docs/planes/2026-11-13-conexion-ia.md`, APROBADO por Kakashi en la 2.ª vuelta.
+- **Decisión** (Gregory, 2026-11-13: «para la conexión con la IA usarás NVIDIA provisionalmente, ya que luego el cliente activará una key de Claude»; «sí a tus dos preguntas»):
+  1. Una sola puerta a la IA con proveedor intercambiable: si hay clave de Claude se usa Claude; si no, NVIDIA; si no hay ninguna, se avisa en español y no se simula nada. Si Claude falla, nunca se pasa sola a NVIDIA.
+  2. NVIDIA solo funciona en la versión de pruebas (la app sin empaquetar). En la app instalada del cliente nunca se lee la clave de NVIDIA (se mantiene D-0027).
+  3. La app tendrá un botón «Probar la conexión» en Ajustes (pasa por ANBU 9 y revisión doble, porque toca claves).
+  4. Herramientas primero, IA solo para entender: sacar el texto del PDF (que siempre crea el cliente), transcribir, quitar silencios, el costo, la duración o resolución de las tomas y la tabla destino → sello se hacen sin IA de pago; la IA solo interpreta (clasificar, guion, elegir tomas, comentarios, revisar la voz).
+- **Consecuencias**: el adaptador de Claude queda listo, pero las tareas de `AIEngine` con Claude y del costo por video no se marcan en `docs/PLAN.md` hasta probarlas con la clave del cliente. Si algún día NVIDIA tuviera que ir en la app entregada, haría falta un plan comercial de NVIDIA (gasto de nivel 1) y avisar al cliente por escrito.
+
+### D-0053 · 2026-11-13 · Prueba real de la IA con una sección pequeña de Ajustes; mensaje «falta la clave» sin «video en pausa»; antivirus, más tarde
+- **Contexto**: la app no tiene pantalla de Ajustes y la prueba real de la conexión (D-0052) necesita pegar la clave de NVIDIA y pulsar «Probar la conexión». ANBU 7 notó que el mensaje de `sin_clave` dice «el video quedó en pausa» también en la prueba, donde no hay video. La pieza nativa de rollup desapareció por tercera vez (E-0038).
+- **Decisión** (Gregory, 2026-11-13: eligió «Sección pequeña de IA (Recomendado)» y «Más tarde» para el antivirus; «bien, apruebo tu recomendación»):
+  1. Se construye ahora solo la sección «IA» de Ajustes (campo para la clave y botón «Probar la conexión»), con la marca de BVT y revisión de ANBU 7 y ANBU 9; el resto de Ajustes llega con los pasos 8 a 12.
+  2. El mensaje general de `sin_clave` pierde «el video quedó en pausa»; esa frase la añade la cola solo cuando haya un video parado.
+  3. La revisión del antivirus (cuarentena a las 14:20) queda para más tarde.
+- **Consecuencias**: la prueba real de la conexión se hace con Gregory en la app, no por terminal. Si Gregory quiso decir otra cosa con el punto 2, se corrige en la próxima sesión.

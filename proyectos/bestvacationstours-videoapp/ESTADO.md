@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-10 14:45 · por: cierre de sesión (Claude Code + Antigravity/Gemini)_
+_Última actualización: 2026-11-13 09:50 · por: cierre de sesión (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -21,12 +21,14 @@ _Última actualización: 2026-11-10 14:45 · por: cierre de sesión (Claude Code
 
       Falta:
       - la P3, que espera los clips de Cristian.
-    - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan.
+    - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida en la rama `trabajo/2026-11-13-0835`, **sin unir a `main`**: ANBU 10 la devolvió (1 alto, 3 medios) y falta la prueba real.
     - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`.
 - **Semáforo:** verde.
-  - Bien: todas las tareas de código de la fase 1 para P1 y P2 quedaron cerradas, probadas con sabotajes y aprobadas por ANBU 5 y Kakashi. Motor 180 y app 368 pruebas en verde; formato, tipos y empaquetado en verde.
-  - Falta: la P3 (espera clips del cliente), la IA (fase 2, E-0015) y subir Electron y Vite antes de entregar la app (D-0048).
-- **Esperando del cliente:** clips de una asesora entrevistada para la P3 (Cristian está de viaje; se pedirán a su vuelta; el mensaje ya está preparado).
+  - Bien: la conexión con la IA ya existe sin respuestas inventadas, con 594 pruebas de la app y 180 del motor en verde; tres revisores la aprobaron con avisos.
+  - Falta: la segunda vuelta de la conexión (hallazgos de ANBU 10), la sección «IA» de Ajustes y la prueba real con Gregory; la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+- **Esperando del cliente:**
+  - el contenido de **2 videos nuevos** que pidió el cliente (2026-11-13; van primero en cuanto lleguen);
+  - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
 - **Próximo cobro (solo clientes):** no aplica
 
 ## Qué funciona hoy
@@ -46,12 +48,17 @@ _Última actualización: 2026-11-10 14:45 · por: cierre de sesión (Claude Code
 - **Interfaz aprobada (D-0033, D-0034, D-0037, D-0040, D-0041):** `docs/bocetos/2026-11-04-interfaz/boceto-c.html` y los bocetos de las demás pantallas. Plan en 12 pasos: `docs/planes/2026-11-04-interfaz-react.md`.
 - **Mapa de la app (ANBU 2):** `docs/diagramas/mapa-de-la-app.html`.
 - **Agentes de ALOIO (D-0031):** se instalan solos desde el cerebro al abrir cualquier sesión; 15 aprobados en esta PC.
-- **Fase 2:** solo la normalización de audio y video y el VAD, con pruebas. Clasificación, guion, lectura del PDF y `AIEngine` por rehacer (E-0015).
+- **Fase 2:** en `main`, solo la normalización de audio y video y el VAD, con pruebas. En la rama `trabajo/2026-11-13-0835` (sin unir): la conexión con la IA (`apps/desktop/src/main/ai/`; diseño en `docs/planes/2026-11-13-conexion-ia.md`). Clasificación, guion y lectura del PDF, por hacer (E-0015); el texto del PDF se saca con herramientas y la IA solo interpreta (D-0052).
 - **Plantillas oficiales:** P1 v1.5 (Japón v4; dos tomas provisionales: «hoteles top» y «guías») y P2 v1.5.
 - **Herramientas manuales** en `tools/` (carril B), incluidas `tools/recetas/p1_render.py` y `p2_render.py`.
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-13, 08:17–09:50 (Claude Code, Opus 5.5). Agentes: Kakashi DEVUELTO (6, diseño) y APROBADO (diseño, 2.ª vuelta); ANBU 9 APROBADO (con avisos); ANBU 9 en 2.ª revisión aparte APROBADO (con avisos); ANBU 7 APROBADO (con avisos); ANBU 10 DEVUELTO (1 alto, 3 medios, 6 bajos); ANBU 2 escribió el diseño y ANBU 4 las pruebas.
+  - Subidos a GitHub los 9 commits del 10 de noviembre; borrada la rama ya unida del día 10.
+  - D-0052: conexión con la IA con NVIDIA provisional solo en la app de pruebas, botón «Probar la conexión», herramientas antes que IA. Construida con 226 pruebas nuevas (594 en total).
+  - D-0053: sección pequeña de IA en Ajustes para la prueba real; mensaje «falta la clave» sin «video en pausa»; antivirus más tarde.
+  - E-0038: tercera vez que falta la pieza nativa de rollup (otra vez a las 14:20). E-0039: prueba colgada por un fallo propio, corregida por ANBU 4.
 - 2026-11-10, 09:16–14:45 (Claude Code + cierre en Antigravity/Gemini). Agentes: ANBU 5 APROBADO (recetas y reserva del logo, 1.ª vuelta, con avisos) y APROBADO (reserva del logo, 2.ª vuelta, con avisos); Kakashi DEVUELTO (1 hallazgo, E-0037) y APROBADO (2.ª vuelta); ANBU 4 escribió las pruebas y sabotajes de recetas, reserva del logo y formato.
   - 1c: las recetas del carril B leen de la plantilla textos fijos, letras y colores (`test_recetas.py`, 8 pruebas).
   - 1d: área de reserva del logo medida (`unit_b_px = 137` en `brand.json`) y comprobada antes de renderizar (`test_reserva_logo.py`, 16 pruebas).
@@ -63,15 +70,16 @@ _Última actualización: 2026-11-10 14:45 · por: cierre de sesión (Claude Code
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-1. **Fase 1 (motor de render):** las tareas 1b, 1c y 1d quedaron aprobadas y unidas a `main`. Solo queda la P3, que espera los clips de Cristian.
-2. **Aviso de ANBU 9:** que `salida.py` no relance el error original de ffmpeg con rutas que llevan el usuario de Windows (tarea aparte; puede ir a Maki).
-3. **Subir Electron (33 → 45) y Vite (5 → 8)** antes del instalador (D-0048), con revisión de fallos y pruebas.
-4. **Después de la fase 1:** footage (fase 3) e interfaz (pasos 8 a 12), según lo dijo Gregory el 2026-11-06. Lo pendiente para los pasos 8 y 9 está en D-0046.
-5. **Fase 2 (IA):**
-   - adaptador de NVIDIA en `AIEngine`;
-   - clasificación, guion y lectura del PDF por la IA;
-   - quitar del código los datos de Japón;
-   - probar con otro tour y hacer la prueba final con Claude.
+1. **Los 2 videos nuevos del cliente** (carril B, skill `producir-video-prueba`), en cuanto Gregory tenga el contenido. Van primero.
+2. **Segunda vuelta de la conexión con la IA**, en la rama `trabajo/2026-11-13-0835` (lista completa en `docs/bitacora/sesiones/2026-11-13-0817.md`):
+   - pruebas de ANBU 4 primero;
+   - arreglos de ANBU 10 (registrar el detalle técnico saneado de cada fallo, modelo que respondió, uso a medias = desconocido, reloj que solo avanza), de ANBU 9 (base64 suelto en `sanear`, `detalle` no enumerable, pausa entre pruebas y `maxTokens` pequeño) y de ANBU 7 (la ventana no lee `ia`, mensaje de `sin_clave` según D-0053, nombres);
+   - ANBU 10 y Kakashi otra vez.
+3. **Sección «IA» de Ajustes** (D-0053): campo de la clave y botón «Probar la conexión», con ANBU 7 y ANBU 9. Después, **prueba real con Gregory** y el sabotaje que pidió Kakashi; recién entonces unir a `main`.
+4. **Fase 2, después de la conexión:** leer el PDF (texto con herramientas, la IA solo interpreta), clasificar clips (visión), guion; quitar los datos de Japón de `pipeline/` y de los `prompts/*.md`; probar con otro tour y la prueba final con Claude.
+5. **Fase 1:** solo queda la P3, que espera los clips de Cristian.
+6. **Subir Electron (33 → 45) y Vite (5 → 8)** antes del instalador (D-0048). Aviso de ANBU 9 sobre `salida.py` (rutas con el usuario de Windows).
+7. **Después:** footage (fase 3) e interfaz (pasos 8 a 12; lo pendiente de los pasos 8 y 9 está en D-0046).
 
 ## Bloqueos
 - Para cerrar la fase 1 (P3): los clips de la asesora entrevistada que debe enviar Cristian.
@@ -79,6 +87,8 @@ _Última actualización: 2026-11-10 14:45 · por: cierre de sesión (Claude Code
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
+- **Antivirus (E-0038):** revisar con Gregory el historial de amenazas de Seguridad de Windows a las 14:20 del 6 y del 11 de noviembre (dejado para más tarde, D-0053).
+- **Confirmar D-0053, punto 2:** el mensaje de «falta la clave» sin «el video quedó en pausa» (se tomó su «apruebo tu recomendación» como un sí).
 - **Al recrear un video:** ¿mover el anterior a `out/anterior/` en lugar de reemplazarlo? (Recomendado: sí; nota de ANBU 10).
 - **Claves viejas:** ¿borrar algún día de `secrets.enc` las entradas que quedaron fuera de la lista cerrada?
 - **mypy en el `.venv`:** instalarlo para que la revisión de tipos del motor se pueda comprobar (pasa antes por la regla de oro).
@@ -91,17 +101,19 @@ _Última actualización: 2026-11-10 14:45 · por: cierre de sesión (Claude Code
 
 ## Riesgos y errores abiertos
 - E-0015 (fases 1 y 2): falta toda la IA real.
-- La fase 2 de la app sigue fijada a Japón P1 en `src/main/pipeline/` y `src/main/ai/`; se rehacen en la fase 2.
+- La fase 2 de la app sigue fijada a Japón P1 en `src/main/pipeline/` y en los `src/main/ai/prompts/*.md`; se rehacen en la fase 2 (los `.ts` de `ai/` ya no tienen datos de Japón en la rama de hoy).
+- La conexión con la IA en la rama `trabajo/2026-11-13-0835` tiene un hallazgo alto abierto de ANBU 10: la causa técnica de un fallo no queda escrita en ningún sitio.
 - E-0027: fallo suelto sin reproducir en `test_marca.py`.
 - D-0048: Electron 33 y Vite 5 tienen 5 avisos de seguridad (3 altos). Son de desarrollo; no se entrega la app hasta subirlos.
-- La pieza nativa de rollup ya desapareció dos veces (E-0030 y E-0036); lo probable es el antivirus. Si pasa una tercera, revisarlo con Gregory.
+- La pieza nativa de rollup ya desapareció tres veces (E-0030, E-0036 y E-0038; las dos últimas a las 14:20); lo probable es un análisis programado del antivirus. Se repone con `npm ci`; falta revisarlo con Gregory.
 - Aviso de ANBU 9: `salida.py` relanza el error original de ffmpeg, que puede llevar rutas con el usuario de Windows (anterior a este cambio).
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
-- `pytest engine/tests`: 180 en verde (2026-11-10), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
-- `node --test` (`apps/desktop`): 368 en verde, 0 saltadas (2026-11-10).
-- `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 y la app abre (2026-11-10).
+- `pytest engine/tests`: 180 en verde (2026-11-13), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
+- `node --test` (`apps/desktop`): 368 en verde en `main`; 594 en verde, 0 saltadas, en la rama `trabajo/2026-11-13-0835` (2026-11-13; 226 de la conexión con la IA).
+- `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-13, tras `npm ci` por E-0038).
+- **No hecha:** la prueba real de la conexión con NVIDIA (falta la sección «IA» de Ajustes).
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.
 - **Ojo:** las 2 pruebas de la fase 2 (`test_phase2_golden.py`) pasan pero no comprueban la IA (E-0015).
 
@@ -112,6 +124,9 @@ _Última actualización: 2026-11-10 14:45 · por: cierre de sesión (Claude Code
 - Referencias del test golden: `referencia/plantilla-1-v4/` y `referencia/plantilla-2-v1.5/japon/`
 
 ## Para el cerebro
+- **Lección para el método (2026-11-13):** una prueba escrita antes del código puede estar mal (E-0039, como E-0033): si se cuelga o pasa antes del arreglo, se devuelve a ANBU 4 en vez de tocar la prueba en la sesión principal. Toda prueba con promesas manejadas a mano lleva su propio límite de tiempo.
+- **Uso real de agentes (2026-11-13):** el diseño de ANBU 2 con un ensayo real contra el servicio (cuatro llamadas pequeñas) evitó tiempos límite irreales: los modelos de texto de NVIDIA tardan de 56 a 92 s y «razonan» antes de contestar. Kakashi devolvió el diseño en papel antes de escribir código, y eso ahorró una vuelta. En la revisión, ANBU 10 encontró lo que los otros tres no vieron (la causa técnica no se registra en ningún sitio).
+- **Para el método (2026-11-13):** el cierre del 10 de noviembre en Antigravity/Gemini no subió los commits a GitHub (9 pendientes); conviene que `/cerrar-sesion` compruebe al final que no queda nada sin subir.
 - **Lección para el método (2026-11-10):** al tocar cualquier archivo de `apps/desktop/` (también `package.json` o configuración), correr `npm test` de la app antes de pedir la revisión de Kakashi, no solo las pruebas del motor (E-0037).
 - **Lección para el método (2026-11-06):** la prueba manual de Gregory con la app abierta destapó un fallo que ninguna prueba automática veía: al detener un render, quedaba en `out/` un video a medias con nombre de terminado (E-0035). Las pruebas miraban los procesos, no lo que la asesora vería en la carpeta. Toda fase con algo que toca al usuario debe cerrar con una prueba manual de ese tipo.
 - **Lección de seguridad (2026-11-10, ANBU 9):** un dato leído de un archivo que puede venir de fuera (como `project.json`) nunca se usa como ruta para tocar el disco. En Windows, una ruta de red (`\\otra-maquina\...`) hace que el equipo entregue la huella de la contraseña sin que nadie haga clic (como CVE-2023-23397). Solo se toma el nombre y se busca dentro de la carpeta propia (D-0050).
