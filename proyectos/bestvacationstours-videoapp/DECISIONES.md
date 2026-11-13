@@ -375,3 +375,17 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   3. Los textos menores de la revisión se dejan para más tarde.
   4. Avanzar en el plan de la interfaz (`docs/planes/2026-11-04-interfaz-react.md`) antes que en la fase 2 de IA: siguiente, el paso 8. Con poco uso de cuenta restante, hacer solo la pieza más pequeña: el historial de deshacer y rehacer.
 - **Consecuencias**: `main` tiene la conexión con la IA (sigue sin marcarse en `PLAN.md` hasta probar con Claude). El paso 8 queda en curso: faltan `cambios.ts` y `guardarPlan.ts`, con ANBU 9 y Kakashi al cerrarlo.
+
+### D-0057 · 2026-11-13 · Los 2 videos nuevos del cliente: Turquía Icónica y Europa Soñada con la P2 v1.5
+- **Contexto**: el cliente mandó voz, itinerario y tomas de Turquía Icónica y Europa Soñada (carpeta `videos nuevos/`, fuera de git). Gregory pidió hacerlos con la plantilla 2 y con un título alusivo al lugar.
+- **Decisión** (Gregory, 2026-11-13):
+  1. Plantilla 2 v1.5 para los dos, empezando por Turquía.
+  2. Las tomas del cliente van primero; lo que falta lo descarga Gregory de Envato («me parecen suficientes»).
+  3. Turquía v1 recibida con «bien, procede con el otro video».
+- **Decisiones de montaje** (propuestas por Claude, a la espera de que Gregory las confirme):
+  1. Sello `turquia` nuevo en `header.title_styles`: «Turquía» en **Miskan** (de `FUENTES/`, licencia solo personal: comprar la comercial a Wildan Type antes de pautar) y «ICÓNICA» en Montserrat. Hidayatullah y Mahaputra son solo personales; las de Google Fonts probadas no evocan Turquía.
+  2. Kicker «VIAJE GRUPAL 2027 - SEMANA SANTA» en los dos (el PDF de Europa lo dice; Turquía cae en las mismas fechas).
+  3. `cli_pamukkale.mp4` del cliente no se usa: 720p, movimiento de dron y agua y vapor demasiado perfectos (parece IA o de banco).
+  4. Kusadasi sin toma en Turquía: la frase va sobre el grupo en el mercado, no sobre un mar de otro sitio.
+  5. Si la voz no dice la fecha, `fecha_en` va ~1,5 s después de que vuelve el header (Turquía) o en la palabra del precio (Europa).
+- **Consecuencias**: Turquía v1 terminada (`pruebas/turquia-iconica-p2-v1/`). Europa Soñada v1 en borrador a falta de 3 tomas de Envato (Heidelberg, Titlis y Niza).

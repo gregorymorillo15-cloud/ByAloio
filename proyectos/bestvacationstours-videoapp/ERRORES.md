@@ -12,7 +12,7 @@ _Causas que se han repetido 2 o más veces._
 - **La prueba también puede ser la equivocada** (E-0033 y E-0039). Si una prueba pasa antes del arreglo o se cuelga, se revisa primero la prueba; la corrige ANBU 4 sin debilitarla y con sabotaje visto en rojo. Toda prueba con promesas manejadas a mano lleva su propio límite de tiempo.
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
 - **Falta la pieza nativa de rollup en `node_modules`** (E-0030, E-0036 y E-0038; las dos últimas, a las 14:20). `npm run build` dice «Cannot find module @rollup/rollup-win32-x64-msvc» sin que nadie haya tocado esas piezas; lo probable es que el antivirus aparte el archivo `.node`. No se toca el código: `npm ci` con las mismas versiones del `package-lock.json` (D-0048) y volver a compilar. Antes de unir una rama, compilar siempre. Si pasa una tercera vez, revisar con Gregory si el antivirus lo pone en cuarentena.
-- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026, E-0032, E-0036 y E-0041). En un informe, mirar el código de salida del programa, no el del filtro que corta su salida (E-0036, E-0041). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
+- **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026, E-0032, E-0036, E-0041 y E-0048). Una toma «aprobada» o con etiquetas del banco se mira en su fotograma antes de reutilizarla (E-0048). En un informe, mirar el código de salida del programa, no el del filtro que corta su salida (E-0036, E-0041). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 
 ## Errores abiertos
 
@@ -24,10 +24,32 @@ _Causas que se han repetido 2 o más veces._
 - E-0004 · las músicas del cliente son covers con derechos
 - E-0005 · origen dudoso de clips de Euro Disney
 - E-0027 · fallo suelto de una prueba de marca del motor, sin reproducir
+- E-0049 · el motor no mide el ancho de las franjas del header (un texto largo sale cortado sin aviso)
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0047 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0050 -->
+
+### E-0049 · 2026-11-13 · abierto
+- **Síntoma**: en el borrador de Europa Soñada la franja del estado 2 «SALIDAS DESDE: SANTO DOMINGO Y NEW YORK» no cabía y se cortaba por los dos lados.
+- **Contexto**: P2 v1.5, tour con dos ciudades de salida y sin `franja2` propia en el EDL (se usó el texto de la plantilla).
+- **Causa raíz**: ni la receta ni el motor miden el ancho de las franjas antes de renderizar; un texto largo sale cortado sin aviso (falla silenciosa).
+- **Arreglo**: en el video, `franja2` = «SALIDAS: SANTO DOMINGO Y NEW YORK», como Inglaterra v6. **Falta** que el motor compruebe el ancho de las franjas (como ya hace con la reserva del logo) y avise o achique.
+- **Lección**: mirar en la hoja de control los fotogramas con el header en estado 1 y 2, no solo las tomas.
+
+### E-0048 · 2026-11-13 · resuelto
+- **Síntoma**: la toma «Cannes con palmeras» aprobada en Monumentos v5 (`pix_costa_azul_cannes_v.mp4`) solo muestra mar y sol; no se reconoce la Costa Azul.
+- **Contexto**: al reutilizarla en Europa Soñada.
+- **Causa raíz**: se eligió por las etiquetas de Pixabay («cannes, palm beach…») y el motivo del EDL las copió; el tramo usado no enseña nada del lugar. Es otra vez «fiarse de un resultado automático sin mirarlo de cerca».
+- **Arreglo**: fuera de Europa Soñada; se pidió a Gregory una toma de Niza en Envato. Monumentos v5 ya está aprobado y no se toca.
+- **Lección**: antes de reutilizar una toma «aprobada», mirar su fotograma; el texto del motivo no prueba lo que se ve.
+
+### E-0047 · 2026-11-13 · resuelto
+- **Síntoma**: en el borrador de Turquía, entre 49 y 52 s, el precio «$2,749 PP» quedaba encima de las caras del grupo tomando té.
+- **Contexto**: P2 v1.5, pantalla final con fecha y precio.
+- **Causa raíz**: se eligió la toma por lo que dice la voz («con todo organizado») sin mirar dónde cae el precio (y ≈ 900 px).
+- **Arreglo**: la noche turca solo hasta que entra la fecha y después el bazar de especias, sin caras (regla 11). Comprobado en los fotogramas.
+- **Lección**: desde que entra la fecha hasta el final, cada toma se revisa en su fotograma con el precio encima.
 
 ### E-0046 · 2026-11-13 · resuelto
 - **Síntoma**: a las 12:09 la pestaña de Claude Code dijo «Claude Code stopped responding in this tab…». La sesión se cortó sin cierre justo cuando llegaba el informe del revisor B de la 3.ª revisión doble; el revisor A quedó a medias, sin veredicto.

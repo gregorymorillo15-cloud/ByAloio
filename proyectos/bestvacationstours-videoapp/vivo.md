@@ -1,7 +1,7 @@
 # bestvacationstours-videoapp · estado en vivo
 
-- **Último aviso:** 2026-11-13 13:53 -0400
+- **Último aviso:** 2026-11-13 17:16 -0400
 - **Rama de trabajo:** main
-- **Último cambio:** b4f587b · Unir trabajo/2026-11-13-1300: interfaz paso 8 (historial de deshacer y rehacer) y cierre de sesión 2026-11-13 (D-0056, E-0046) · 2026-11-13 13:52
-- **Cambios guardados que se estaban subiendo:** 0
+- **Último cambio:** d5637cf · Unir trabajo/2026-11-13-1520: videos de Turquía y Europa Soñada, sello «turquia» y cierre de sesión (D-0057, E-0047 a E-0049) · 2026-11-13 17:13
+- **Cambios guardados que se estaban subiendo:** 2
 - **Ramas en GitHub sin unir a main:** ninguna
