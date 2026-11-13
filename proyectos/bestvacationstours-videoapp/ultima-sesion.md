@@ -19,9 +19,15 @@ Claude Code, Opus 5.5. Rama `trabajo/2026-11-13-0835`.
 - ANBU 9 (revisor B, Sonnet): APROBADO.
 - ANBU 9 (revisor A, Opus): APROBADO (relanzado tras el corte).
 
+- Kakashi: APROBADO para unir a `main` (774 pruebas, compila, formato bien, sin claves ni servidores propios; los cinco criterios cumplen).
+
+## Unión a `main`
+- Gregory dijo «si unelo» (2026-11-13, tras la revisión doble). Compilación: código 0; tipos: código 0; formato: bien. Rama unida a `main` y subida a GitHub.
+- Kakashi avisa de un archivo suelto suyo fuera del repositorio, sin claves: `C:\Users\lramirez\AppData\Local\Programs\Git\tmp_ai_index.bak`. Se puede borrar con el «sí» de Gregory.
+
 ## Pendiente para la próxima sesión
-1. Compilar (E-0038) y unir la rama a `main` con el «sí» de Gregory.
-2. Tarea pequeña de textos: B1 y B2 del revisor A (abajo).
+1. Tarea pequeña de textos: B1 y B2 del revisor A y el mensaje fijo de la clave (abajo). Kakashi pregunta si va antes de la lectura del documento del tour o queda en la cola.
+2. Fase 2: lectura del documento del tour y el archivo de registro de la IA (B5) antes de la etapa de clasificar.
 
 ## Pendientes bajos de la 3.ª revisión doble (listas completas, E-0040)
 - Revisor A (Opus):

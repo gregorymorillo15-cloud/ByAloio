@@ -21,11 +21,11 @@ _Última actualización: 2026-11-13 13:00 · por: Claude Code (revisión doble c
 
       Falta:
       - la P3, que espera los clips de Cristian.
-    - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida en la rama `trabajo/2026-11-13-0835`, **sin unir a `main`**. Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces (la 2.ª por E-0044). **E-0044 y E-0045 arreglados (`b1cda1c`, `a42694a`) y 3.ª revisión doble con revisores nuevos: A (Opus) y B (Sonnet) APROBADO, 774 pruebas en verde (2026-11-13).** Falta compilar (E-0038) y unir a `main` con el «sí» de Gregory.
+    - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida y **unida a `main` el 2026-11-13** (rama `trabajo/2026-11-13-0835`, con el «sí» de Gregory y Kakashi APROBADO). Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces (la 2.ª por E-0044). **E-0044 y E-0045 arreglados (`b1cda1c`, `a42694a`) y 3.ª revisión doble con revisores nuevos: A (Opus) y B (Sonnet) APROBADO, 774 pruebas en verde (2026-11-13).** Compila (código 0) y Kakashi APROBADO para unir.
     - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`.
 - **Semáforo:** verde.
   - Bien: la conexión con la IA ya existe sin respuestas inventadas, con 774 pruebas de la app y 180 del motor en verde; ANBU 9, 7 y 10, Kakashi y la revisión doble (3.ª ronda) la aprobaron y **Gregory la probó con éxito en la app** (2026-11-13).
-  - Falta: compilar y unir la rama a `main` (con el «sí» de Gregory); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+  - Falta: la tarea pequeña de textos (B1 y B2 de la revisión); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando del cliente:**
   - el contenido de **2 videos nuevos** que pidió el cliente (2026-11-13; van primero en cuanto lleguen);
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
@@ -48,13 +48,13 @@ _Última actualización: 2026-11-13 13:00 · por: Claude Code (revisión doble c
 - **Interfaz aprobada (D-0033, D-0034, D-0037, D-0040, D-0041):** `docs/bocetos/2026-11-04-interfaz/boceto-c.html` y los bocetos de las demás pantallas. Plan en 12 pasos: `docs/planes/2026-11-04-interfaz-react.md`.
 - **Mapa de la app (ANBU 2):** `docs/diagramas/mapa-de-la-app.html`.
 - **Agentes de ALOIO (D-0031):** se instalan solos desde el cerebro al abrir cualquier sesión; 15 aprobados en esta PC.
-- **Fase 2:** en `main`, solo la normalización de audio y video y el VAD, con pruebas. En la rama `trabajo/2026-11-13-0835` (sin unir): la conexión con la IA (`apps/desktop/src/main/ai/`; diseño en `docs/planes/2026-11-13-conexion-ia.md`). Clasificación, guion y lectura del PDF, por hacer (E-0015); el texto del PDF se saca con herramientas y la IA solo interpreta (D-0052).
+- **Fase 2:** en `main`, solo la normalización de audio y video y el VAD, con pruebas. Unida a `main` el 2026-11-13: la conexión con la IA (`apps/desktop/src/main/ai/`; diseño en `docs/planes/2026-11-13-conexion-ia.md`). Clasificación, guion y lectura del PDF, por hacer (E-0015); el texto del PDF se saca con herramientas y la IA solo interpreta (D-0052).
 - **Plantillas oficiales:** P1 v1.5 (Japón v4; dos tomas provisionales: «hoteles top» y «guías») y P2 v1.5.
 - **Herramientas manuales** en `tools/` (carril B), incluidas `tools/recetas/p1_render.py` y `p2_render.py`.
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
-- 2026-11-13, 11:20–12:09 y 12:50–13:00 (Claude Code, Opus 5.5; corte a las 12:09 porque el editor reinició el complemento, sin pérdida de trabajo). Agentes: ANBU 4 escribió las pruebas; revisión doble 3.ª ronda con revisores nuevos: B (Sonnet) APROBADO y A (Opus) APROBADO (relanzado tras el corte). Diario: `docs/bitacora/sesiones/2026-11-13-1120.md`.
+- 2026-11-13, 11:20–12:09 y 12:50–13:00 (Claude Code, Opus 5.5; corte a las 12:09 porque el editor reinició el complemento, sin pérdida de trabajo). Agentes: ANBU 4 escribió las pruebas; revisión doble 3.ª ronda con revisores nuevos: B (Sonnet) APROBADO y A (Opus) APROBADO (relanzado tras el corte); Kakashi APROBADO (unir a `main`). Con el «sí» de Gregory, rama unida a `main`. Diario: `docs/bitacora/sesiones/2026-11-13-1120.md`.
   - E-0044 (aviso fijo al fallar el guardado de una clave, detalle saneado a la consola) y E-0045 (los avisos de las claves llegan a Ajustes sin nombre técnico delante), resueltos: 774 pruebas de la app.
 - 2026-11-13, 09:53–12:45 (Claude Code, Opus 5.5). Agentes: ANBU 9 APROBADO; ANBU 7 APROBADO (con avisos, arreglados); ANBU 10 DEVUELTO (1 medio) y APROBADO; Kakashi APROBADO (guardar en la rama); revisión doble: 1.ª ronda A DEVUELTO (1 medio) y B APROBADO; 2.ª ronda A APROBADO y B DEVUELTO (1 medio, E-0044); ANBU 4 escribió 116 pruebas en 4 vueltas.
   - Conexión con la IA, 2.ª a 4.ª vuelta, y sección «IA» de Ajustes (D-0053, D-0054): 710 pruebas de la app.
@@ -77,7 +77,7 @@ _Última actualización: 2026-11-13 13:00 · por: Claude Code (revisión doble c
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-1. **Unir la conexión con la IA (primer paso, D-0055).** E-0044 y E-0045 arreglados y revisión doble aprobada por los dos revisores (2026-11-13). Queda: compilar (E-0038) y unir la rama `trabajo/2026-11-13-0835` a `main` con el «sí» de Gregory. Los textos menores B1 y B2 de la revisión (nombres de archivo internos en dos avisos) pueden ir en una tarea pequeña aparte, sin frenar la unión.
+1. **Tarea pequeña de textos** (si Gregory la quiere antes de seguir): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
 2. **Los 2 videos nuevos del cliente** (carril B, skill `producir-video-prueba`), en cuanto Gregory tenga el contenido.
 3. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
 4. **Fase 2, después de la conexión:** leer el PDF (texto con herramientas, la IA solo interpreta), clasificar clips (visión), guion; quitar los datos de Japón de `pipeline/` y de los `prompts/*.md`; probar con otro tour y la prueba final con Claude.
@@ -114,7 +114,7 @@ _Última actualización: 2026-11-13 13:00 · por: Claude Code (revisión doble c
 
 ## Pruebas
 - `pytest engine/tests`: 180 en verde (2026-11-13), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
-- `node --test` (`apps/desktop`): 368 en verde en `main`; 774 en verde, 0 saltadas, en la rama `trabajo/2026-11-13-0835` (2026-11-13, 3.ª revisión doble; corrido por los dos revisores).
+- `node --test` (`apps/desktop`): 774 en verde, 0 saltadas, en `main` tras unir la conexión con la IA (2026-11-13; corrido también por los dos revisores y por Kakashi).
 - `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-13, tras `npm ci` por E-0038).
 - **Hecha (2026-11-13):** la prueba real de la conexión con NVIDIA, por Gregory en Ajustes: bien, 51,1 s.
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.
