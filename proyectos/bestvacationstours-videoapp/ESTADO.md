@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-13 09:50 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-13 11:40 · por: sesión 09:53 (Claude Code), antes de la prueba real_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -21,11 +21,11 @@ _Última actualización: 2026-11-13 09:50 · por: cierre de sesión (Claude Code
 
       Falta:
       - la P3, que espera los clips de Cristian.
-    - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida en la rama `trabajo/2026-11-13-0835`, **sin unir a `main`**: ANBU 10 la devolvió (1 alto, 3 medios) y falta la prueba real.
+    - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida en la rama `trabajo/2026-11-13-0835`, **sin unir a `main`**. Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). Para unir faltan la prueba real de Gregory, la revisión doble de otro modelo (`santa-method`) y compilar justo antes.
     - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`.
 - **Semáforo:** verde.
-  - Bien: la conexión con la IA ya existe sin respuestas inventadas, con 594 pruebas de la app y 180 del motor en verde; tres revisores la aprobaron con avisos.
-  - Falta: la segunda vuelta de la conexión (hallazgos de ANBU 10), la sección «IA» de Ajustes y la prueba real con Gregory; la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+  - Bien: la conexión con la IA ya existe sin respuestas inventadas, con 685 pruebas de la app y 180 del motor en verde; ANBU 9, 7 y 10 y Kakashi la aprobaron (2026-11-13, 3.ª vuelta).
+  - Falta: la prueba real con Gregory en Ajustes y la revisión doble antes de unir; la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando del cliente:**
   - el contenido de **2 videos nuevos** que pidió el cliente (2026-11-13; van primero en cuanto lleguen);
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
@@ -71,11 +71,11 @@ _Última actualización: 2026-11-13 09:50 · por: cierre de sesión (Claude Code
 
 ## Próximos pasos
 1. **Los 2 videos nuevos del cliente** (carril B, skill `producir-video-prueba`), en cuanto Gregory tenga el contenido. Van primero.
-2. **Segunda vuelta de la conexión con la IA**, en la rama `trabajo/2026-11-13-0835` (lista completa en `docs/bitacora/sesiones/2026-11-13-0817.md`):
-   - pruebas de ANBU 4 primero;
-   - arreglos de ANBU 10 (registrar el detalle técnico saneado de cada fallo, modelo que respondió, uso a medias = desconocido, reloj que solo avanza), de ANBU 9 (base64 suelto en `sanear`, `detalle` no enumerable, pausa entre pruebas y `maxTokens` pequeño) y de ANBU 7 (la ventana no lee `ia`, mensaje de `sin_clave` según D-0053, nombres);
-   - ANBU 10 y Kakashi otra vez.
-3. **Sección «IA» de Ajustes** (D-0053): campo de la clave y botón «Probar la conexión», con ANBU 7 y ANBU 9. Después, **prueba real con Gregory** y el sabotaje que pidió Kakashi; recién entonces unir a `main`.
+2. **Cerrar la conexión con la IA** (rama `trabajo/2026-11-13-0835`; 2.ª y 3.ª vuelta y Ajustes ya hechos y aprobados el 2026-11-13):
+   - **prueba real con Gregory**: `npm run dev` → Ajustes → clave de NVIDIA → «Probar la conexión» → «Funciona»; medir cuánto tarda (tope de 90 s, D-0054; pendiente N2);
+   - revisión doble de otro modelo (`santa-method`, la pide Kakashi porque toca claves);
+   - compilar justo antes de unir (E-0038) y unir a `main` con el «sí» de Gregory.
+3. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
 4. **Fase 2, después de la conexión:** leer el PDF (texto con herramientas, la IA solo interpreta), clasificar clips (visión), guion; quitar los datos de Japón de `pipeline/` y de los `prompts/*.md`; probar con otro tour y la prueba final con Claude.
 5. **Fase 1:** solo queda la P3, que espera los clips de Cristian.
 6. **Subir Electron (33 → 45) y Vite (5 → 8)** antes del instalador (D-0048). Aviso de ANBU 9 sobre `salida.py` (rutas con el usuario de Windows).
@@ -102,7 +102,7 @@ _Última actualización: 2026-11-13 09:50 · por: cierre de sesión (Claude Code
 ## Riesgos y errores abiertos
 - E-0015 (fases 1 y 2): falta toda la IA real.
 - La fase 2 de la app sigue fijada a Japón P1 en `src/main/pipeline/` y en los `src/main/ai/prompts/*.md`; se rehacen en la fase 2 (los `.ts` de `ai/` ya no tienen datos de Japón en la rama de hoy).
-- La conexión con la IA en la rama `trabajo/2026-11-13-0835` tiene un hallazgo alto abierto de ANBU 10: la causa técnica de un fallo no queda escrita en ningún sitio.
+- La conexión con la IA (rama `trabajo/2026-11-13-0835`): sin hallazgos que frenen; pendientes bajos anotados en `docs/bitacora/sesiones/2026-11-13-0953.md`. **Antes de la etapa de clasificar debe existir el archivo de registro de la IA** (B5 de ANBU 10): hoy la causa técnica solo va a la consola y a un registro en memoria.
 - E-0027: fallo suelto sin reproducir en `test_marca.py`.
 - D-0048: Electron 33 y Vite 5 tienen 5 avisos de seguridad (3 altos). Son de desarrollo; no se entrega la app hasta subirlos.
 - La pieza nativa de rollup ya desapareció tres veces (E-0030, E-0036 y E-0038; las dos últimas a las 14:20); lo probable es un análisis programado del antivirus. Se repone con `npm ci`; falta revisarlo con Gregory.
@@ -111,7 +111,7 @@ _Última actualización: 2026-11-13 09:50 · por: cierre de sesión (Claude Code
 
 ## Pruebas
 - `pytest engine/tests`: 180 en verde (2026-11-13), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
-- `node --test` (`apps/desktop`): 368 en verde en `main`; 594 en verde, 0 saltadas, en la rama `trabajo/2026-11-13-0835` (2026-11-13; 226 de la conexión con la IA).
+- `node --test` (`apps/desktop`): 368 en verde en `main`; 685 en verde, 0 saltadas, en la rama `trabajo/2026-11-13-0835` (2026-11-13, sesión 09:53; 317 de la conexión con la IA y Ajustes).
 - `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-13, tras `npm ci` por E-0038).
 - **No hecha:** la prueba real de la conexión con NVIDIA (falta la sección «IA» de Ajustes).
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.

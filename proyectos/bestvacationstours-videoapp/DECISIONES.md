@@ -349,3 +349,12 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   2. El mensaje general de `sin_clave` pierde «el video quedó en pausa»; esa frase la añade la cola solo cuando haya un video parado.
   3. La revisión del antivirus (cuarentena a las 14:20) queda para más tarde.
 - **Consecuencias**: la prueba real de la conexión se hace con Gregory en la app, no por terminal. Si Gregory quiso decir otra cosa con el punto 2, se corrige en la próxima sesión.
+
+### D-0054 · 2026-11-13 · Ajustes de IA: prueba con tope de 90 s, «falta la clave» neutro, etiqueta «Guardada» y NVIDIA rechazada al guardar en la app instalada
+- **Contexto**: revisión de la sección «IA» de Ajustes. ANBU 7: el texto «puede tardar hasta un minuto y medio» no es cierto (NVIDIA puede esperar hasta 300 s); el mensaje «Pídele a soporte que la ponga en Ajustes» choca con la pantalla de Ajustes; el boceto decía «Conectada», pero nada se comprueba al guardar. ANBU 9: en la app instalada todavía se puede guardar la clave de NVIDIA (aunque la traba impide usarla).
+- **Decisión** (Gregory, 2026-11-13, eligió las cuatro opciones recomendadas):
+  1. «Probar la conexión» tiene su propio tope de 90 s; si se pasa, sale el mensaje de «tardó demasiado».
+  2. Mensaje de `sin_clave`: «Falta la clave de la IA. Agrégala en Ajustes, en la sección Inteligencia artificial.» (sustituye al de D-0053, punto 2).
+  3. La etiqueta verde de una clave dice «Guardada», no «Conectada» (cambio sobre el boceto aprobado: solo se sabe que existe, no que funcione).
+  4. En la app instalada, guardar la clave de NVIDIA se rechaza también (doble candado con D-0027).
+- **Consecuencias**: tercera vuelta corta de la conexión con estas cuatro, el hallazgo medio de ANBU 10 (causa de los fallos de antes de llamar) y los avisos de ANBU 7, con pruebas de ANBU 4 primero.
