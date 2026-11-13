@@ -50,3 +50,4 @@ Rehacer uno: copiar el cuerpo sentado del kit y correr `blender -b --factory-sta
 - Ego: más pelo sobre las orejas y el marco de la silla del kit, que sigue azul.
 - Las cinco poses de la oficina para cada jefe (trabajando, informando, esperando aprobación, aviso y libre).
 - Nombres y aspecto de los agentes de cada equipo.
+- Aligerarlos antes de ir a la página en vivo (Three.js), con programa, medida antes y después y el original intacto: D-0190 (WEB) y `docs/especificacion/oficina-3d.md`, sección 5.
