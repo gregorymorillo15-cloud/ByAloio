@@ -77,7 +77,7 @@ _Última actualización: 2026-11-13 13:00 · por: Claude Code (revisión doble c
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-1. **Tarea pequeña de textos** (si Gregory la quiere antes de seguir): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
+1. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
 2. **Los 2 videos nuevos del cliente** (carril B, skill `producir-video-prueba`), en cuanto Gregory tenga el contenido.
 3. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
 4. **Fase 2, después de la conexión:** leer el PDF (texto con herramientas, la IA solo interpreta), clasificar clips (visión), guion; quitar los datos de Japón de `pipeline/` y de los `prompts/*.md`; probar con otro tour y la prueba final con Claude.

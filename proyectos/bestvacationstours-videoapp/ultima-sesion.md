@@ -23,7 +23,7 @@ Claude Code, Opus 5.5. Rama `trabajo/2026-11-13-0835`.
 
 ## Unión a `main`
 - Gregory dijo «si unelo» (2026-11-13, tras la revisión doble). Compilación: código 0; tipos: código 0; formato: bien. Rama unida a `main` y subida a GitHub.
-- Kakashi avisa de un archivo suelto suyo fuera del repositorio, sin claves: `C:\Users\lramirez\AppData\Local\Programs\Git\tmp_ai_index.bak`. Se puede borrar con el «sí» de Gregory.
+- Kakashi avisa de un archivo suelto suyo fuera del repositorio, sin claves: `C:\Users\lramirez\AppData\Local\Programs\Git\tmp_ai_index.bak` (copia vieja de `ai/index.ts`). Borrado con el «sí» de Gregory (2026-11-13). Gregory deja la tarea de textos para más tarde.
 
 ## Pendiente para la próxima sesión
 1. Tarea pequeña de textos: B1 y B2 del revisor A y el mensaje fijo de la clave (abajo). Kakashi pregunta si va antes de la lectura del documento del tour o queda en la cola.
