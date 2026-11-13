@@ -1,33 +1,31 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-10 09:10 · por: cierre de sesión de Claude Code (ANBU 15)_
+_Última actualización: 2026-11-10 14:45 · por: cierre de sesión (Claude Code + Antigravity/Gemini)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
 - **Tipo:** cliente
 - **Fase del ciclo ALOIO (0 a 8):** 6 · construcción con pruebas.
-- **Avance ponderado del plan (2026-11-06):** unos 37 %. Fase 0: 5/5; fase 1: 19/20; fase 2: 2,5/25; fase 3: 0/15; fase 4: 10/20; fase 5: 0,4/7; fase 6: 0,8/8.
+- **Avance ponderado del plan (2026-11-10):** unos 38 %. Fase 0: 5/5; fase 1: 19,5/20; fase 2: 2,5/25; fase 3: 0/15; fase 4: 10/20; fase 5: 0,4/7; fase 6: 0,8/8.
 - **Fase del plan (`docs/PLAN.md`):**
   - Carril B (videos de prueba): P1 v1.5 (Japón v4) y P2 v1.5 oficiales. Falta la P3 (B5).
   - Carril A (la app): fase 0 terminada.
-    - **Fase 1 (motor de render): ~95 %, sin cerrar.** Hechos:
+    - **Fase 1 (motor de render): ~98 %, solo falta la P3.** Hechos:
       - P1 y P2 iguales a las aprobadas (test golden);
-      - marca desde `brand.json` (D-0032);
+      - marca desde `brand.json` (D-0032) y **área de reserva del logo medida (unidad B = 137 px) y comprobada antes de renderizar (D3, 2026-11-10)**;
+      - **recetas del carril B sin textos ni letras fijas, leídos de la plantilla (B3 de ANBU 5, 2026-11-10)**;
       - botón de render probado por Gregory con P1 y P2;
-      - fallos que no avisan arreglados (E-0033);
+      - fallos que no avisan arreglados (E-0033) y **formato para lo nuevo en verde (D-0051, E-0037, 2026-11-10)**;
       - **prueba de Gregory con un render real detenido a mitad: 0 procesos vivos (2026-11-06)**;
       - **el video a medias ya no queda en `out/` con nombre de terminado (E-0035, aprobado el 2026-11-10)**.
 
-      Faltan:
-      - b) `npm run format` (espera la decisión de Gregory);
-      - c) los textos fijos de las recetas (B3 de ANBU 5);
-      - d) el área de reserva del logo (D3);
+      Falta:
       - la P3, que espera los clips de Cristian.
     - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan.
     - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`.
-- **Semáforo:** amarillo.
-  - Bien: la fase 1 está casi cerrada, la prueba manual de Gregory pasó y el fallo que destapó quedó arreglado y aprobado por cuatro revisores. Motor 156 y app 367 pruebas en verde; la app compila y abre.
-  - Falta: la IA (fase 2) sigue por rehacer (E-0015), y Electron y Vite tienen avisos de seguridad que hay que subir antes de entregar la app (D-0048).
+- **Semáforo:** verde.
+  - Bien: todas las tareas de código de la fase 1 para P1 y P2 quedaron cerradas, probadas con sabotajes y aprobadas por ANBU 5 y Kakashi. Motor 180 y app 368 pruebas en verde; formato, tipos y empaquetado en verde.
+  - Falta: la P3 (espera clips del cliente), la IA (fase 2, E-0015) y subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando del cliente:** clips de una asesora entrevistada para la P3 (Cristian está de viaje; se pedirán a su vuelta; el mensaje ya está preparado).
 - **Próximo cobro (solo clientes):** no aplica
 
@@ -36,13 +34,14 @@ _Última actualización: 2026-11-10 09:10 · por: cierre de sesión de Claude Co
 - **Claves (D-0049, 2026-11-06):** la app solo guarda claves de una lista cerrada (Anthropic, NVIDIA, Pexels y Pixabay), cada una con un tope de tamaño; cualquier otra se rechaza con un aviso en español.
 - **Fase 1, P1:** el motor renderiza la P1 desde `edl.json` + `template.json`, sin datos del cliente en el código. El test golden la compara con `referencia/plantilla-1-v4/` (fotogramas, subtítulos idénticos, LUFS por pieza ±0,5, cortes ±1, logo igual al aprobado). Se comprobó que la prueba falla si algo se estropea.
 - **Fase 1, P2 (D-0030):** Japón v6 sale idéntico al aprobado (`referencia/plantilla-2-v1.5/japon/`). El motor elige la plantilla según el plan. Las golden comparan además el audio restado del aprobado y las fuentes (E-0017).
-- **Fase 1, marca (D-0032):** colores, fuentes, textos y logo de BVT salen de `brand.json`; las plantillas los piden con «marca:<token>».
+- **Fase 1, marca y reserva del logo (D-0032, D3, 2026-11-10):** colores, fuentes, textos y logo de BVT salen de `brand.json`; las plantillas los piden con «marca:<token>». El motor y la receta comprueban antes de renderizar que el sello (letra y sol), el bloque de precio, los subtítulos y los bordes respeten el área de reserva del logo (`unit_b_px = 137`).
+- **Fase 1, recetas del carril B (B3, 2026-11-10):** `p1_render.py`, `p2_graficos.py` y `p2_render.py` leen textos fijos, letras y colores directo de la plantilla resuelta y delegan en las funciones del motor.
 - **Video terminado solo cuando está completo (E-0035, D-0050, 2026-11-10):**
   - el motor escribe primero `work/<nombre>.creandose.mp4` y solo lo pasa a `out/` si terminó bien; al detener a mitad, en `out/` no queda nada a medias;
   - si el video anterior está abierto en un reproductor, reintenta y avisa en llano;
   - la pantalla «Videos listos» solo da un video por listo si el archivo está de verdad en `out/`; si no, dice «Falta el video»;
   - de la ruta guardada en `project.json` solo se usa el nombre del archivo, y `out/` no puede ser un enlace.
-- **App (E-0018, E-0023, E-0025, E-0033):** el botón de render pide la carpeta del video. Un `project.json` dañado ya no se pisa; guardado atómico; ventana con `sandbox: true`, enlaces filtrados y navegación fuera de la app bloqueada. `engineClient.ts` rechaza caídas, cuelgues y motor ausente con mensajes claros en español, distingue «no está» de «lo bloquea el antivirus» y cierra también ffmpeg al detener el motor (comprobado por Gregory con un render real el 2026-11-06).
+- **App (E-0018, E-0023, E-0025, E-0033, D-0051):** el botón de render pide la carpeta del video. Un `project.json` dañado ya no se pisa; guardado atómico; ventana con `sandbox: true`, enlaces filtrados y navegación fuera de la app bloqueada. `engineClient.ts` rechaza caídas, cuelgues y motor ausente con mensajes claros en español, distingue «no está» de «lo bloquea el antivirus» y cierra también ffmpeg al detener el motor (comprobado por Gregory con un render real el 2026-11-06). Regla de formato para archivos nuevos o modificados (`scripts/formatoNuevo.mjs`).
 - **Fase 4, pasos 1 a 7 (D-0042 a D-0046):** armazón de los bocetos con la marca desde `brand.json`; carpeta de trabajo en `Documentos/<NOMBRE_APP>`; ajustes atómicos con lista cerrada; lectura de videos en disco; cola nocturna con `cola.json` que retoma tras cortes y mantiene la PC despierta; etapas reales con el hueco honesto de la IA (`creadorNoDisponible`); pantallas Nuevo video, Cola y Videos listos; lectura del plan del video, vista de tomas y revisiones de calidad de las reglas 2, 3, 11 y 12. **Probado por Gregory con la app abierta:** P2 (2026-11-03), P1 (2026-11-04), el armazón (2026-11-05) y el render detenido (2026-11-06).
 - **Interfaz aprobada (D-0033, D-0034, D-0037, D-0040, D-0041):** `docs/bocetos/2026-11-04-interfaz/boceto-c.html` y los bocetos de las demás pantallas. Plan en 12 pasos: `docs/planes/2026-11-04-interfaz-react.md`.
 - **Mapa de la app (ANBU 2):** `docs/diagramas/mapa-de-la-app.html`.
@@ -53,24 +52,18 @@ _Última actualización: 2026-11-10 09:10 · por: cierre de sesión de Claude Co
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-10, 09:16–14:45 (Claude Code + cierre en Antigravity/Gemini). Agentes: ANBU 5 APROBADO (recetas y reserva del logo, 1.ª vuelta, con avisos) y APROBADO (reserva del logo, 2.ª vuelta, con avisos); Kakashi DEVUELTO (1 hallazgo, E-0037) y APROBADO (2.ª vuelta); ANBU 4 escribió las pruebas y sabotajes de recetas, reserva del logo y formato.
+  - 1c: las recetas del carril B leen de la plantilla textos fijos, letras y colores (`test_recetas.py`, 8 pruebas).
+  - 1d: área de reserva del logo medida (`unit_b_px = 137` en `brand.json`) y comprobada antes de renderizar (`test_reserva_logo.py`, 16 pruebas).
+  - 1b (D-0051): regla de formato para lo nuevo (`scripts/formatoNuevo.mjs`), `.gitignore` actualizado para archivos de instalación del motor y prueba adaptada (E-0037). Unido a `main`.
 - 2026-11-06, 12:08–13:20, y 2026-11-10, 09:00–09:10 (Claude Code; pausa por el límite de uso de la cuenta). Agentes: ANBU 9 APROBADO (claves); revisión doble de dos revisores nuevos, ambos APROBADO; ANBU 5 APROBADO y APROBADO; ANBU 10 DEVUELTO (5) y APROBADO; ANBU 7 DEVUELTO (2) y APROBADO; ANBU 9 DEVUELTO (3) y APROBADO (E-0035); Kakashi APROBADO (`be77fdb`) y APROBADO (rama entera, unión condicionada a que compile; ya compila); ANBU 4 escribió las pruebas de la 2.ª a la 4.ª vuelta.
   - E-0034: `npm run dev` vuelve a abrir la ventana desde la terminal de VS Code.
   - D-0049: lista cerrada de claves con tope de tamaño.
   - Prueba manual de Gregory: render detenido sin procesos vivos. Destapó E-0035 (video a medias en `out/`), arreglado en cuatro vueltas (D-0050).
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
-  - A Gregory: avance ponderado (~37 %), qué falta para la fase 1 y qué agentes construyen y cuáles revisan.
-- 2026-11-06, 10:29–11:58 (Claude Code). Agentes: ANBU 7, 9 y 10 y Kakashi (paso 7 y fase 1; detalle en su diario).
-  - Paso 7 revisado, arreglado (E-0032, D-0046) y unido a `main`.
-  - Método ALOIO v5 aplicado (D-0047). E-0030 resuelto (D-0048).
-  - Fase 1: fallos que no avisan arreglados en tres vueltas (E-0033); unido a `main`.
 
 ## Próximos pasos
-1. **Cerrar la fase 1 (motor de render):**
-   - **b)** `npm run format`: según lo que decida Gregory, reformatear los 66 archivos de la app de una vez o solo escribir la regla (`.prettierrc`, `.gitattributes` con un único salto de línea y `.prettierignore` con `out/` y `node_modules/`);
-   - **c)** las recetas de `tools/recetas/` leen de la plantilla los textos fijos y las letras de respaldo (B3 de ANBU 5);
-   - **d)** el área de reserva del logo (unidad B del brandbook): medirla, guardarla en `brand.json` y que el motor la compruebe (D3).
-
-   Con cada uno: pruebas primero (las escribe ANBU 4), sabotaje, revisión de ANBU 5, 7, 9 o 10 según el caso y el «sí» de Kakashi. La P3 espera los clips de Cristian.
+1. **Fase 1 (motor de render):** las tareas 1b, 1c y 1d quedaron aprobadas y unidas a `main`. Solo queda la P3, que espera los clips de Cristian.
 2. **Aviso de ANBU 9:** que `salida.py` no relance el error original de ffmpeg con rutas que llevan el usuario de Windows (tarea aparte; puede ir a Maki).
 3. **Subir Electron (33 → 45) y Vite (5 → 8)** antes del instalador (D-0048), con revisión de fallos y pruebas.
 4. **Después de la fase 1:** footage (fase 3) e interfaz (pasos 8 a 12), según lo dijo Gregory el 2026-11-06. Lo pendiente para los pasos 8 y 9 está en D-0046.
@@ -81,13 +74,12 @@ _Última actualización: 2026-11-10 09:10 · por: cierre de sesión de Claude Co
    - probar con otro tour y hacer la prueba final con Claude.
 
 ## Bloqueos
+- Para cerrar la fase 1 (P3): los clips de la asesora entrevistada que debe enviar Cristian.
 - Para cerrar la fase 2: la clave de Anthropic del cliente (D-0036; las pruebas intermedias van con NVIDIA).
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
-- **Formato (1b):** ¿reformatear de una vez los 66 archivos de la app o solo escribir la regla para lo nuevo?
 - **Al recrear un video:** ¿mover el anterior a `out/anterior/` en lugar de reemplazarlo? (Recomendado: sí; nota de ANBU 10).
-- **Git:** ¿ignorar `engine/reels_engine.egg-info/` y `engine/uv.lock`? (Recomendado: sí).
 - **Claves viejas:** ¿borrar algún día de `secrets.enc` las entradas que quedaron fuera de la lista cerrada?
 - **mypy en el `.venv`:** instalarlo para que la revisión de tipos del motor se pueda comprobar (pasa antes por la regla de oro).
 - Carpeta `.vscode/`: ¿fuera de GitHub para siempre?
@@ -107,12 +99,11 @@ _Última actualización: 2026-11-10 09:10 · por: cierre de sesión de Claude Co
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
-- `pytest engine/tests`: 156 en verde (2026-11-10), con las golden de P1 y P2.
-- `node --test` (`apps/desktop`): 367 en verde, 0 saltadas (2026-11-10).
-- `ruff check engine` y `npm run typecheck`: sin errores. `npm run build`: código 0 y la app abre (2026-11-10, tras E-0036).
+- `pytest engine/tests`: 180 en verde (2026-11-10), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
+- `node --test` (`apps/desktop`): 368 en verde, 0 saltadas (2026-11-10).
+- `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 y la app abre (2026-11-10).
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.
 - **Ojo:** las 2 pruebas de la fase 2 (`test_phase2_golden.py`) pasan pero no comprueban la IA (E-0015).
-- `npm run format`: sigue fallando (pendiente 1b).
 
 ## Dónde está todo
 - Plan: `docs/PLAN.md` (detalle: `docs/PLAN_IMPLEMENTACION.md`; planes de tarea: `docs/planes/`)
@@ -121,6 +112,7 @@ _Última actualización: 2026-11-10 09:10 · por: cierre de sesión de Claude Co
 - Referencias del test golden: `referencia/plantilla-1-v4/` y `referencia/plantilla-2-v1.5/japon/`
 
 ## Para el cerebro
+- **Lección para el método (2026-11-10):** al tocar cualquier archivo de `apps/desktop/` (también `package.json` o configuración), correr `npm test` de la app antes de pedir la revisión de Kakashi, no solo las pruebas del motor (E-0037).
 - **Lección para el método (2026-11-06):** la prueba manual de Gregory con la app abierta destapó un fallo que ninguna prueba automática veía: al detener un render, quedaba en `out/` un video a medias con nombre de terminado (E-0035). Las pruebas miraban los procesos, no lo que la asesora vería en la carpeta. Toda fase con algo que toca al usuario debe cerrar con una prueba manual de ese tipo.
 - **Lección de seguridad (2026-11-10, ANBU 9):** un dato leído de un archivo que puede venir de fuera (como `project.json`) nunca se usa como ruta para tocar el disco. En Windows, una ruta de red (`\\otra-maquina\...`) hace que el equipo entregue la huella de la contraseña sin que nadie haga clic (como CVE-2023-23397). Solo se toma el nombre y se busca dentro de la carpeta propia (D-0050).
 - **Uso real de agentes (2026-11-06):** la revisión doble que pidió Kakashi (dos revisores nuevos, con modelos distintos, sin verse) sirvió: cada uno trajo 4 notas menores distintas sobre la lista de claves. Vale la pena en cambios de seguridad pequeños.

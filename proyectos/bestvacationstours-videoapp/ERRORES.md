@@ -26,7 +26,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0037 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0038 -->
+
+### E-0037 · 2026-11-10 · resuelto
+- **Síntoma**: Kakashi devolvió la rama `trabajo/2026-11-10-0920`: `npm test` de la app falló 1 de 367 («format script never rewrites files», `apps/desktop/tests/appConfig.test.ts`).
+- **Causa raíz**: la tarea b) (D-0051) cambió el script `format` de `prettier --check .` a `node scripts/formatoNuevo.mjs`, y esa prueba exigía el texto literal `prettier --check`. La sesión corrió las pruebas del motor pero no las de la app después de tocar `apps/desktop/package.json`.
+- **Arreglo**: ANBU 4 adaptó la prueba a la regla nueva sin quitarle lo que protege (el formato solo revisa, nunca reescribe: ni `--write` ni `-w`), con sabotaje visto en rojo. `formatoNuevo.mjs` avisa en español si no encuentra la rama base.
+- **Lección**: al tocar cualquier archivo de `apps/desktop/` (también `package.json` o configuración), correr `npm test` de la app, no solo las pruebas del motor. Cambiar una prueba porque cambió una decisión de Gregory no es desactivarla, pero se deja escrito aquí con su causa.
 
 ### E-0036 · 2026-11-10 · resuelto (se repite E-0030)
 - **Síntoma**: Kakashi corrió `npm run build` antes de unir la rama y falló con «Cannot find module @rollup/rollup-win32-x64-msvc». En esa carpeta faltaba `rollup.win32-x64-msvc.node`; la carpeta cambió por última vez el 2026-11-06 a las 14:20, sin nadie trabajando.
