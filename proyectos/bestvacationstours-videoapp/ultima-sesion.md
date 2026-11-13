@@ -18,6 +18,10 @@
 - Revisiones de la 2.ª vuelta: ANBU 9 APROBADO (5 bajos), ANBU 7 APROBADO con avisos (9 medios, 3 bajos), ANBU 10 DEVUELTO (1 medio: los fallos de antes de llamar no dejaban causa).
 - Gregory decidió D-0054 (tope de 90 s, texto neutro de «falta la clave», «Guardada», NVIDIA rechazada al guardar en la app instalada).
 - 3.ª vuelta: ANBU 4 escribió 27 pruebas (`iaTerceraVuelta.test.ts`, 21 en rojo). Arreglado: todo ErrorIA escrito una vez (`yaEscritos`), error raro y aviso del probador escritos, pausa solo tras llegar al servicio, `tiempoMaxMs` 90 s, `claveGuardable`, icono de llave, foco que vuelve, Escape, zona `role="status"` fija, etiqueta visible, resultado borrado al guardar. App 685/685, tipos, formato y build con código 0. ANBU 10: APROBADO.
+- Kakashi: APROBADO para guardar en la rama (con `ESTADO.md` al día); sabotaje de la traba de NVIDIA (5 formas, todas en rojo) y sin clave cubiertos; modelo que no existe cubierto por partes. Commit `e2510a6` subido.
+- Con el «sí» de Gregory, la clave de NVIDIA se copió de `~/.aloio/nvidia.key` a la caja fuerte de la versión de pruebas (`%APPDATA%/reels-studio-desktop/secrets.enc`) con un programa de un solo uso, sin mostrarla; comprobada al releer y programa borrado.
+- **Prueba real de Gregory (2026-11-13): «Funciona. Respondió NVIDIA (modelo mistralai/mistral-large-4-1t-a52b) en 51,1 s.»** Dentro del tope de 90 s (N2: margen de 39 s en esta prueba).
+- Gregory: el mensaje de un modelo mal escrito se queda como está por ahora.
 
 ## Pendientes de la conexión con la IA (lista de ANBU 10, para no perderla)
 - B1: en los fallos que cobran tokens, el registro anota el modelo pedido (hoy NVIDIA cuesta 0).
