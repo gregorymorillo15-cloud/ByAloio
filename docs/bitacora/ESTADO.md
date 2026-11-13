@@ -47,6 +47,7 @@ _Ego lee «Esperando del cliente» y «Próximo cobro» por su nombre exacto: no
 ## Ramas abiertas
 - `trabajo/2026-11-05-1518`: código de los pasos 7 a 9 de Ego (792 pruebas) · falta la tercera vuelta y Kakashi.
 - `trabajo/2026-11-05-pasos-7-9`: pruebas de la segunda ronda del respaldo de reglas y una copia vieja de los pasos 7 a 9 · falta decidir a qué rama pasa el respaldo.
+- `trabajo/2026-11-13-0826`: lo de la sesión del 2026-11-13 (D-0187 a D-0193, ESTADO corto, kit v6 en curso) · subida a GitHub sin unir: falta la revisión de Kakashi, que no se pudo lanzar (E-0050). Hasta unirla, `main` tiene el ESTADO largo del 2026-11-05.
 - `personajes-oficina`: solo respaldo (D-0154).
 
 El detalle (qué funciona hoy, lo hecho por sesión, todas las pruebas, gasto en IA y dónde está todo) está en `estado-detalle.md`.
