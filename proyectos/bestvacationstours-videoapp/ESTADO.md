@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-13 12:45 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-13 13:00 · por: Claude Code (revisión doble completada tras el corte del editor)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -21,11 +21,11 @@ _Última actualización: 2026-11-13 12:45 · por: cierre de sesión (Claude Code
 
       Falta:
       - la P3, que espera los clips de Cristian.
-    - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida en la rama `trabajo/2026-11-13-0835`, **sin unir a `main`**. Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces; la 2.ª por E-0044 (una ruta con el usuario de Windows puede verse si falla guardar una clave). Gregory decidió cerrar y arreglarlo primero en la próxima sesión (D-0055); `main` no cambia hasta entonces.
+    - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida en la rama `trabajo/2026-11-13-0835`, **sin unir a `main`**. Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces (la 2.ª por E-0044). **E-0044 y E-0045 arreglados (`b1cda1c`, `a42694a`) y 3.ª revisión doble con revisores nuevos: A (Opus) y B (Sonnet) APROBADO, 774 pruebas en verde (2026-11-13).** Falta compilar (E-0038) y unir a `main` con el «sí» de Gregory.
     - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`.
 - **Semáforo:** verde.
-  - Bien: la conexión con la IA ya existe sin respuestas inventadas, con 710 pruebas de la app y 180 del motor en verde; ANBU 9, 7 y 10 y Kakashi la aprobaron y **Gregory la probó con éxito en la app** (2026-11-13).
-  - Falta: arreglar E-0044 y pasar la revisión doble con revisores nuevos antes de unir; la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+  - Bien: la conexión con la IA ya existe sin respuestas inventadas, con 774 pruebas de la app y 180 del motor en verde; ANBU 9, 7 y 10, Kakashi y la revisión doble (3.ª ronda) la aprobaron y **Gregory la probó con éxito en la app** (2026-11-13).
+  - Falta: compilar y unir la rama a `main` (con el «sí» de Gregory); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando del cliente:**
   - el contenido de **2 videos nuevos** que pidió el cliente (2026-11-13; van primero en cuanto lleguen);
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
@@ -54,6 +54,8 @@ _Última actualización: 2026-11-13 12:45 · por: cierre de sesión (Claude Code
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-13, 11:20–12:09 y 12:50–13:00 (Claude Code, Opus 5.5; corte a las 12:09 porque el editor reinició el complemento, sin pérdida de trabajo). Agentes: ANBU 4 escribió las pruebas; revisión doble 3.ª ronda con revisores nuevos: B (Sonnet) APROBADO y A (Opus) APROBADO (relanzado tras el corte). Diario: `docs/bitacora/sesiones/2026-11-13-1120.md`.
+  - E-0044 (aviso fijo al fallar el guardado de una clave, detalle saneado a la consola) y E-0045 (los avisos de las claves llegan a Ajustes sin nombre técnico delante), resueltos: 774 pruebas de la app.
 - 2026-11-13, 09:53–12:45 (Claude Code, Opus 5.5). Agentes: ANBU 9 APROBADO; ANBU 7 APROBADO (con avisos, arreglados); ANBU 10 DEVUELTO (1 medio) y APROBADO; Kakashi APROBADO (guardar en la rama); revisión doble: 1.ª ronda A DEVUELTO (1 medio) y B APROBADO; 2.ª ronda A APROBADO y B DEVUELTO (1 medio, E-0044); ANBU 4 escribió 116 pruebas en 4 vueltas.
   - Conexión con la IA, 2.ª a 4.ª vuelta, y sección «IA» de Ajustes (D-0053, D-0054): 710 pruebas de la app.
   - **Prueba real de Gregory: «Funciona. Respondió NVIDIA (modelo mistralai/mistral-large-4-1t-a52b) en 51,1 s.»**
@@ -75,10 +77,7 @@ _Última actualización: 2026-11-13 12:45 · por: cierre de sesión (Claude Code
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-1. **E-0044 y unir la conexión con la IA (primer paso, D-0055).** En la rama `trabajo/2026-11-13-0835`:
-   - en `secrets:set` (`apps/desktop/src/main/index.ts`), los errores que no son de validación se cambian por un mensaje fijo en español y el detalle va a la consola con `sanear`;
-   - prueba de ANBU 4 primero, que fuerce un fallo de escritura y compruebe que el aviso no lleva la ruta;
-   - revisión doble con **revisores nuevos** (uno Opus, otro Sonnet; `santa-method`); si los dos aprueban, compilar (E-0038) y unir a `main` con el «sí» de Gregory. Si vuelve a devolverse, se sube a Gregory (tope de dos devoluciones).
+1. **Unir la conexión con la IA (primer paso, D-0055).** E-0044 y E-0045 arreglados y revisión doble aprobada por los dos revisores (2026-11-13). Queda: compilar (E-0038) y unir la rama `trabajo/2026-11-13-0835` a `main` con el «sí» de Gregory. Los textos menores B1 y B2 de la revisión (nombres de archivo internos en dos avisos) pueden ir en una tarea pequeña aparte, sin frenar la unión.
 2. **Los 2 videos nuevos del cliente** (carril B, skill `producir-video-prueba`), en cuanto Gregory tenga el contenido.
 3. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
 4. **Fase 2, después de la conexión:** leer el PDF (texto con herramientas, la IA solo interpreta), clasificar clips (visión), guion; quitar los datos de Japón de `pipeline/` y de los `prompts/*.md`; probar con otro tour y la prueba final con Claude.
@@ -106,8 +105,7 @@ _Última actualización: 2026-11-13 12:45 · por: cierre de sesión (Claude Code
 ## Riesgos y errores abiertos
 - E-0015 (fases 1 y 2): falta toda la IA real.
 - La fase 2 de la app sigue fijada a Japón P1 en `src/main/pipeline/` y en los `src/main/ai/prompts/*.md`; se rehacen en la fase 2 (los `.ts` de `ai/` ya no tienen datos de Japón en la rama de hoy).
-- E-0044 (abierto): en la rama `trabajo/2026-11-13-0835`, si falla guardar una clave el aviso puede mostrar la ruta con el usuario de Windows; frena la unión a `main`.
-- La conexión con la IA: pendientes bajos anotados en `docs/bitacora/sesiones/2026-11-13-0953.md`. **Antes de la etapa de clasificar debe existir el archivo de registro de la IA** (B5 de ANBU 10): hoy la causa técnica solo va a la consola y a un registro en memoria.
+- La conexión con la IA: pendientes bajos anotados en `docs/bitacora/sesiones/2026-11-13-0953.md` y `docs/bitacora/sesiones/2026-11-13-1120.md`. **Antes de la etapa de clasificar debe existir el archivo de registro de la IA** (B5 de ANBU 10): hoy la causa técnica solo va a la consola y a un registro en memoria.
 - E-0027: fallo suelto sin reproducir en `test_marca.py`.
 - D-0048: Electron 33 y Vite 5 tienen 5 avisos de seguridad (3 altos). Son de desarrollo; no se entrega la app hasta subirlos.
 - La pieza nativa de rollup ya desapareció tres veces (E-0030, E-0036 y E-0038; las dos últimas a las 14:20); lo probable es un análisis programado del antivirus. Se repone con `npm ci`; falta revisarlo con Gregory.
@@ -116,7 +114,7 @@ _Última actualización: 2026-11-13 12:45 · por: cierre de sesión (Claude Code
 
 ## Pruebas
 - `pytest engine/tests`: 180 en verde (2026-11-13), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
-- `node --test` (`apps/desktop`): 368 en verde en `main`; 710 en verde, 0 saltadas, en la rama `trabajo/2026-11-13-0835` (2026-11-13, cierre; 342 de la conexión con la IA y Ajustes).
+- `node --test` (`apps/desktop`): 368 en verde en `main`; 774 en verde, 0 saltadas, en la rama `trabajo/2026-11-13-0835` (2026-11-13, 3.ª revisión doble; corrido por los dos revisores).
 - `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-13, tras `npm ci` por E-0038).
 - **Hecha (2026-11-13):** la prueba real de la conexión con NVIDIA, por Gregory en Ajustes: bien, 51,1 s.
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.

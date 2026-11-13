@@ -17,7 +17,6 @@ _Causas que se han repetido 2 o más veces._
 ## Errores abiertos
 
 - E-0015 · fases 1 y 2 de la app marcadas como terminadas sin estarlo (render que falla, IA simulada, datos de Japón en el código)
-- E-0044 · al fallar el guardado de una clave, el aviso puede mostrar la ruta con el usuario de Windows (rama `trabajo/2026-11-13-0835`, sin unir)
 
 - E-0001 · errores de la locutora en las voces del cliente
 - E-0002 · licencias de fuentes sin confirmar (Uni Neue y Mistical Spring)
@@ -28,12 +27,18 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0045 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0046 -->
 
-### E-0044 · 2026-11-13 · abierto
+### E-0045 · 2026-11-13 · resuelto
+- **Síntoma**: la revisión doble (revisor A, Opus) devolvió el arreglo de E-0044: los avisos de validación de las claves («La clave está vacía…») llegaban a Ajustes como «ErrorClaveParaPersona: La clave está vacía…». En `main` salían limpios: el propio arreglo trajo el retroceso.
+- **Causa raíz**: Electron manda a la ventana `nombre: mensaje` del error; a la clase nueva se le dio nombre propio y el filtro de `src/shared/mensajes.ts` solo quitaba nombres que terminan en «Error» (`\w*Error: `). Las 29 pruebas de E-0044 miraban el tipo y el texto del error, no cómo llega a la pantalla.
+- **Arreglo**: pruebas primero de ANBU 4 (`tests/mensajesM1.test.ts`, 35, que arman el texto como Electron para cada aviso y para cada tipo de `ErrorIA`); la clase queda sin nombre propio y el filtro quita cualquier nombre con «Error» tras el prefijo de Electron (también protege `ErrorIA` para cuando la cola use la IA). 774 pruebas en verde.
+- **Lección**: una prueba de lo que ve la persona se hace con el texto tal como llega a la pantalla (pasando por Electron y el filtro), no con el error en el proceso principal.
+
+### E-0044 · 2026-11-13 · resuelto
 - **Síntoma**: la revisión doble (2.ª ronda, revisor B con Sonnet) devolvió la rama `trabajo/2026-11-13-0835`: si guardar una clave falla (antivirus, OneDrive, permisos), el aviso en Ajustes puede mostrar la ruta de la caja fuerte con el nombre del usuario de Windows (`EPERM … C:\Users\<nombre>\…\secrets.enc.tmp`).
 - **Causa raíz**: `secrets:set` (`src/main/index.ts`) deja pasar a la ventana el error del sistema que relanza `escribirAtomico`; `mensajeParaPersona` solo quita el prefijo de Electron. ANBU 9 lo había visto por la mañana y lo dejó como bajo («la pantalla del propio usuario»); la regla «nunca rutas a la ventana» no tiene esa excepción.
-- **Arreglo (pendiente, primer paso de la próxima sesión)**: en `secrets:set`, los errores que no son de validación se cambian por un mensaje fijo en español y el detalle va a la consola con `sanear`; prueba de ANBU 4 que fuerce un fallo de escritura; revisión doble con revisores nuevos.
+- **Arreglo (2026-11-13, sesión de las 11:24, commit `b1cda1c`)**: `guardarClaveDesdeVentana` en `src/main/project/secrets.ts`: solo los avisos propios (`ErrorClaveParaPersona`) pasan a la ventana; cualquier otro error se cambia por `MENSAJE_FALLO_GUARDAR_CLAVE` y su detalle va a la consola pasado por `sanear`. Pruebas primero de ANBU 4 (`tests/secretsE0044.test.ts`, 29, con fallos de escritura reales) y la prueba vieja de NVIDIA adaptada con tres sabotajes en rojo. La revisión doble destapó un retroceso del propio arreglo (E-0045).
 - **Lección**: un aviso «bajo» que choca con una regla escrita («nunca rutas») no se deja para después: o se arregla o se anota como excepción con el «sí» de Gregory.
 
 ### E-0043 · 2026-11-13 · resuelto
