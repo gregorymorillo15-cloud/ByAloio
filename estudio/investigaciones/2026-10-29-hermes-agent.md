@@ -37,14 +37,16 @@ Ego se construye; no se reemplaza por Hermes. Ego no debe tener **nada que envid
 | Puntos de restauración y deshacer | No estaba | v3, para agentes que cambian archivos. |
 | Archivo de personalidad (`SOUL.md`) y archivos de contexto | Especialidades de Ego (pendiente) | v1: la personalidad de Ego (Sukuna) y sus reglas en un archivo propio. |
 | Compresión de conversaciones largas | No estaba | v1: para que las charlas largas por Telegram no se vuelvan caras. |
-| Mostrar caracteres escondidos en lo que se aprueba (Hermes v0.22.6) | No estaba | **Propuesta, por aprobar:** v1, antes de que Gregory apruebe algo desde Telegram se le muestra tal cual, sin caracteres invisibles ni relleno (`agent/redact.py`). Nota del 2026-11-03. |
+| Mostrar caracteres escondidos en lo que se aprueba (Hermes v0.22.6) | No estaba | **Propuesta, por aprobar:** v1, antes de que Gregory apruebe algo desde Telegram se le muestra tal cual, sin caracteres invisibles ni relleno (`agent/redact.py`). Nota del 2026-11-03. Desde el 14-nov vive en `agent/redact_approval_display.py`. |
+| Tapar llaves y contraseñas en todo lo que se muestra o se manda a la IA (Hermes v0.23.1) | Parcial (bóveda de llaves) | **Propuesta, por aprobar:** v1, Ego tapa llaves, contraseñas y archivos de credenciales en sus resúmenes, en Telegram y en lo que manda a la IA (`agent/redact_*.py`, v0.23.1 o posterior). Nota del 2026-11-16. |
+| Resumir conservando lo «sin verificar» (Hermes v0.23.0) | No estaba | **Propuesta, por aprobar:** v1, al comprimir una conversación larga lo no comprobado sigue marcado como tal (`agent/context_compressor_prompt_rules.py`). Nota del 2026-11-16. |
 
 **Lo que no se trae, por la regla de «privado y controlado»:** terminal libre, manejar la computadora, navegador con tus sesiones y ejecutar código para Ego (lo hacen los agentes de Construcción con Claude Code, con sus propias reglas); las plataformas de mensajería que no usamos (chinas, Discord, Slack); y los extras de juego (mascotas, temas, Spotify).
 
 ## Cómo se vigila Hermes
 - **Cada quince días (días 1 y 15 de cada mes; antes, cada lunes; cambio del 2026-11-03), una tarea programada** revisa los cambios de Hermes desde la última vez, sus versiones y sus fallos de seguridad nuevos, y deja una nota en `estudio/vigilancia/hermes/` con qué hay de nuevo y qué le conviene a Ego. Solo lee: no instala ni ejecuta nada.
 - **Cada mes, Kite** (Investigador, Estudio y método) revisa esas notas, igual que con ECC (D-0074), y propone qué se suma al plan de Ego. Gregory aprueba.
-- Última revisión: `088f657e` (29-oct-2026).
+- Última revisión: `088f657e` (29-oct-2026). Vigilancia al día: ver `estudio/vigilancia/hermes/ULTIMA-REVISION`.
 
 ## Qué cambia en el plan
 - `docs/especificacion/ego-v1.md` gana: notas de voz, búsqueda en conversaciones pasadas, compresión de conversaciones, bóveda de llaves y archivo de personalidad. Se ajusta en la etapa cero, antes de programar (D-0048).
