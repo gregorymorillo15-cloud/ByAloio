@@ -28,7 +28,28 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0050 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0053 -->
+
+### E-0052 · 2026-11-19 · resuelto
+- **Síntoma**: tras escribir `cambios.ts` y `guardarPlan.ts`, sus pruebas no cargaban: «Invalid regular expression: missing /».
+- **Contexto**: paso 8, segunda vuelta; el patrón de caracteres prohibidos incluía los separadores de línea de Unicode (U+2028 y U+2029).
+- **Causa raíz**: los separadores quedaron escritos como caracteres reales y no como `\u2028` y `\u2029`; dentro de un patrón de JavaScript un separador de línea corta la línea. Reemplazarlos desde la terminal tampoco sirvió, porque las barras de la orden se perdían por el camino.
+- **Arreglo**: se reescribió la línea con un pequeño programa que arma la barra por su código; se comprobó byte a byte y las pruebas pasaron.
+- **Lección**: los caracteres invisibles o de salto se escriben siempre con su código (`\u2028`), nunca tal cual; y después de cambiar un patrón, comprobar el archivo byte a byte.
+
+### E-0051 · 2026-11-18 · resuelto (con el modo automático apagado)
+- **Síntoma**: los agentes (Kakashi, ANBU 4, 7, 9 y 10) no arrancaban: «el modo automático no dio veredicto porque un gancho cambió la llamada».
+- **Contexto**: paso 8; pasó el 2026-11-18 y otra vez el 2026-11-19, siempre con el modo automático encendido.
+- **Causa raíz**: el complemento Context Mode añade sus instrucciones a cada llamada de un agente después de que el modo automático la revisa; como lo revisado ya no es lo que se ejecuta, no la deja pasar.
+- **Arreglo**: modo automático apagado (Shift+Tab). Con los permisos abiertos de D-0059 no hay preguntas y los agentes arrancan. Context Mode se queda (Gregory, 2026-11-19).
+- **Lección**: si los agentes no arrancan con ese mensaje, apagar el modo automático; no reintentar la misma llamada más de una vez.
+
+### E-0050 · 2026-11-18 · resuelto
+- **Síntoma**: `leerEdl` devolvía el plan con los campos en otro orden (los desconocidos al final; por ejemplo `_comment` y el `tour`).
+- **Contexto**: paso 8; al guardar, el plan se habría reordenado entero, contra D-0046. Venía del paso 7.
+- **Causa raíz**: zod devuelve los campos conocidos primero aunque el esquema solo valide.
+- **Arreglo**: `leerEdl` hace su propia copia, valida esa copia y la devuelve tal cual (desde el 2026-11-19 también contra objetos que cambian al leerlos); con pruebas.
+- **Lección**: una biblioteca de validación puede cambiar lo que devuelve aunque no transforme nada; comprobar el orden cuando importa.
 
 ### E-0049 · 2026-11-13 · abierto
 - **Síntoma**: en el borrador de Europa Soñada la franja del estado 2 «SALIDAS DESDE: SANTO DOMINGO Y NEW YORK» no cabía y se cortaba por los dos lados.

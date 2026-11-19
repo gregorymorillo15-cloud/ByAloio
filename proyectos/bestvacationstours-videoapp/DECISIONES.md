@@ -389,3 +389,21 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   4. Kusadasi sin toma en Turquía: la frase va sobre el grupo en el mercado, no sobre un mar de otro sitio.
   5. Si la voz no dice la fecha, `fecha_en` va ~1,5 s después de que vuelve el header (Turquía) o en la palabra del precio (Europa).
 - **Consecuencias**: Turquía v1 terminada (`pruebas/turquia-iconica-p2-v1/`). Europa Soñada v1 en borrador a falta de 3 tomas de Envato (Heidelberg, Titlis y Niza).
+
+### D-0058 · 2026-11-18 · Reglas de los cambios de la asesora (paso 8)
+- **Contexto**: la revisión de la primera vuelta del paso 8 dejó cuatro preguntas que solo podía decidir Gregory.
+- **Decisión** (Gregory, 2026-11-18; las cuatro recomendadas):
+  1. Quitar una toma cuyo corte lleva un destello o un barrido **se rechaza** y se explica por qué (el efecto no se borra solo).
+  2. En la Plantilla 1, **el precio y las fechas son obligatorios**; la nota del precio puede quedar vacía.
+  3. El precio tiene que verse **al menos 2 s**.
+  4. En una Plantilla 2 sin precio, moverlo **se rechaza** con «Este video no muestra precio».
+- **Consecuencias**: construido en la segunda vuelta (`da3ca58`), con pruebas y sabotajes. La tercera vuelta extiende la 4 a cambiar el precio o las fechas de un video que no los muestra.
+
+### D-0059 · 2026-11-19 · Permisos abiertos, modo automático apagado y lo que el cliente no pide no se toca
+- **Contexto**: Gregory tenía que aprobar cada paso («no quiero tener que estar diciendo que sí a cada rato»), y con el modo automático los agentes no arrancaban (E-0051).
+- **Decisión** (Gregory, 2026-11-19):
+  1. «Autorizo todo»: permisos abiertos en `.claude/settings.local.json` (personal, fuera de git). Siguen preguntando solo `git push --force`, `git push origin main` y `git reset --hard`. Siguen en pie sus reglas: instalar algo nuevo (regla de oro) y unir a `main` piden su «sí».
+  2. Context Mode se queda; se apaga el modo automático, que con los permisos abiertos ya no ahorra preguntas.
+  3. Los destellos de Japón P2 (3 escritos más 3 automáticos del motor) no se tocan mientras el cliente no pida cambios en ese video.
+- **Alternativas**: quitar Context Mode (los agentes funcionarían con el modo automático, pero se pierde el ahorro de memoria y hay que cambiar su regla global). Se descartó por recomendación de Claude.
+- **Consecuencias**: los agentes arrancan sin preguntas; la sesión avanza sin pedir aprobación en los pasos intermedios.

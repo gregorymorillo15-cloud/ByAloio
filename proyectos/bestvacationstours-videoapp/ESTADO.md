@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-13 17:20 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -22,10 +22,10 @@ _Última actualización: 2026-11-13 17:20 · por: cierre de sesión (Claude Code
       Falta:
       - la P3, que espera los clips de Cristian.
     - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida y **unida a `main` el 2026-11-13** (rama `trabajo/2026-11-13-0835`, con el «sí» de Gregory y Kakashi APROBADO). Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces (la 2.ª por E-0044). **E-0044 y E-0045 arreglados (`b1cda1c`, `a42694a`) y 3.ª revisión doble con revisores nuevos: A (Opus) y B (Sonnet) APROBADO, 774 pruebas en verde (2026-11-13).** Compila (código 0) y Kakashi APROBADO para unir.
-    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`. **Paso 8 (los cambios de la asesora) en curso** (D-0056): hecho el historial de deshacer y rehacer (8 pruebas); faltan `cambios.ts` y `guardarPlan.ts`.
+    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`. **Paso 8 (los cambios de la asesora) en la tercera vuelta** (rama `trabajo/2026-11-16-1146`, sin unir): hechos el historial, `cambios.ts` y `guardarPlan.ts` con la segunda vuelta (927 pruebas, 26 sabotajes detectados); ANBU 7 APROBADO con avisos, ANBU 9 y ANBU 10 DEVUELTO (lista en el diseño del paso 8, «Tercera vuelta»).
 - **Semáforo:** verde.
-  - Bien: la conexión con la IA ya existe sin respuestas inventadas, con 782 pruebas de la app y 180 del motor en verde; ANBU 9, 7 y 10, Kakashi y la revisión doble (3.ª ronda) la aprobaron y **Gregory la probó con éxito en la app** (2026-11-13); unida a `main` el mismo día (D-0056).
-  - Falta: terminar Europa Soñada (3 tomas de Envato); terminar el paso 8 de la interfaz; la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+  - Bien: la conexión con la IA en `main` y probada por Gregory; el paso 8 tiene construidos los cambios de la asesora y el guardado, con 927 pruebas de la app y 182 del motor en verde (2026-11-19).
+  - Falta: la tercera vuelta del paso 8 y unirlo a `main`; terminar Europa Soñada (3 tomas de Envato); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando de Gregory:** 3 tomas de Envato para Europa Soñada (Heidelberg, Titlis y Niza; enlaces en `docs/bitacora/sesiones/2026-11-13-1520.md`).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
@@ -54,6 +54,10 @@ _Última actualización: 2026-11-13 17:20 · por: cierre de sesión (Claude Code
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-18 14:05 a 2026-11-19 11:55 (Claude Code, Opus 5.5). Agentes: ANBU 4 escribió las pruebas de la segunda vuelta; ANBU 7 APROBADO con avisos; ANBU 9 DEVUELTO (3 medios); ANBU 10 DEVUELTO (4 medios); en la primera vuelta ANBU 9, 7 y 10 revisaron y ANBU 4 auditó las pruebas; Kakashi, pendiente. Diarios: `docs/bitacora/sesiones/2026-11-18-1405.md` y `2026-11-19-0900.md`.
+  - Paso 8, partes 2 y 3: `cambios.ts` (cambiar, cortar y quitar tomas; datos del tour; precio; música) y `guardarPlan.ts` (solo en `work/edl.json`, sin enlaces, con copia de lo que hizo la app), en dos vueltas. Planes cambiados por la app que el motor valida.
+  - D-0058 (4 reglas de Gregory para los cambios) y D-0059 (permisos abiertos, modo automático apagado, los destellos de Japón no se tocan sin pedido del cliente).
+  - E-0050 (`leerEdl` reordenaba los campos), E-0051 (agentes bloqueados por Context Mode con el modo automático) y E-0052 (separadores de línea escritos tal cual), resueltos.
 - 2026-11-13, 15:20–17:20 (Claude Code, Opus 5.5). Agentes: ninguno. Diario: `docs/bitacora/sesiones/2026-11-13-1520.md`.
   - **Turquía Icónica P2 v1** (`pruebas/turquia-iconica-p2-v1/`, 57 s): 28 tomas del cliente y 4 de Envato; Gregory: «bien, procede con el otro video».
   - Sello nuevo `turquia` (Miskan, licencia solo personal) en `template.json` y `fonts/`.
@@ -84,7 +88,7 @@ _Última actualización: 2026-11-13 17:20 · por: cierre de sesión (Claude Code
 
 ## Próximos pasos
 0. **Terminar Europa Soñada** (va primero, es del cliente): cuando Gregory baje de Envato Heidelberg, Titlis y Niza (pueden estar en Descargas), cambiar las 3 PROVISIONALES de `pruebas/europa-sonada-p2-v1/work/edl.json`, volver a renderizar con `tools/recetas/p2_render.py` (el Louvre ya está a x = 0,92) y revisar la hoja de control con el header en estado 1 y 2.
-1. **Interfaz, paso 8 (los cambios de la asesora), en curso** (ya en `main`) (Gregory eligió seguir el plan de la interfaz, 2026-11-13). Hecho: el historial de deshacer y rehacer (`src/shared/edl/historial.ts`, 8 pruebas; 782 en total). Falta, en orden: `src/shared/edl/cambios.ts` (cambiar, cortar y quitar tomas; precio, fechas y textos; música; con las reglas como pruebas), `src/main/carpeta/guardarPlan.ts` (escritura atómica solo en `Videos/<video>/work/` y copia `edl.creado-por-la-app.json`), ANBU 9 y Kakashi. Decidir en ese paso lo que pide D-0046 (orden de los campos al guardar y avisos hacia la ventana). Después, pasos 9 a 12.
+1. **Interfaz, paso 8, tercera vuelta** (rama `trabajo/2026-11-16-1146`): la lista está en `docs/planes/2026-11-16-paso8-cambios.md`, «Tercera vuelta (pendiente, 2026-11-19)». Lo principal: al guardar, el plan solo puede diferir del disco en lo que cambia el panel, con las mismas reglas de textos y archivos; clips cortos toma por toma; la entrada de la fecha protegida aunque no haya precio; datos que el video no muestra se rechazan. Pruebas primero (ANBU 4), ANBU 9 y ANBU 10 otra vez, Kakashi y unir a `main` con el «sí» de Gregory. Después, pasos 9 a 12.
 2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
 3. **Formatos para Meta** (4:5, 1:1 y cortos) de Turquía y Europa Soñada, si Gregory los pide; y E-0049 (que el motor mida el ancho de las franjas).
 4. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
@@ -124,8 +128,8 @@ _Última actualización: 2026-11-13 17:20 · por: cierre de sesión (Claude Code
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
-- `pytest engine/tests`: 180 en verde (2026-11-13, cierre de las 17:20, con el sello `turquia` nuevo), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
-- `node --test` (`apps/desktop`): 782 en verde, 0 saltadas (2026-11-13, cierres de las 13:45 y 17:20; 774 al unir la conexión con la IA, más 8 del historial del paso 8).
+- `pytest engine/tests`: 182 en verde (2026-11-19, con `test_planes_de_la_app.py`: los planes cambiados por la app pasan los modelos del motor), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
+- `node --test` (`apps/desktop`): 927 en verde, 0 saltadas (2026-11-19, rama del paso 8; 782 en `main`). 26 sabotajes del paso 8 detectados.
 - `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-13, tras `npm ci` por E-0038).
 - **Hecha (2026-11-13):** la prueba real de la conexión con NVIDIA, por Gregory en Ajustes: bien, 51,1 s.
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.
