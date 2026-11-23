@@ -21,7 +21,7 @@
 ## Verificación (resultado real)
 - Pruebas: `npm test` (app) 1059 de 1059 en verde, 0 saltadas; `pytest engine/tests` 261 en verde. Antes del arreglo fallaban 76 del motor y 19 de la app, las nuevas o ajustadas.
 - Revisión de código / tipos: `npm run typecheck` código 0; `formatoNuevo.mjs` sin avisos (tras formatear `guardarPlan5.test.ts`); `ruff check engine` sin avisos; `npm run build` código 0. mypy, sin instalar.
-- **Agentes:** ANBU 9: DEVUELTO (cuarta vuelta: 2 medios y 12 bajos); ANBU 10: DEVUELTO (cuarta vuelta: 2 medios y 10 bajos); ANBU 4: escribió las pruebas de la quinta vuelta (motor y app); ANBU 5: APROBADO con avisos (motor, quinta vuelta); ANBU 9: APROBADO (quinta vuelta, 4 bajos); ANBU 10: APROBADO (quinta vuelta, 8 bajos); Kakashi: DEVUELTO (solo documentación)
+- **Agentes:** ANBU 9: DEVUELTO (cuarta vuelta: 2 medios y 12 bajos); ANBU 10: DEVUELTO (cuarta vuelta: 2 medios y 10 bajos); ANBU 4: escribió las pruebas de la quinta vuelta (motor y app); ANBU 5: APROBADO con avisos (motor, quinta vuelta); ANBU 9: APROBADO (quinta vuelta, 4 bajos); ANBU 10: APROBADO (quinta vuelta, 8 bajos); Kakashi: DEVUELTO (solo documentación) y APROBADO (unir a `main`)
 
 ## Errores
 - E-0053 otra vez: los seis agentes de la sesión se rechazaron la primera vez con el modo automático encendido; arrancaron al repetir la llamada una vez.
@@ -34,7 +34,7 @@
 - Contestó «okey» al objetivo sin contestar las preguntas pendientes: un «okey» no responde a las decisiones; se vuelven a preguntar aparte.
 
 ## Pendiente para la próxima sesión
-- Si no se unió hoy: visto bueno final de Kakashi y unir el paso 8 a `main` con el «sí» de Gregory.
+- El paso 8 quedó unido a `main` (`bb69993`) y subido, con el «sí» de Gregory. Queda en GitHub la rama `trabajo/2026-11-16-1146`, ya unida: borrarla si Gregory quiere (el modo automático no lo dejó).
 - Paso 9: empezar por la lista «Para el paso 9» de `docs/planes/2026-11-16-paso8-cambios.md`.
 - Preguntar a Gregory si el panel avisa de que las salidas no se ven con segunda franja (ANBU 10 B6).
 
