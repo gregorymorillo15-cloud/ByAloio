@@ -407,3 +407,17 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   3. Los destellos de Japón P2 (3 escritos más 3 automáticos del motor) no se tocan mientras el cliente no pida cambios en ese video.
 - **Alternativas**: quitar Context Mode (los agentes funcionarían con el modo automático, pero se pierde el ahorro de memoria y hay que cambiar su regla global). Se descartó por recomendación de Claude.
 - **Consecuencias**: los agentes arrancan sin preguntas; la sesión avanza sin pedir aprobación en los pasos intermedios.
+
+### D-0060 · 2026-11-20 · Europa Soñada queda parada
+- **Contexto**: Europa Soñada P2 v1 quedó en borrador el 2026-11-13 a falta de 3 tomas de Envato (Heidelberg, Titlis y Niza), y era el primer punto de los próximos pasos.
+- **Decisión** (Gregory, 2026-11-20): «olvida Europa Soñada; si el cliente no pide arreglos, no hay». No se buscan ni se cambian las 3 tomas provisionales mientras el cliente no pida cambios en ese video.
+- **Consecuencias**: sale de los próximos pasos y de lo que se espera de Gregory. Se sigue con la tercera vuelta del paso 8.
+
+### D-0061 · 2026-11-20 · Paso 8, cuarta vuelta: lo que decidió Claude (a confirmar por Gregory)
+- **Contexto**: ANBU 9 y ANBU 10 devolvieron la tercera vuelta; quedaban tres casos sin regla.
+- **Decisión** (Claude, recomendada; Gregory puede cambiarla):
+  1. Cambiar las ciudades de salida se rechaza si en el plan como queda hay segunda franja propia, también si la franja se pone en el mismo cambio. Mandar las salidas sin tocarlas sigue valiendo. Se dividió la prueba vieja de `edlCambios2` que lo aceptaba.
+  2. El largo de los textos del tour se mide tal como llegan (con los espacios de los bordes): miles de espacios se rechazan. Se ajustó la prueba vieja T12.
+  3. Cortar una toma cuyo clip ya era demasiado corto se rechaza con un mensaje claro (ANBU 10 B1): es el precio de mirar los clips toma por toma.
+  4. Riesgo aceptado (ANBU 9 E de la segunda vuelta): `guardarPlan` lee el plan del disco por su ruta, no del archivo ya revisado.
+- **Consecuencias**: construido en la cuarta vuelta del paso 8, con pruebas.

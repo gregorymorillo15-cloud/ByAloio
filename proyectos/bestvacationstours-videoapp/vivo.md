@@ -1,7 +1,7 @@
 # bestvacationstours-videoapp · estado en vivo
 
-- **Último aviso:** 2026-11-19 11:50 -0400
+- **Último aviso:** 2026-11-23 09:22 -0400
 - **Rama de trabajo:** trabajo/2026-11-16-1146
-- **Último cambio:** c4473e1 · Cierre 2026-11-19: bitácora del paso 8 (segunda vuelta) y lista de la tercera · 2026-11-19 11:49
-- **Cambios guardados que se estaban subiendo:** ?
-- **Ramas en GitHub sin unir a main:** ninguna
+- **Último cambio:** c5091c8 · cierre de sesión 2026-11-23 · 2026-11-23 09:21
+- **Cambios guardados que se estaban subiendo:** 5
+- **Ramas en GitHub sin unir a main:** trabajo/2026-11-16-1146 

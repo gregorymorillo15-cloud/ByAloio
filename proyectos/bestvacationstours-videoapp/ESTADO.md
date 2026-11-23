@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-23 09:20 · por: cierre de sesión (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -8,7 +8,7 @@ _Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code
 - **Fase del ciclo ALOIO (0 a 8):** 6 · construcción con pruebas.
 - **Avance ponderado del plan (2026-11-10):** unos 38 %. Fase 0: 5/5; fase 1: 19,5/20; fase 2: 2,5/25; fase 3: 0/15; fase 4: 10/20; fase 5: 0,4/7; fase 6: 0,8/8.
 - **Fase del plan (`docs/PLAN.md`):**
-  - Carril B (videos de prueba): P1 v1.5 (Japón v4) y P2 v1.5 oficiales. Falta la P3 (B5). **Videos nuevos del cliente con la P2 (2026-11-13, D-0057):** Turquía Icónica v1 terminada; Europa Soñada v1 en borrador a falta de 3 tomas de Envato.
+  - Carril B (videos de prueba): P1 v1.5 (Japón v4) y P2 v1.5 oficiales. Falta la P3 (B5). **Videos nuevos del cliente con la P2 (2026-11-13, D-0057):** Turquía Icónica v1 terminada; Europa Soñada v1 en borrador, **parada mientras el cliente no pida arreglos (D-0060)**.
   - Carril A (la app): fase 0 terminada.
     - **Fase 1 (motor de render): ~98 %, solo falta la P3.** Hechos:
       - P1 y P2 iguales a las aprobadas (test golden);
@@ -22,11 +22,11 @@ _Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code
       Falta:
       - la P3, que espera los clips de Cristian.
     - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida y **unida a `main` el 2026-11-13** (rama `trabajo/2026-11-13-0835`, con el «sí» de Gregory y Kakashi APROBADO). Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces (la 2.ª por E-0044). **E-0044 y E-0045 arreglados (`b1cda1c`, `a42694a`) y 3.ª revisión doble con revisores nuevos: A (Opus) y B (Sonnet) APROBADO, 774 pruebas en verde (2026-11-13).** Compila (código 0) y Kakashi APROBADO para unir.
-    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`. **Paso 8 (los cambios de la asesora) en la tercera vuelta** (rama `trabajo/2026-11-16-1146`, sin unir): hechos el historial, `cambios.ts` y `guardarPlan.ts` con la segunda vuelta (927 pruebas, 26 sabotajes detectados); ANBU 7 APROBADO con avisos, ANBU 9 y ANBU 10 DEVUELTO (lista en el diseño del paso 8, «Tercera vuelta»).
+    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): cuarta vuelta construida, a falta de revisión** (rama `trabajo/2026-11-16-1146`, subida y sin unir). La tercera (`1a9cae7`) la devolvieron ANBU 9 y ANBU 10. La cuarta (`257ac86`) hace que el guardado aplique todas las reglas del panel, y el motor tiene una segunda barrera para los textos del tour. 1035 pruebas de la app y 241 del motor en verde. ANBU 5 APROBADO con avisos. ANBU 9 y ANBU 10 se cortaron por el límite de uso (E-0054) y hay que relanzarlos. Kakashi, pendiente.
 - **Semáforo:** verde.
-  - Bien: la conexión con la IA en `main` y probada por Gregory; el paso 8 tiene construidos los cambios de la asesora y el guardado, con 927 pruebas de la app y 182 del motor en verde (2026-11-19).
-  - Falta: la tercera vuelta del paso 8 y unirlo a `main`; terminar Europa Soñada (3 tomas de Envato); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
-- **Esperando de Gregory:** 3 tomas de Envato para Europa Soñada (Heidelberg, Titlis y Niza; enlaces en `docs/bitacora/sesiones/2026-11-13-1520.md`).
+  - Bien: el paso 8 tiene construidos los cambios de la asesora y un guardado que solo acepta lo que el panel sabe cambiar, con todas sus reglas; 1035 pruebas de la app y 241 del motor en verde (2026-11-23).
+  - Falta: la revisión de ANBU 9, ANBU 10 y Kakashi de la cuarta vuelta y unirla a `main`; la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+- **Esperando de Gregory:** su respuesta al criterio para cortar las vueltas de revisión y la confirmación de D-0061 (ver «Decisiones pendientes»).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
 - **Próximo cobro (solo clientes):** no aplica
@@ -54,6 +54,18 @@ _Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-20 12:30 a 15:30, cierre el 2026-11-23 (Claude Code, Opus 5.5). Agentes:
+  - ANBU 4 escribió las pruebas de la tercera y la cuarta vuelta;
+  - ANBU 9: DEVUELTO, tercera vuelta (1 alto, 4 medios y 5 bajos);
+  - ANBU 10: DEVUELTO, tercera vuelta (2 medios y 4 bajos);
+  - ANBU 5: APROBADO con avisos, barrera del motor (2 medios);
+  - ANBU 9 y ANBU 10, cuarta vuelta: cortados por el límite de uso (E-0054).
+
+  Diario: `docs/bitacora/sesiones/2026-11-20-1230.md`.
+  - D-0060: Europa Soñada queda parada.
+  - Paso 8, tercera y cuarta vuelta: el guardado solo acepta lo que el panel sabe cambiar y con sus mismas reglas. Cubre textos sin saltos ni invisibles, el momento del precio (`revisarMomentoPrecio`), las tomas de la asesora intactas, topes, licencias, cortes con destello, sello, fecha o precio, y errores en llano. Segunda barrera en el motor para los textos del tour.
+  - D-0061 (a confirmar por Gregory): las salidas con segunda franja, el largo medido con los espacios, B1 aceptado y el riesgo E aceptado.
+  - E-0053 (agentes rechazados la primera vez con el modo automático; subida a «Lecciones activas») y E-0054.
 - 2026-11-18 14:05 a 2026-11-19 11:55 (Claude Code, Opus 5.5). Agentes: ANBU 4 escribió las pruebas de la segunda vuelta; ANBU 7 APROBADO con avisos; ANBU 9 DEVUELTO (3 medios); ANBU 10 DEVUELTO (4 medios); en la primera vuelta ANBU 9, 7 y 10 revisaron y ANBU 4 auditó las pruebas; Kakashi, pendiente. Diarios: `docs/bitacora/sesiones/2026-11-18-1405.md` y `2026-11-19-0900.md`.
   - Paso 8, partes 2 y 3: `cambios.ts` (cambiar, cortar y quitar tomas; datos del tour; precio; música) y `guardarPlan.ts` (solo en `work/edl.json`, sin enlaces, con copia de lo que hizo la app), en dos vueltas. Planes cambiados por la app que el motor valida.
   - D-0058 (4 reglas de Gregory para los cambios) y D-0059 (permisos abiertos, modo automático apagado, los destellos de Japón no se tocan sin pedido del cliente).
@@ -87,8 +99,16 @@ _Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-0. **Terminar Europa Soñada** (va primero, es del cliente): cuando Gregory baje de Envato Heidelberg, Titlis y Niza (pueden estar en Descargas), cambiar las 3 PROVISIONALES de `pruebas/europa-sonada-p2-v1/work/edl.json`, volver a renderizar con `tools/recetas/p2_render.py` (el Louvre ya está a x = 0,92) y revisar la hoja de control con el header en estado 1 y 2.
-1. **Interfaz, paso 8, tercera vuelta** (rama `trabajo/2026-11-16-1146`): la lista está en `docs/planes/2026-11-16-paso8-cambios.md`, «Tercera vuelta (pendiente, 2026-11-19)». Lo principal: al guardar, el plan solo puede diferir del disco en lo que cambia el panel, con las mismas reglas de textos y archivos; clips cortos toma por toma; la entrada de la fecha protegida aunque no haya precio; datos que el video no muestra se rechazan. Pruebas primero (ANBU 4), ANBU 9 y ANBU 10 otra vez, Kakashi y unir a `main` con el «sí» de Gregory. Después, pasos 9 a 12.
+0. **Preguntar a Gregory:**
+   - si acepta el criterio para cortar las vueltas: solo abre otra vuelta un hallazgo alto o medio que toque el precio, los textos del video, la cara de la asesora o un archivo fuera de su carpeta; lo demás va al paso 9;
+   - si confirma D-0061.
+1. **Interfaz, paso 8, revisar la cuarta vuelta** (rama `trabajo/2026-11-16-1146`, `git diff 1a9cae7..257ac86`):
+   - relanzar ANBU 9 y ANBU 10 con el mismo encargo (está en el diario de la sesión);
+   - arreglar los dos medios de ANBU 5: revisar los textos al validar el plan al empezar el render, y la concordancia del mensaje;
+   - Kakashi, y unir a `main` con el «sí» de Gregory;
+   - después, pasos 9 a 12.
+
+   Si la sesión abre con el modo automático encendido, apagarlo (E-0053).
 2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
 3. **Formatos para Meta** (4:5, 1:1 y cortos) de Turquía y Europa Soñada, si Gregory los pide; y E-0049 (que el motor mida el ancho de las franjas).
 4. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
@@ -103,6 +123,10 @@ _Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
+- **Criterio para cortar las vueltas de revisión** (propuesto el 2026-11-20, sin respuesta).
+- **D-0061:**
+  - cambiar las ciudades de salida se rechaza si el sello lleva segunda franja propia;
+  - el largo de los textos cuenta los espacios de los bordes.
 - **Miskan (sello de Turquía):** licencia solo personal; comprar la comercial a Wildan Type antes de pautar, o elegir otra fuente (D-0057).
 - **Turquía:** confirmar «VIAJE GRUPAL 2027 - SEMANA SANTA» y si se busca toma de Kusadasi.
 - **Antivirus (E-0038):** revisar con Gregory el historial de amenazas de Seguridad de Windows a las 14:20 del 6 y del 11 de noviembre (dejado para más tarde, D-0053).
@@ -128,9 +152,9 @@ _Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
-- `pytest engine/tests`: 182 en verde (2026-11-19, con `test_planes_de_la_app.py`: los planes cambiados por la app pasan los modelos del motor), con las golden de P1 y P2, `test_recetas.py` (8) y `test_reserva_logo.py` (16).
-- `node --test` (`apps/desktop`): 927 en verde, 0 saltadas (2026-11-19, rama del paso 8; 782 en `main`). 26 sabotajes del paso 8 detectados.
-- `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-13, tras `npm ci` por E-0038).
+- `pytest engine/tests`: 241 en verde (2026-11-23, rama del paso 8), con las golden de P1 y P2, `test_planes_de_la_app.py`, `test_recetas.py` (8), `test_reserva_logo.py` (16) y `test_textos_tour_motor.py` (59, la barrera de los textos del tour).
+- `node --test` (`apps/desktop`): 1035 en verde, 0 saltadas (2026-11-23, rama del paso 8; 782 en `main`). Cada prueba nueva de la tercera y la cuarta vuelta lleva su sabotaje y se vio fallar antes del arreglo.
+- `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-23).
 - **Hecha (2026-11-13):** la prueba real de la conexión con NVIDIA, por Gregory en Ajustes: bien, 51,1 s.
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.
 - **Ojo:** las 2 pruebas de la fase 2 (`test_phase2_golden.py`) pasan pero no comprueban la IA (E-0015).
@@ -142,6 +166,8 @@ _Última actualización: 2026-11-19 11:55 · por: cierre de sesión (Claude Code
 - Referencias del test golden: `referencia/plantilla-1-v4/` y `referencia/plantilla-2-v1.5/japon/`
 
 ## Para el cerebro
+- **Lección para el método (2026-11-20, paso 8):** el guardado se diseñó primero como «comparar con el disco» y las reglas del panel se le fueron añadiendo vuelta a vuelta: cuatro vueltas, y en cada una ANBU 9 y ANBU 10 encontraron otra regla que faltaba (el precio, la cara de la asesora, un salto de línea que metía un subtítulo inventado). Toda puerta que recibe datos de la ventana se diseña desde el principio como «lista cerrada, con las mismas reglas que la pantalla».
+- **Para el método (2026-11-20):** Gregory preguntó «¿por qué tantas vueltas?». Proponer desde el principio un criterio de corte para las revisiones: qué gravedad abre otra vuelta y qué se anota para el paso siguiente.
 - **Lección para el método (2026-11-13, E-0048):** una toma «aprobada» en un video anterior no se reutiliza por su ficha o sus etiquetas; se mira su fotograma. La de «Cannes» de Monumentos v5 era solo mar y sol.
 - **Uso real de agentes (2026-11-13, tarde):** la revisión doble de `santa-method` (dos ANBU 9 nuevos, uno Opus y otro Sonnet, sin verse) encontró en dos rondas dos fallos que cinco revisiones anteriores dejaron pasar o rebajaron: la pausa del botón que se saltaba tras errores del servicio y una ruta con el usuario de Windows en un aviso (E-0044). En las dos rondas devolvió el modelo que no había devuelto en la otra: vale la pena en todo lo que toca claves.
 - **Lección para el método (2026-11-13, E-0040):** un diario que resume «5–10 bajos» pierde los hallazgos; los agentes no guardan memoria entre corridas. Toda lista de hallazgos que no se arregla en la sesión se copia entera al diario.

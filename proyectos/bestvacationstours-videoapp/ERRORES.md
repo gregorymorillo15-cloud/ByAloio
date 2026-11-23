@@ -13,6 +13,7 @@ _Causas que se han repetido 2 o más veces._
 - **Buscar footage «de banco» en lugar del estilo del cliente** (E-0008, rechazado dos veces). Siempre celular vertical, calle, gente y vivencias. El dron es el último recurso.
 - **Falta la pieza nativa de rollup en `node_modules`** (E-0030, E-0036 y E-0038; las dos últimas, a las 14:20). `npm run build` dice «Cannot find module @rollup/rollup-win32-x64-msvc» sin que nadie haya tocado esas piezas; lo probable es que el antivirus aparte el archivo `.node`. No se toca el código: `npm ci` con las mismas versiones del `package-lock.json` (D-0048) y volver a compilar. Antes de unir una rama, compilar siempre. Si pasa una tercera vez, revisar con Gregory si el antivirus lo pone en cuarentena.
 - **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026, E-0032, E-0036, E-0041 y E-0048). Una toma «aprobada» o con etiquetas del banco se mira en su fotograma antes de reutilizarla (E-0048). En un informe, mirar el código de salida del programa, no el del filtro que corta su salida (E-0036, E-0041). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
+- **Los agentes no arrancan con el modo automático encendido** (E-0051 el 18 y el 19, E-0053 el 20). Context Mode cambia la llamada después de que el modo automático la revisa. Al abrir sesión, apagar el modo automático (Shift+Tab); si está encendido, repetir la llamada una sola vez con el texto exacto que devuelve el rechazo.
 
 ## Errores abiertos
 
@@ -28,7 +29,21 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0053 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0055 -->
+
+### E-0054 · 2026-11-20 · resuelto a medias (se relanzan en la próxima sesión)
+- **Síntoma**: ANBU 9 y ANBU 10 se cortaron al empezar la revisión de la cuarta vuelta del paso 8, sin informe: «You've hit your 5-hour limit».
+- **Contexto**: tarde del 2026-11-20; la sesión había lanzado ya 8 agentes largos (pruebas y revisiones de la tercera y la cuarta vuelta). ANBU 5 sí terminó.
+- **Causa raíz**: el límite de uso de 5 horas de la cuenta; no es un fallo del código ni de los agentes.
+- **Arreglo**: la cuarta vuelta queda guardada y subida en la rama, sin unir a `main`; las dos revisiones se relanzan con el mismo encargo en la próxima sesión (está en el diario).
+- **Lección**: como E-0046, un agente cortado sin informe se relanza con el mismo encargo; no se da por revisado. En una sesión con muchas vueltas, lanzar las revisiones largas antes de que se acabe el tiempo de uso.
+
+### E-0053 · 2026-11-20 · resuelto (cada vez)
+- **Síntoma**: otra vez, como en E-0051, cada llamada a un agente se rechazaba la primera vez: «un gancho cambió la llamada después de que el modo automático la revisó».
+- **Contexto**: la sesión del 2026-11-20 arrancó con el modo automático encendido (E-0051 lo daba por apagado). Pasó con ANBU 4 (dos veces), ANBU 9, ANBU 10 y ANBU 5.
+- **Causa raíz**: la misma de E-0051 (Context Mode añade sus instrucciones a la llamada después de la revisión del modo automático), más que el modo automático volvió a estar encendido al abrir la sesión.
+- **Arreglo**: repetir una sola vez la llamada con el texto exacto que devuelve el rechazo (ya con las instrucciones de Context Mode); la segunda vez arranca. Si se rechaza otra vez, no se reintenta y se le dice a Gregory.
+- **Lección**: subida a «Lecciones activas» (tercera vez). Al abrir sesión, mirar si el modo automático está encendido.
 
 ### E-0052 · 2026-11-19 · resuelto
 - **Síntoma**: tras escribir `cambios.ts` y `guardarPlan.ts`, sus pruebas no cargaban: «Invalid regular expression: missing /».

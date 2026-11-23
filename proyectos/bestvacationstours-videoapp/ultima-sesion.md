@@ -1,63 +1,60 @@
-# Sesión 2026-11-19 (sigue la del 2026-11-18 14:05)
+# Sesión 2026-11-20 12:30 (cierre el 2026-11-23 09:20)
 
-- **Objetivo acordado con Gregory**: terminar la segunda vuelta del paso 8 (los cambios de la asesora y guardar el plan) con las
-  revisiones de los agentes; al terminar las revisiones, cerrar la sesión («cuando termine cierra la sesión»).
+- **Objetivo acordado con Gregory**: dejar Europa Soñada parada («si el cliente no pide arreglos, no hay») y seguir con la tercera vuelta del paso 8.
 - **Fase del plan**: fase 4 (interfaz), paso 8, partes 2 y 3 de 3. Rama `trabajo/2026-11-16-1146`.
-- **Duración aproximada**: mañana del 2026-11-19, hasta las 11:50.
+- **Duración aproximada**: 2026-11-20, de 12:30 a 15:30 (corte de los agentes por el límite de uso). Cierre pedido el 2026-11-23.
 
 ## Hecho
-- **Permisos (D-0059):** Gregory autorizó todo («no quiero tener que estar diciendo que sí a cada rato»). Permisos abiertos en
-  `.claude/settings.local.json` (archivo personal, fuera de git); siguen preguntando solo `git push --force`, `git push origin main` y
-  `git reset --hard`. Para que los agentes arranquen, el modo automático va apagado (E-0051); Context Mode se queda.
-- **Pruebas primero (ANBU 4):** 88 pruebas nuevas de la app y 2 del motor (`edlCambios2`, `guardarPlan2`, `planesDeMuestra`,
-  `engine/tests/test_planes_de_la_app.py`); 59 fallaban por lo que corrige el diseño (`991bec2`).
-- **Código de la segunda vuelta** (`da3ca58`), puntos 1 a 16 del diseño: datos del tour por plantilla; precio y fechas
-  obligatorios en la P1; textos sin separadores, invisibles ni marcas de subtítulo; enlace `https://`; `revisarNombreArchivo`
-  publicada; descripción nueva en `why`; clips más cortos que la toma; red de seguridad por tipo de problema; precio al menos 2 s y
-  regla 11 siempre; «Este video no muestra precio»; cortes del sello, la fecha y el precio protegidos al quitar; `seleccion`;
-  `leerEdl` copia y valida la copia; `escribirAtomico` borra el temporal y lo crea con `wx`; `guardarPlan` compara con el plan del
-  disco, revisa archivos nuevos y no muestra rutas.
-- **Planes de muestra:** dos planes cambiados por la app (P1 y P2, seis cambios cada uno) que el motor valida.
-- Gregory pidió el plan completo de la app; se le explicó (paso 8 de 12 de la fase 4 y las fases 1 a 7).
-- Gregory: los destellos de Japón P2 no se tocan mientras el cliente no pida cambios en ese video (D-0059).
+- **D-0060:** Europa Soñada queda parada mientras el cliente no pida arreglos.
+- **Tercera vuelta del paso 8** (pruebas de ANBU 4 primero; 30 fallaban antes del arreglo):
+  - `guardarPlan` solo acepta lo que sabe cambiar el panel (lista cerrada en `cambiosPermitidos.ts`) y aplica sus mismas reglas y `comprobarCambio` contra el disco;
+  - clips cortos y montaje con obturador mirados toma por toma; la fecha se protege aunque no haya precio; datos que el video no muestra; topes de 3600 s; mensajes sin palabras internas.
+- **ANBU 9 y ANBU 10 la devolvieron.** El panel quedaba bien; el guardado no. Lo más grave (ANBU 9 A, alto): un salto de línea en el borde de un dato del tour se colaba en los subtítulos del video.
+- **Cuarta vuelta** (pruebas de ANBU 4 primero; 44 de la app y 56 del motor fallaban antes del arreglo):
+  - textos revisados tal como llegan y, al guardar, ya recortados;
+  - `revisarMomentoPrecio` publicada y usada por `moverPrecio` y el guardado;
+  - tomas de la asesora idénticas y sin nada encima; el tipo solo pasa de foto a video;
+  - topes de entrada, encuadre e inicio de la canción; toma sin archivo; tope de lo que se ve;
+  - el origen se revisa si cambia el video; los cortes con destello, cambio del sello, fecha o precio se conservan;
+  - errores de programa en llano, con solo el código a la consola;
+  - **segunda barrera en el motor:** `revisar_textos_tour` para el render si un texto del tour trae saltos o marcas del ASS.
+- **D-0061:** decisiones de Claude, a confirmar por Gregory: las salidas con segunda franja, el largo medido con los espacios, B1 aceptado y el riesgo E aceptado.
+- Gregory preguntó por qué tantas vueltas. Se le explicó el ciclo y se le propuso un criterio para no alargarlo: solo abre otra vuelta un hallazgo alto o medio que toque el precio, los textos del video, la cara de la asesora o un archivo fuera de su carpeta. **No ha contestado todavía.**
+
+## Cambios guardados (commits)
+- `1a6f1dd` Paso 8, tercera vuelta: pruebas primero (ANBU 4)
+- `1a9cae7` Paso 8, tercera vuelta: lista cerrada al guardar y reglas del panel
+- `fe32f90` Paso 8, cuarta vuelta: pruebas primero (ANBU 4)
+- `257ac86` Paso 8, cuarta vuelta: el guardado aplica todas las reglas del panel
+- Cierre de sesión 2026-11-23 (bitácora)
 
 ## Verificación (resultado real)
-- App: `npm test` **927 en verde, 0 saltadas**. `npm run typecheck`: código 0. `npm run format`: sin avisos. `npm run build`: código 0.
-- Motor: `pytest engine/tests` **182 en verde** (180 + las 2 de los planes de muestra).
-- **Sabotajes: 26 de 26 detectados** (temporal con «w», sin comparar con el disco, sin revisar archivos nuevos, sin código en la
-  consola, nombre corto, `leerEdl` devolviendo el original, precio sin mínimo, sin regla 11, P2 sin precio, pieza sin ajustar al
-  fotograma, sello/fecha/precio en el corte, clips cortos, margen de un fotograma, voz sin imagen, kicker en la P1, precio P2 no
-  obligatorio, marcas de subtítulo, enlace sin https, nombres reservados, tramo que acaba en punto, why viejo, sin `seleccion`,
-  toma nueva nula).
-- No se renderizó ningún video.
-
-## Agentes
-- ANBU 4: escribió las pruebas de la segunda vuelta antes del código.
-- ANBU 7: **APROBADO con avisos** (3 medios, 12 bajos).
-- ANBU 9: **DEVUELTO** (3 medios: archivo de una toma «escena» sin revisar, textos del tour sin revisar al guardar, datos que el
-  panel no cambia se pueden cambiar; 2 bajos). Cerrados de verdad: temporal con enlace duro, errores con rutas, `leerEdl`, nombres.
-- ANBU 10: **DEVUELTO** (4 medios: clips cortos que se cuelan si otro desaparece, fecha sin precio al quitar una toma, guardar sin
-  las reglas del panel, datos que el video no muestra; 2 bajos). Cerrados: A1, A2, M1–M4.
-- Kakashi: no se llamó (va después de la tercera vuelta).
-- Lista completa de arreglos: `docs/planes/2026-11-16-paso8-cambios.md`, «Tercera vuelta (pendiente, 2026-11-19)».
+- **Pruebas (2026-11-23, al cerrar):**
+  - `npm test` (app): 1035 en verde, 0 saltadas;
+  - `pytest engine/tests`: 241 en verde;
+  - `ruff check engine`: sin avisos.
+- **Revisión de código / tipos:** `npm run typecheck` código 0; `npm run format` sin avisos; `npm run build` código 0. mypy, sin instalar.
+- **Agentes:** ANBU 4: escribió las pruebas de la tercera y la cuarta vuelta; ANBU 9: DEVUELTO (1 alto, 4 medios y 5 bajos; tercera vuelta); ANBU 10: DEVUELTO (2 medios y 4 bajos; tercera vuelta); ANBU 5: APROBADO con avisos (2 medios; barrera del motor, cuarta vuelta); ANBU 9 y ANBU 10 (cuarta vuelta): sin informe, cortados por el límite de uso (E-0054); Kakashi: pendiente.
 
 ## Errores
-- E-0050: `leerEdl` reordenaba los campos (del 2026-11-18, ya arreglado).
-- E-0051: los agentes no arrancan con el modo automático encendido porque Context Mode modifica la llamada.
-- E-0052: escribir los separadores de línea de Unicode tal cual en un patrón rompe el archivo.
+- E-0053 (los agentes rechazados la primera vez con el modo automático encendido; tercera vez, subida a «Lecciones activas»)
+- E-0054 (ANBU 9 y ANBU 10 cortados por el límite de uso de 5 horas)
 
 ## Decisiones
-- D-0058: las 4 decisiones de Gregory del 2026-11-18 (quitar con destello se rechaza; precio y fechas obligatorios en la P1; precio
-  al menos 2 s; P2 sin precio se avisa).
-- D-0059: permisos abiertos y modo automático apagado; Context Mode se queda; los destellos de Japón no se tocan sin pedido del cliente.
+- D-0060, D-0061
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- No quiere aprobar cada paso: autoriza todo el trabajo, salvo instalar algo nuevo y unir a `main`.
-- Quiere ver el plan completo de la app cuando pregunta «cómo sigue», no solo el paso actual.
-- Lo que el cliente no ha pedido no se toca (destellos de Japón).
+- Quiere entender por qué se repite un trabajo («¿por qué tantas vueltas?, ¿para qué?»): hay que explicarle cada vuelta por lo que protege del negocio (el precio, la cara de la asesora, los textos del video), no por nombres técnicos.
+- Corta lo que no aporta al cliente: lo que el cliente no pide, no se toca (Europa Soñada, como los destellos de Japón en D-0059).
 
 ## Pendiente para la próxima sesión
-1. **Tercera vuelta del paso 8** (lista en el diseño): pruebas primero (ANBU 4), arreglos, batería completa y sabotajes; después
-   ANBU 9 y ANBU 10 otra vez, y Kakashi.
-2. Unir la rama a `main` con el «sí» de Gregory.
-3. Paso 9 (el panel en React).
+1. **Relanzar ANBU 9 y ANBU 10** sobre la cuarta vuelta (`git diff 1a9cae7..257ac86`), con el mismo encargo y el criterio propuesto a Gregory. Sus guiones de ataque estaban en la carpeta temporal de la sesión, que puede haberse borrado; si no están, que los rehagan desde los casos de `guardarPlan4.test.ts`.
+2. **Avisos de ANBU 5** (medios, no frenan):
+   - M1: llamar también a `revisar_textos_tour` al validar el plan al principio del render (`compose.py:62`, `compose_p2.py:65-66`), para no esperar minutos hasta el aviso; listas de campos como constantes junto a cada plantilla.
+   - M2: el mensaje no concuerda en plural («Las fechas lleva…»): escribirlo como «En las fechas hay un salto de línea…».
+   - Aviso: el motor no rechaza los demás caracteres de control (un nulo o un tabulador en un plan escrito a mano); decide Kakashi.
+3. Con ANBU 9 y ANBU 10 APROBADO, **Kakashi** y el «sí» de Gregory para unir la rama a `main`. Después, pasos 9 a 12 de la interfaz.
+4. **Preguntar a Gregory:**
+   - si acepta el criterio para cortar las vueltas;
+   - si confirma D-0061 (las salidas con segunda franja, sobre todo).
+5. **Para el paso 9** (anotado en el plan del paso 8): `duracionClip` en el panel y el guardado; la clave del clip corto sin el sitio de la toma (ANBU 10 B2).
