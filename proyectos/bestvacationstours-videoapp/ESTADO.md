@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-23 09:20 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-23 13:30 · por: sesión de las 09:23 (Claude Code), antes de unir el paso 8_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -22,11 +22,11 @@ _Última actualización: 2026-11-23 09:20 · por: cierre de sesión (Claude Code
       Falta:
       - la P3, que espera los clips de Cristian.
     - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida y **unida a `main` el 2026-11-13** (rama `trabajo/2026-11-13-0835`, con el «sí» de Gregory y Kakashi APROBADO). Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces (la 2.ª por E-0044). **E-0044 y E-0045 arreglados (`b1cda1c`, `a42694a`) y 3.ª revisión doble con revisores nuevos: A (Opus) y B (Sonnet) APROBADO, 774 pruebas en verde (2026-11-13).** Compila (código 0) y Kakashi APROBADO para unir.
-    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): cuarta vuelta construida, a falta de revisión** (rama `trabajo/2026-11-16-1146`, subida y sin unir). La tercera (`1a9cae7`) la devolvieron ANBU 9 y ANBU 10. La cuarta (`257ac86`) hace que el guardado aplique todas las reglas del panel, y el motor tiene una segunda barrera para los textos del tour. 1035 pruebas de la app y 241 del motor en verde. ANBU 5 APROBADO con avisos. ANBU 9 y ANBU 10 se cortaron por el límite de uso (E-0054) y hay que relanzarlos. Kakashi, pendiente.
+    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 7 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): quinta vuelta aprobada por los revisores** (rama `trabajo/2026-11-16-1146`, sin unir). La cuarta (`257ac86`) la devolvieron ANBU 9 y ANBU 10 (2026-11-23). La quinta (`c1b7aaa` motor, `9343439` app) deja guardar con tomas sin video, no deja vaciar una parte de voz en off, aplica la regla 11 al mover el precio, deja cambiar las salidas siempre (D-0062) y el motor revisa los textos del tour al empezar. 1059 pruebas de la app y 261 del motor en verde. ANBU 5, ANBU 9 y ANBU 10 APROBADO; Kakashi: código bien, devolvió solo la documentación (puesta al día). Falta su visto bueno final y unir a `main` con el «sí» de Gregory.
 - **Semáforo:** verde.
-  - Bien: el paso 8 tiene construidos los cambios de la asesora y un guardado que solo acepta lo que el panel sabe cambiar, con todas sus reglas; 1035 pruebas de la app y 241 del motor en verde (2026-11-23).
-  - Falta: la revisión de ANBU 9, ANBU 10 y Kakashi de la cuarta vuelta y unirla a `main`; la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
-- **Esperando de Gregory:** su respuesta al criterio para cortar las vueltas de revisión y la confirmación de D-0061 (ver «Decisiones pendientes»).
+  - Bien: el paso 8 tiene los cambios de la asesora y un guardado que solo acepta lo que el panel sabe cambiar, con sus mismas reglas; quinta vuelta aprobada por ANBU 5, 9 y 10; 1059 pruebas de la app y 261 del motor en verde (2026-11-23).
+  - Falta: el visto bueno final de Kakashi y unir el paso 8 a `main`; la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+- **Esperando de Gregory:** el «sí» para unir el paso 8 a `main` cuando Kakashi lo apruebe.
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
 - **Próximo cobro (solo clientes):** no aplica
@@ -54,6 +54,17 @@ _Última actualización: 2026-11-23 09:20 · por: cierre de sesión (Claude Code
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-23 09:23 (Claude Code, Opus 5.5). Agentes:
+  - ANBU 9: DEVUELTO, cuarta vuelta (2 medios con criterio y 12 bajos); APROBADO, quinta vuelta (4 bajos);
+  - ANBU 10: DEVUELTO, cuarta vuelta (1 medio con criterio, 1 medio sin criterio y 10 bajos); APROBADO, quinta vuelta (8 bajos);
+  - ANBU 4 escribió las pruebas de la quinta vuelta (motor y app);
+  - ANBU 5: APROBADO con avisos, motor de la quinta vuelta;
+  - Kakashi: DEVUELTO solo por la documentación (código bien).
+
+  Diario: `docs/bitacora/sesiones/2026-11-23-0923.md`.
+  - D-0062: Gregory acepta el criterio de corte, deja cambiar las salidas con segunda franja y confirma que el largo cuenta los espacios.
+  - Paso 8, quinta vuelta: con tomas sin video se guarda el resto; ninguna parte de voz en off se vacía; la regla 11 en `revisarMomentoPrecio`; salidas siempre cambiables; el motor revisa los textos del tour al empezar el render y el aviso concuerda.
+  - Todo lo que no abre vuelta, copiado entero al diario y al plan del paso 8 (sección «Para el paso 9»).
 - 2026-11-20 12:30 a 15:30, cierre el 2026-11-23 (Claude Code, Opus 5.5). Agentes:
   - ANBU 4 escribió las pruebas de la tercera y la cuarta vuelta;
   - ANBU 9: DEVUELTO, tercera vuelta (1 alto, 4 medios y 5 bajos);
@@ -99,14 +110,7 @@ _Última actualización: 2026-11-23 09:20 · por: cierre de sesión (Claude Code
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-0. **Preguntar a Gregory:**
-   - si acepta el criterio para cortar las vueltas: solo abre otra vuelta un hallazgo alto o medio que toque el precio, los textos del video, la cara de la asesora o un archivo fuera de su carpeta; lo demás va al paso 9;
-   - si confirma D-0061.
-1. **Interfaz, paso 8, revisar la cuarta vuelta** (rama `trabajo/2026-11-16-1146`, `git diff 1a9cae7..257ac86`):
-   - relanzar ANBU 9 y ANBU 10 con el mismo encargo (está en el diario de la sesión);
-   - arreglar los dos medios de ANBU 5: revisar los textos al validar el plan al empezar el render, y la concordancia del mensaje;
-   - Kakashi, y unir a `main` con el «sí» de Gregory;
-   - después, pasos 9 a 12.
+1. **Interfaz, paso 8:** visto bueno final de Kakashi (solo la documentación) y unir la rama `trabajo/2026-11-16-1146` a `main` con el «sí» de Gregory. Después, **paso 9**, que empieza por la lista «Para el paso 9» de `docs/planes/2026-11-16-paso8-cambios.md` (con el criterio de corte de D-0062), y pasos 10 a 12.
 
    Si la sesión abre con el modo automático encendido, apagarlo (E-0053).
 2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
@@ -123,10 +127,7 @@ _Última actualización: 2026-11-23 09:20 · por: cierre de sesión (Claude Code
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
-- **Criterio para cortar las vueltas de revisión** (propuesto el 2026-11-20, sin respuesta).
-- **D-0061:**
-  - cambiar las ciudades de salida se rechaza si el sello lleva segunda franja propia;
-  - el largo de los textos cuenta los espacios de los bordes.
+- **Salidas con segunda franja (paso 9, ANBU 10 B6):** ¿el panel avisa, sin rechazar, de que las ciudades de salida no se ven en ese video?
 - **Miskan (sello de Turquía):** licencia solo personal; comprar la comercial a Wildan Type antes de pautar, o elegir otra fuente (D-0057).
 - **Turquía:** confirmar «VIAJE GRUPAL 2027 - SEMANA SANTA» y si se busca toma de Kusadasi.
 - **Antivirus (E-0038):** revisar con Gregory el historial de amenazas de Seguridad de Windows a las 14:20 del 6 y del 11 de noviembre (dejado para más tarde, D-0053).
@@ -152,8 +153,8 @@ _Última actualización: 2026-11-23 09:20 · por: cierre de sesión (Claude Code
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
-- `pytest engine/tests`: 241 en verde (2026-11-23, rama del paso 8), con las golden de P1 y P2, `test_planes_de_la_app.py`, `test_recetas.py` (8), `test_reserva_logo.py` (16) y `test_textos_tour_motor.py` (59, la barrera de los textos del tour).
-- `node --test` (`apps/desktop`): 1035 en verde, 0 saltadas (2026-11-23, rama del paso 8; 782 en `main`). Cada prueba nueva de la tercera y la cuarta vuelta lleva su sabotaje y se vio fallar antes del arreglo.
+- `pytest engine/tests`: 261 en verde (2026-11-23, rama del paso 8, quinta vuelta), con las golden de P1 y P2, `test_planes_de_la_app.py`, `test_recetas.py` (8), `test_reserva_logo.py` (16) y `test_textos_tour_motor.py` (79, la barrera de los textos del tour, también al empezar el render).
+- `node --test` (`apps/desktop`): 1059 en verde, 0 saltadas (2026-11-23, rama del paso 8, quinta vuelta; 782 en `main`). Cada prueba nueva de la tercera a la quinta vuelta se vio fallar antes del arreglo.
 - `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-23).
 - **Hecha (2026-11-13):** la prueba real de la conexión con NVIDIA, por Gregory en Ajustes: bien, 51,1 s.
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.

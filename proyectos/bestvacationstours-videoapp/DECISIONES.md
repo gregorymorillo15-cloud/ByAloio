@@ -421,3 +421,12 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   3. Cortar una toma cuyo clip ya era demasiado corto se rechaza con un mensaje claro (ANBU 10 B1): es el precio de mirar los clips toma por toma.
   4. Riesgo aceptado (ANBU 9 E de la segunda vuelta): `guardarPlan` lee el plan del disco por su ruta, no del archivo ya revisado.
 - **Consecuencias**: construido en la cuarta vuelta del paso 8, con pruebas.
+
+### D-0062 · 2026-11-23 · Criterio para cortar las vueltas de revisión y respuesta a D-0061
+- **Contexto**: el paso 8 iba por la cuarta vuelta de revisión y en cada una los revisores encontraban algo nuevo; Gregory preguntó «¿por qué tantas vueltas?» (2026-11-20). Se le explicó con ejemplos y contestó el 2026-11-23.
+- **Decisión** (Gregory):
+  1. **Criterio de corte (aceptado):** solo abre otra vuelta un hallazgo alto o medio que toque el precio, los textos del video, la cara de la asesora o un archivo fuera de la carpeta del video. Todo lo demás se copia entero al diario y al plan, y se arregla en el paso siguiente (en el paso 8, en el paso 9).
+  2. **D-0061, punto 1 (cambiado):** la asesora **sí** puede cambiar las ciudades de salida aunque el sello lleve segunda franja propia y no se vean en el video; el cambio se guarda. Hay que quitar el rechazo del panel y del guardado, con pruebas de ANBU 4 primero.
+  3. **D-0061, punto 2 (confirmado):** el largo de los textos del tour cuenta los espacios de los bordes.
+- **Alternativas**: que cualquier hallazgo alto o medio abra otra vuelta, o que todos la abran (más lento); rechazar el cambio de salidas con aviso (era la propuesta de Claude).
+- **Consecuencias**: los hallazgos de ANBU 9 y ANBU 10 sobre la cuarta vuelta se clasifican con este criterio; el cambio de las salidas se hace en esta sesión.
