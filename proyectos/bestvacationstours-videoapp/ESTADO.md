@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-23 · por: sesión de las 09:23 (Claude Code), paso 8 unido a `main`_
+_Última actualización: 2026-11-23 12:45 · por: cierre de sesión (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -22,10 +22,10 @@ _Última actualización: 2026-11-23 · por: sesión de las 09:23 (Claude Code), 
       Falta:
       - la P3, que espera los clips de Cristian.
     - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida y **unida a `main` el 2026-11-13** (rama `trabajo/2026-11-13-0835`, con el «sí» de Gregory y Kakashi APROBADO). Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces (la 2.ª por E-0044). **E-0044 y E-0045 arreglados (`b1cda1c`, `a42694a`) y 3.ª revisión doble con revisores nuevos: A (Opus) y B (Sonnet) APROBADO, 774 pruebas en verde (2026-11-13).** Compila (código 0) y Kakashi APROBADO para unir.
-    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 8 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): terminado y unido a `main` el 2026-11-23** (`bb69993`, con el «sí» de Gregory). La cuarta (`257ac86`) la devolvieron ANBU 9 y ANBU 10 (2026-11-23). La quinta (`c1b7aaa` motor, `9343439` app) deja guardar con tomas sin video, no deja vaciar una parte de voz en off, aplica la regla 11 al mover el precio, deja cambiar las salidas siempre (D-0062) y el motor revisa los textos del tour al empezar. 1059 pruebas de la app y 261 del motor en verde. ANBU 5, ANBU 9 y ANBU 10 APROBADO; Kakashi APROBADO (tras poner al día la documentación). Siguiente: paso 9.
+    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 8 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): terminado y unido a `main` el 2026-11-23** (`bb69993`, con el «sí» de Gregory). La cuarta (`257ac86`) la devolvieron ANBU 9 y ANBU 10 (2026-11-23). La quinta (`c1b7aaa` motor, `9343439` app) deja guardar con tomas sin video, no deja vaciar una parte de voz en off, aplica la regla 11 al mover el precio, deja cambiar las salidas siempre (D-0062) y el motor revisa los textos del tour al empezar. 1059 pruebas de la app y 261 del motor en verde. ANBU 5, ANBU 9 y ANBU 10 APROBADO; Kakashi APROBADO (tras poner al día la documentación). **Paso 9 (el panel de edición): plan aprobado por Kakashi (2.ª revisión), sin código todavía** (`docs/planes/2026-11-23-paso9-panel.md`, 17 tramos pequeños; D-0064 con las nueve respuestas de Gregory). Se empieza por el tramo 1a.
 - **Semáforo:** verde.
   - Bien: el paso 8 tiene los cambios de la asesora y un guardado que solo acepta lo que el panel sabe cambiar, con sus mismas reglas; quinta vuelta aprobada por ANBU 5, 9 y 10; 1059 pruebas de la app y 261 del motor en verde (2026-11-23).
-  - Falta: el paso 9 (empieza por la lista de lo que dejó el paso 8); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+  - Falta: construir el paso 9 (plan aprobado, empieza por el tramo 1a; el boceto del tramo B lo aprueba Gregory antes de los tramos 8 a 10); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando de Gregory:** nada urgente (ver «Decisiones pendientes»).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
@@ -67,6 +67,7 @@ _Última actualización: 2026-11-23 · por: sesión de las 09:23 (Claude Code), 
   - Paso 8, quinta vuelta: con tomas sin video se guarda el resto; ninguna parte de voz en off se vacía; la regla 11 en `revisarMomentoPrecio`; salidas siempre cambiables; el motor revisa los textos del tour al empezar el render y el aviso concuerda.
   - Todo lo que no abre vuelta, copiado entero al diario y al plan del paso 8 (sección «Para el paso 9»).
   - Con el «sí» de Gregory, paso 8 unido a `main` (`bb69993`) y subido a GitHub. La rama `trabajo/2026-11-16-1146` sigue en GitHub (borrarla lo bloqueó el modo automático); ya está unida entera.
+  - Paso 9: plan por tramos de ANBU 1 (`docs/planes/2026-11-23-paso9-panel.md`); Kakashi DEVUELTO (14 correcciones) y APROBADO en la 2.ª revisión. D-0063 (aviso de las salidas) y D-0064 (nueve respuestas de Gregory). E-0055 (otro corte por el límite de 5 horas; subido a «Lecciones activas»).
 - 2026-11-20 12:30 a 15:30, cierre el 2026-11-23 (Claude Code, Opus 5.5). Agentes:
   - ANBU 4 escribió las pruebas de la tercera y la cuarta vuelta;
   - ANBU 9: DEVUELTO, tercera vuelta (1 alto, 4 medios y 5 bajos);
@@ -112,7 +113,7 @@ _Última actualización: 2026-11-23 · por: sesión de las 09:23 (Claude Code), 
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-1. **Interfaz, paso 9** (el paso 8 ya está en `main`), que empieza por la lista «Para el paso 9» de `docs/planes/2026-11-16-paso8-cambios.md` (con el criterio de corte de D-0062), y pasos 10 a 12.
+1. **Interfaz, paso 9:** seguir `docs/planes/2026-11-23-paso9-panel.md` desde el **tramo 1a** (precio, fecha y cara de la asesora), con las pruebas de ANBU 4 primero y el criterio de corte de D-0062. En paralelo se puede preparar el **boceto del tramo B** (piezas nuevas, estados y avisos) para que Gregory lo apruebe antes de los tramos 8 a 10. Crear la rama nueva desde `main`. Después, pasos 10 a 12.
 
    Si la sesión abre con el modo automático encendido, apagarlo (E-0053).
 2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
@@ -168,6 +169,8 @@ _Última actualización: 2026-11-23 · por: sesión de las 09:23 (Claude Code), 
 - Referencias del test golden: `referencia/plantilla-1-v4/` y `referencia/plantilla-2-v1.5/japon/`
 
 ## Para el cerebro
+- **Uso real del criterio de corte (2026-11-23, D-0062):** con el criterio aceptado por Gregory, la quinta vuelta del paso 8 cerró en una sola ronda: de unos 35 hallazgos de ANBU 9 y ANBU 10, solo 4 abrieron vuelta y el resto se copió entero al plan del paso siguiente. Kakashi lo exige además desde el plan (ANBU 1 lo pone al principio y marca qué tramos pueden abrir vuelta). Proponerlo como regla del método para toda revisión por vueltas.
+- **Lección para el método (2026-11-23):** cuatro hallazgos de ANBU 10 del 18 de noviembre se habían resumido y no copiado (como E-0040); Kakashi los recuperó de la conversación grabada (`~/.claude/projects/.../*.jsonl`). Confirma la regla de copiar enteras las listas de hallazgos, y que la conversación grabada sirve de respaldo.
 - **Lección para el método (2026-11-20, paso 8):** el guardado se diseñó primero como «comparar con el disco» y las reglas del panel se le fueron añadiendo vuelta a vuelta: cuatro vueltas, y en cada una ANBU 9 y ANBU 10 encontraron otra regla que faltaba (el precio, la cara de la asesora, un salto de línea que metía un subtítulo inventado). Toda puerta que recibe datos de la ventana se diseña desde el principio como «lista cerrada, con las mismas reglas que la pantalla».
 - **Para el método (2026-11-20):** Gregory preguntó «¿por qué tantas vueltas?». Proponer desde el principio un criterio de corte para las revisiones: qué gravedad abre otra vuelta y qué se anota para el paso siguiente.
 - **Lección para el método (2026-11-13, E-0048):** una toma «aprobada» en un video anterior no se reutiliza por su ficha o sus etiquetas; se mira su fotograma. La de «Cannes» de Monumentos v5 era solo mar y sol.

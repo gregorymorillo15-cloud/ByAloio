@@ -15,6 +15,8 @@ _Causas que se han repetido 2 o más veces._
 - **Fiarse de un resultado automático sin mirarlo de cerca** (E-0009, E-0010, E-0015, E-0017, E-0018, E-0021, E-0026, E-0032, E-0036, E-0041 y E-0048). Una toma «aprobada» o con etiquetas del banco se mira en su fotograma antes de reutilizarla (E-0048). En un informe, mirar el código de salida del programa, no el del filtro que corta su salida (E-0036, E-0041). Una revisión que no tiene los datos dice «no se pudo revisar», nunca «bien». Cada sospecha de la voz se verifica antes de cortar, y lo ya transcrito no se vuelve a transcribir. Una prueba solo vale si falla cuando el trabajo está mal: antes de marcar `[x]`, estropear algo a propósito y ver que la prueba lo detecta (un sabotaje de cada tipo: parejo, local, de imagen y de texto, E-0017), y abrir el resultado real (el video, no solo el informe).
 - **Los agentes no arrancan con el modo automático encendido** (E-0051 el 18 y el 19, E-0053 el 20). Context Mode cambia la llamada después de que el modo automático la revisa. Al abrir sesión, apagar el modo automático (Shift+Tab); si está encendido, repetir la llamada una sola vez con el texto exacto que devuelve el rechazo.
 
+- **El límite de uso de 5 horas corta a los agentes** (E-0054 y E-0055). Una sesión con muchas revisiones largas lo alcanza hacia las 5 horas. Lanzar las revisiones largas temprano, guardar cada tramo en cuanto se aprueba y, si un agente se corta, retomarlo con SendMessage (o relanzarlo con el mismo encargo si no se puede); nunca darlo por revisado.
+
 ## Errores abiertos
 
 - E-0015 · fases 1 y 2 de la app marcadas como terminadas sin estarlo (render que falla, IA simulada, datos de Japón en el código)
@@ -29,7 +31,14 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0055 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0056 -->
+
+### E-0055 · 2026-11-23 · resuelto (el agente siguió tras el corte)
+- **Síntoma**: ANBU 1 se cortó al empezar las 14 correcciones de Kakashi al plan del paso 9: «You've hit your 5-hour limit · resets 12:20pm».
+- **Contexto**: sesión del 2026-11-23 desde las 09:23, con 17 agentes largos (revisiones de la cuarta y la quinta vuelta del paso 8, pruebas, Kakashi y el plan del paso 9).
+- **Causa raíz**: el límite de uso de 5 horas de la cuenta, como en E-0054; no es un fallo del código ni del agente.
+- **Arreglo**: el agente no había cambiado nada; a las 12:19 se le pidió seguir con el mismo encargo (SendMessage), sin empezar uno nuevo.
+- **Lección**: segunda vez (E-0054 y E-0055): subida a «Lecciones activas». En una sesión con muchas revisiones largas, cerrar los tramos importantes antes de las 5 horas y, si corta, retomar el mismo agente en lugar de lanzar otro.
 
 ### E-0054 · 2026-11-20 · resuelto a medias (se relanzan en la próxima sesión)
 - **Síntoma**: ANBU 9 y ANBU 10 se cortaron al empezar la revisión de la cuarta vuelta del paso 8, sin informe: «You've hit your 5-hour limit».

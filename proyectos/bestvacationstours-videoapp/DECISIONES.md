@@ -436,3 +436,18 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Decisión** (Gregory): se guarda el cambio y el panel le avisa, sin rechazar: «en este video no se ven las ciudades de salida, porque la franja dice "<la franja>"».
 - **Alternativas**: guardar sin avisar (como estaba) o esconder la casilla de las salidas en esos videos.
 - **Consecuencias**: se construye en el paso 9, con pruebas de ANBU 4 primero.
+
+### D-0064 · 2026-11-23 · Las nueve respuestas de Gregory para el paso 9
+- **Contexto**: el plan del paso 9 (`docs/planes/2026-11-23-paso9-panel.md`, ANBU 1) dejó nueve preguntas; se le explicaron en llano con la recomendación de cada una.
+- **Decisión** (Gregory: «Aceptar todas»):
+  1. Se prepara un boceto corto de las piezas que el boceto C no dibuja (una casilla por cada texto que sale en el video, «Poner el precio aquí», «Empieza en» al cambiar una toma, la lista de canciones con «Usar esta»); no se construyen hasta que lo apruebe.
+  2. «Bloquear pista», «Cambiar nombre» y «Ver el clip completo» se ven apagados con «Pronto»; «Añadir material» abre en la PC la carpeta del destino.
+  3. Cada cambio se guarda solo; si no se puede guardar, el panel lo dice y vuelve a como estaba.
+  4. En una P2 que muestra la fecha pero no el precio, la asesora puede mover el momento de la fecha.
+  5. La fecha puede aparecer en cualquier segundo (como en Turquía), no solo en un corte.
+  6. La onda del sonido en la línea de tiempo, después (hueco con aviso).
+  7. Los destellos que la P2 pone sola, por ahora solo un aviso; dibujarlos, después.
+  8. Investigar herramientas de prueba de pantallas al cerrar el paso 9, sin instalar nada sin la regla de oro.
+  9. Un video que espera en la cola se puede corregir; mientras se crea, el panel se ve pero no deja cambiar nada.
+- **Alternativas**: las que el plan describe en cada pregunta.
+- **Consecuencias**: los tramos 1 a 7 pueden empezar (con la revisión del plan por Kakashi); los tramos 8 y 10 esperan a que Gregory apruebe el boceto de las piezas nuevas.

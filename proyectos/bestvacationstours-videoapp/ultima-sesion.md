@@ -1,8 +1,9 @@
 # Sesión 2026-11-23 09:23
 
 - **Objetivo acordado con Gregory**: relanzar ANBU 9 y ANBU 10 sobre la cuarta vuelta del paso 8; arreglar los dos avisos medios de ANBU 5 (M1 y M2); Kakashi y, con el «sí» de Gregory, unir el paso 8 a `main`. Gregory: «okey».
-- **Fase del plan**: fase 4 (interfaz), paso 8. Rama `trabajo/2026-11-16-1146` (se sigue en ella: lo que falta es revisarla).
-- **Duración aproximada**: 2026-11-23, desde las 09:23.
+- **Fase del plan**: fase 4 (interfaz), pasos 8 y 9. Ramas `trabajo/2026-11-16-1146` (paso 8, unida a `main`) y `trabajo/2026-11-23-1041` (plan del paso 9).
+- **Después de unir el paso 8, Gregory:** «seguimos con el paso 9»; luego, «cuando Kakashi termine de aprobar el plan cierra la sesión, y lo ejecutaremos en la próxima».
+- **Duración aproximada**: 2026-11-23, de 09:23 a 12:45 (corte de un agente por el límite de uso a las ~12:10, E-0055).
 
 ## Hecho
 - Inicio: sin cambios sin guardar, nada nuevo en GitHub, cerebro al día. Pruebas: app 1035 en verde, motor 241 en verde.
@@ -10,33 +11,41 @@
 - Gregory pidió que se le explicara mejor la decisión («no entiendo la decisión que tengo que tomar»); con ejemplos contestó: acepta el criterio de corte, deja cambiar las salidas con segunda franja y confirma que el largo cuenta los espacios (D-0062).
 - Quinta vuelta (pruebas de ANBU 4 primero, vistas fallar): M1 y M2 de ANBU 5 en el motor; ANBU 10 M1, ANBU 9 M1 y M2 y las salidas en la app.
 - ANBU 5, ANBU 9 y ANBU 10 APROBADO la quinta vuelta. Kakashi: código bien, devolvió solo la documentación; puestos al día el plan del paso 8 (cuarta y quinta vuelta y la lista entera «Para el paso 9»), `docs/PLAN.md` y `ESTADO.md`.
+- Kakashi APROBADO; con el «sí» de Gregory, **paso 8 unido a `main`** (`bb69993`) y subido. Borrar la rama unida lo bloqueó el modo automático.
+- D-0063: Gregory pidió que se le explicara con un ejemplo; eligió que el panel avise al cambiar unas salidas que no se ven.
+- **Paso 9:** rama `trabajo/2026-11-23-1041`. ANBU 1 escribió el plan (`docs/planes/2026-11-23-paso9-panel.md`); Gregory aceptó las nueve recomendaciones (D-0064). Kakashi lo DEVOLVIÓ con 14 correcciones (partir los tramos 1, 2 y 10; guardar bloqueado mientras «Probar video» crea ese video; boceto con estados y avisos; B3, B4, B6 y B7 de la primera revisión de ANBU 10 recuperados de la conversación del 18); ANBU 1 las hizo (cortado una vez por el límite de uso, E-0055, y retomado) y Kakashi lo APROBÓ con tres retoques de texto, hechos en la sesión. Sin código del paso 9.
 
 ## Cambios guardados (commits)
 - `2cecf59` Paso 8, quinta vuelta: pruebas primero de M1 y M2 de ANBU 5 (ANBU 4)
 - `c1b7aaa` Paso 8, quinta vuelta: el motor revisa los textos del tour al empezar el render y el aviso concuerda (y D-0062)
 - `e65758c` Paso 8, quinta vuelta: pruebas primero de ANBU 9 M1 y M2, ANBU 10 M1 y las salidas de D-0062 (ANBU 4)
 - `9343439` Paso 8, quinta vuelta: guardar con tomas sin video, ninguna parte vaciada, precio nunca sobre la asesora y salidas siempre cambiables
-- Documentación de la quinta vuelta (plan, PLAN, ESTADO y este diario)
+- `db6b8b7` y `efdece2` documentación de la quinta vuelta; `bb69993` unión del paso 8 a `main`; bitácora y D-0063 en `main`
+- `78d1510` Paso 9: plan por tramos (ANBU 1) y D-0064
+- Cierre de sesión 2026-11-23 (plan del paso 9 corregido, E-0055, bitácora)
 
 ## Verificación (resultado real)
 - Pruebas: `npm test` (app) 1059 de 1059 en verde, 0 saltadas; `pytest engine/tests` 261 en verde. Antes del arreglo fallaban 76 del motor y 19 de la app, las nuevas o ajustadas.
 - Revisión de código / tipos: `npm run typecheck` código 0; `formatoNuevo.mjs` sin avisos (tras formatear `guardarPlan5.test.ts`); `ruff check engine` sin avisos; `npm run build` código 0. mypy, sin instalar.
-- **Agentes:** ANBU 9: DEVUELTO (cuarta vuelta: 2 medios y 12 bajos); ANBU 10: DEVUELTO (cuarta vuelta: 2 medios y 10 bajos); ANBU 4: escribió las pruebas de la quinta vuelta (motor y app); ANBU 5: APROBADO con avisos (motor, quinta vuelta); ANBU 9: APROBADO (quinta vuelta, 4 bajos); ANBU 10: APROBADO (quinta vuelta, 8 bajos); Kakashi: DEVUELTO (solo documentación) y APROBADO (unir a `main`)
+- **Agentes:** ANBU 9: DEVUELTO (cuarta vuelta: 2 medios y 12 bajos); ANBU 10: DEVUELTO (cuarta vuelta: 2 medios y 10 bajos); ANBU 4: escribió las pruebas de la quinta vuelta (motor y app); ANBU 5: APROBADO con avisos (motor, quinta vuelta); ANBU 9: APROBADO (quinta vuelta, 4 bajos); ANBU 10: APROBADO (quinta vuelta, 8 bajos); Kakashi: DEVUELTO (solo documentación) y APROBADO (unir a `main`); ANBU 1: escribió el plan del paso 9 y sus 14 correcciones; Kakashi: DEVUELTO (plan del paso 9, 14 correcciones) y APROBADO (2.ª revisión, 3 retoques de texto)
 
 ## Errores
-- E-0053 otra vez: los seis agentes de la sesión se rechazaron la primera vez con el modo automático encendido; arrancaron al repetir la llamada una vez.
+- E-0053 otra vez: todos los agentes de la sesión se rechazaron la primera vez con el modo automático encendido; arrancaron al repetir la llamada una vez.
+- E-0055 (nuevo, subido a «Lecciones activas» con E-0054): ANBU 1 cortado por el límite de 5 horas; retomado con SendMessage.
 
 ## Decisiones
-- D-0062, D-0063
+- D-0062, D-0063, D-0064
 
 ## Lo que aprendimos de cómo trabaja Gregory
 - Si una pregunta lleva nombres técnicos («D-0061», «vueltas», «criterio»), no la puede contestar: hay que explicarle qué cambia para la asesora o para el anuncio, con un ejemplo, y darle opciones cerradas.
 - Contestó «okey» al objetivo sin contestar las preguntas pendientes: un «okey» no responde a las decisiones; se vuelven a preguntar aparte.
+- Con muchas preguntas a la vez (las nueve del paso 9), prefiere aceptar las recomendaciones de golpe si cada una va explicada en una línea con su recomendación.
+- Decide cuándo cerrar: pidió parar cuando el plan estuviera aprobado y ejecutar en la próxima sesión.
 
 ## Pendiente para la próxima sesión
 - El paso 8 quedó unido a `main` (`bb69993`) y subido, con el «sí» de Gregory. Queda en GitHub la rama `trabajo/2026-11-16-1146`, ya unida: borrarla si Gregory quiere (el modo automático no lo dejó).
-- Paso 9: empezar por la lista «Para el paso 9» de `docs/planes/2026-11-16-paso8-cambios.md`.
-- Paso 9: el aviso de las salidas que no se ven con segunda franja (D-0063).
+- Paso 9: seguir `docs/planes/2026-11-23-paso9-panel.md` desde el tramo 1a, en una rama nueva desde `main`; el boceto del tramo B se puede hacer a la vez y lo aprueba Gregory antes de los tramos 8 a 10.
+- Al abrir: apagar el modo automático (E-0053).
 
 ## Hallazgos de la cuarta vuelta (`1a9cae7..257ac86`), copiados enteros
 Clasificados con el criterio de D-0062. Guiones de ataque en la carpeta temporal de la sesión (`scratchpad/ataque/` de ANBU 9 y `scratchpad/anbu10v4/` de ANBU 10); pueden borrarse.
