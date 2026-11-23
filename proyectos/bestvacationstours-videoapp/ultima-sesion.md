@@ -27,7 +27,7 @@
 - E-0053 otra vez: los seis agentes de la sesión se rechazaron la primera vez con el modo automático encendido; arrancaron al repetir la llamada una vez.
 
 ## Decisiones
-- D-0062
+- D-0062, D-0063
 
 ## Lo que aprendimos de cómo trabaja Gregory
 - Si una pregunta lleva nombres técnicos («D-0061», «vueltas», «criterio»), no la puede contestar: hay que explicarle qué cambia para la asesora o para el anuncio, con un ejemplo, y darle opciones cerradas.
@@ -36,7 +36,7 @@
 ## Pendiente para la próxima sesión
 - El paso 8 quedó unido a `main` (`bb69993`) y subido, con el «sí» de Gregory. Queda en GitHub la rama `trabajo/2026-11-16-1146`, ya unida: borrarla si Gregory quiere (el modo automático no lo dejó).
 - Paso 9: empezar por la lista «Para el paso 9» de `docs/planes/2026-11-16-paso8-cambios.md`.
-- Preguntar a Gregory si el panel avisa de que las salidas no se ven con segunda franja (ANBU 10 B6).
+- Paso 9: el aviso de las salidas que no se ven con segunda franja (D-0063).
 
 ## Hallazgos de la cuarta vuelta (`1a9cae7..257ac86`), copiados enteros
 Clasificados con el criterio de D-0062. Guiones de ataque en la carpeta temporal de la sesión (`scratchpad/ataque/` de ANBU 9 y `scratchpad/anbu10v4/` de ANBU 10); pueden borrarse.

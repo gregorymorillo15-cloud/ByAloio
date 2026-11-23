@@ -430,3 +430,9 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   3. **D-0061, punto 2 (confirmado):** el largo de los textos del tour cuenta los espacios de los bordes.
 - **Alternativas**: que cualquier hallazgo alto o medio abra otra vuelta, o que todos la abran (más lento); rechazar el cambio de salidas con aviso (era la propuesta de Claude).
 - **Consecuencias**: los hallazgos de ANBU 9 y ANBU 10 sobre la cuarta vuelta se clasifican con este criterio; el cambio de las salidas se hace en esta sesión.
+
+### D-0063 · 2026-11-23 · Aviso al cambiar las salidas que el video no muestra
+- **Contexto**: con D-0062 la asesora puede cambiar las ciudades de salida aunque la segunda franja propia del sello las tape (por ejemplo, «VIAJE GRUPAL 2027»); el cambio se guarda y no se ve, sin decirle nada (ANBU 10 B6 de la quinta vuelta del paso 8).
+- **Decisión** (Gregory): se guarda el cambio y el panel le avisa, sin rechazar: «en este video no se ven las ciudades de salida, porque la franja dice "<la franja>"».
+- **Alternativas**: guardar sin avisar (como estaba) o esconder la casilla de las salidas en esos videos.
+- **Consecuencias**: se construye en el paso 9, con pruebas de ANBU 4 primero.

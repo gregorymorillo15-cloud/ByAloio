@@ -26,7 +26,7 @@ _Última actualización: 2026-11-23 · por: sesión de las 09:23 (Claude Code), 
 - **Semáforo:** verde.
   - Bien: el paso 8 tiene los cambios de la asesora y un guardado que solo acepta lo que el panel sabe cambiar, con sus mismas reglas; quinta vuelta aprobada por ANBU 5, 9 y 10; 1059 pruebas de la app y 261 del motor en verde (2026-11-23).
   - Falta: el paso 9 (empieza por la lista de lo que dejó el paso 8); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
-- **Esperando de Gregory:** si el panel avisa de que las salidas no se ven con segunda franja (ver «Decisiones pendientes»).
+- **Esperando de Gregory:** nada urgente (ver «Decisiones pendientes»).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
 - **Próximo cobro (solo clientes):** no aplica
@@ -62,6 +62,7 @@ _Última actualización: 2026-11-23 · por: sesión de las 09:23 (Claude Code), 
   - Kakashi: DEVUELTO solo por la documentación (código bien) y APROBADO para unir.
 
   Diario: `docs/bitacora/sesiones/2026-11-23-0923.md`.
+  - D-0063: con segunda franja, cambiar las salidas se guarda y el panel avisa (paso 9).
   - D-0062: Gregory acepta el criterio de corte, deja cambiar las salidas con segunda franja y confirma que el largo cuenta los espacios.
   - Paso 8, quinta vuelta: con tomas sin video se guarda el resto; ninguna parte de voz en off se vacía; la regla 11 en `revisarMomentoPrecio`; salidas siempre cambiables; el motor revisa los textos del tour al empezar el render y el aviso concuerda.
   - Todo lo que no abre vuelta, copiado entero al diario y al plan del paso 8 (sección «Para el paso 9»).
@@ -128,7 +129,6 @@ _Última actualización: 2026-11-23 · por: sesión de las 09:23 (Claude Code), 
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
-- **Salidas con segunda franja (paso 9, ANBU 10 B6):** ¿el panel avisa, sin rechazar, de que las ciudades de salida no se ven en ese video?
 - **Miskan (sello de Turquía):** licencia solo personal; comprar la comercial a Wildan Type antes de pautar, o elegir otra fuente (D-0057).
 - **Turquía:** confirmar «VIAJE GRUPAL 2027 - SEMANA SANTA» y si se busca toma de Kusadasi.
 - **Antivirus (E-0038):** revisar con Gregory el historial de amenazas de Seguridad de Windows a las 14:20 del 6 y del 11 de noviembre (dejado para más tarde, D-0053).
