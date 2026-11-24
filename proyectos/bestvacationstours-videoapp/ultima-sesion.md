@@ -2,7 +2,7 @@
 
 - **Objetivo acordado con Gregory**: «iniciar sesión» y empezar el paso 9 por el tramo 1a. Gregory no apaga el modo automático: «intenta arrancarlos hasta que puedas» (los agentes).
 - **Fase del plan**: fase 4 (interfaz), paso 9, tramo 1a. Rama `trabajo/2026-11-23-1257`, creada desde `main` (`21d650a`).
-- **Duración aproximada**: 2026-11-23, desde las 12:57 (sesión abierta).
+- **Duración aproximada**: del 2026-11-23 a las 12:57 al 2026-11-24, con una pausa por el límite de 5 horas (E-0056).
 
 ## Hecho
 - Inicio: `main` igual a GitHub y sin cambios sin guardar. Lecciones activas leídas. El modo automático, encendido (E-0053).
@@ -46,7 +46,7 @@
 ## Verificación (resultado real)
 - Pruebas: `npm run test:app` 1090 de 1090 en verde (eran 1059; 31 nuevas). Comprobado por la sesión y por Kakashi. El motor no se tocó.
 - Revisión de código / tipos: `npm run typecheck` sin errores; Prettier bien en los archivos tocados.
-- **Agentes:** ANBU 4: 31 pruebas y 8 sabotajes vistos en rojo; ANBU 9: DEVUELTO (M-1) y APROBADO en la 2.ª vuelta; ANBU 10: sin medios (6 bajos) y APROBADO en la 2.ª vuelta; Kakashi: APROBADO.
+- **Agentes:** ANBU 4: 90 pruebas y 28 sabotajes vistos en rojo (1a y 1b); ANBU 9: DEVUELTO (1a, 1 hallazgo); ANBU 9: APROBADO (1a); ANBU 9: APROBADO (1b, dos vueltas); ANBU 10: APROBADO (1a); ANBU 10: DEVUELTO (1b, 2 hallazgos); ANBU 10: DEVUELTO (1b, 1 hallazgo); ANBU 10: DEVUELTO (1b, 1 hallazgo); ANBU 10: APROBADO (1b); Kakashi: APROBADO (1a); Kakashi: APROBADO (1b)
 
 ## Errores
 - Ninguno nuevo. E-0053 se repitió con el modo automático encendido. Con un solo reintento, con el texto exacto, cada agente arrancó.
@@ -76,3 +76,20 @@
 
 ## Pendiente (actualizado)
 - Retomar ANBU 4 (sabotajes del 1b, en el worktree), ANBU 9 y ANBU 10 (revisión del 1b). Después, Kakashi y, con el «sí» de Gregory, unir el 1b.
+
+## Cierre (2026-11-24)
+- Tras el reinicio del límite, ANBU 4 terminó los sabotajes del 1b (13 en rojo). ANBU 9 dio APROBADO. ANBU 10 dio DEVUELTO tres veces:
+  - M1 (provisional con la vecina del mismo clip) y M2 (deshacer después de guardar: 119 de 144 «quitar» no se deshacían; en `main` sí). Se arreglaron con la copia de lo que hizo la app (`edl.creado-por-la-app.json`): sus bordes, tomas pegadas y marcas también valen.
+  - G1: se podía mover un corte hacia adelante a mano. Ahora una toma que empieza en un corte nuevo, con el mismo video, sigue su clip.
+  - M3: la regla de G1 rompía deshacer tras cortar y cambiar. Ahora solo se rechaza la huella de G1.
+- La 4.ª vuelta: ANBU 10 APROBADO; ANBU 9 APROBADO (la copia no abre caminos). Kakashi APROBADO. Acepta como diferencia «guardar varios pasos de una vez» con prueba en el tramo 7.
+- `vista.ts` formateado entero por D-0051 (archivo tocado). Al principio se deshizo por prudencia (E-0043), y fue un error de lectura: D-0051 pide formatear todo archivo tocado.
+- Gregory: «si». Compilado, tramo 1b unido a `main` (`ddc581d`), 1150 pruebas en `main` y subido a GitHub.
+- Verificación del cierre: lint limpio; motor 261 de 261; app 1150 de 1150.
+- Decisiones: D-0065. Errores: E-0056.
+- Gregory preguntó qué falta para cerrar la fase 4: el resto del paso 9, los pasos 10 a 12 y los ajustes sobre la vista previa. «Un video completo» depende además de la fase 2 (la IA).
+
+## Pendiente para la próxima sesión (final)
+- Tramo 1c del paso 9 (el panel y el guardado coinciden), con las pruebas de ANBU 4 primero.
+- Preparar en paralelo el boceto del tramo B para que Gregory lo apruebe antes del tramo 8.
+- Revisor de otro modelo (D-0173): Kakashi señaló que no consta en el 1b; mirar si aplica en los tramos siguientes.

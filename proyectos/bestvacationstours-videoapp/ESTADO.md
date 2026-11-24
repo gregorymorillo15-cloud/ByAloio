@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-23 12:45 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-24 · por: cierre de sesión (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -22,10 +22,10 @@ _Última actualización: 2026-11-23 12:45 · por: cierre de sesión (Claude Code
       Falta:
       - la P3, que espera los clips de Cristian.
     - **Fase 2 (IA): reabierta** (E-0015). Es lo que más pesa de todo el plan. **En curso (2026-11-13, D-0052):** la conexión con la IA (NVIDIA provisional solo en la app de pruebas, Claude listo para cuando haya clave) está construida y **unida a `main` el 2026-11-13** (rama `trabajo/2026-11-13-0835`, con el «sí» de Gregory y Kakashi APROBADO). Segunda y tercera vuelta hechas el 2026-11-13 (sesión 09:53): ANBU 9, ANBU 7 y ANBU 10 APROBADO, Kakashi APROBADO para guardar en la rama; sección «IA» de Ajustes construida (D-0053, D-0054). **Prueba real de Gregory: «Funciona», NVIDIA respondió en 51,1 s.** La revisión doble la devolvió dos veces (la 2.ª por E-0044). **E-0044 y E-0045 arreglados (`b1cda1c`, `a42694a`) y 3.ª revisión doble con revisores nuevos: A (Opus) y B (Sonnet) APROBADO, 774 pruebas en verde (2026-11-13).** Compila (código 0) y Kakashi APROBADO para unir.
-    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 8 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): terminado y unido a `main` el 2026-11-23** (`bb69993`, con el «sí» de Gregory). La cuarta (`257ac86`) la devolvieron ANBU 9 y ANBU 10 (2026-11-23). La quinta (`c1b7aaa` motor, `9343439` app) deja guardar con tomas sin video, no deja vaciar una parte de voz en off, aplica la regla 11 al mover el precio, deja cambiar las salidas siempre (D-0062) y el motor revisa los textos del tour al empezar. 1059 pruebas de la app y 261 del motor en verde. ANBU 5, ANBU 9 y ANBU 10 APROBADO; Kakashi APROBADO (tras poner al día la documentación). **Paso 9 (el panel de edición): plan aprobado por Kakashi (2.ª revisión), sin código todavía** (`docs/planes/2026-11-23-paso9-panel.md`, 17 tramos pequeños; D-0064 con las nueve respuestas de Gregory). Se empieza por el tramo 1a.
+    - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 8 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): terminado y unido a `main` el 2026-11-23** (`bb69993`, con el «sí» de Gregory). La cuarta (`257ac86`) la devolvieron ANBU 9 y ANBU 10 (2026-11-23). La quinta (`c1b7aaa` motor, `9343439` app) deja guardar con tomas sin video, no deja vaciar una parte de voz en off, aplica la regla 11 al mover el precio, deja cambiar las salidas siempre (D-0062) y el motor revisa los textos del tour al empezar. 1059 pruebas de la app y 261 del motor en verde. ANBU 5, ANBU 9 y ANBU 10 APROBADO; Kakashi APROBADO (tras poner al día la documentación). **Paso 9 (el panel de edición): en construcción, 2 de 17 tramos unidos a `main`** (`docs/planes/2026-11-23-paso9-panel.md`; D-0064, D-0065). Tramo 1a (precio, fecha y cara de la asesora) unido el 2026-11-23 (`eeac434`); tramo 1b (tomas, cortes y topes; tope de 2000 tomas; deshacer igual que en `main` gracias a la copia de lo que hizo la app) unido el 2026-11-24 (`ddc581d`). Los dos con ANBU 9, ANBU 10 y Kakashi APROBADO. Sigue el tramo 1c.
 - **Semáforo:** verde.
   - Bien: el paso 8 tiene los cambios de la asesora y un guardado que solo acepta lo que el panel sabe cambiar, con sus mismas reglas; quinta vuelta aprobada por ANBU 5, 9 y 10; 1059 pruebas de la app y 261 del motor en verde (2026-11-23).
-  - Falta: construir el paso 9 (plan aprobado, empieza por el tramo 1a; el boceto del tramo B lo aprueba Gregory antes de los tramos 8 a 10); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+  - Falta: el resto del paso 9 (sigue el tramo 1c; el boceto del tramo B lo aprueba Gregory antes de los tramos 8 a 10); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando de Gregory:** nada urgente (ver «Decisiones pendientes»).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
@@ -54,6 +54,12 @@ _Última actualización: 2026-11-23 12:45 · por: cierre de sesión (Claude Code
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-23 12:57 a 2026-11-24 (Claude Code, Opus 5.5). Paso 9, tramos 1a y 1b unidos a `main` (D-0065). Agentes:
+  - ANBU 4: pruebas primero de los dos tramos (31 y 59 nuevas) y 28 sabotajes vistos en rojo;
+  - ANBU 9: DEVUELTO 1a (1 medio, M-1: la asesora tapada un fotograma), APROBADO 1a; APROBADO 1b (dos vueltas);
+  - ANBU 10: APROBADO 1a (2.ª vuelta); DEVUELTO 1b tres veces (M1 y M2: provisional y deshacer; G1: mover un corte; M3: deshacer tras cortar y cambiar), APROBADO 1b (4.ª vuelta);
+  - Kakashi: decidió las dudas del 1b; APROBADO 1a; APROBADO 1b.
+  Corte por el límite de 5 horas a mitad del 1b (E-0056). Diario: `docs/bitacora/sesiones/2026-11-23-1257.md`.
 - 2026-11-23 09:23 (Claude Code, Opus 5.5). Agentes:
   - ANBU 9: DEVUELTO, cuarta vuelta (2 medios con criterio y 12 bajos); APROBADO, quinta vuelta (4 bajos);
   - ANBU 10: DEVUELTO, cuarta vuelta (1 medio con criterio, 1 medio sin criterio y 10 bajos); APROBADO, quinta vuelta (8 bajos);
@@ -113,7 +119,7 @@ _Última actualización: 2026-11-23 12:45 · por: cierre de sesión (Claude Code
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-1. **Interfaz, paso 9:** seguir `docs/planes/2026-11-23-paso9-panel.md` desde el **tramo 1a** (precio, fecha y cara de la asesora), con las pruebas de ANBU 4 primero y el criterio de corte de D-0062. En paralelo se puede preparar el **boceto del tramo B** (piezas nuevas, estados y avisos) para que Gregory lo apruebe antes de los tramos 8 a 10. Crear la rama nueva desde `main`. Después, pasos 10 a 12.
+1. **Interfaz, paso 9:** seguir `docs/planes/2026-11-23-paso9-panel.md` con el **tramo 1c** (el panel y el guardado coinciden), con las pruebas de ANBU 4 primero y el criterio de corte de D-0062. Leer antes «Puntos del tramo 1b que no abrieron vuelta» (lo que va al tramo 7) y «Para el paso 10». Los sabotajes de ANBU 4, siempre en un worktree aparte (E-0056). En paralelo se puede preparar el **boceto del tramo B** (piezas nuevas, estados y avisos) para que Gregory lo apruebe antes de los tramos 8 a 10. Crear la rama nueva desde `main`. Después, pasos 10 a 12.
 
    Si la sesión abre con el modo automático encendido, apagarlo (E-0053).
 2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
@@ -155,9 +161,9 @@ _Última actualización: 2026-11-23 12:45 · por: cierre de sesión (Claude Code
 - E-0001 a E-0005 de `ERRORES.md`.
 
 ## Pruebas
-- `pytest engine/tests`: 261 en verde (2026-11-23, `main` tras unir el paso 8), con las golden de P1 y P2, `test_planes_de_la_app.py`, `test_recetas.py` (8), `test_reserva_logo.py` (16) y `test_textos_tour_motor.py` (79, la barrera de los textos del tour, también al empezar el render).
-- `node --test` (`apps/desktop`): 1059 en verde, 0 saltadas (2026-11-23, `main` tras unir el paso 8). Cada prueba nueva de la tercera a la quinta vuelta se vio fallar antes del arreglo.
-- `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-23).
+- `pytest engine/tests`: 261 en verde (2026-11-24, `main` tras unir el tramo 1b), con las golden de P1 y P2, `test_planes_de_la_app.py`, `test_recetas.py` (8), `test_reserva_logo.py` (16) y `test_textos_tour_motor.py` (79, la barrera de los textos del tour, también al empezar el render).
+- `node --test` (`apps/desktop`): 1150 en verde, 0 saltadas (2026-11-24, `main` tras unir el tramo 1b). Cada prueba nueva de los tramos 1a y 1b se vio fallar antes del arreglo, y cada arreglo con su sabotaje.
+- `ruff check engine`, `npm run typecheck` y `npm --workspace apps/desktop run format`: sin errores. `npm run build`: código 0 (2026-11-24).
 - **Hecha (2026-11-13):** la prueba real de la conexión con NVIDIA, por Gregory en Ajustes: bien, 51,1 s.
 - **No comprobado:** mypy, porque no está instalado en el `.venv`.
 - **Ojo:** las 2 pruebas de la fase 2 (`test_phase2_golden.py`) pasan pero no comprueban la IA (E-0015).

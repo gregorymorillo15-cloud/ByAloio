@@ -451,3 +451,13 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   9. Un video que espera en la cola se puede corregir; mientras se crea, el panel se ve pero no deja cambiar nada.
 - **Alternativas**: las que el plan describe en cada pregunta.
 - **Consecuencias**: los tramos 1 a 7 pueden empezar (con la revisión del plan por Kakashi); los tramos 8 y 10 esperan a que Gregory apruebe el boceto de las piezas nuevas.
+
+### D-0065 · 2026-11-24 · Paso 9, tramos 1a y 1b: lo que decidió Gregory
+- **Contexto**: al cerrar el tramo 1a quedó un rechazo de más (ANBU 10 B1: el panel no dejaba poner la fecha justo donde termina la asesora); en el 1b, Kakashi propuso un tope fijo de tomas. Además, con el modo automático encendido los agentes no arrancan a la primera (E-0053).
+- **Decisión** (Gregory):
+  1. «Sí»: el B1 entra en el tramo 1b (una línea en `vista.ts`, con su prueba primero).
+  2. «Sí»: unir los tramos 1a y 1b a `main` en cuanto Kakashi los aprueba.
+  3. «Sí»: tope de 2000 tomas por video, contadas antes de revisar nada (en vez de «el doble de las del disco más 50»).
+  4. El modo automático se queda encendido: «intenta arrancarlos hasta que puedas». Cada agente nuevo se repite una vez con el texto exacto del rechazo; retomar con SendMessage no se rechaza.
+- **Alternativas**: dejar B1 para más tarde; un tope relativo al plan del disco; apagar el modo automático.
+- **Consecuencias**: tramos 1a y 1b en `main`. Las lecturas de Kakashi del 1b (provisional, minuto 60, mayúsculas, cortar y quitar) quedan en el plan del paso 9.

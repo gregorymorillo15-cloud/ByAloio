@@ -31,7 +31,15 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0056 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0057 -->
+
+### E-0056 · 2026-11-24 · resuelto (se retomaron los tres agentes)
+- **Síntoma**: ANBU 4 (sabotajes del tramo 1b), ANBU 9 y ANBU 10 (revisión del 1b) se cortaron a la vez: «You've hit your 5-hour limit · resets 5:20pm».
+- **Contexto**: sesión desde el 2026-11-23 12:57 con el tramo 1a completo (dos vueltas) y el 1b en marcha; unos 15 agentes largos.
+- **Causa raíz**: el límite de uso de 5 horas de la cuenta (tercera vez, tras E-0054 y E-0055). No es un fallo del código.
+- **Arreglo**: cada tramo se había guardado al aprobarse y la rama se subió a GitHub; tras el reinicio se retomó a cada agente con SendMessage y siguió donde estaba. ANBU 4 trabajaba en un worktree aparte, así que el repositorio quedó limpio.
+- **Lección**: ya está en «Lecciones activas». Se suma: los sabotajes de ANBU 4 van siempre en un worktree aparte cuando hay revisores trabajando a la vez en el repositorio.
+
 
 ### E-0055 · 2026-11-23 · resuelto (el agente siguió tras el corte)
 - **Síntoma**: ANBU 1 se cortó al empezar las 14 correcciones de Kakashi al plan del paso 9: «You've hit your 5-hour limit · resets 12:20pm».
