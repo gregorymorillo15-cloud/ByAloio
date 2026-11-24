@@ -53,3 +53,30 @@ Destinos de Kakashi: M-1 y B-2 de ANBU 9 → **tramo 2a**; el resto → **«Para
 - Gregory: qué nombre ve la asesora para cada video en «Cambiar toma» (antes del tramo 10a).
 - Paso 9, tramo 2a (con el M-1 y el B-2 de ANBU 9).
 - Borrar las ramas viejas `trabajo/2026-11-16-1146` y `trabajo/2026-11-23-1041` (ya unidas a `main`), si Gregory quiere.
+
+## Segunda parte: tramo 2a (rama `trabajo/2026-11-24-1420`, desde las 14:20)
+Gregory pidió seguir con el tramo 2a y dejó la PC trabajando sola: «apruebo todo a partir de ahora sin detenerte nunca». Se sigue el
+plan tramo a tramo, con pruebas primero, revisiones y Kakashi; sin instalar nada nuevo ni tocar decisiones que son suyas.
+
+- **Tramo 2a (caracteres y textos):**
+  - ANBU 4: pruebas primero (`695c33c`): lista compartida `tests/fixtures/caracteres-prohibidos.json` (la leerá el motor en el tramo 3),
+    `edlCambios6.test.ts`, `guardarPlan8.test.ts` y un escenario nuevo en `panelYGuardadoCoinciden.test.ts`. 30 en rojo por la razón
+    esperada. Después (`14cc135`) quitó `delete plan.musica.licencia` de dos pruebas viejas que contradecían la fila nueva (mismo caso
+    que la lectura 1 de Kakashi en el 1b).
+  - Arreglo (`e940548`): `RAROS` y `tieneCaracterProhibido` en `cambios.ts`, las mismas funciones en panel y guardado; motivos
+    separados para caracteres, 1000 en total y 300 de descripción; la frase heredada del `why` se limpia y el total pasa por la revisión
+    del guardado (cierra M-1 y B-2 del 1c); enlace leído con `new URL()`; con la misma canción la licencia se queda y con el mismo video
+    el origen no se borra (en el panel y en el guardado).
+  - 1.ª vuelta: ANBU 9 DEVUELTO (M-1 medio: marcas U+20D0–U+20FF que tachan o envuelven el precio, «1⃥999»); ANBU 10 APROBADO con un
+    medio sin vuelta (B: vaciar el origen del mismo video se conservaba sin avisar).
+  - 2.ª vuelta: pruebas de ANBU 4 (`7b4406d`, 21 en rojo) y arreglo (`4fcb67e`): marcas envolventes, «que nunca se ven» y no asignados;
+    vaciar a propósito el origen del mismo video se rechaza; el guardado usa `mismoArchivo`; la frase heredada se parte antes de
+    limpiarla; motivo propio cuando la frase llena el tope. ANBU 9 y ANBU 10 APROBADO. 1266 pruebas de la app en verde.
+  - Puntos sin vuelta copiados enteros en el plan («Puntos del tramo 2a que no abrieron vuelta», con destinos: paso 10, tramos 2b, 3 y
+    7, y B-6 para Kakashi).
+- **Agentes:** ANBU 4: pruebas del 2a en dos vueltas y ajuste de dos pruebas viejas; ANBU 9: DEVUELTO 2a (1 medio), APROBADO en la
+  2.ª vuelta (1 bajo nuevo); ANBU 10: APROBADO 2a en las dos vueltas (1 medio sin vuelta en la 1.ª, 2 bajos nuevos en la 2.ª).
+- **Error de herramienta (sin número; se repite el aviso de ANBU 4):** al escribir archivos, algunas tildes de comentarios se guardaron
+  como códigos `\u00e1` y un `\u` dentro de un script se convirtió en el carácter. Se vio, se arregló con un script que monta los
+  códigos por piezas, y se comprobó que no queda ninguno en el código. Lección: tras editar con caracteres especiales, buscar `\u00` y
+  caracteres raros sueltos antes del commit.
