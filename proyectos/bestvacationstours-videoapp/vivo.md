@@ -1,7 +1,7 @@
 # bestvacationstours-videoapp · estado en vivo
 
-- **Último aviso:** 2026-11-24 14:35 -0400
+- **Último aviso:** 2026-11-24 14:47 -0400
 - **Rama de trabajo:** trabajo/2026-11-24-1420
-- **Último cambio:** 695c33c · Paso 9, tramo 2a: pruebas primero de caracteres y textos (ANBU 4) · 2026-11-24 14:34
-- **Cambios guardados que se estaban subiendo:** ?
-- **Ramas en GitHub sin unir a main:** ninguna
+- **Último cambio:** e940548 · Tramo 2a: caracteres prohibidos en panel y guardado, tope de 1000 con motivo verdadero, frase heredada limpia, enlace con sitio, licencia y origen que no se borran con la misma canción o video · 2026-11-24 14:47
+- **Cambios guardados que se estaban subiendo:** 2
+- **Ramas en GitHub sin unir a main:** trabajo/2026-11-24-1420 
