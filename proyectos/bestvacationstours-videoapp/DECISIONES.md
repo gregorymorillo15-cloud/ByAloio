@@ -461,3 +461,9 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   4. El modo automático se queda encendido: «intenta arrancarlos hasta que puedas». Cada agente nuevo se repite una vez con el texto exacto del rechazo; retomar con SendMessage no se rechaza.
 - **Alternativas**: dejar B1 para más tarde; un tope relativo al plan del disco; apagar el modo automático.
 - **Consecuencias**: tramos 1a y 1b en `main`. Las lecturas de Kakashi del 1b (provisional, minuto 60, mayúsculas, cortar y quitar) quedan en el plan del paso 9.
+
+### D-0066 · 2026-11-24 · Gregory aprueba el boceto de los añadidos al panel (tramo B del paso 9)
+- **Contexto**: D-0064 punto 1 pedía un boceto corto de lo que el boceto C no dibuja antes de construir los tramos 8 a 10. Boceto en `docs/bocetos/2026-11-23-panel-anadidos/boceto-anadidos.html`, contra su lista `LISTA.md` (B1 a B14), con datos de Turquía Icónica P2. ANBU 7 lo devolvió en la primera vuelta (3 altos: la fecha solo dentro del sello con las fechas, la franja naranja es una sola con dos momentos, la fecha y el precio entran juntos y el precio es obligatorio) y lo aprobó en la segunda (`163c28b`).
+- **Decisión** (Gregory, tras verlo al lado del boceto C: «si apruebo»): se aprueba el boceto tal como está. Los tramos 8 a 10 pueden empezar.
+- **Pendiente**: qué nombre ve la asesora para cada video en «Cambiar toma» (recuadro «Por decidir» del B3): el nombre del archivo (recomendado por ahora) o uno en palabras de la agencia, que hoy la app no guarda.
+- **Consecuencias**: los bajos de la segunda vuelta de ANBU 7 van a los tramos 8 y 10: el texto de «Por qué» del guardado es de ejemplo (la app muestra el motivo real); las flechas del teclado tienen que mover la elección en la lista de videos; el sello pequeño usa letra de 7 a 8 px (agrandarlo si cuesta leerlo); y en una P2 sin precio el mínimo de 2 s dice «El precio» y debería decir «La fecha» (`cambios.ts` l. 111 y 723).
