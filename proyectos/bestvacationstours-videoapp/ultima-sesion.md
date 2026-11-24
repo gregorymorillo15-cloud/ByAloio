@@ -62,3 +62,17 @@
 - **Pregunta para Gregory (lote del día, D-0057):** ¿se arregla en el tramo 1b el caso en que el panel rechaza de más la fecha puesta justo donde termina la asesora (una línea en `vista.ts`, con su prueba primero)? Kakashi y la sesión recomiendan que sí.
 - Unir la rama `trabajo/2026-11-23-1257` a `main` cuando Gregory dé su «sí».
 - Tramo 1b del paso 9 (tomas, cortes y topes), con las pruebas de ANBU 4 primero.
+
+## Continuación (tramo 1b)
+- Gregory: «SI y Si». La fecha donde termina la asesora entra en el 1b, y se une el 1a. Compilado (`npm run build`), tramo 1a unido a `main` (`eeac434`) y subido a GitHub.
+- Rama nueva `trabajo/2026-11-23-1346` para el 1b:
+  - ANBU 4: 44 pruebas, 22 en rojo (`c32dc2c`).
+  - Kakashi decidió las 6 dudas de lectura (anotadas en el plan, «Lecturas de Kakashi»). ANBU 4 ajustó tres pruebas (`be414b1`).
+- Arreglo del 1b (`eccba82`): 1135 de 1135 en verde y tipos limpios.
+  - El formateo había cambiado líneas ajenas de `vista.ts`. Se devolvió y se dejó solo la línea pedida (lección de E-0043).
+- Gregory explicó dudas sobre el plan: el paso 9 con 17 tramos, y la fase 4 con los pasos 10 a 12.
+- Gregory dio su «sí» al tope de 2000 tomas por plan (2026-11-24).
+- **Corte por el límite de 5 horas (E-0055, otra vez):** ANBU 4 (sabotajes), ANBU 9 y ANBU 10 (revisión del 1b) se cortaron a la vez. Se retoman con SendMessage cuando se reinicie el límite (5:20 p. m.). El repositorio quedó limpio; el worktree `scratchpad/sabotaje-1b` es de ANBU 4.
+
+## Pendiente (actualizado)
+- Retomar ANBU 4 (sabotajes del 1b, en el worktree), ANBU 9 y ANBU 10 (revisión del 1b). Después, Kakashi y, con el «sí» de Gregory, unir el 1b.
