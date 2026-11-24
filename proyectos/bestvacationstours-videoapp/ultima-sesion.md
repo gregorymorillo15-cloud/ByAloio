@@ -21,7 +21,7 @@
 ## Verificación (resultado real)
 - Pruebas: `npm test` en `apps/desktop`: 1202 de 1202 en verde, 0 saltadas (comprobado por la sesión y por Kakashi). Motor: 261 en verde al empezar (sin cambios en el motor).
 - Revisión de código / tipos: `npm run typecheck` sin errores y Prettier en verde sobre el archivo nuevo (Kakashi). Sin claves ni rutas del usuario en lo nuevo.
-- **Agentes:** ANBU 4: prueba del 1c, 2 demostraciones en rojo; ANBU 7: DEVUELTO el boceto (3 altos, 9 medios), APROBADO en 2.ª vuelta; ANBU 9: APROBADO 1c (1 medio, 4 bajos); ANBU 10: APROBADO 1c (3 bajos, 0 desacuerdos en unos 115 000 cambios); Kakashi: APROBADO 1c y el tramo B bien cerrado, DEVUELTA la rama hasta poner al día la documentación (diario, ESTADO, destinos en el plan).
+- **Agentes:** ANBU 4: prueba del 1c, 2 demostraciones en rojo; ANBU 7: DEVUELTO el boceto (3 altos, 9 medios), APROBADO en 2.ª vuelta; ANBU 9: APROBADO 1c (1 medio, 5 bajos); ANBU 10: APROBADO 1c (3 bajos, 0 desacuerdos en unos 115 000 cambios); Kakashi: APROBADO 1c y el tramo B bien cerrado, DEVUELTA la rama hasta poner al día la documentación (diario, ESTADO, destinos en el plan).
 
 ## Puntos que no abrieron vuelta (D-0062), copiados enteros
 Destinos de Kakashi: M-1 y B-2 de ANBU 9 → **tramo 2a**; el resto → **«Para el paso 10»**.
