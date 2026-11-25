@@ -478,3 +478,13 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Consecuencias**: el tramo 2a se construyó, revisó en dos vueltas, aprobó y unió (`6a589cd`). Kakashi confirmó las decisiones del
   constructor del 2a (están en el plan del paso 9).
 
+### D-0068 · 2026-11-25 · Plantilla 4 «Black Friday · lista de ofertas»
+- **Contexto**: Cristian pidió 3 videos de ofertas de Black Friday a partir del reel de otra agencia (audios y copy en `NUEVA PLANTILLA/`).
+- **Decisión** (Gregory): plantilla nueva sin voz (gancho, un bloque por tour con precio regular tachado y precio Black Friday, cierre con logo), con **tomas épicas** (monumentos, aéreas, 4K) y no de celular, «que se apegue más a la plantilla original» (memoria «footage-black-friday»). Música que puso Gregory (Hugel, «Jamaican (Bam Bam)», 123 BPM) con los cortes en el golpe y el drop en el primer tour. Títulos de destino primero con adornos grandes; el cliente los vio «un poco estrambóticos» y se rehicieron sobrios (fuente legible del lugar + filete de oro con un símbolo pequeño). Collage de franjas horizontales en las auroras y en Argentina y Brasil («el collage está perfecto»).
+- **Consecuencias**: `templates/plantilla-4/`, `tools/recetas/p4_render.py`, `tools/recetas/p4_titulos.py`. Videos finales en `NUEVA PLANTILLA/VIDEOS FINALES/`. Pendiente con Cristian: el gancho «sin visa» del video 3 y la licencia de la música para pautar (comercial).
+
+### D-0069 · 2026-11-25 · Skill «logo-design» instalada, fijada y sin la biblioteca de marcas
+- **Contexto**: Gregory propuso github.com/kaankiziltug/logo-design-skill para diseñar los títulos de destino.
+- **Decisión** (Gregory: «si», tras la revisión de la regla de oro): se copiaron a `~/.claude/skills/logo-design/` solo el SKILL.md, las guías y los programas, fijados al commit `e9eaddc` (MIT, sin avisos de seguridad, programas sin conexión a internet). Sin el instalador de skills (fallos de `simple-git`) y sin los 1.432 logos de marcas (solo referencia y con derechos de terceros).
+- **Consecuencias**: `p4_titulos.py` usa su `render_png.py` (Chrome sin ventana) para pasar los SVG a PNG. Es herramienta de desarrollo, no va dentro de la app.
+

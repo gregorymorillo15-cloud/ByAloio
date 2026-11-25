@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-25 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-25 13:30 · por: cierre de sesión Black Friday (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -29,6 +29,7 @@ _Última actualización: 2026-11-25 · por: cierre de sesión (Claude Code)_
 - **Esperando de Gregory:** nada urgente (ver «Decisiones pendientes»).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
+  - **Black Friday (plantilla 4, 2026-11-25):** Cristian aprobó el video 2 («los diseños un poco estrambóticos»); títulos rehechos sobrios (v0.3) y hechos los 3 videos: `pruebas/bf-video1-p4-v1/out/`, `pruebas/bf-video2-p4-v5/out/`, `pruebas/bf-video3-p4-v1/out/`. Rama `trabajo/2026-11-25-blackfriday`. Pendiente con Cristian: el gancho «sin visa» del video 3 y la licencia de la música (Hugel) para pautar.
 - **Próximo cobro (solo clientes):** no aplica
 
 ## Qué funciona hoy
@@ -54,6 +55,8 @@ _Última actualización: 2026-11-25 · por: cierre de sesión (Claude Code)_
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-25 09:58 a 13:30 (Claude Code, Opus 5.5, con Gregory). Carril B: **plantilla 4 Black Friday** y sus 3 videos (D-0068); skill «logo-design» instalada y fijada (D-0069); errores E-0060 a E-0063.
+  Agentes: ninguno. Diario: `docs/bitacora/sesiones/2026-11-25-0958.md`.
 - 2026-11-24 14:20 a 2026-11-25 (Claude Code, Opus 5.5; Gregory fuera, D-0067). Paso 9, tramo 2a unido (`6a589cd`) y tramo 2b empezado.
   Agentes: ANBU 4: pruebas del 2a en dos vueltas (30 y 21 en rojo) y pruebas del 2b a medias (cortado, E-0057); ANBU 9: DEVUELTO 2a
   (1 medio: marcas que tachan el precio), APROBADO en la 2.ª; ANBU 10: APROBADO 2a en las dos vueltas; Kakashi: APROBADO 2a tras
