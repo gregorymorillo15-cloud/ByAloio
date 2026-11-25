@@ -114,3 +114,21 @@ plan tramo a tramo, con pruebas primero, revisiones y Kakashi; sin instalar nada
   disco dice «cancion.mp3» se trata como otra canción y quita la licencia (el guardado coincide).
 - Guiones: `scratchpad/anbu9-2a/` (`casos.ts`, `invisibles.ts`, `vuelta2.ts`) y `scratchpad/anbu10-2a/` (`casos.ts`, `casos2.ts`,
   `barrido.ts`).
+
+## Cierre (2026-11-25 09:56)
+- **Verificación (resultado real):** en `main` (con el 2a), `node --test` de la app: 1266 en verde, 0 saltadas; `npm run typecheck` sin
+  errores; `npm run build` bien antes de unir. Motor: `pytest engine/tests` 261 de 261 en verde (código de salida 0). En la rama `trabajo/2026-11-24-1535` (2b a medias): 1324
+  pruebas, 1281 en verde y 43 en rojo, todas en los tres archivos nuevos de ANBU 4, y 10 errores de tipos solo en esos archivos.
+- **Agentes (sesión entera):** ANBU 4: pruebas del 1c (52) y del 2a (dos vueltas), ajuste de dos pruebas viejas, 2b a medias; ANBU 7:
+  DEVUELTO boceto B (3 altos, 9 medios), APROBADO en la 2.ª vuelta; ANBU 9: APROBADO 1c (1 medio sin vuelta), DEVUELTO 2a (1 medio),
+  APROBADO 2a en la 2.ª; ANBU 10: APROBADO 1c, APROBADO 2a (1 medio sin vuelta) y APROBADO 2a en la 2.ª; Kakashi: APROBADO 1c y la rama
+  tras la documentación, APROBADO 2a tras cuatro arreglos de documentación.
+- **Errores:** E-0057 (límite de 5 horas, dos veces), E-0058 (las herramientas convierten `\u`; a «Lecciones activas»), E-0059 (la
+  copia al cerebro tomó un ejemplo por una clave).
+- **Decisiones:** D-0066 (boceto B aprobado), D-0067 (Gregory deja trabajar a la sesión sola).
+
+## Pendiente para la próxima sesión (actualizado al cierre)
+- Retomar el tramo 2b en la rama `trabajo/2026-11-24-1535`: que ANBU 4 termine sus pruebas (están a medias) y seguir el tramo.
+- Gregory: qué nombre ve la asesora para cada video en «Cambiar toma» (antes del tramo 10a).
+- Si la sesión abre con el modo automático encendido, apagarlo (E-0053): cada agente necesitó repetir la llamada una vez.
+

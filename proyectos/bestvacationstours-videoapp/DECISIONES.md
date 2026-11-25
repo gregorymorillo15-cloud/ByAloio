@@ -467,3 +467,14 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Decisión** (Gregory, tras verlo al lado del boceto C: «si apruebo»): se aprueba el boceto tal como está. Los tramos 8 a 10 pueden empezar.
 - **Pendiente**: qué nombre ve la asesora para cada video en «Cambiar toma» (recuadro «Por decidir» del B3): el nombre del archivo (recomendado por ahora) o uno en palabras de la agencia, que hoy la app no guarda.
 - **Consecuencias**: los bajos de la segunda vuelta de ANBU 7 van a los tramos 8 y 10: el texto de «Por qué» del guardado es de ejemplo (la app muestra el motivo real); las flechas del teclado tienen que mover la elección en la lista de videos; el sello pequeño usa letra de 7 a 8 px (agrandarlo si cuesta leerlo); y en una P2 sin precio el mínimo de 2 s dice «El precio» y debería decir «La fecha» (`cambios.ts` l. 111 y 723).
+
+### D-0067 · 2026-11-24 · Gregory deja trabajar a la sesión sola
+- **Contexto**: tras unir el tramo 1c y el boceto B, Gregory pidió seguir con el tramo 2a y se fue de la PC.
+- **Decisión** (Gregory: «dejaré la pc trabajando sola, no te detengas nunca, cuando termine el agente sigue trabajando según tu
+  recomendación, apruebo todo a partir de ahora sin detenerte nunca»): la sesión sigue el plan tramo a tramo y une a `main` lo que
+  Kakashi aprueba, sin preguntar en cada paso.
+- **Límites que se mantuvieron**: no instalar nada nuevo (regla de oro), no tomar decisiones que son de Gregory (el nombre de los videos
+  en «Cambiar toma» sigue pendiente) y no cambiar lo ya aprobado fuera del plan.
+- **Consecuencias**: el tramo 2a se construyó, revisó en dos vueltas, aprobó y unió (`6a589cd`). Kakashi confirmó las decisiones del
+  constructor del 2a (están en el plan del paso 9).
+

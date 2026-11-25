@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-24 · por: sesión 10:12 (Claude Code), tramo 1c y boceto B_
+_Última actualización: 2026-11-25 · por: cierre de sesión (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -25,7 +25,7 @@ _Última actualización: 2026-11-24 · por: sesión 10:12 (Claude Code), tramo 1
     - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 8 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): terminado y unido a `main` el 2026-11-23** (`bb69993`, con el «sí» de Gregory). La cuarta (`257ac86`) la devolvieron ANBU 9 y ANBU 10 (2026-11-23). La quinta (`c1b7aaa` motor, `9343439` app) deja guardar con tomas sin video, no deja vaciar una parte de voz en off, aplica la regla 11 al mover el precio, deja cambiar las salidas siempre (D-0062) y el motor revisa los textos del tour al empezar. 1059 pruebas de la app y 261 del motor en verde. ANBU 5, ANBU 9 y ANBU 10 APROBADO; Kakashi APROBADO (tras poner al día la documentación). **Paso 9 (el panel de edición): en construcción, 2 de 17 tramos unidos a `main`** (`docs/planes/2026-11-23-paso9-panel.md`; D-0064, D-0065). Tramo 1a (precio, fecha y cara de la asesora) unido el 2026-11-23 (`eeac434`); tramo 1b (tomas, cortes y topes; tope de 2000 tomas; deshacer igual que en `main` gracias a la copia de lo que hizo la app) unido el 2026-11-24 (`ddc581d`). Los dos con ANBU 9, ANBU 10 y Kakashi APROBADO. **Tramo 1c (el panel y el guardado coinciden) y tramo B (boceto de los añadidos) aprobados el 2026-11-24** en la rama `trabajo/2026-11-24-1012`: la prueba del 1c no encontró desacuerdos (ANBU 9, ANBU 10 y Kakashi APROBADO); Gregory aprobó el boceto (D-0066). Unidos a `main` el 2026-11-24 (`662773d`, con el «sí» de Gregory). **Tramo 2a (caracteres y textos) aprobado por ANBU 9 y ANBU 10 en la 2.ª vuelta** en la rama `trabajo/2026-11-24-1420` (lista compartida de caracteres prohibidos en `tests/fixtures/caracteres-prohibidos.json`, tope de 1000 con motivo verdadero, enlace con sitio, licencia y origen que no se borran con la misma canción o video); ANBU 9, ANBU 10 y Kakashi APROBADO; unido a `main` el 2026-11-24 (`6a589cd`). Sigue el tramo 2b.
 - **Semáforo:** verde.
   - Bien: el paso 8 tiene los cambios de la asesora y un guardado que solo acepta lo que el panel sabe cambiar, con sus mismas reglas; quinta vuelta aprobada por ANBU 5, 9 y 10; 1059 pruebas de la app y 261 del motor en verde (2026-11-23); 1202 de la app con la prueba del tramo 1c (2026-11-24).
-  - Falta: el resto del paso 9 (tramo 2a aprobado por Kakashi; sigue el 2b; el boceto del tramo B ya está aprobado, D-0066); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+  - Falta: el resto del paso 9 (5 de 17 tramos en `main`; el 2b tiene sus pruebas a medias en `trabajo/2026-11-24-1535`; el boceto del tramo B ya está aprobado, D-0066); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando de Gregory:** nada urgente (ver «Decisiones pendientes»).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
@@ -54,6 +54,10 @@ _Última actualización: 2026-11-24 · por: sesión 10:12 (Claude Code), tramo 1
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-24 14:20 a 2026-11-25 (Claude Code, Opus 5.5; Gregory fuera, D-0067). Paso 9, tramo 2a unido (`6a589cd`) y tramo 2b empezado.
+  Agentes: ANBU 4: pruebas del 2a en dos vueltas (30 y 21 en rojo) y pruebas del 2b a medias (cortado, E-0057); ANBU 9: DEVUELTO 2a
+  (1 medio: marcas que tachan el precio), APROBADO en la 2.ª; ANBU 10: APROBADO 2a en las dos vueltas; Kakashi: APROBADO 2a tras
+  cuatro arreglos de documentación. Errores E-0057 a E-0059. Diario: `docs/bitacora/sesiones/2026-11-24-1012.md` («Segunda parte»).
 - 2026-11-24 10:12 (Claude Code, Opus 5.5). Paso 9: tramo 1c aprobado (prueba de 52 casos, sin cambios en la app) y tramo B aprobado por Gregory (D-0066). Agentes: ANBU 4: prueba del 1c, vista en rojo contra el código anterior al 1a y con 3 desacuerdos sembrados; ANBU 7: DEVUELTO el boceto (3 altos, 9 medios), APROBADO en la 2.ª vuelta; ANBU 9: APROBADO 1c (M-1 medio, al tramo 2a); ANBU 10: APROBADO 1c; Kakashi: APROBADO 1c, la rama tras poner al día la documentación. ANBU 9 y ANBU 10 se cortaron por el límite de 5 horas y se retomaron con SendMessage (E-0054, E-0055). Diario: `docs/bitacora/sesiones/2026-11-24-1012.md`.
 - 2026-11-23 12:57 a 2026-11-24 (Claude Code, Opus 5.5). Paso 9, tramos 1a y 1b unidos a `main` (D-0065). Agentes:
   - ANBU 4: pruebas primero de los dos tramos (31 y 59 nuevas) y 28 sabotajes vistos en rojo;
@@ -120,7 +124,11 @@ _Última actualización: 2026-11-24 · por: sesión 10:12 (Claude Code), tramo 1
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-1. **Interfaz, paso 9:** seguir `docs/planes/2026-11-23-paso9-panel.md` con el **tramo 2b** (mensajes, «Empieza en», campos del tour, códigos y avisos del tour, con D-0063), que trae del 2a el H de ANBU 10 y el B-8 de ANBU 9 (una línea en `cambiarToma`). Pruebas de ANBU 4 primero y criterio de corte de D-0062. Leer antes «Puntos del tramo 1b/1c que no abrieron vuelta» y «Para el paso 10». Los sabotajes de ANBU 4, siempre en un worktree aparte (E-0056). El boceto del tramo B ya está aprobado (D-0066): los tramos 8 a 10 lo siguen. Crear la rama nueva desde `main`. Después, pasos 10 a 12.
+1. **Interfaz, paso 9, tramo 2b (retomar):** el límite de 5 horas cortó a ANBU 4 a mitad de las pruebas (E-0057). Están guardadas a
+   medias en la rama `trabajo/2026-11-24-1535` (`aaa3a76`: `avisosTour.test.ts`, `edlCambios7.test.ts`, `guardarPlan9.test.ts`; 43 en
+   rojo y 10 errores de tipos, solo en esos archivos). Cambiar a esa rama, pedir a ANBU 4 que termine (con su mismo encargo; su worktree
+   de apoyo `scratchpad/stub-2b` puede haberse borrado) y seguir: arreglo, ANBU 9, ANBU 10 y ANBU 7, Kakashi, unir.
+   Plan: `docs/planes/2026-11-23-paso9-panel.md`, **tramo 2b** (mensajes, «Empieza en», campos del tour, códigos y avisos del tour, con D-0063), que trae del 2a el H de ANBU 10 y el B-8 de ANBU 9 (una línea en `cambiarToma`). Pruebas de ANBU 4 primero y criterio de corte de D-0062. Leer antes «Puntos del tramo 1b/1c que no abrieron vuelta» y «Para el paso 10». Los sabotajes de ANBU 4, siempre en un worktree aparte (E-0056). El boceto del tramo B ya está aprobado (D-0066): los tramos 8 a 10 lo siguen. Crear la rama nueva desde `main`. Después, pasos 10 a 12.
 
    Si la sesión abre con el modo automático encendido, apagarlo (E-0053).
 2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
