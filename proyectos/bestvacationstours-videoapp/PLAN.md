@@ -98,7 +98,6 @@ Hay dos carriles en paralelo, autorizados desde el 2026-10-24:
 - [x] **B4** Monumentos v5, Euro Disney v4 y Círculo Imperial v2 · P2: aprobados (2026-10-25), **P2 1.5 oficial**
 - [x] **B3** Japón con asesoras · P1 (2026-11-03): v4 aprobada con colores de marca, transiciones y sonidos de la P2 (D-0020), sin tarjeta final y sello de Japón (D-0024)
 - [ ] **B5** Entrevista · P3: primer montaje (faltan los clips de la asesora entrevistada)
-- [ ] **B6** Black Friday · P4 (2026-11-25): 3 videos hechos (`NUEVA PLANTILLA/VIDEOS FINALES/`); Cristian aprobó el video 2 con un cambio (títulos más sobrios, ya hecho). Falta: su visto bueno final, fijar la P4 en `referencia/` y la licencia de la música (D-0068)
 
 **Terminado significa** (por video): Gregory lo aprueba, su EDL queda en `referencia/` y lo aprendido sube la versión del `template.json`.
 

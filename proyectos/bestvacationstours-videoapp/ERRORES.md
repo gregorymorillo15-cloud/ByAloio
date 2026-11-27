@@ -37,36 +37,6 @@ _Causas que se han repetido 2 o más veces._
 
 <!-- Añadir entradas nuevas arriba. Siguiente id: E-0060 -->
 
-### E-0063 · 2026-11-25 · resuelto
-- **Síntoma**: los videos 1 y 3 de Black Friday no se renderizaron («invalid literal for int(): '2160
-
-3240'»).
-- **Contexto**: `tools/recetas/p4_render.py`, toma del palacio de Seúl (Pixabay) con marca de rotación.
-- **Causa raíz**: se leía el tamaño con ffprobe en CSV; la rotación añade líneas y el ancho y el alto salían mezclados. Además, las tomas de celular rotadas se medían al revés.
-- **Arreglo**: `tamano_visible()` lee en JSON y cambia ancho y alto si la rotación es de ±90° (commit `657097f`).
-- **Lección**: leer siempre ffprobe en JSON, nunca en CSV, cuando el video puede traer datos extra.
-
-### E-0062 · 2026-11-25 · resuelto
-- **Síntoma**: los títulos «Turquía & Dubái» y «Dubái & Egipto» salían vacíos.
-- **Contexto**: `tools/recetas/p4_titulos.py` (títulos en SVG pasados a PNG con Chrome).
-- **Causa raíz**: el signo «&» sin escapar rompe el SVG y Chrome pinta una página de error transparente.
-- **Arreglo**: todo texto se pasa por `html.escape` antes de entrar al SVG (commit `bbfdadc`).
-- **Lección**: texto del cliente que entra en SVG, HTML o ASS se escapa siempre.
-
-### E-0061 · 2026-11-25 · resuelto
-- **Síntoma**: tomas de banco que no eran del lugar o traían marca ajena: «pirámide» que era una playa, «pirámides de Giza» que eran Teotihuacán, «Cristo Redentor» que era el Cristo Rei de Lisboa, un globo de Capadocia con el nombre de la agencia Hanatour.
-- **Contexto**: búsquedas en Pixabay para la plantilla 4 (Black Friday).
-- **Causa raíz**: la búsqueda devuelve por etiquetas sueltas y la miniatura de Pixabay es el primer fotograma (a veces solo cielo).
-- **Arreglo**: hojas con fotogramas al 30 % y 70 % de cada clip, lectura de las etiquetas antes de bajar y revisión del video montado cuadro a cuadro. Se cambiaron las cuatro tomas.
-- **Lección**: ninguna toma de banco entra sin mirar su contenido y sus etiquetas; buscar también nombres de otras agencias en carteles y globos.
-
-### E-0060 · 2026-11-25 · resuelto
-- **Síntoma**: Gregory notó «baja calidad» en el video 2 de Black Friday (v2).
-- **Contexto**: tomas horizontales de 1920×1080 pasadas a vertical y salida a 7,7 Mb/s.
-- **Causa raíz**: una horizontal Full HD deja solo 607 px de ancho útil en vertical y se estira ×1,78; además la salida iba muy comprimida.
-- **Arreglo**: escalado lanczos, salida CRF 15 (≈13 Mb/s), aviso automático si una toma se estira, y solo tomas 4K o verticales a pantalla completa (las Full HD solo en franjas de collage) (commit `bbfdadc`).
-- **Lección**: para un 9:16 a pantalla completa, la fuente horizontal debe ser 4K o la toma debe ser vertical.
-
 ### E-0059 · 2026-11-24 · resuelto
 - **Síntoma**: al subir, la copia al cerebro avisó: «no se copiaron por parecer contener una clave o dirección de servidor:
   ultima-sesion.md».
