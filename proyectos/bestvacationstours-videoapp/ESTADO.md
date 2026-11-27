@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-25 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-27 · por: cierre de sesión (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -54,6 +54,7 @@ _Última actualización: 2026-11-25 · por: cierre de sesión (Claude Code)_
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-27 (Claude Code, Opus 5.5, con Gregory). Fase 4, paso 9: **tramo 2b unido a `main`** (`92b2861`, 1343 de 1343 pruebas); **tramo 3** (motor) con pruebas y código en `trabajo/2026-11-27-tramo3`, falta revisión de ANBU 5 y ANBU 10; **tramo 5** con pruebas en `trabajo/2026-11-27-tramo5`, falta el código. Diario: `docs/bitacora/sesiones/2026-11-27-sesion.md`.
 - 2026-11-24 14:20 a 2026-11-25 (Claude Code, Opus 5.5; Gregory fuera, D-0067). Paso 9, tramo 2a unido (`6a589cd`) y tramo 2b empezado.
   Agentes: ANBU 4: pruebas del 2a en dos vueltas (30 y 21 en rojo) y pruebas del 2b a medias (cortado, E-0057); ANBU 9: DEVUELTO 2a
   (1 medio: marcas que tachan el precio), APROBADO en la 2.ª; ANBU 10: APROBADO 2a en las dos vueltas; Kakashi: APROBADO 2a tras
@@ -124,6 +125,7 @@ _Última actualización: 2026-11-25 · por: cierre de sesión (Claude Code)_
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
+0. **Retomar (2026-11-27):** tramo 3 (revisión de ANBU 5 y ANBU 10 de `b4694dd`, Kakashi, unir) y tramo 5 (código para las pruebas de `705d845`). Detalle en `docs/bitacora/sesiones/2026-11-27-sesion.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
 1. **Interfaz, paso 9, tramo 2b (retomar):** el límite de 5 horas cortó a ANBU 4 a mitad de las pruebas (E-0057). Están guardadas a
    medias en la rama `trabajo/2026-11-24-1535` (`aaa3a76`: `avisosTour.test.ts`, `edlCambios7.test.ts`, `guardarPlan9.test.ts`; 43 en
    rojo y 10 errores de tipos, solo en esos archivos). Cambiar a esa rama, pedir a ANBU 4 que termine (con su mismo encargo; su worktree
