@@ -51,11 +51,11 @@ _Causas que se han repetido 2 o más veces._
 - **Arreglo**: el texto se une en una variable aparte; los gráficos de los 3 videos salen iguales.
 - **Lección**: las recetas de `tools/` también se revisan con ruff con la versión declarada del proyecto (py311).
 
-### E-0064 · 2026-11-30 · abierto
+### E-0064 · 2026-11-30 · resuelto
 - **Síntoma**: `guardarPlan7` falla en una copia limpia sin `pruebas/`: «solo 37 pasos» (pide 40).
 - **Contexto**: `pruebas/` no va en git; con ella pasa. Ya fallaba antes de la P4 (ANBU 4 y Kakashi lo comprobaron).
 - **Causa raíz**: el mínimo de 40 cuenta con planes que solo están en la PC de trabajo.
-- **Arreglo**: pendiente, decidido por Kakashi: ANBU 4, en commit propio y antes del código del tramo 4: contar aparte `referencia/` (37 o más) y, solo si existe `pruebas/`, el total (40 o más); sin bajar el 40 a secas y con sabotaje en rojo.
+- **Arreglo**: `referencia/` se cuenta aparte (37 o más) y, si existe `pruebas/`, también el total (40 o más). Rojo visto en una copia limpia (37 de 40); verde con y sin `pruebas/`; los dos sabotajes, en rojo. Lo escribió la sesión y no ANBU 4 (el modo automático no dejó lanzarlo); ANBU 4 y Kakashi lo revisaron después: APROBADO los dos (commit `05f32cf`). Kakashi pide además que cada plan leído dé al menos un paso (con `pruebas/` el total es 144 y el 40 queda holgado).
 
 ### E-0063 · 2026-11-25 · resuelto
 - **Síntoma**: los videos 1 y 3 de Black Friday no se renderizaron («invalid literal for int(): '2160
