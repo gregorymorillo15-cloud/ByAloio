@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-27 · por: cierre de sesión (Claude Code)_
+_Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -29,6 +29,7 @@ _Última actualización: 2026-11-27 · por: cierre de sesión (Claude Code)_
 - **Esperando de Gregory:** nada urgente (ver «Decisiones pendientes»).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
+  - **Black Friday (plantilla 4): OFICIAL, v1.0 (2026-11-30, D-0070).** Cristian la aprobó «por ahora»; planes en `referencia/plantilla-4-v1/`, videos en `NUEVA PLANTILLA/VIDEOS FINALES/` (fuera de git). Falta ponerla en la app («P4 en la app», fase 4 de `docs/PLAN.md`) y, antes de pautar, la licencia de la música (Hugel) y de las fuentes, y el gancho «sin visa» del video 3.
 - **Próximo cobro (solo clientes):** no aplica
 
 ## Qué funciona hoy
@@ -54,7 +55,11 @@ _Última actualización: 2026-11-27 · por: cierre de sesión (Claude Code)_
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-30 (Claude Code, Opus 5.5, con Gregory). **P4 oficial** (D-0070) y **tramo 3** aprobado por ANBU 5 y ANBU 10, en `trabajo/2026-11-30-p4`. 673 de 673 pruebas del motor y 1343 de 1343 de la app.
+  Agentes: ANBU 5: APROBADO tramo 3; ANBU 10: APROBADO tramo 3; ANBU 4: `guardarPlan7` con la lista cerrada de la P4; Kakashi: pendiente. Diario: `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`.
 - 2026-11-27 (Claude Code, Opus 5.5, con Gregory). Fase 4, paso 9: **tramo 2b unido a `main`** (`92b2861`, 1343 de 1343 pruebas); **tramo 3** (motor) con pruebas y código en `trabajo/2026-11-27-tramo3`, falta revisión de ANBU 5 y ANBU 10; **tramo 5** con pruebas en `trabajo/2026-11-27-tramo5`, falta el código. Diario: `docs/bitacora/sesiones/2026-11-27-sesion.md`.
+- 2026-11-25 09:58 a 13:30 (Claude Code, Opus 5.5, con Gregory). Carril B: **plantilla 4 Black Friday** y sus 3 videos (D-0068); skill «logo-design» instalada y fijada (D-0069); errores E-0060 a E-0063.
+  Agentes: ninguno. Diario: `docs/bitacora/sesiones/2026-11-25-0958.md`.
 - 2026-11-24 14:20 a 2026-11-25 (Claude Code, Opus 5.5; Gregory fuera, D-0067). Paso 9, tramo 2a unido (`6a589cd`) y tramo 2b empezado.
   Agentes: ANBU 4: pruebas del 2a en dos vueltas (30 y 21 en rojo) y pruebas del 2b a medias (cortado, E-0057); ANBU 9: DEVUELTO 2a
   (1 medio: marcas que tachan el precio), APROBADO en la 2.ª; ANBU 10: APROBADO 2a en las dos vueltas; Kakashi: APROBADO 2a tras
@@ -125,7 +130,7 @@ _Última actualización: 2026-11-27 · por: cierre de sesión (Claude Code)_
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-0. **Retomar (2026-11-27):** tramo 3 (revisión de ANBU 5 y ANBU 10 de `b4694dd`, Kakashi, unir) y tramo 5 (código para las pruebas de `705d845`). Detalle en `docs/bitacora/sesiones/2026-11-27-sesion.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
+0. **Retomar (2026-11-30):** Kakashi revisa `trabajo/2026-11-30-p4` (P4 oficial y tramo 3) y se une; tramo 5 (código para las pruebas de `705d845`); tramo 4; y «P4 en la app» (D-0070), que empieza con el plan de ANBU 1 y el diseño de ANBU 2. Detalle en `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
 1. **Interfaz, paso 9, tramo 2b (retomar):** el límite de 5 horas cortó a ANBU 4 a mitad de las pruebas (E-0057). Están guardadas a
    medias en la rama `trabajo/2026-11-24-1535` (`aaa3a76`: `avisosTour.test.ts`, `edlCambios7.test.ts`, `guardarPlan9.test.ts`; 43 en
    rojo y 10 errores de tipos, solo en esos archivos). Cambiar a esa rama, pedir a ANBU 4 que termine (con su mismo encargo; su worktree
