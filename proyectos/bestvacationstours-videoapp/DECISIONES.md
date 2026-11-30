@@ -498,3 +498,7 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Decisión** (Gregory): «autorizo a lanzar lo que sea necesario con el modo automático activado, es una regla de oro».
 - **Consecuencias**: se lanzan los agentes y trabajos necesarios sin pedirle que lo apague. No cambia los controles: si el modo automático rechaza algo, se sigue lo que diga el rechazo y se le cuenta. Instalar algo nuevo sigue necesitando su «sí».
 
+### D-0072 · 2026-11-30 · Letras de la P4, historial, P3 y clave de la IA
+- **Contexto**: preguntas que dejó Kakashi al aprobar la P4 (D-0070), con sus licencias ya explicadas a Gregory.
+- **Decisión** (Gregory): «las letras, olvida las licencias y no las cambies, así está bien»; las tres letras quitadas se dejan en el historial de GitHub; la P3 queda pendiente («esa plantilla aún no se decide»); todavía no hay clave de Anthropic, así que las pruebas siguen con NVIDIA («probaremos que funciona bien con la de NVIDIA»).
+- **Consecuencias**: las letras de la P4 se quedan y no se vuelve a preguntar; la lista de licencias sigue en `referencia/plantilla-4-v1/ENTREGA.md` como dato. La fase 2 avanza con NVIDIA, solo para pruebas (D-0027, D-0052).

@@ -153,7 +153,6 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
 
 ## Decisiones pendientes de Gregory
 - **Nombre de cada video en «Cambiar toma» (D-0066):** el nombre del archivo (recomendado por ahora; sin trabajo extra) o uno en palabras de la agencia («Mezquita Azul»), que hoy la app no guarda. Hace falta antes del tramo 10a.
-- **Fuentes de la P4:** antes de pautar Black Friday, ¿se compran Miskan, Evantic y Mahaputra (y se aclara Gang of Three) o se cambian por libres? Lista en `referencia/plantilla-4-v1/ENTREGA.md`.
 - **Miskan (sello de Turquía):** licencia solo personal; comprar la comercial a Wildan Type antes de pautar, o elegir otra fuente (D-0057).
 - **Turquía:** confirmar «VIAJE GRUPAL 2027 - SEMANA SANTA» y si se busca toma de Kusadasi.
 - **Antivirus (E-0038):** revisar con Gregory el historial de amenazas de Seguridad de Windows a las 14:20 del 6 y del 11 de noviembre (dejado para más tarde, D-0053).
