@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
+_Última actualización: 2026-11-30 · por: cierre de sesión (Claude Code)_
 
 - **Proyecto:** Reels Studio · app que convierte el material de agencias de viajes en reels para pautar en Meta. Primero para Cristian, de Best Vacations Tours (BVT); después se estandariza para venderla a otras agencias. Windows y Mac (D-0036).
 - **Repositorio:** github.com/gregorymorillo15-cloud/BestVacationsTours-VideoApp
@@ -25,7 +25,7 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
     - **Fase 4 (interfaz): en construcción** (D-0037, D-0040, D-0041; plan en 12 pasos en `docs/planes/2026-11-04-interfaz-react.md`). Pasos 1 a 8 completados y unidos a `main`. **Paso 8 (los cambios de la asesora): terminado y unido a `main` el 2026-11-23** (`bb69993`, con el «sí» de Gregory). La cuarta (`257ac86`) la devolvieron ANBU 9 y ANBU 10 (2026-11-23). La quinta (`c1b7aaa` motor, `9343439` app) deja guardar con tomas sin video, no deja vaciar una parte de voz en off, aplica la regla 11 al mover el precio, deja cambiar las salidas siempre (D-0062) y el motor revisa los textos del tour al empezar. 1059 pruebas de la app y 261 del motor en verde. ANBU 5, ANBU 9 y ANBU 10 APROBADO; Kakashi APROBADO (tras poner al día la documentación). **Paso 9 (el panel de edición): en construcción, 2 de 17 tramos unidos a `main`** (`docs/planes/2026-11-23-paso9-panel.md`; D-0064, D-0065). Tramo 1a (precio, fecha y cara de la asesora) unido el 2026-11-23 (`eeac434`); tramo 1b (tomas, cortes y topes; tope de 2000 tomas; deshacer igual que en `main` gracias a la copia de lo que hizo la app) unido el 2026-11-24 (`ddc581d`). Los dos con ANBU 9, ANBU 10 y Kakashi APROBADO. **Tramo 1c (el panel y el guardado coinciden) y tramo B (boceto de los añadidos) aprobados el 2026-11-24** en la rama `trabajo/2026-11-24-1012`: la prueba del 1c no encontró desacuerdos (ANBU 9, ANBU 10 y Kakashi APROBADO); Gregory aprobó el boceto (D-0066). Unidos a `main` el 2026-11-24 (`662773d`, con el «sí» de Gregory). **Tramo 2a (caracteres y textos) aprobado por ANBU 9 y ANBU 10 en la 2.ª vuelta** en la rama `trabajo/2026-11-24-1420` (lista compartida de caracteres prohibidos en `tests/fixtures/caracteres-prohibidos.json`, tope de 1000 con motivo verdadero, enlace con sitio, licencia y origen que no se borran con la misma canción o video); ANBU 9, ANBU 10 y Kakashi APROBADO; unido a `main` el 2026-11-24 (`6a589cd`). Sigue el tramo 2b.
 - **Semáforo:** verde.
   - Bien: el paso 8 tiene los cambios de la asesora y un guardado que solo acepta lo que el panel sabe cambiar, con sus mismas reglas; quinta vuelta aprobada por ANBU 5, 9 y 10; 1059 pruebas de la app y 261 del motor en verde (2026-11-23); 1202 de la app con la prueba del tramo 1c (2026-11-24).
-  - Falta: el resto del paso 9 (5 de 17 tramos en `main`; el 2b tiene sus pruebas a medias en `trabajo/2026-11-24-1535`; el boceto del tramo B ya está aprobado, D-0066); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
+  - Falta: el resto del paso 9 (8 de 18 tramos en `main`; siguen el 4, el 3b, el 6 y el 7); la tarea pequeña de textos (para más tarde); la P3 (espera clips del cliente); subir Electron y Vite antes de entregar la app (D-0048).
 - **Esperando de Gregory:** nada urgente (ver «Decisiones pendientes»).
 - **Esperando del cliente:**
   - los clips de una asesora entrevistada para la P3 (Cristian está de viaje; el mensaje ya está preparado).
@@ -55,7 +55,7 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
-- 2026-11-30, tramo 5 del paso 9 en `trabajo/2026-11-30-tramo5`: código hecho, ANBU 9 y ANBU 10 APROBADO (2.ª vuelta), Kakashi pendiente; 1655 de 1655 pruebas de la app (E-0066, D-0072).
+- 2026-11-30, **tramo 5 del paso 9 unido a `main`**: la ventana ve el video, las miniaturas y la letra por `reels-media://`; ANBU 9, ANBU 10 (2.ª vuelta) y Kakashi APROBADO; 8 de 18 tramos; 1655 de 1655 pruebas de la app (E-0066, D-0072).
 - 2026-11-30 (Claude Code, Opus 5.5, con Gregory). **P4 oficial** (D-0070) y **tramo 3** (ANBU 5, 9 y 10), unidos a `main`. 673 de 673 pruebas del motor y 1343 de 1343 de la app.
   Agentes: ANBU 5: APROBADO tramo 3; ANBU 10: APROBADO tramo 3; ANBU 4: `guardarPlan7` con la lista cerrada de la P4; ANBU 9: APROBADO tramo 3; Kakashi: DEVUELTO 1.ª vuelta, APROBADO 2.ª. Diario: `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`.
 - 2026-11-27 (Claude Code, Opus 5.5, con Gregory). Fase 4, paso 9: **tramo 2b unido a `main`** (`92b2861`, 1343 de 1343 pruebas); **tramo 3** (motor) con pruebas y código en `trabajo/2026-11-27-tramo3`, falta revisión de ANBU 5 y ANBU 10; **tramo 5** con pruebas en `trabajo/2026-11-27-tramo5`, falta el código. Diario: `docs/bitacora/sesiones/2026-11-27-sesion.md`.
@@ -131,7 +131,7 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-0. **Retomar (2026-11-30):** tramo 5 (Kakashi y unir, rama `trabajo/2026-11-30-tramo5`); E-0064 (ANBU 4) y tramo 4; tramo 3b antes del 11; y «P4 en la app» (D-0070), que empieza con el plan de ANBU 1 y el diseño de ANBU 2. Detalle en `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
+0. **Retomar (2026-11-30):** E-0064 (ANBU 4) y tramo 4; tramo 3b antes del 11; y «P4 en la app» (D-0070), que empieza con el plan de ANBU 1 y el diseño de ANBU 2. Detalle en `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
 1. **Interfaz, paso 9, tramo 2b (retomar):** el límite de 5 horas cortó a ANBU 4 a mitad de las pruebas (E-0057). Están guardadas a
    medias en la rama `trabajo/2026-11-24-1535` (`aaa3a76`: `avisosTour.test.ts`, `edlCambios7.test.ts`, `guardarPlan9.test.ts`; 43 en
    rojo y 10 errores de tipos, solo en esos archivos). Cambiar a esa rama, pedir a ANBU 4 que termine (con su mismo encargo; su worktree
@@ -153,6 +153,8 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
+- **Black Friday, música:** pautar con Hugel o cambiarla por una de Artlist. **Gancho «sin visa»** del video 3: preguntar a Cristian si es cierto para todos los destinos y sus clientes.
+- **Avisos y nombres del panel:** ¿avisar cuando la segunda franja oculta las salidas? (recomendado: sí) y los nombres «Las fechas de la primera franja» y «La fecha grande del sello».
 - **Nombre de cada video en «Cambiar toma» (D-0066):** el nombre del archivo (recomendado por ahora; sin trabajo extra) o uno en palabras de la agencia («Mezquita Azul»), que hoy la app no guarda. Hace falta antes del tramo 10a.
 - **Miskan (sello de Turquía):** licencia solo personal; comprar la comercial a Wildan Type antes de pautar, o elegir otra fuente (D-0057).
 - **Turquía:** confirmar «VIAJE GRUPAL 2027 - SEMANA SANTA» y si se busca toma de Kusadasi.
@@ -193,6 +195,9 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
 - Referencias del test golden: `referencia/plantilla-1-v4/` y `referencia/plantilla-2-v1.5/japon/`
 
 ## Para el cerebro
+- **Uso real de agentes (2026-11-30, tramo 5):** probar en un Electron de verdad con el motor real encontró lo que 1514 pruebas en verde no veían: el video en pausa quedaba abierto y el motor no podía reemplazarlo (E-0066). La revisión de Kakashi repitió los sabotajes sobre el código final y no solo sobre el prototipo de ANBU 4.
+- **Para el método (2026-11-30):** los revisores comparten la carpeta temporal y uno borró dos carpetas sin mirar de quién eran; cada revisor debe crear la suya con nombre único y borrar solo esa.
+- **Lección (2026-11-30, P4):** al oficializar una plantilla del carril B, revisar las licencias y las letras sin uso antes de subirlas (las encontró Kakashi).
 - **Uso real del criterio de corte (2026-11-23, D-0062):** con el criterio aceptado por Gregory, la quinta vuelta del paso 8 cerró en una sola ronda: de unos 35 hallazgos de ANBU 9 y ANBU 10, solo 4 abrieron vuelta y el resto se copió entero al plan del paso siguiente. Kakashi lo exige además desde el plan (ANBU 1 lo pone al principio y marca qué tramos pueden abrir vuelta). Proponerlo como regla del método para toda revisión por vueltas.
 - **Lección para el método (2026-11-23):** cuatro hallazgos de ANBU 10 del 18 de noviembre se habían resumido y no copiado (como E-0040); Kakashi los recuperó de la conversación grabada (`~/.claude/projects/.../*.jsonl`). Confirma la regla de copiar enteras las listas de hallazgos, y que la conversación grabada sirve de respaldo.
 - **Lección para el método (2026-11-20, paso 8):** el guardado se diseñó primero como «comparar con el disco» y las reglas del panel se le fueron añadiendo vuelta a vuelta: cuatro vueltas, y en cada una ANBU 9 y ANBU 10 encontraron otra regla que faltaba (el precio, la cara de la asesora, un salto de línea que metía un subtítulo inventado). Toda puerta que recibe datos de la ventana se diseña desde el principio como «lista cerrada, con las mismas reglas que la pantalla».

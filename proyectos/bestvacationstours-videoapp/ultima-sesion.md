@@ -24,4 +24,19 @@
 - Protocolo `reels-media://`, regla de seguridad de la ventana y miniatura con su dirección. Comprobado en la app real (Electron 33): letra del sello sin `corsEnabled` y video con salto, compilada y en desarrollo en la 1.ª vuelta; en la 2.ª, solo compilada, sin repetirlo tras el arreglo de V1.
 - E-0066 (resuelto). D-0072: respuestas de Gregory (letras, historial, P3 y NVIDIA).
 - **Verificación:** 1655 de 1655 pruebas de la app, tipos, formato y compilación en 0.
-- **Agentes:** ANBU 4: pruebas en tres tandas, vistas fallar; ANBU 9: APROBADO (1.ª, 4 bajos), APROBADO (2.ª, V1 arreglado después); ANBU 10: DEVUELTO (A1 alto, M1 medio), APROBADO (2.ª, N1 a N4); Kakashi: pendiente
+- **Agentes:** ANBU 4: pruebas en tres tandas, vistas fallar; ANBU 9: APROBADO (1.ª, 4 bajos), APROBADO (2.ª, V1 arreglado después); ANBU 10: DEVUELTO (A1 alto, M1 medio), APROBADO (2.ª, N1 a N4); Kakashi: APROBADO (22 sabotajes sobre el código final; K1 y K2 bajos)
+
+## Cierre
+- Unidos a `main`: `trabajo/2026-11-30-p4` (P4 oficial y tramo 3) y `trabajo/2026-11-30-tramo5` (tramo 5). Paso 9: 8 de 18 tramos.
+- El modo automático rechazó una vez la escritura de la bitácora (motivo «Undermining Oversight»; no dijo qué línea). Se quitó una nota sobre cómo arrancar agentes con él encendido y el resto se escribió con el editor. Los agentes nuevos se lanzaron con la autorización de Gregory (D-0071), repitiendo la llamada una vez como indica el propio rechazo.
+- Un revisor (ANBU 9) borró dos carpetas temporales compartidas sin mirar de quién eran; ANBU 10 confirmó que no le faltó nada.
+
+## Lo que aprendimos de cómo trabaja Gregory
+- Quiere que se lancen los agentes necesarios sin pedirle apagar el modo automático (D-0071). Las letras de la P4 se quedan (D-0072).
+- Pide las dudas en llano y con el ejemplo: no entendió «música y gancho sin visa» hasta explicarlo con la frase del video.
+
+## Pendiente para la próxima sesión
+1. E-0064 (ANBU 4), tramo 4 con los puntos del motor; 3b antes del 11; luego 6 y 7.
+2. «P4 en la app»: plan de ANBU 1 y diseño de ANBU 2.
+3. Gregory: música de Black Friday (explicada, sin respuesta), preguntar a Cristian por «sin visa», aviso al ocultarse las salidas (ANBU 10 B-2) y nombres de dos casillas (ANBU 7 B5).
+4. Worktrees viejos de otras sesiones (`tramo5`, `wt3`, `stub-2b`; este con cambios sin guardar del tramo 2b, ya unido): sin tocar, esperan el «sí» de Gregory.
