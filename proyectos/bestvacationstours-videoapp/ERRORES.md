@@ -35,7 +35,20 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0064 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0066 -->
+
+### E-0065 · 2026-11-30 · resuelto
+- **Síntoma**: `p4_render.py` no arranca en Python 3.11 (lo vio Kakashi).
+- **Contexto**: receta de la P4; el proyecto declara Python 3.11 o más y esta PC usa 3.12.
+- **Causa raíz**: una barra invertida dentro de las llaves de un f-string, que solo vale desde 3.12.
+- **Arreglo**: el texto se une en una variable aparte; los gráficos de los 3 videos salen iguales.
+- **Lección**: las recetas de `tools/` también se revisan con ruff con la versión declarada del proyecto (py311).
+
+### E-0064 · 2026-11-30 · abierto
+- **Síntoma**: `guardarPlan7` falla en una copia limpia sin `pruebas/`: «solo 37 pasos» (pide 40).
+- **Contexto**: `pruebas/` no va en git; con ella pasa. Ya fallaba antes de la P4 (ANBU 4 y Kakashi lo comprobaron).
+- **Causa raíz**: el mínimo de 40 cuenta con planes que solo están en la PC de trabajo.
+- **Arreglo**: pendiente, decidido por Kakashi: ANBU 4, en commit propio y antes del código del tramo 4: contar aparte `referencia/` (37 o más) y, solo si existe `pruebas/`, el total (40 o más); sin bajar el 40 a secas y con sabotaje en rojo.
 
 ### E-0063 · 2026-11-25 · resuelto
 - **Síntoma**: los videos 1 y 3 de Black Friday no se renderizaron («invalid literal for int(): '2160

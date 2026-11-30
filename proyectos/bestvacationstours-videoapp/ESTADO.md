@@ -55,8 +55,8 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
-- 2026-11-30 (Claude Code, Opus 5.5, con Gregory). **P4 oficial** (D-0070) y **tramo 3** aprobado por ANBU 5 y ANBU 10, en `trabajo/2026-11-30-p4`. 673 de 673 pruebas del motor y 1343 de 1343 de la app.
-  Agentes: ANBU 5: APROBADO tramo 3; ANBU 10: APROBADO tramo 3; ANBU 4: `guardarPlan7` con la lista cerrada de la P4; Kakashi: pendiente. Diario: `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`.
+- 2026-11-30 (Claude Code, Opus 5.5, con Gregory). **P4 oficial** (D-0070) y **tramo 3** (ANBU 5, 9 y 10), unidos a `main`. 673 de 673 pruebas del motor y 1343 de 1343 de la app.
+  Agentes: ANBU 5: APROBADO tramo 3; ANBU 10: APROBADO tramo 3; ANBU 4: `guardarPlan7` con la lista cerrada de la P4; ANBU 9: APROBADO tramo 3; Kakashi: DEVUELTO 1.ª vuelta, APROBADO 2.ª. Diario: `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`.
 - 2026-11-27 (Claude Code, Opus 5.5, con Gregory). Fase 4, paso 9: **tramo 2b unido a `main`** (`92b2861`, 1343 de 1343 pruebas); **tramo 3** (motor) con pruebas y código en `trabajo/2026-11-27-tramo3`, falta revisión de ANBU 5 y ANBU 10; **tramo 5** con pruebas en `trabajo/2026-11-27-tramo5`, falta el código. Diario: `docs/bitacora/sesiones/2026-11-27-sesion.md`.
 - 2026-11-25 09:58 a 13:30 (Claude Code, Opus 5.5, con Gregory). Carril B: **plantilla 4 Black Friday** y sus 3 videos (D-0068); skill «logo-design» instalada y fijada (D-0069); errores E-0060 a E-0063.
   Agentes: ninguno. Diario: `docs/bitacora/sesiones/2026-11-25-0958.md`.
@@ -130,14 +130,14 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-0. **Retomar (2026-11-30):** Kakashi revisa `trabajo/2026-11-30-p4` (P4 oficial y tramo 3) y se une; tramo 5 (código para las pruebas de `705d845`); tramo 4; y «P4 en la app» (D-0070), que empieza con el plan de ANBU 1 y el diseño de ANBU 2. Detalle en `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
+0. **Retomar (2026-11-30):** tramo 5 (código para las pruebas de `705d845`, rama `trabajo/2026-11-27-tramo5`); E-0064 (ANBU 4) y tramo 4; tramo 3b antes del 11; y «P4 en la app» (D-0070), que empieza con el plan de ANBU 1 y el diseño de ANBU 2. Detalle en `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
 1. **Interfaz, paso 9, tramo 2b (retomar):** el límite de 5 horas cortó a ANBU 4 a mitad de las pruebas (E-0057). Están guardadas a
    medias en la rama `trabajo/2026-11-24-1535` (`aaa3a76`: `avisosTour.test.ts`, `edlCambios7.test.ts`, `guardarPlan9.test.ts`; 43 en
    rojo y 10 errores de tipos, solo en esos archivos). Cambiar a esa rama, pedir a ANBU 4 que termine (con su mismo encargo; su worktree
    de apoyo `scratchpad/stub-2b` puede haberse borrado) y seguir: arreglo, ANBU 9, ANBU 10 y ANBU 7, Kakashi, unir.
    Plan: `docs/planes/2026-11-23-paso9-panel.md`, **tramo 2b** (mensajes, «Empieza en», campos del tour, códigos y avisos del tour, con D-0063), que trae del 2a el H de ANBU 10 y el B-8 de ANBU 9 (una línea en `cambiarToma`). Pruebas de ANBU 4 primero y criterio de corte de D-0062. Leer antes «Puntos del tramo 1b/1c que no abrieron vuelta» y «Para el paso 10». Los sabotajes de ANBU 4, siempre en un worktree aparte (E-0056). El boceto del tramo B ya está aprobado (D-0066): los tramos 8 a 10 lo siguen. Crear la rama nueva desde `main`. Después, pasos 10 a 12.
 
-   Si la sesión abre con el modo automático encendido, apagarlo (E-0053).
+   Se trabaja con el modo automático encendido (D-0071).
 2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
 3. **Formatos para Meta** (4:5, 1:1 y cortos) de Turquía y Europa Soñada, si Gregory los pide; y E-0049 (que el motor mida el ancho de las franjas).
 4. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
@@ -153,6 +153,7 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
 
 ## Decisiones pendientes de Gregory
 - **Nombre de cada video en «Cambiar toma» (D-0066):** el nombre del archivo (recomendado por ahora; sin trabajo extra) o uno en palabras de la agencia («Mezquita Azul»), que hoy la app no guarda. Hace falta antes del tramo 10a.
+- **Fuentes de la P4:** antes de pautar Black Friday, ¿se compran Miskan, Evantic y Mahaputra (y se aclara Gang of Three) o se cambian por libres? Lista en `referencia/plantilla-4-v1/ENTREGA.md`.
 - **Miskan (sello de Turquía):** licencia solo personal; comprar la comercial a Wildan Type antes de pautar, o elegir otra fuente (D-0057).
 - **Turquía:** confirmar «VIAJE GRUPAL 2027 - SEMANA SANTA» y si se busca toma de Kusadasi.
 - **Antivirus (E-0038):** revisar con Gregory el historial de amenazas de Seguridad de Windows a las 14:20 del 6 y del 11 de noviembre (dejado para más tarde, D-0053).

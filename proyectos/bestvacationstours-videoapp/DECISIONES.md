@@ -493,3 +493,8 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Decisión** (Gregory): la P4 pasa a plantilla oficial (v1.0) y tiene que estar en la app. Hoy solo se hace con la receta del carril B.
 - **Consecuencias**: planes, gráficos, títulos y medidas aprobados en `referencia/plantilla-4-v1/`; el collage y los títulos de destino pasan de la receta a `template.json`. En `docs/PLAN.md`, fase 4: «P4 en la app» (motor, test golden y pantallas). Gregory pidió seguir primero con el tramo 3 del paso 9.
 
+### D-0071 · 2026-11-30 · Regla de oro: se trabaja con el modo automático encendido
+- **Contexto**: se le pedía a Gregory apagar el modo automático para lanzar agentes.
+- **Decisión** (Gregory): «autorizo a lanzar lo que sea necesario con el modo automático activado, es una regla de oro».
+- **Consecuencias**: se lanzan los agentes y trabajos necesarios sin pedirle que lo apague. No cambia los controles: si el modo automático rechaza algo, se sigue lo que diga el rechazo y se le cuenta. Instalar algo nuevo sigue necesitando su «sí».
+
