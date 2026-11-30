@@ -35,7 +35,14 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0066 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0067 -->
+
+### E-0066 · 2026-11-30 · resuelto
+- **Síntoma**: con la vista previa en pausa, el motor no podía reemplazar el video al volver a crearlo y se perdía el render (ANBU 10, en un Electron de prueba con el motor real).
+- **Contexto**: primera versión de `registrarProtocolo.ts` (tramo 5); no llegó a `main`.
+- **Causa raíz**: el flujo de lectura dejaba el archivo abierto mientras la ventana no pedía más datos.
+- **Arreglo**: `leerPorTrozos.ts` abre y cierra en cada trozo y comprueba que sea el mismo archivo antes y después de leer.
+- **Lección**: en Windows, un archivo que la app muestra no se deja abierto: se prueba el reemplazo con la lectura parada.
 
 ### E-0065 · 2026-11-30 · resuelto
 - **Síntoma**: `p4_render.py` no arranca en Python 3.11 (lo vio Kakashi).

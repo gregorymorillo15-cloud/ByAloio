@@ -19,3 +19,9 @@
 
 ## Para Kakashi
 - `guardarPlan7` falla en una copia limpia sin `pruebas/` («solo 37 pasos», pide 40); ya pasaba antes. No se bajó el 40.
+
+## Tramo 5 (rama `trabajo/2026-11-30-tramo5`)
+- Protocolo `reels-media://`, regla de seguridad de la ventana y miniatura con su dirección. Comprobado en la app real (Electron 33): letra del sello sin `corsEnabled` y video con salto, compilada y en desarrollo en la 1.ª vuelta; en la 2.ª, solo compilada, sin repetirlo tras el arreglo de V1.
+- E-0066 (resuelto). D-0072: respuestas de Gregory (letras, historial, P3 y NVIDIA).
+- **Verificación:** 1655 de 1655 pruebas de la app, tipos, formato y compilación en 0.
+- **Agentes:** ANBU 4: pruebas en tres tandas, vistas fallar; ANBU 9: APROBADO (1.ª, 4 bajos), APROBADO (2.ª, V1 arreglado después); ANBU 10: DEVUELTO (A1 alto, M1 medio), APROBADO (2.ª, N1 a N4); Kakashi: pendiente

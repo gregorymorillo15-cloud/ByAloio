@@ -55,6 +55,7 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
 - **IA para pruebas:** clave de NVIDIA en `~/.aloio/nvidia.key`, solo para pruebas (D-0027).
 
 ## Qué se hizo desde la última revisión
+- 2026-11-30, tramo 5 del paso 9 en `trabajo/2026-11-30-tramo5`: código hecho, ANBU 9 y ANBU 10 APROBADO (2.ª vuelta), Kakashi pendiente; 1655 de 1655 pruebas de la app (E-0066, D-0072).
 - 2026-11-30 (Claude Code, Opus 5.5, con Gregory). **P4 oficial** (D-0070) y **tramo 3** (ANBU 5, 9 y 10), unidos a `main`. 673 de 673 pruebas del motor y 1343 de 1343 de la app.
   Agentes: ANBU 5: APROBADO tramo 3; ANBU 10: APROBADO tramo 3; ANBU 4: `guardarPlan7` con la lista cerrada de la P4; ANBU 9: APROBADO tramo 3; Kakashi: DEVUELTO 1.ª vuelta, APROBADO 2.ª. Diario: `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`.
 - 2026-11-27 (Claude Code, Opus 5.5, con Gregory). Fase 4, paso 9: **tramo 2b unido a `main`** (`92b2861`, 1343 de 1343 pruebas); **tramo 3** (motor) con pruebas y código en `trabajo/2026-11-27-tramo3`, falta revisión de ANBU 5 y ANBU 10; **tramo 5** con pruebas en `trabajo/2026-11-27-tramo5`, falta el código. Diario: `docs/bitacora/sesiones/2026-11-27-sesion.md`.
@@ -130,7 +131,7 @@ _Última actualización: 2026-11-30 · por: Claude Code (sesión en curso)_
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-0. **Retomar (2026-11-30):** tramo 5 (código para las pruebas de `705d845`, rama `trabajo/2026-11-27-tramo5`); E-0064 (ANBU 4) y tramo 4; tramo 3b antes del 11; y «P4 en la app» (D-0070), que empieza con el plan de ANBU 1 y el diseño de ANBU 2. Detalle en `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
+0. **Retomar (2026-11-30):** tramo 5 (Kakashi y unir, rama `trabajo/2026-11-30-tramo5`); E-0064 (ANBU 4) y tramo 4; tramo 3b antes del 11; y «P4 en la app» (D-0070), que empieza con el plan de ANBU 1 y el diseño de ANBU 2. Detalle en `docs/bitacora/sesiones/2026-11-30-p4-tramo3.md`. El punto 1 de abajo (tramo 2b) ya está hecho y unido.
 1. **Interfaz, paso 9, tramo 2b (retomar):** el límite de 5 horas cortó a ANBU 4 a mitad de las pruebas (E-0057). Están guardadas a
    medias en la rama `trabajo/2026-11-24-1535` (`aaa3a76`: `avisosTour.test.ts`, `edlCambios7.test.ts`, `guardarPlan9.test.ts`; 43 en
    rojo y 10 errores de tipos, solo en esos archivos). Cambiar a esa rama, pedir a ANBU 4 que termine (con su mismo encargo; su worktree
