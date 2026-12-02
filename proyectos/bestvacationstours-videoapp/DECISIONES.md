@@ -502,3 +502,11 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Contexto**: preguntas que dejó Kakashi al aprobar la P4 (D-0070), con sus licencias ya explicadas a Gregory.
 - **Decisión** (Gregory): «las letras, olvida las licencias y no las cambies, así está bien»; las tres letras quitadas se dejan en el historial de GitHub; la P3 queda pendiente («esa plantilla aún no se decide»); todavía no hay clave de Anthropic, así que las pruebas siguen con NVIDIA («probaremos que funciona bien con la de NVIDIA»).
 - **Consecuencias**: las letras de la P4 se quedan y no se vuelve a preguntar; la lista de licencias sigue en `referencia/plantilla-4-v1/ENTREGA.md` como dato. La fase 2 avanza con NVIDIA, solo para pruebas (D-0027, D-0052).
+
+### D-0073 · 2026-12-02 · Menos revisores donde no hay riesgo y solo lo grave devuelve un tramo
+- **Contexto**: el paso 9 lleva 8 de 18 tramos en 9 días; Gregory: «siento que es infinita esta fase». Cada tramo pasa por 3 o 4 revisores y a veces dos vueltas, y los hallazgos anteriores al tramo (como A-1 del tramo 4) lo alargan.
+- **Decisión** (Gregory, «bien así como recomiendas»), cambia D-0062 desde el tramo 3b:
+  1. **Revisores según el riesgo.** Un tramo que solo cambia pantallas y no toca archivos, rutas, red, claves, el motor ni el guardado lo revisan ANBU 7 y Kakashi. Los que tocan algo de eso siguen con sus revisores de siempre (ANBU 5, 9, 10 según el caso). Kakashi clasifica cada tramo al empezar.
+  2. **Solo un hallazgo alto abre otra vuelta.** Los medios, los bajos y lo que ya existía antes del tramo se copian enteros a una lista aparte («Para el paso 10» del plan) y se arreglan juntos en un tramo de limpieza. Excepción: un hallazgo alto anterior al tramo no lo devuelve, pero se arregla en commit propio antes del siguiente tramo que toque ese código.
+- **Alternativas**: seguir con D-0062 tal cual (más lento); juntar tramos pequeños de pantalla (no elegida por ahora).
+- **Consecuencias**: la segunda vuelta del tramo 4, ya empezada, termina con los puntos de su lista. El plan de «P4 en la app» nace con este criterio. Se recorta el tiempo de revisión de los tramos de pantalla (6 a 12 según su clase).
