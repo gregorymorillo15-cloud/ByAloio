@@ -35,7 +35,21 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0067 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0069 -->
+
+### E-0068 · 2026-12-02 · resuelto
+- **Síntoma**: al correr las pruebas del grupo 3b + 4L, una prueba escribió en `C:\video\work`, fuera de la carpeta temporal de la prueba.
+- **Contexto**: pruebas de ANBU 4 del grupo 3b + 4L (rama `trabajo/2026-12-02-3b`).
+- **Causa raíz**: la prueba usaba una ruta de trabajo fija en lugar de una carpeta temporal propia (el caso «ruta sin unidad» `\video` de la prueba de `project_path` en `test_limpieza_4l.py`: el motor de entonces la resolvía contra la unidad actual; ahora la prueba usa `monkeypatch.chdir` a su carpeta temporal).
+- **Arreglo**: se borró `C:\video\work` y ANBU 4 corrigió la prueba para que escriba solo en su carpeta temporal.
+- **Lección**: toda prueba que escribe en disco usa una carpeta temporal creada por ella misma; antes de aprobar, mirar que no quede nada fuera de ella.
+
+### E-0067 · 2026-12-02 · resuelto
+- **Síntoma**: ANBU 5 devolvió el A-2 del tramo 3b (A1): la lista cerrada de formatos de audio que se pone delante de cada `-i` no tenía `aac`, `flac`, `matroska` ni `webm`, así que audios que la app sí deja elegir no se habrían podido abrir.
+- **Contexto**: A-2 del tramo 3b (`63a73c2`), 1.ª vuelta; ANBU 9 lo aprobó.
+- **Causa raíz**: la lista se midió solo con los archivos de audio que hay en el repositorio, no con los tipos que la app deja elegir a la asesora.
+- **Arreglo**: 2.ª vuelta (`456e0f9`, `8378ed0`, `1bfc1c1`, `69af681`) con los formatos que faltaban; ANBU 5 y ANBU 9 APROBADO.
+- **Lección**: una lista cerrada se mide contra todo lo que la app deja elegir (sus filtros de archivos y extensiones), no solo contra los archivos del repositorio.
 
 ### E-0066 · 2026-11-30 · resuelto
 - **Síntoma**: con la vista previa en pausa, el motor no podía reemplazar el video al volver a crearlo y se perdía el render (ANBU 10, en un Electron de prueba con el motor real).
