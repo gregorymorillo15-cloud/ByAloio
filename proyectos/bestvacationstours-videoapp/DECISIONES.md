@@ -523,3 +523,9 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - Dentro de un grupo, cada tema sigue con sus pruebas de ANBU 4 vistas fallar y su commit propio, para saber qué rompió qué. Si un hallazgo alto toca solo un tema, ese tema puede salir del grupo y el resto sigue.
 - **Alternativas**: tramo por tramo (más lento); grupos más grandes (más riesgo de que un alto frene todo y de que la revisión pierda fallos).
 - **Consecuencias**: de 10 rondas a unas 6 para cerrar el paso 9; a ojo, 2 o 3 días de trabajo menos. Kakashi revisa contra estos grupos.
+
+### D-0075 · 2026-12-02 · Lo que sale de la voz se limpia y se avisa; lo que escribe la agencia para el video
+- **Contexto**: tramo 3b, subtítulos hablados. El plan pedía que ANBU 1 propusiera qué hacer con los caracteres raros de la transcripción; ANBU 4 dejó pruebas con «decision_pendiente» y señaló que las marcas del ASS y los saltos en las palabras de la transcripción también vienen de la voz.
+- **Decisión** (Gregory, «Quitarlo y avisar»): todo lo que sale de la transcripción (palabras de la P2 y subtítulos de la P1) se limpia: caracteres prohibidos, marcas del ASS y saltos de línea se quitan del subtítulo y se avisa en llano por el mensaje de avance; el video no se para. Lo que escribe la agencia en el plan (`reemplazos`, `unir_palabras`) sí para el video con aviso en llano, porque se puede corregir.
+- **Alternativas**: parar el video también por la transcripción (la asesora quedaría bloqueada sin poder corregirlo).
+- **Consecuencias**: las pruebas de ANBU 4 que paraban el video por marcas o saltos en las palabras de la transcripción pasan a exigir que se quiten y se avise.
