@@ -134,8 +134,7 @@ _Última actualización: 2026-12-02 (tarde) · por: ANBU 15, cierre del grupo 3b
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-0. **Retomar (2026-12-02, tarde):** el grupo 3b + 4L (rama `trabajo/2026-12-02-3b`) está aprobado por ANBU 5, ANBU 9 y ANBU 10; **falta la revisión de Kakashi y, con su APROBADO, unir el grupo a `main`.** Después, el grupo siguiente: **tramo 6** (puente del panel), leyendo antes lo que le toca de «Para el paso 10»; luego el 7 (grupos de D-0074). «P4 en la app» (D-0070): plan escrito (`docs/planes/2026-12-02-p4-en-la-app.md`, 13 tramos, D-0073); espera las 6 respuestas de Gregory y el diseño de ANBU 2. Criterio de revisión: D-0073 y D-0074. Detalle en `docs/bitacora/sesiones/2026-12-02-grupo3b4l.md`.
-   - **Aviso provisional (ANBU 9; se quita al unir el grupo 3b + 4L):** no usar en el render videos descargados sin pasarlos antes por `duraciones`; un `null` es señal para no usarlo.
+0. **Retomar (cierre del 2026-12-02, tarde):** el **grupo 3b + 4L está unido a `main`** (ANBU 5, 9 y 10 APROBADO; Kakashi APROBADO: motor 1458 y app 1795 en verde, golden idénticas). El aviso provisional de los videos descargados queda quitado: el render ya no abre nada de fuera sin su lista de formatos. **Sigue el grupo del tramo 6** (puente del panel; D-0074), con pruebas de ANBU 4 primero. Pendientes del grupo en «Para el paso 10» del plan (el aviso de subtítulos limpiados va al grupo 8 + 9). Diario: `docs/bitacora/sesiones/2026-12-02-grupo3b4l.md`.
 1. **Interfaz, paso 9, tramo 2b (retomar):** el límite de 5 horas cortó a ANBU 4 a mitad de las pruebas (E-0057). Están guardadas a
    medias en la rama `trabajo/2026-11-24-1535` (`aaa3a76`: `avisosTour.test.ts`, `edlCambios7.test.ts`, `guardarPlan9.test.ts`; 43 en
    rojo y 10 errores de tipos, solo en esos archivos). Cambiar a esa rama, pedir a ANBU 4 que termine (con su mismo encargo; su worktree
