@@ -131,14 +131,15 @@ _Última actualización: 2026-12-02 · por: sesión del tramo 4, 2.ª vuelta (Cl
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
-0. **Retomar (cierre del 2026-12-02):** el **tramo 4 está unido a `main`** (Kakashi APROBADO). Sigue el **tramo 3b**, ya empezado en la rama `trabajo/2026-12-02-3b` (subida a GitHub):
-   - `745bc2b`: pruebas de ANBU 4 para A-2 (`engine/tests/test_tramo3b_listas.py`): **62 en rojo por el motivo esperado y 99 en verde** (comprobado en el cierre). Gregory detuvo la sesión antes de que ANBU 4 entregara su informe: su último mensaje decía «los 27 sabotajes dan rojo» y que el error de las golden con los sabotajes venía del `concat`; **no hay informe escrito**. Al retomar, pedirle a ANBU 4 (encargo nuevo) que confirme los sabotajes y mida la lista de audio, o hacerlo en la revisión. Su worktree de sabotajes quedó en el scratchpad de la sesión `372d308d…/scratchpad/a2/wt`.
-   - Después: el arreglo (listas por tipo antes de `-i`, reutilizando las de `media.py`; excepción del `concat` propio), ANBU 5 y ANBU 9, Kakashi, unir. Luego el ancho 0 y B-8 del tramo 3.
-   - En paralelo, el **tramo 4L** (limpieza del 4, lista en el plan del paso 9); el 3b y el 4L unidos antes del 6. Después, 6 y 7.
-   - «P4 en la app» (D-0070): plan escrito (`docs/planes/2026-12-02-p4-en-la-app.md`, 13 tramos); espera las 6 respuestas de Gregory (abajo) y luego el diseño de ANBU 2.
-   - Criterio de revisión: D-0073. Se trabaja con el modo automático encendido (D-0071). Diario: `docs/bitacora/sesiones/2026-12-02-tramo4.md`.
+0. **Retomar (2026-12-02):** tramo 4 APROBADO por Kakashi (unir a `main` tras su lectura de los documentos). Siguen, en paralelo: **tramo 3b** (empieza por A-2: listas de formatos en el render, commit propio) y **tramo 4L** (limpieza del 4, antes del 6); los dos unidos antes del 6. Después, 6 y 7. «P4 en la app» (D-0070): plan escrito (`docs/planes/2026-12-02-p4-en-la-app.md`, 13 tramos, D-0073); espera las 6 respuestas de Gregory y el diseño de ANBU 2. Criterio de revisión: D-0073. Detalle en `docs/bitacora/sesiones/2026-12-02-tramo4.md`.
    - **Aviso provisional (ANBU 9, hasta cerrar A-2 en el 3b):** no usar en el render videos descargados sin pasarlos antes por `duraciones`; un `null` es señal para no usarlo.
-1. (El tramo 2b ya está hecho y unido desde el 2026-11-27.)
+1. **Interfaz, paso 9, tramo 2b (retomar):** el límite de 5 horas cortó a ANBU 4 a mitad de las pruebas (E-0057). Están guardadas a
+   medias en la rama `trabajo/2026-11-24-1535` (`aaa3a76`: `avisosTour.test.ts`, `edlCambios7.test.ts`, `guardarPlan9.test.ts`; 43 en
+   rojo y 10 errores de tipos, solo en esos archivos). Cambiar a esa rama, pedir a ANBU 4 que termine (con su mismo encargo; su worktree
+   de apoyo `scratchpad/stub-2b` puede haberse borrado) y seguir: arreglo, ANBU 9, ANBU 10 y ANBU 7, Kakashi, unir.
+   Plan: `docs/planes/2026-11-23-paso9-panel.md`, **tramo 2b** (mensajes, «Empieza en», campos del tour, códigos y avisos del tour, con D-0063), que trae del 2a el H de ANBU 10 y el B-8 de ANBU 9 (una línea en `cambiarToma`). Pruebas de ANBU 4 primero y criterio de corte de D-0062. Leer antes «Puntos del tramo 1b/1c que no abrieron vuelta» y «Para el paso 10». Los sabotajes de ANBU 4, siempre en un worktree aparte (E-0056). El boceto del tramo B ya está aprobado (D-0066): los tramos 8 a 10 lo siguen. Crear la rama nueva desde `main`. Después, pasos 10 a 12.
+
+   Se trabaja con el modo automático encendido (D-0071).
 2. **Tarea pequeña de textos** (Gregory la deja para más tarde, 2026-11-13): B1 y B2 de la revisión (nombres de archivo internos en dos avisos) y el mensaje fijo de la clave («no se pudo guardar la clave»). Lista en `docs/bitacora/sesiones/2026-11-13-1120.md`. La conexión con la IA ya está en `main` (2026-11-13).
 3. **Formatos para Meta** (4:5, 1:1 y cortos) de Turquía y Europa Soñada, si Gregory los pide; y E-0049 (que el motor mida el ancho de las franjas).
 4. **Pendientes bajos de la conexión** (lista en `docs/bitacora/sesiones/2026-11-13-0953.md`); el archivo de registro de la IA (B5) va antes de la etapa de clasificar.
@@ -153,8 +154,6 @@ _Última actualización: 2026-12-02 · por: sesión del tramo 4, 2.ª vuelta (Cl
 - Para **pautar** faltan: música con licencia, la licencia de las fuentes y confirmar el origen de dos clips de Disney (ver `ERRORES.md`).
 
 ## Decisiones pendientes de Gregory
-- **«P4 en la app», 6 preguntas (ANBU 1, 2026-12-02; recomendación entre paréntesis):** 1) cómo se arma un Black Friday en la app (llega preparado, como los P1 y P2; el formulario de ofertas sería un paso aparte); 2) si la asesora puede cambiar algo en el panel (solo verlo, por ahora); 3) dónde van las tomas de una campaña con varios países (carpeta propia de la campaña); 4) de dónde sale el golpe de la música (en el plan; si no, los segundos fijos de la plantilla); 5) títulos dibujados por la app con 1 o 2 píxeles de diferencia (medirlos y que Gregory los compare lado a lado); 6) destino sin título diseñado, como Perú (el nombre con la letra del bloque y aviso). Uni Neue: cubierta por D-0072 («olvida las licencias»).
-- **Tramo 4L** (limpieza antes del 6): lo propuso Kakashi y se anotó con D-0073; Gregory no lo objetó al contárselo.
 - **Black Friday, música:** pautar con Hugel o cambiarla por una de Artlist. **Gancho «sin visa»** del video 3: preguntar a Cristian si es cierto para todos los destinos y sus clientes.
 - **Avisos y nombres del panel:** ¿avisar cuando la segunda franja oculta las salidas? (recomendado: sí) y los nombres «Las fechas de la primera franja» y «La fecha grande del sello».
 - **Nombre de cada video en «Cambiar toma» (D-0066):** el nombre del archivo (recomendado por ahora; sin trabajo extra) o uno en palabras de la agencia («Mezquita Azul»), que hoy la app no guarda. Hace falta antes del tramo 10a.
