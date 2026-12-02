@@ -510,3 +510,16 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   2. **Solo un hallazgo alto abre otra vuelta.** Los medios, los bajos y lo que ya existía antes del tramo se copian enteros a una lista aparte («Para el paso 10» del plan) y se arreglan juntos en un tramo de limpieza. Excepción: un hallazgo alto anterior al tramo no lo devuelve, pero se arregla en commit propio antes del siguiente tramo que toque ese código.
 - **Alternativas**: seguir con D-0062 tal cual (más lento); juntar tramos pequeños de pantalla (no elegida por ahora).
 - **Consecuencias**: la segunda vuelta del tramo 4, ya empezada, termina con los puntos de su lista. El plan de «P4 en la app» nace con este criterio. Se recorta el tiempo de revisión de los tramos de pantalla (6 a 12 según su clase).
+
+### D-0074 · 2026-12-02 · Juntar tramos del paso 9 en grupos para revisarlos de una vez
+- **Contexto**: el A-2 del 3b llevó dos vueltas, y en cada una se corrió varias veces la batería completa del motor (6 min) y cada revisor tardó de 8 a 10 min. Gregory: «agrupa para que agilicemos porque tardamos demasiado tiempo».
+- **Decisión** (Gregory, «si porfavor agrupa»), suma a D-0073 la alternativa que D-0073 dejó sin elegir. Los tramos que quedan del paso 9 se construyen y se revisan por grupos (una ronda de revisores y una de Kakashi por grupo, un solo merge):
+  1. **3b + 4L** (motor; ANBU 5, 9 y 10 según el caso). El A-2 del 3b, ya en su 2.ª vuelta, termina primero.
+  2. **6** solo (puente entre la ventana y los archivos: seguridad).
+  3. **7** solo.
+  4. **8 + 9** (pantalla: ANBU 7 y Kakashi, D-0073).
+  5. **10a + 10b** (pantalla: ANBU 7 y Kakashi).
+  6. **11** solo («Probar video» llama al motor) y **12** solo (aprobación de Gregory).
+- Dentro de un grupo, cada tema sigue con sus pruebas de ANBU 4 vistas fallar y su commit propio, para saber qué rompió qué. Si un hallazgo alto toca solo un tema, ese tema puede salir del grupo y el resto sigue.
+- **Alternativas**: tramo por tramo (más lento); grupos más grandes (más riesgo de que un alto frene todo y de que la revisión pierda fallos).
+- **Consecuencias**: de 10 rondas a unas 6 para cerrar el paso 9; a ojo, 2 o 3 días de trabajo menos. Kakashi revisa contra estos grupos.
