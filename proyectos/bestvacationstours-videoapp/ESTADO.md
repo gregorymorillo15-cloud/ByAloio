@@ -1,12 +1,13 @@
 # Estado del proyecto
 
-_Última actualización: 2026-12-03 · por: ANBU 15, cierre del tramo 6 del paso 9 (Claude Code)_
+_Última actualización: 2026-12-03 16:05 · por: Claude Code, cierre de la sesión de cambios del cliente (Monumentos de Europa y Turquía v2)_
 
 ## Lo vigente (2026-12-03)
-- **Dónde vamos:** fase 4 del plan (interfaz), paso 9 (el panel de edición). **Tramo 6 (el puente entre la ventana y los archivos) aprobado por Kakashi** en la rama `trabajo/2026-12-03-tramo6`, en dos vueltas (D-0076); la sesión principal lo une a `main` al cerrar. Paso 9: 11 de 18 tramos, más la limpieza 4L.
+- **Hoy por la tarde (2026-12-03, D-0078 y D-0079):** cambios de texto del cliente en dos videos de la P2, sin tocar voz ni tomas: **Monumentos de Europa v2** (antes Europa Soñada; `pruebas/europa-sonada-p2-v2/`) y **Turquía Icónica v2** (`pruebas/turquia-iconica-p2-v2/`). La P2 ya pone varias fechas en el cierre.
+- **Dónde vamos:** fase 4 del plan (interfaz), paso 9 (el panel de edición). **Tramo 6 unido a `main`** (Kakashi APROBADO, D-0076). Paso 9: 11 de 18 tramos, más la limpieza 4L.
 - **Siguiente:** tramo 7 (estado, tiempo y avisos sin pantalla), con pruebas de ANBU 4 primero y los revisores que diga el plan. Quedan los grupos 7 · 8+9 · 10a+10b · 11 · 12 (D-0074; cómo se trabaja dentro del grupo: D-0077).
-- **Pruebas (Kakashi, código final del tramo 6):** motor 1458 y app 1838 en verde; ruff, typecheck y build bien.
-- **Esperando de Gregory:** si en los tramos de seguridad un medio abre otra vuelta o solo un alto (D-0076); borrar las copias de trabajo y ramas viejas (E-0069); las 6 preguntas de «P4 en la app»; música de Black Friday. El resto, en «Decisiones pendientes».
+- **Pruebas (cierre 2026-12-03, 16:05):** motor 1459 y app 1838 en verde; ruff y typecheck bien.
+- **Esperando de Gregory:** confirmar la franja del inicio de Monumentos de Europa («3 FECHAS: MARZO, JULIO Y OCTUBRE») y si Turquía lleva «Desde $2,749 P/P»; si en los tramos de seguridad un medio abre otra vuelta o solo un alto (D-0076); borrar las copias de trabajo y ramas viejas (E-0069); las 6 preguntas de «P4 en la app»; música de Black Friday. El resto, en «Decisiones pendientes».
 - **Esperando del cliente:** clips de la asesora para la P3; si el gancho «sin visa» del video 3 de Black Friday es cierto; la clave de Anthropic para cerrar la fase 2.
 - **Semáforo:** verde.
 
@@ -146,6 +147,7 @@ _Última actualización: 2026-12-03 · por: ANBU 15, cierre del tramo 6 del paso
   - E-0036: volvió a faltar la pieza nativa de rollup; `npm ci` y compila.
 
 ## Próximos pasos
+0a. **Cierre de la tarde del 2026-12-03:** Monumentos de Europa v2 y Turquía Icónica v2 hechas (solo textos). Esperan el visto bueno de Gregory y del cliente; si piden más textos, se repite lo mismo (copiar `base.mp4` y `mezcla.wav` de la versión anterior y rehacer solo los gráficos). Diario: `docs/bitacora/sesiones/2026-12-03-1534.md`.
 0. **Retomar (cierre del 2026-12-03):** comprobar que el tramo 6 quedó unido a `main` (si no, unirlo: Kakashi APROBADO). **Sigue el tramo 7** (estado, tiempo y avisos sin pantalla), con pruebas de ANBU 4 primero y los revisores del plan; trabajo dentro del grupo según D-0077. Al tramo 8 le toca además lo que salió del 6 (medidas de la plantilla, palabras de la transcripción y nombres de piezas), revisado también por ANBU 9 (D-0076); al 11, exigir que la pantalla muestre `aviso` y `anteriorALosCambios` de «Probar» (B-c). Al terminar la sesión, quitar los atajos de las copias de trabajo (E-0069). Diario: `docs/bitacora/sesiones/2026-12-03-tramo6.md`.
    - (Historia) **Cierre del 2026-12-02, tarde:** el **grupo 3b + 4L está unido a `main`** (ANBU 5, 9 y 10 APROBADO; Kakashi APROBADO: motor 1458 y app 1795 en verde, golden idénticas). El aviso provisional de los videos descargados queda quitado: el render ya no abre nada de fuera sin su lista de formatos. **Sigue el grupo del tramo 6** (puente del panel; D-0074), con pruebas de ANBU 4 primero. Pendientes del grupo en «Para el paso 10» del plan (el aviso de subtítulos limpiados va al grupo 8 + 9). Diario: `docs/bitacora/sesiones/2026-12-02-grupo3b4l.md`.
    - «P4 en la app» (D-0070): plan escrito (`docs/planes/2026-12-02-p4-en-la-app.md`, 13 tramos); espera las 6 respuestas de Gregory (abajo) y luego el diseño de ANBU 2.
@@ -173,7 +175,7 @@ _Última actualización: 2026-12-03 · por: ANBU 15, cierre del tramo 6 del paso
 - **Avisos y nombres del panel:** ¿avisar cuando la segunda franja oculta las salidas? (recomendado: sí) y los nombres «Las fechas de la primera franja» y «La fecha grande del sello».
 - **Nombre de cada video en «Cambiar toma» (D-0066):** el nombre del archivo (recomendado por ahora; sin trabajo extra) o uno en palabras de la agencia («Mezquita Azul»), que hoy la app no guarda. Hace falta antes del tramo 10a.
 - **Miskan (sello de Turquía):** licencia solo personal; comprar la comercial a Wildan Type antes de pautar, o elegir otra fuente (D-0057).
-- **Turquía:** confirmar «VIAJE GRUPAL 2027 - SEMANA SANTA» y si se busca toma de Kusadasi.
+- **Turquía:** el kicker ya lo resolvió el cliente (D-0079: «VIAJE GRUPAL 2027»). Queda si se busca toma de Kusadasi y si el precio lleva «Desde».
 - **Antivirus (E-0038):** revisar con Gregory el historial de amenazas de Seguridad de Windows a las 14:20 del 6 y del 11 de noviembre (dejado para más tarde, D-0053).
 - **Al recrear un video:** ¿mover el anterior a `out/anterior/` en lugar de reemplazarlo? (Recomendado: sí; nota de ANBU 10).
 - **Claves viejas:** ¿borrar algún día de `secrets.enc` las entradas que quedaron fuera de la lista cerrada?

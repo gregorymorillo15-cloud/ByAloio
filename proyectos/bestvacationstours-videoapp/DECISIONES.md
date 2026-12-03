@@ -550,3 +550,14 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   4. Cada revisor y Kakashi siguen corriendo la batería por su cuenta («me parece bien que lo hagan los agentes»).
 - **Alternativas**: que solo Kakashi corra la batería completa (más rápido; Gregory prefirió mantener que la corran los revisores).
 - **Consecuencias**: así se trabajó el tramo 6. Lección: lo que Gregory decide de palabra sobre cómo se trabaja se apunta en `DECISIONES.md` en la misma sesión.
+
+### D-0078 · 2026-12-03 · Europa Soñada vuelve: el cliente pide cambios de texto (pasa a «Monumentos de Europa»)
+- **Contexto**: D-0060 dejó Europa Soñada parada «si el cliente no pide arreglos». El cliente los pidió el 2026-12-03 (Gregory los trajo): quitar «SEMANA SANTA» del kicker, nuevo nombre «Monumentos de Europa», tres fechas (11 al 28 de marzo, 01 al 19 de julio y 14 al 31 de octubre) en el inicio y en el cierre, mantener la franja de salidas de Santo Domingo y New York, y «Desde $3,790 P/P». La voz no se toca.
+- **Decisión**: v2 en `pruebas/europa-sonada-p2-v2/` cambiando **solo los gráficos**: la base de imagen y la mezcla de audio son las de la v1 (audio idéntico, imagen idéntica fuera del header). La P2 aprende a poner varias fechas en el cierre (lista `fechas`, al 80 %, con el precio bajo la última). Para la franja del inicio Claude eligió «3 FECHAS: MARZO, JULIO Y OCTUBRE», porque con los tres meses y «- RESERVAS ABIERTAS» no cabe (1127 px de 950 posibles); **a confirmar por Gregory**.
+- **Alternativas**: volver a renderizar todo con `p2_render.py` (habría metido el encuadre del Louvre corregido y otros cambios no pedidos; descartado por la lección de no cambiar más de lo pedido); «3 FECHAS - RESERVAS ABIERTAS» o «MARZO, JULIO Y OCTUBRE» para la franja.
+- **Consecuencias**: las 3 tomas provisionales de la v1 (Heidelberg, Titlis, Costa Azul) siguen igual; no se tocan sin pedido del cliente.
+
+### D-0079 · 2026-12-03 · Turquía Icónica v2: cambios de texto del cliente
+- **Contexto**: el cliente pidió quitar «SEMANA SANTA» del kicker, salidas desde New York y Panamá, y dos fechas (19 al 29 de marzo y 01 al 11 de octubre). Resuelve la pregunta abierta «Turquía: confirmar VIAJE GRUPAL 2027 - SEMANA SANTA».
+- **Decisión**: v2 en `pruebas/turquia-iconica-p2-v2/` igual que D-0078: solo gráficos sobre la base y la mezcla de la v1. Franja del inicio «19 AL 29 MARZO Y 01 AL 11 OCTUBRE» (caben las dos fechas; «RESERVAS ABIERTAS» sale porque no cabe). Precio sin cambios.
+- **Consecuencias**: queda abierta la toma de Kusadasi (no se pidió).
