@@ -35,7 +35,14 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0069 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0070 -->
+
+### E-0069 · 2026-12-03 · resuelto en parte (quedan copias y ramas para Gregory)
+- **Síntoma**: al abrir la sesión quedaban 4 copias de trabajo viejas en la carpeta temporal (scratchpad): `a2/wt` de `372d308d…`, `tramo5` y `wt3` de `66e77a9c…` y `stub-2b` de `a964aa0c…`. Dentro tenían atajos (junctions) a carpetas reales del proyecto: `bin`, `EFECTOS DE SONIDO`, `FUENTES`, `pruebas`, `videos`, `node_modules` y `apps/desktop/node_modules`.
+- **Contexto**: copias de sesiones anteriores (por sus nombres, del 2b, del tramo 5 y del A-2), hechas para que ANBU 4 y los constructores trabajaran sin pisarse; los atajos evitaban copiar los videos y `node_modules`. El cierre del 2026-12-02 ya avisó de la de `a2/wt`.
+- **Causa raíz**: al terminar cada sesión no se quitaron los atajos ni las copias. Borrar una copia así con una orden que sigue atajos puede borrar los videos y carpetas reales a los que apuntan.
+- **Arreglo**: se quitaron solo los atajos (0 restantes); `videos` y `node_modules` reales intactos. El modo automático **no dejó** borrar las copias ni las ramas ya unidas (`trabajo/2026-11-25-blackfriday`, `trabajo/2026-11-27-2b`, `trabajo/2026-11-27-tramo3`, `trabajo/2026-11-27-tramo5`, `trabajo/2026-12-02-3b`): quedan para Gregory. `trabajo/2026-11-24-1535` tiene 1 commit sin unir: no se toca. La carpeta vacía `C:ideo` sigue sin tocar.
+- **Lección**: las copias de trabajo con atajos a carpetas reales son peligrosas al borrarlas. Al terminar cada sesión, quitar primero los atajos (`rmdir` del atajo, nunca borrar su contenido) y después la copia con `git worktree remove`.
 
 ### E-0068 · 2026-12-02 · resuelto
 - **Síntoma**: al correr las pruebas del grupo 3b + 4L, una prueba escribió en `C:\video\work`, fuera de la carpeta temporal de la prueba.

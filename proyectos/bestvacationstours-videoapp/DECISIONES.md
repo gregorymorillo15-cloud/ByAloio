@@ -529,3 +529,24 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Decisión** (Gregory, «Quitarlo y avisar»): todo lo que sale de la transcripción (palabras de la P2 y subtítulos de la P1) se limpia: caracteres prohibidos, marcas del ASS y saltos de línea se quitan del subtítulo y se avisa en llano por el mensaje de avance; el video no se para. Lo que escribe la agencia en el plan (`reemplazos`, `unir_palabras`) sí para el video con aviso en llano, porque se puede corregir.
 - **Alternativas**: parar el video también por la transcripción (la asesora quedaría bloqueada sin poder corregirlo).
 - **Consecuencias**: las pruebas de ANBU 4 que paraban el video por marcas o saltos en las palabras de la transcripción pasan a exigir que se quiten y se avise.
+
+### D-0076 · 2026-12-03 · Tramo 6 del paso 9 (el puente del panel): lo que decidió la sesión y confirmó Kakashi
+- **Contexto**: el tramo 6 conecta la ventana con el guardado, «Probar video» y las miniaturas (`src/main/panel/puentePanel.ts`, canales `panel:abrir`, `panel:guardar`, `panel:probar` y `panel:miniaturas`). Quedaban dudas del plan y de la revisión; ANBU 10 lo devolvió con dos medios (M1 y M2) y D-0073 dice que solo un alto abre vuelta.
+- **Decisión** (sesión principal, confirmada por Kakashi):
+  1. **B-4 de ANBU 9:** el plan se pasa por JSON dentro del `try` del guardado (`structuredClone` conserva `undefined` y `-0`, que el guardado trata distinto).
+  2. **Duraciones:** se miden al guardar y solo las de los clips del plan.
+  3. **Medidas de la plantilla, palabras de la transcripción (P2) y nombres de piezas de `template.json`** salen del 6 (no tenían pruebas) y pasan al **tramo 8**, con la condición de Kakashi de que esa parte la revise también ANBU 9 (lee archivos; ya escrito en el plan del tramo 8).
+  4. **El preload pasa a `import * as electron`** (B1 de ANBU 9): la prueba que lo vigila busca texto y se puede esquivar; se corrige en el paso 10 con una prueba con un `contextBridge` falso.
+  5. **Un medio abrió vuelta en el tramo 6** aunque D-0073 dice «solo alto»: el plan del paso 9 pone el 6 entre los que abren vuelta con un medio, M1 (decía «listo» y mostraba el video viejo) y M2 (escondía la causa real del fallo) los vería la asesora y eran baratos. 2.ª vuelta corta: pruebas de ANBU 4, arreglo y solo ANBU 10 revisa.
+- **Alternativas**: dejar M1 y M2 para el paso 10 (D-0073 al pie de la letra).
+- **Consecuencias**: tramo 6 aprobado en dos vueltas. **Pregunta pendiente para Gregory (de Kakashi):** en los tramos de seguridad (puente, guardado), ¿un medio abre otra vuelta o solo un alto? Informes enteros: `docs/planes/2026-12-03-tramo6-informes.md`.
+
+### D-0077 · 2026-12-03 · Precisión de D-0074: qué se hace a la vez y quién corre la batería completa
+- **Contexto**: al abrir la sesión, Gregory pidió recordar lo acordado el 2026-12-02 sobre «hacer cosas a la vez» y la batería de pruebas. No estaba entero en la bitácora; se sacó de la conversación grabada. No es decisión nueva: es lo que dijo Gregory el 2026-12-02 y no se apuntó.
+- **Decisión** (Gregory, 2026-12-02):
+  1. Los tramos van por grupos (D-0074).
+  2. Dentro de un grupo, dos constructores y los revisores trabajan a la vez («no está bien, seguimos así»).
+  3. ANBU 4 corre solo las pruebas del tema que toca; la batería completa se corre una vez cuando terminan los constructores.
+  4. Cada revisor y Kakashi siguen corriendo la batería por su cuenta («me parece bien que lo hagan los agentes»).
+- **Alternativas**: que solo Kakashi corra la batería completa (más rápido; Gregory prefirió mantener que la corran los revisores).
+- **Consecuencias**: así se trabajó el tramo 6. Lección: lo que Gregory decide de palabra sobre cómo se trabaja se apunta en `DECISIONES.md` en la misma sesión.
