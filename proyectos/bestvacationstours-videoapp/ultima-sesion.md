@@ -1,60 +1,39 @@
-# Sesión 2026-12-03 · tramo 6 del paso 9 (Claude Code, Opus 5.5)
+# Sesión 2026-12-04 11:35
 
-- **Objetivo acordado con Gregory**: recordar lo acordado el 2026-12-02 sobre trabajar a la vez y la batería de pruebas; limpiar las copias de trabajo viejas; construir y revisar el grupo «6» de D-0074 (el puente del panel).
-- **Fase del plan**: fase 4, paso 9, tramo 6; rama `trabajo/2026-12-03-tramo6`.
-- **Duración aproximada**: hora de inicio y de fin: FALTA.
+- **Objetivo acordado con Gregory**: primero un video personal fuera de los registros (no se documenta aquí); después la idea nueva del cliente: pasar a video de pizarra blanca el carrusel de WhatsApp «Tu viaje, sin estrés» (qué pasa después de reservar).
+- **Fase del plan**: fuera del plan (trabajo de producción para el cliente); el paso 9 de la fase 4 no se tocó.
+- **Duración aproximada**: 11:35 a 16:30, unas 5 h (Gregory se fue a media tarde y autorizó terminar el video y cerrar).
 
 ## Hecho
-- **Lo acordado el 2026-12-02** (sacado de la conversación grabada; no estaba entero en la bitácora): tramos por grupos (D-0074);
-  dentro del grupo, dos constructores y revisores a la vez; ANBU 4 corre solo las pruebas que toca; la batería completa una vez al
-  terminar los constructores; cada revisor y Kakashi la siguen corriendo por su cuenta. Apuntado como D-0077.
-- **Limpieza** (E-0069): 4 copias de trabajo viejas del scratchpad tenían atajos a carpetas reales (`bin`, `EFECTOS DE SONIDO`,
-  `FUENTES`, `pruebas`, `videos`, `node_modules`, `apps/desktop/node_modules`). Se quitaron solo los atajos (0 restantes; videos y
-  `node_modules` intactos). El modo automático no dejó borrar las copias ni las ramas ya unidas: quedan para Gregory.
-- **Tramo 6, 1.ª vuelta:** pruebas de ANBU 4 (`a2ae7ef`, 33, vistas fallar todas por falta de código). Constructor: puente
-  `src/main/panel/puentePanel.ts` y tipos en `src/shared/api.ts` (`d96de39`), K2 (`98b4efa`: `engine:miniatura` asegura la carpeta de
-  trabajo dentro del `try`), canales `panel:abrir`, `panel:guardar`, `panel:probar` y `panel:miniaturas` en `index.ts` y
-  `window.api.panel` en el preload (`33cc079`). 33/33, app 1828/1828; sabotajes: fallan 30 de 33 variantes.
-  ANBU 9 APROBADO (6 bajos, 5 notas). ANBU 10 DEVUELTO (2 medios, 3 bajos, 8 notas):
-  - M1: «Probar video» decía «listo» y mostraba el video viejo si no se podía apuntar en `project.json`;
-  - M2: «Probar video» escondía la causa real con un «vuelve a intentarlo».
-- **Tramo 6, 2.ª vuelta** (D-0076, un medio abrió vuelta): pruebas de ANBU 4 (`109de9b`, 10 nuevas, 7 vistas fallar; cierran
-  también B2 de ANBU 9: los 3 sabotajes que no fallaban ya fallan). Arreglo `3317839`. `puentePanel` 43/43, app 1838/1838.
-  ANBU 10 APROBADO (bajos B-a, B-b y B-c). Kakashi APROBADO, condicionado a ANBU 10, que aprobó.
-- Todos los hallazgos que no abrieron vuelta están copiados enteros en `docs/planes/2026-12-03-tramo6-informes.md` y resumidos en
-  «Para el paso 10» de `docs/planes/2026-11-23-paso9-panel.md`. Fila del tramo 6 al día en «Estado de los tramos».
+- Análisis del pedido del cliente: 6 notas de voz, el video de referencia de pizarra (67 s, campañas de WhatsApp) y el carrusel de WhatsApp (portada, 4 pasos y cierre). Material en `el video del carrousel/` (fuera de git); análisis en `pruebas/carrusel/analisis/`.
+- Guion provisional `pruebas/carrusel/guion_v1.md` y `pruebas/carrusel/escenas.json` (7 escenas, ~60 s). Cambio deliberado: «garantizar un proceso exitoso» del visado → «te acompaña en todo el proceso» (prometer la visa puede traer reclamos).
+- Skill `whiteboard-animation` (iart-ai, MIT) instalada solo en el proyecto, revisada antes (D-0080).
+- Voicebox 0.7.2 instalado sin admin, revisado (huella sha256 igual a la oficial, fallos conocidos y protecciones en D-0081); voz de la asesora clonada con 9 s de su voz real (Qwen3-TTS 1.7B). Dos escenas (3 y 7) salieron con palabras cambiadas y se regeneraron con otra semilla hasta que los dos transcriptores (small y medium) oyeron el texto exacto.
+- Recetas nuevas: `tools/recetas/pizarra.py` (dibujos que se trazan solos con marcador, texto que se escribe, cada dibujo entra cuando la voz dice su palabra, borrado entre escenas, encuadre automático, colores y Montserrat de BVT, música desde el primer cuadro con ducking, cada frase a −14 LUFS) y `tools/recetas/voz_voicebox.py`.
+- **Video v1**: `pruebas/carrusel/v1/BVT_Pizarra_TuViajeSinEstres_v1.mp4` · 1920×1080, 30 fps, 60,6 s, 7,9 MB (límite 150 MB), −14,7 LUFS, pico −0,8 dBFS. Revisado en hojas de fotogramas: cada escena termina de dibujarse antes de borrarse.
 
 ## Cambios guardados (commits)
-- Pruebas (ANBU 4): `a2ae7ef` · `109de9b` (2.ª vuelta).
-- Código: `d96de39` (puente) · `98b4efa` (K2) · `33cc079` (canales y preload) · `3317839` (2.ª vuelta: M1 y M2).
-- Y el commit de documentos de este cierre (lo hace la sesión principal).
+- `c2bfb64` D-0080: video de pizarra del paso a paso; skill whiteboard-animation solo en el proyecto
+- cierre de sesión 2026-12-04 (recetas, D-0081, E-0070, E-0071, diario, estado)
 
 ## Verificación (resultado real)
-- Pruebas: Kakashi corrió la batería completa una vez sobre el código final: motor 1458 en verde, app 1838 en verde; `puentePanel`
-  43/43. ANBU 15 no las volvió a correr.
-- Revisión de código / tipos: ruff limpio, typecheck y build bien (Kakashi). mypy no comprobado (no está instalado en el `.venv`).
-- **Agentes:** ANBU 4: pruebas de la 1.ª vuelta (33, en rojo) y de la 2.ª (10, 7 en rojo); constructor de uso general ×2 (1.ª y
-  2.ª vuelta); ANBU 9: APROBADO (6 bajos, 5 notas); ANBU 10: DEVUELTO (2 hallazgos medios: M1 y M2), APROBADO 2.ª vuelta (3 bajos);
-  Kakashi: APROBADO; ANBU 15: cierre y documentos.
+- Pruebas: motor 1459/1459 y app 1838/1838 en verde.
+- Revisión de código / tipos: typecheck de la app limpio; ruff limpio en `engine/` y en las recetas nuevas; ruff marca 28 avisos viejos en otras herramientas de `tools/` que ya estaban en `main` (no se tocaron).
+- **Agentes:** ninguno
 
 ## Errores
-- E-0069 (copias de trabajo viejas con atajos a carpetas reales). Ningún error nuevo del código.
+- E-0070 (ffmpeg por ruta relativa desde Python en Windows), E-0071 (`/S` del instalador convertido en ruta por Git Bash)
 
 ## Decisiones
-- D-0076 (decisiones del tramo 6 y pregunta pendiente sobre si un medio abre vuelta en tramos de seguridad) y D-0077 (precisión de
-  D-0074, lo dicho por Gregory el 2026-12-02).
+- D-0080 (video de pizarra horizontal 16:9, máximo 150 MB; skill whiteboard-animation), D-0081 (voz clonada con Voicebox solo para videos de pizarra; protecciones)
 
 ## Lo que aprendimos de cómo trabaja Gregory
-- Quiere que lo acordado de palabra quede escrito: al abrir pidió recordar lo del día anterior y no estaba entero en la bitácora.
-- Prefiere que los revisores y Kakashi sigan corriendo la batería completa por su cuenta, aunque tarde más.
+- Para la voz de la asesora basta la orden del cliente: «la asesora pertenece a la empresa cliente; con sus órdenes es suficiente».
+- Cuando se va, quiere que se termine el entregable y se cierre la sesión sin esperarlo; él aprueba o pide cambios después.
+- Prefiere horizontal para los videos explicativos que se mandan por WhatsApp.
 
 ## Pendiente para la próxima sesión
-1. Si la sesión principal no llegó a unirlo al cerrar: unir el tramo 6 a `main` (Kakashi APROBADO).
-2. **Siguiente: el tramo 7** (estado, tiempo y avisos sin pantalla), con pruebas de ANBU 4 primero y los revisores que diga el plan.
-   Después los grupos 8+9 (con ANBU 9 en la parte que lee archivos, D-0076), 10a+10b, 11 (exigir que la pantalla muestre `aviso` y
-   `anteriorALosCambios`, B-c) y 12.
-3. Gregory: ¿en los tramos de seguridad un medio abre otra vuelta o solo un alto? (pregunta de Kakashi, D-0076).
-4. Gregory: borrar las 4 copias de trabajo viejas (ya sin atajos) y las ramas ya unidas `trabajo/2026-11-25-blackfriday`,
-   `-11-27-2b`, `-11-27-tramo3`, `-11-27-tramo5` y `-12-02-3b`; decidir qué hacer con `trabajo/2026-11-24-1535` (1 commit sin unir) y
-   la carpeta vacía `C:ideo`.
-5. Gregory: las 6 preguntas de «P4 en la app»; música de Black Friday y gancho «sin visa» con Cristian.
+- Que Gregory y el cliente vean la v1 y aprueben o pidan cambios (texto, voz, dibujos, ritmo).
+- El cliente dijo que ajustaría el guion: cuando llegue, regenerar la voz (`voz_voicebox.py`) y volver a renderizar (`pizarra.py`).
+- Con el video aprobado, convertirlo en plantilla (P5 «Pizarra»).
+- Seguir con el tramo 7 del paso 9 (fase 4).

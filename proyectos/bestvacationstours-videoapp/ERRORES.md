@@ -35,7 +35,19 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0070 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0072 -->
+
+### E-0071 · 2026-12-04 · resuelto
+- **Qué pasó**: el instalador de Voicebox lanzado con `/S` (silencioso) desde Git Bash abrió la pantalla de bienvenida y se quedó esperando 10 minutos sin instalar nada.
+- **Causa**: Git Bash convierte los argumentos que empiezan por `/` en rutas de Windows (`/S` → `S:/`), así que el instalador nunca recibió la orden de instalar en silencio. Se vio leyendo el texto de su ventana.
+- **Arreglo**: cerrar el instalador y lanzarlo con `MSYS_NO_PATHCONV=1 ./instalador.exe /S`.
+- **Lección**: en Git Bash, toda opción de Windows con barra (`/S`, `/quiet`, `/D=`) va con `MSYS_NO_PATHCONV=1` o con doble barra (`//S`).
+
+### E-0070 · 2026-12-04 · resuelto
+- **Qué pasó**: `subprocess.run(['bin/win/ffmpeg.exe', ...])` desde Python falló con «el sistema no puede encontrar el archivo», aunque el archivo existía.
+- **Causa**: en Windows, `CreateProcess` no busca un programa por ruta relativa con barras normales desde la carpeta actual.
+- **Arreglo**: las recetas usan siempre la ruta absoluta (`RAIZ / "bin" / "win" / "ffmpeg.exe"`), como `tools/recetas/pizarra.py`.
+- **Lección**: en recetas y scripts de prueba, llamar a ffmpeg con ruta absoluta.
 
 ### E-0069 · 2026-12-03 · resuelto en parte (quedan copias y ramas para Gregory)
 - **Síntoma**: al abrir la sesión quedaban 4 copias de trabajo viejas en la carpeta temporal (scratchpad): `a2/wt` de `372d308d…`, `tramo5` y `wt3` de `66e77a9c…` y `stub-2b` de `a964aa0c…`. Dentro tenían atajos (junctions) a carpetas reales del proyecto: `bin`, `EFECTOS DE SONIDO`, `FUENTES`, `pruebas`, `videos`, `node_modules` y `apps/desktop/node_modules`.

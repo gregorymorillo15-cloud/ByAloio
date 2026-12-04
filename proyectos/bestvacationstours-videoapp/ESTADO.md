@@ -1,14 +1,15 @@
 # Estado del proyecto
 
-_Última actualización: 2026-12-03 16:05 · por: Claude Code, cierre de la sesión de cambios del cliente (Monumentos de Europa y Turquía v2)_
+_Última actualización: 2026-12-04 16:30 · por: Claude Code, cierre de la sesión del video de pizarra «Tu viaje, sin estrés»_
 
-## Lo vigente (2026-12-03)
-- **Hoy por la tarde (2026-12-03, D-0078 y D-0079):** cambios de texto del cliente en dos videos de la P2, sin tocar voz ni tomas: **Monumentos de Europa v2** (antes Europa Soñada; `pruebas/europa-sonada-p2-v2/`) y **Turquía Icónica v2** (`pruebas/turquia-iconica-p2-v2/`). La P2 ya pone varias fechas en el cierre.
+## Lo vigente (2026-12-04)
+- **Hoy (2026-12-04, D-0080 y D-0081):** idea nueva del cliente: pasar a **video de pizarra blanca** el carrusel de WhatsApp del «paso a paso» después de reservar (etapa de nutrición). Hecha la **v1**: `pruebas/carrusel/v1/BVT_Pizarra_TuViajeSinEstres_v1.mp4` (horizontal, 60,6 s, 7,9 MB) con **voz clonada de la asesora** (Voicebox, excepción solo para videos de pizarra) y dibujos de líneas hechos con código en colores de BVT. Recetas: `tools/recetas/pizarra.py` y `tools/recetas/voz_voicebox.py`. **Esperando la aprobación de Gregory y del cliente**; cuando se apruebe, se vuelve plantilla (P5 «Pizarra»).
+- **Ayer (2026-12-03, D-0078 y D-0079):** Monumentos de Europa v2 y Turquía Icónica v2 (solo cambios de texto del cliente).
 - **Dónde vamos:** fase 4 del plan (interfaz), paso 9 (el panel de edición). **Tramo 6 unido a `main`** (Kakashi APROBADO, D-0076). Paso 9: 11 de 18 tramos, más la limpieza 4L.
 - **Siguiente:** tramo 7 (estado, tiempo y avisos sin pantalla), con pruebas de ANBU 4 primero y los revisores que diga el plan. Quedan los grupos 7 · 8+9 · 10a+10b · 11 · 12 (D-0074; cómo se trabaja dentro del grupo: D-0077).
-- **Pruebas (cierre 2026-12-03, 16:05):** motor 1459 y app 1838 en verde; ruff y typecheck bien.
-- **Esperando de Gregory:** confirmar la franja del inicio de Monumentos de Europa («3 FECHAS: MARZO, JULIO Y OCTUBRE») y si Turquía lleva «Desde $2,749 P/P»; si en los tramos de seguridad un medio abre otra vuelta o solo un alto (D-0076); borrar las copias de trabajo y ramas viejas (E-0069); las 6 preguntas de «P4 en la app»; música de Black Friday. El resto, en «Decisiones pendientes».
-- **Esperando del cliente:** clips de la asesora para la P3; si el gancho «sin visa» del video 3 de Black Friday es cierto; la clave de Anthropic para cerrar la fase 2.
+- **Pruebas (cierre 2026-12-04, 16:30):** motor 1459 y app 1838 en verde; typecheck bien; ruff limpio en `engine/` y en las recetas nuevas (28 avisos viejos en otras herramientas de `tools/`, sin tocar).
+- **Esperando de Gregory:** ver la v1 de la pizarra y decir si está aprobada o qué cambia; confirmar la franja del inicio de Monumentos de Europa («3 FECHAS: MARZO, JULIO Y OCTUBRE») y si Turquía lleva «Desde $2,749 P/P»; si en los tramos de seguridad un medio abre otra vuelta o solo un alto (D-0076); borrar las copias de trabajo y ramas viejas (E-0069); las 6 preguntas de «P4 en la app»; música de Black Friday. El resto, en «Decisiones pendientes».
+- **Esperando del cliente:** el guion ajustado del video de pizarra (dijo que lo ajustaría) y si acepta «te acompaña en todo el proceso» en lugar de «garantizar un proceso exitoso» del visado; clips de la asesora para la P3; si el gancho «sin visa» del video 3 de Black Friday es cierto; la clave de Anthropic para cerrar la fase 2.
 - **Semáforo:** verde.
 
 ## Ficha y detalle por fase
