@@ -35,7 +35,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
-<!-- Añadir entradas nuevas arriba. Siguiente id: E-0072 -->
+<!-- Añadir entradas nuevas arriba. Siguiente id: E-0073 -->
+
+### E-0072 · 2026-12-09 · resuelto
+- **Qué pasó**: en la pizarra v2 el cierre se leía «¿QUIERES GARANTIZAR TU CUPOHOY?».
+- **Causa**: `_render_texto` de `tools/recetas/pizarra.py` parte cada tramo de color por espacios y descarta el espacio inicial de un tramo (`" HOY?"`); el espacio entre tramos solo se conserva si va al final del tramo anterior.
+- **Arreglo**: escribir el espacio al final del tramo anterior (`"GARANTIZAR TU CUPO "`, `"HOY?"`). Se vio en el fotograma final antes de entregar.
+- **Lección**: en `pizarra.py`, el espacio entre colores va siempre al final del tramo de la izquierda; revisar el fotograma de cada texto nuevo.
 
 ### E-0071 · 2026-12-04 · resuelto
 - **Qué pasó**: el instalador de Voicebox lanzado con `/S` (silencioso) desde Git Bash abrió la pantalla de bienvenida y se quedó esperando 10 minutos sin instalar nada.
