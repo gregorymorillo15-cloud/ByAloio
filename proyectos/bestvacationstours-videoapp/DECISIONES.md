@@ -598,3 +598,8 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
 - **Contexto**: Gregory pidió una versión para uno de los tours de Black Friday con un video vertical «versión viajero» de los que mandó el cliente, en vez de la toma aérea de banco.
 - **Decisión**: tour **Turquía Sensacional**; fondo `Globos.mp4` del cliente (globos de Capadocia al amanecer, celular vertical, 27 s; se usan los primeros 14 s). Mismo recorte, texto y voz que la v1. Resultado: `pruebas/meme_bf/turquia-v1/BVT_Meme_BlackFriday_Turquia_v1.mp4` (13,9 s, 8,7 MB, −14,1 LUFS).
 - **Consecuencias**: para los memes con fondo de destino vale la regla de [footage del cliente] (celular, vivencias) y no la de tomas épicas de la plantilla 4.
+
+### D-0086 · 2026-12-11 · Meme de Black Friday Turquía v2: fondo con 3 cortes
+- **Contexto**: Gregory pidió que el fondo no fuera un solo video sino 3 cortes de 3 videos distintos «de lo mismo».
+- **Decisión**: tres videos de globos del cliente, cortando en las pausas de la voz de Escobar: `Globos.mp4` (0–5,2 s, tras «…de este país»), `Capadocia(1).mp4` (desde su 5,0 s; 5,2–10,7 s, tras «…juntos») y `Globos capadocia.mp4` (desde su 2,0 s, hasta el final). El fondo se arma antes con ffmpeg (`fondo_3cortes.mp4`) y se pasa a `meme_recorte.py`. Resultado: `pruebas/meme_bf/turquia-v2/BVT_Meme_BlackFriday_Turquia_v2.mp4` (13,9 s, 12 MB, −14,1 LUFS).
+- **Consecuencias**: en estos memes, los cortes del fondo van en las pausas de la voz, no a intervalos fijos.
