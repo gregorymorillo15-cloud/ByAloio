@@ -37,6 +37,18 @@ _Causas que se han repetido 2 o más veces._
 
 <!-- Añadir entradas nuevas arriba. Siguiente id: E-0073 -->
 
+### E-0074 · 2026-12-11 · resuelto
+- **Qué pasó**: en el meme de Black Friday v1, Escobar desapareció del video; solo se veían el fondo y el texto.
+- **Causa**: en `tools/recetas/meme_recorte.py`, el segundo `ImageDraw.floodfill` de Pillow 13 (para quedarse con la figura que toca el borde de abajo) no cambió ningún punto, y al quedarse solo con lo marcado la máscara quedó vacía. El primer relleno, desde la esquina sobre un marco, sí funciona; no se confirmó por qué falla el segundo.
+- **Arreglo**: la figura se elige con `figura_de_abajo` (crecimiento desde la fila de abajo con numpy, a 1/4 del tamaño, 0,3 s por cuadro). Se comprobó con un cuadro (29 % de figura) y en la hoja de cuadros.
+- **Lección**: probar la máscara con un cuadro antes de renderizar todo; no fiarse del segundo relleno de Pillow.
+
+### E-0073 · 2026-12-11 · resuelto
+- **Qué pasó**: el primer render del meme iba a tardar más de 10 minutos para 14 s de video.
+- **Causa**: rellenar huecos con `ImageDraw.floodfill` (recorre punto por punto en Python) y engordar el borde con `MaxFilter(19)` de PIL, los dos a 1080×1920 en cada cuadro.
+- **Arreglo**: el relleno a 1/4 del tamaño y el borde con un máximo separable en numpy: 3,5 min en total.
+- **Lección**: operaciones punto a punto de PIL solo a tamaño chico; para bordes, numpy.
+
 ### E-0072 · 2026-12-09 · resuelto
 - **Qué pasó**: en la pizarra v2 el cierre se leía «¿QUIERES GARANTIZAR TU CUPOHOY?».
 - **Causa**: `_render_texto` de `tools/recetas/pizarra.py` parte cada tramo de color por espacios y descarta el espacio inicial de un tramo (`" HOY?"`); el espacio entre tramos solo se conserva si va al final del tramo anterior.
