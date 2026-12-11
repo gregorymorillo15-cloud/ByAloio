@@ -593,3 +593,8 @@ De la D-0002 a la D-0019 son decisiones **reconstruidas** el 2026-10-28. Antes e
   - **v1**: `pruebas/meme_bf/v1/BVT_Meme_BlackFriday_v1.mp4` (1080×1920, 13,9 s, 15,3 MB, −14,1 LUFS, pico −6,8 dBFS), con fondo de Estambul (Santa Sofía, Pixabay).
   - La escena original en buena calidad no apareció en YouTube (se revisaron los subtítulos de 8 videos de la serie), así que Escobar se recortó del video de WhatsApp del cliente (478×850), agrandado 2,26 veces; se ve algo suave.
 - **Consecuencias**: si el cliente consigue el enlace del meme original (TikTok o Instagram), se baja con yt-dlp y se repite el recorte en mejor calidad.
+
+### D-0085 · 2026-12-11 · Meme de Black Friday: versión Turquía con video de viajero del cliente
+- **Contexto**: Gregory pidió una versión para uno de los tours de Black Friday con un video vertical «versión viajero» de los que mandó el cliente, en vez de la toma aérea de banco.
+- **Decisión**: tour **Turquía Sensacional**; fondo `Globos.mp4` del cliente (globos de Capadocia al amanecer, celular vertical, 27 s; se usan los primeros 14 s). Mismo recorte, texto y voz que la v1. Resultado: `pruebas/meme_bf/turquia-v1/BVT_Meme_BlackFriday_Turquia_v1.mp4` (13,9 s, 8,7 MB, −14,1 LUFS).
+- **Consecuencias**: para los memes con fondo de destino vale la regla de [footage del cliente] (celular, vivencias) y no la de tomas épicas de la plantilla 4.
