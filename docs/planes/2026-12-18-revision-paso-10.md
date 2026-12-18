@@ -34,3 +34,10 @@ Elecciones de la IA (provisionales, D-0157), anotadas en D-0195:
 4. ANBU 9 bajos 3 y 4: exclusión exacta de tablas en la prueba; mensaje fijo en el error de UTF-8.
 5. No se agrega un `except Exception` general por proyecto (ANBU 5, B3, y Sonnet, bajo 4): sería tragarse errores; decisión consciente, anotada.
 6. Para el paso 11 (no ahora): ANBU 9 bajo 2 (todo lo leído de los proyectos va a la IA como dato externo) es condición para aprobarlo.
+
+## Segunda ronda (vuelta corta, sobre `d2766fa`)
+- Pruebas de ANBU 4 primero (`7e330af`: 17 en rojo, 962 en verde); arreglo (`d2766fa`, solo `central/ego/`): 979 pasan; ruff, formato y mypy limpios; cobertura 98 % (módulos de cálculo al 100 %, `github.py` 96 %).
+- **Segundo revisor (Sonnet): APROBADO.** Sus cuatro hallazgos resueltos o aceptados; sin hallazgos nuevos. Efecto a saber: al quitar los espacios, «Ana María» y «Anamaría» cuentan como el mismo cliente (aceptable).
+- **ANBU 9: APROBADO.** Medio 1, bajos 3 y 4 cerrados; bajo 2 queda como condición del paso 11 (D-0195 punto 5). Nuevos:
+  - Bajo: `_read_one` (`projects.py:135`, fase 1) sigue convirtiendo la llave rechazada o el límite agotado en nota de proyecto no leído. Hoy queda cubierto (la copia del cerebro falla antes, o `compute_all` choca con el mismo límite al leer el cerebro y no guarda nada); el hueco es un límite corto que se libera entre la lectura del proyecto y la del cerebro: se guardaría un amarillo falso de ese proyecto. Recomendación: que en el paso 11 `_read_one` también lo deje pasar; se decide al conectar `compute_all`.
+  - Sin gravedad de seguridad: `_client_key` sin espacios junta «Mar Azul» y «Mara Zul»; cuenta de menos, nunca de más; ningún nombre sale en notas ni en la base. Es lo decidido en D-0195 punto 3.
