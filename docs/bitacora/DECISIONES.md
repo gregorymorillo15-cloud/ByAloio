@@ -1913,7 +1913,7 @@ Gregory: «lo de la web, no quiero límite, o sea puede ser en la web pero tambi
 Gregory corrió el prompt de Gemini Deep Research (`estudio/investigaciones/2026-11-05-prompt-etapa-cero.md`); Gemini guardó el informe (`…-gemini.md`) y lo filtró (`…-filtro.md`: 12 piezas y 6 puertas de cierre). Claude revisó el filtro con Gregory. Gregory: «Bien, aprueba por ahora según tu recomendación, y la dejamos para una próxima sesión».
 1. **Se toman** las 12 piezas del filtro (sección 3) y sus aportes: lo que el proyecto no hará, escrito y aprobado por el cliente; línea base con número; estados e invariantes del negocio; cada función con su caso bueno, raro y de error; privacidad con la Ley 172-13 (quién es dueño de los datos, retención y borrado); pruebas de calidad de la IA si el producto la lleva; diseño liviano con los cuatro estados de cada pantalla; paquete corto para proyectos pequeños.
 2. **Ajustes de Claude:** (a) la puerta G1 no es «cero preguntas abiertas» sino «ninguna pregunta abierta cambia el producto» (las cuatro pruebas de cierre de la conversación siguen: nada abierto cambia el producto, investigar más ya no cambia decisiones, cada función con su prueba, prueba en frío); (b) se usan los nombres de documentos de ALOIO (`docs/PLAN.md`, la especificación, `CLAUDE.md`, `AGENTS.md`), no `SPEC.md` ni `PLANS.md`; (c) que el diagnóstico de 50 USD entregue las primeras piezas cambia lo que se vende: decisión aparte de Gregory (nivel 1), sin apuro; (d) el filtro lo escribió el mismo modelo que el informe: antes de fijarlo se comprueban sus datos sin fuente clara (por ejemplo, «al menos 20 pruebas de IA», los años de ISO 27701 y 42005, los límites de tamaño de `CLAUDE.md` y `AGENTS.md`).
-3. **Próxima sesión:** comprobar esas fuentes en el informe y escribir las piezas y puertas en `estudio/metodologia.md` y en las plantillas del kit.
+3. **Próxima sesión:** comprobar esas fuentes en el informe y escribir las piezas y puertas en `estudio/metodologia.md` y en las plantillas del kit. **Hecho:** fuentes comprobadas el 2026-11-06 (`estudio/investigaciones/2026-11-06-etapa-cero-comprobacion.md`) y piezas escritas en `estudio/metodologia.md` el 2026-11-13 (D-0189 (WEB)).
 - **Provisional:** sí, «por ahora».
 
 ## D-0184 · 2026-11-05 · Pasos 7, 8 y 9 hechos con Gemini: devueltos, fuera de `main` y cuatro reglas de cálculo
@@ -1941,3 +1941,182 @@ Las cuatro revisiones del arreglo `b7b8955` (Sonnet y ANBU 9: APROBADO con obser
 3. **Las pruebas de GitHub no cambian el color del semáforo** (D-0044 sigue igual): se muestran al lado, como ya hace el informe.
 - **Elegido por la IA (provisional, D-0157 y D-0158), para aplicar en la segunda ronda:** (a) casillas con y sin fecha sin saber cuándo cambió el plan → FALTA sin color, no la fecha escrita (alto A4 de ANBU 5: era un rojo falso); (b) en producto propio solo se ignora que **no exista** la línea «Esperando del cliente»; si está mal escrita, en el futuro o no hay `ESTADO.md`, amarillo; (c) una fila de pago sin nombre de cliente no se cuenta y deja nota con su número; (d) el nombre del cliente se compara sin negritas, espacios dobles, mayúsculas ni tildes, para no contar dos veces al mismo cliente; (e) un cierre aproximado ya no suma una tarea cerrada a la semana.
 - **Provisional:** sí, como todo lo aprobado «por ahora».
+
+## D-0187 (WEB) · 2026-11-06 · Skills propias de ALOIO para Blender, después de Ego v1; blender-skills a la reserva
+Gregory pidió analizar `github.com/arjun988/blender-skills` y después preguntó si podemos hacer skills propias que nos ayuden a mejorar mucho en Blender. Gregory: «Anótalo para después de v1».
+
+### 1. blender-skills (arjun988): no se instala; se toman piezas
+**Qué es:** licencia **MIT**, versión 1.3.0, último commit `904f095` del 2026-11-06. Son 94 skills y 175 referencias, todo en Markdown y sin programas propios. Para actuar dentro de Blender usa **BlenderMCP** (`ahujasid/blender-mcp`). Está pensado para Cursor, Claude Code, Kiro y Codex.
+
+**Por qué no se instala:**
+- **Mucho relleno:** 83 de las 175 referencias tienen 5 líneas o menos y la skill típica tiene unas 28 líneas de consejos generales. Pasó de 23 a 94 skills el mismo día (2026-07-10).
+- **No está al día con nuestro Blender:** está pensado para Blender 4 y casi no trae código (2 archivos con ejemplos de Python). Hay valores con nombres de antes de la 4.0 ("Specular 0.5"). Nosotros usamos la 5.2.2.
+- **Está orientado a videojuegos** (Unity, Unreal, límites de polígonos, packs de terror y de géneros), no a los personajes ni a la oficina de ALOIO.
+- **BlenderMCP sin versión fija:** `uvx blender-mcp` baja la última versión cada vez y su configuración solo funciona en Windows (`cmd /c`). Choca con la regla de oro. Además, ese complemento puede ejecutar cualquier código en Blender y descargar recursos de afuera.
+
+**Piezas que se toman** (adaptadas, con nota de origen): `reference-image-match.md` y `visual-match-checklist.md` (analizar la referencia, igualar la cámara, comparar con capturas en bucle), `naming-conventions.md` (`COL_`, `SM_`, `MAT_`), `validation-checklist.md`, y las ideas útiles de `archviz`, `set-dressing`, `lighting` y `export-pipeline` (glTF).
+
+**BlenderMCP es otra decisión aparte.** Cambiaría la forma de trabajar: hoy Gregory corre los programas en su PC; con MCP, Claude manejaría Blender en vivo. Si se adopta, que sea con la versión fija, después de revisar sus fallos conocidos (nivel 1) y probarlo.
+
+### 2. Skills propias de ALOIO para Blender (después de Ego v1)
+**Qué se necesita:**
+1. Los programas que ya funcionan: `central/oficina/personajes/scripts/` y `central/oficina/edificio/scripts/`, con sus LEEME.
+2. Los errores que ya pasaron en Blender y cómo se arreglaron.
+3. La documentación oficial de Blender 5.x (notas de versión): lo que cambió desde la 4.
+4. Las reglas de estilo aprobadas: cuerpo del kit, rostro del anime, ropa real, sin símbolos (D-0056, D-0059); oficina sobria con formas redondeadas (D-0062, D-0064).
+5. Pruebas: 3 o 4 tareas reales (armar un agente nuevo, ponerle una pose, exportar la oficina para la web), hechas con y sin la skill. Falta comprobar si se puede correr Blender sin pantalla en la nube con el paquete `bpy` de pip para probar los programas antes de correrlos en la PC.
+
+**Cómo se organizarían:**
+- **Blender base de ALOIO:** la versión 5.2.2, convenciones de nombres, revisión antes de guardar o exportar, y comparar con la referencia mediante capturas.
+- **Personajes:** el proceso completo con el kit de Envato, de la copia del kit hasta el personaje sentado y con pose.
+- **Escenarios:** la central y futuros espacios (escala, luz, cámaras, muebles del paquete Business Illustration).
+- **Después, si hace falta:** exportar para 3D en vivo en la web (glTF).
+
+Cada una pasa por SkillSpector (D-0094) antes de usarse.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): a los videos de producto y canales de contenido con IA (D-0167 (WEB)), si llevan personajes o escenarios 3D.
+- **Pasada desde la web el 2026-11-13** (`docs/bitacora/web/decisiones-2026-11-06-skills-blender.md`); su lista «Para aplicar en VS Code» se aplica en la sesión 2026-11-13 08:26.
+
+## D-0188 (WEB) · 2026-11-06 · claude-code-setup: pasa por SkillSpector y se corre una vez en el cerebro como segunda opinión
+Gregory pidió revisar el plugin «Claude-code-setup». Tras la revisión: «Sí, anótalo».
+
+**Qué es:** plugin oficial de Anthropic en `github.com/anthropics/claude-plugins-official` (`plugins/claude-code-setup`), licencia **Apache 2.0**, versión 1.0.0, revisado en el commit `0412be7` del 2026-11-06. Trae una sola skill, `claude-automation-recommender`. Analiza un repositorio y recomienda las 1 o 2 mejores automatizaciones de cada tipo: hooks, skills, servidores MCP, subagentes y plugins. **Es de solo lectura:** no crea ni cambia archivos. Sus referencias (unas 1.200 líneas) traen ejemplos de hooks (bloquear cambios a `.env` y a archivos de bloqueo, formatear y revisar después de editar), plantillas de subagentes revisores y cuándo conviene cada cosa.
+
+**Límites:** está pensado para quien empieza con Claude Code y para proyectos web típicos (React, Prisma, Supabase, Jest). ALOIO ya tiene más que eso (`CLAUDE.md`, `AGENTS.md`, Gedo Mazo, `/iniciar-sesion`, exámenes), así que mucho de lo que recomiende ya existe. No sabe de Blender ni del método ALOIO.
+
+### Lo decidido
+1. **Pasa por SkillSpector** (D-0094) antes de instalarlo, con versión fija.
+2. **Se corre una vez en el cerebro** como segunda opinión sobre la configuración. Lo útil (sobre todo hooks de protección que falten) se anota y se aplica con aprobación de Gregory. Al ser de solo lectura no reabre la etapa de revisiones (D-0135 (WEB)). Después se puede correr en ADJUDICADO, J-ROD, Pixel Fund y Best Vacations Tours.
+3. **Para clientes:** queda como punto de partida en el diagnóstico (Sakura) y en la auditoría de agentes de IA (D-0144 (WEB)), para dejarle a una empresa su Claude Code bien configurado. También sirve a la pieza P11 de la etapa cero (arnés del repositorio base, D-0183).
+- **Pasada desde la web el 2026-11-13** (`docs/bitacora/web/decisiones-2026-11-06-claude-code-setup.md`); su lista «Para aplicar en VS Code» se aplica en la sesión 2026-11-13 08:26.
+
+## D-0189 (WEB) · 2026-11-06 · La etapa cero completa: piezas por fase, texto para el método y regla propia de pruebas de IA
+Gregory leyó la comprobación de fuentes (`estudio/investigaciones/2026-11-06-etapa-cero-comprobacion.md`) y la propuesta (`docs/propuestas/2026-11-06-etapa-cero/metodologia-etapa-cero.md`). Gregory: «Bien, apruebo tu trabajo».
+
+1. **Se aprueba el reparto de las 12 piezas por fase**:
+   - fase 0: P01 y P02;
+   - fase 1: P11;
+   - fase 2: P03, P04, P06, P07, P08 y P10;
+   - fase 3: P05;
+   - fase 4: P09;
+   - fase 5: P12;
+   - las 6 puertas se revisan al cerrar la fase 5.
+   Se aprueba también el texto propuesto para `estudio/metodologia.md`.
+2. **Se aprueban los cuatro cambios del kit:** plantilla de especificación (P01 a P10), lista de cierre de las 6 puertas, plan con «archivos que toca», «comandos que la comprueban» y «cómo se deshace», y los dos ganchos de protección (frenar si falla una prueba y proteger archivos), que pasan por ANBU 9.
+3. **Regla propia de ALOIO para productos con IA:** al menos **20 casos de prueba** antes de abrir el producto a usuarios reales, sacados de fallos reales y de las pruebas a mano, y uno más con cada error nuevo. Se dice siempre como regla de ALOIO: Anthropic recomienda **empezar** con 20 a 50, pero no exige un mínimo.
+4. **Sigue pendiente, sin apuro:** si el diagnóstico de 50 USD entrega las primeras piezas (P01, P02 y P04). Se decide después de revisar los dos kits de diagnóstico que le regalaron a Gregory (`estudio/investigaciones/2026-11-06-kits-diagnostico.md`).
+- **Provisional:** sí, «por ahora», como todo lo aprobado.
+- **Pasada desde la web el 2026-11-13** (`docs/bitacora/web/decisiones-2026-11-06-etapa-cero-aprobada.md`); su lista «Para aplicar en VS Code» se aplica en la sesión 2026-11-13 08:26.
+
+## D-0190 (WEB) · 2026-11-07 · La oficina 3D: Blender fabrica, Three.js muestra en la página, y todo se aligera antes de ir en vivo
+Gregory preguntó qué es mejor para la oficina y el 3D, Blender o Three.js. Respuesta: no compiten; hacen trabajos distintos y la oficina necesita los dos. Gregory: «Sí, sobre todo lo de aligerar, es súper importante».
+
+### 1. El reparto
+- **Blender (el taller):** fabrica y arma todo con los programas de Python (personajes, edificio, muebles, materiales y poses) y hornea la luz y las sombras (D-0059, D-0062, D-0064, `oficina-3d.md`). No cambia.
+- **Three.js (el escenario):** es la biblioteca de la página que muestra la oficina en vivo en el navegador: cámara, clics en los agentes y, cuando exista Ego v1, los agentes moviéndose según lo que hacen.
+- **El puente:** los modelos salen de Blender en **glTF** (`.glb`), el formato estándar para 3D en la web, que Three.js lee directamente.
+
+**Por qué Three.js:** es la biblioteca 3D para la web más usada, tiene licencia MIT y mucha documentación (la IA la maneja bien), lee glTF sin más, y la referencia de oficina de agentes de Gregory la usa (`estudio/referencias/agentes-ia-3d.md`). Alternativas descartadas por ahora: Babylon.js (más pesada, pensada para videojuegos) y PlayCanvas (depende de su editor en línea).
+
+**Sigue valiendo la regla de oro de `oficina-3d.md`:** antes de usarla se revisan sus fallos conocidos, se fija la versión y se guarda una copia en el repositorio (no se carga de internet), no se deja a la vista qué tecnología ni qué versión es, y se le explica a Gregory y se espera su sí (nivel 1).
+
+### 2. Aligerar es requisito, no detalle
+Hoy cada personaje del kit pesa **cerca de un millón de triángulos** (`central/oficina/personajes/LEEME.md`): sirven para fotos, no para la oficina en vivo con siete u ocho en pantalla.
+
+**Regla:** ningún modelo entra a la página sin haber pasado por el aligerado y por su comprobación. El aligerado se hace en Blender, con programa (como lo demás), y deja:
+1. **Menos triángulos**, sin que se note desde la distancia de la cámara de la oficina (la cifra objetivo por personaje y por escena se fija al construir, midiendo en la PC de Gregory y en un teléfono; hoy es FALTA).
+2. **Texturas más pequeñas y luz horneada,** para no calcular sombras en vivo.
+3. **El esqueleto y las poses conservados,** para poder animarlos después.
+4. **Una medida antes y después** (triángulos, peso del archivo y fluidez de la página), guardada junto al modelo.
+5. **El original intacto:** el modelo pesado se queda para fotos; el aligerado es una copia aparte.
+
+**Dónde se cumple:** en la entrega «Los seis jefes y Ego sentados en sus áreas, aligerados para ir en vivo» de `oficina-3d.md` (sección 5). La skill propia de Blender para exportar a la web (D-0187 (WEB)), cuando se haga, incluye este aligerado como paso obligatorio.
+
+**Cuándo:** no cambia el orden. La oficina en vivo sigue después de Ego v1 (D-0048, D-0135 (WEB)).
+- **Pasada desde la web el 2026-11-13** (`docs/bitacora/web/decisiones-2026-11-07-blender-y-threejs.md`); su lista «Para aplicar en VS Code» se aplica en la sesión 2026-11-13 08:26.
+
+## D-0191 (WEB) · 2026-11-07 · logo-design-skill (kaankiziltug) se adopta como la skill de logos de ALOIO
+Gregory: «Logo-design-Skill definitivamente necesitamos esto, tiene bibliotecas de logos y todo para comparar».
+
+### 1. Qué es (revisado en la nube)
+- `github.com/kaankiziltug/logo-design-skill`, licencia **MIT**, último commit `bbf31e5` del 2026-11-06, unas 3.100 estrellas, 31 commits desde el 2026-09-26.
+- Formato abierto de Agent Skills: sirve en Claude Code, Codex y Gemini CLI.
+- `SKILL.md` de 223 líneas + 14 referencias (2.078 líneas: proceso, brief, tipos de marca, SVG, color, tipografía, pruebas, crítica, rediseño, sistema de identidad).
+- 9 programas de Python **sin dependencias**: buscar en la biblioteca, auditar SVG, hoja de conceptos, hoja de pruebas (16 px, una tinta, fondo oscuro, comparar con la competencia), tablero de presentación al cliente con maquetas por industria y exportar variantes (favicon, ícono de app, webmanifest).
+- **Biblioteca de 1.432 logos reales en SVG** clasificados por tipo, técnica, geometría e industria (14 MB).
+- Obliga a un **punto de control**: muestra los conceptos y espera que se elija uno antes de hacer el kit completo. Encaja con cómo trabaja Gregory.
+
+### 2. Revisión de seguridad (nivel 1)
+- Prueba propia del repositorio (`tools/smoke_test.py`): **todo pasó**.
+- Los programas de la skill no se conectan a internet. `render_png.py` solo llama a convertidores de imagen locales (rsvg-convert, Inkscape, Chrome).
+- Lo único que se conecta a internet es `tools/traffic/collect.py` (estadísticas de GitHub del autor). **No se copia:** está fuera de la carpeta de la skill.
+- Falta pasarla por SkillSpector (D-0094) antes del primer uso.
+
+### 3. Cuidado con la biblioteca
+Los 1.432 logos son **marcas registradas de sus dueños**. La licencia MIT no los cubre (`TRADEMARKS.md` del repositorio de origen). Reglas:
+- Solo sirven para estudiar y comparar. Nunca se copian, se calcan ni se imitan, y la skill ya lo indica.
+- No se usan en materiales de ALOIO ni de clientes.
+- Si algún repositorio de ALOIO se hiciera público, la carpeta `assets/library/svg/` no va dentro: se queda en local o se descarga aparte.
+
+### 4. Dónde se usa
+- **Marcas propias:** ALOIO / ByAloio, CASBI (al reencauzarlo), Pixel Fund, Domvicio y ALOIO Academy.
+- **Servicio a clientes:** logo, favicon y kit básico como extra del estudio, si Gregory lo decide. Es otra decisión aparte, con su precio (nivel 1).
+- Puede ir con `huashu-design` y `design-taste-frontend` cuando el logo pase a la web.
+
+### 5. Regla de oro
+Versión fija (`bbf31e5`), copia guardada en el repositorio, sin `/plugin marketplace` que baje la última versión cada vez. Para actualizarla: revisión nueva y nueva nota.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): a ALOIO Academy (su marca) y a los videos de producto y canales de contenido (D-0167 (WEB)), que necesitan marca propia.
+- **Pasada desde la web el 2026-11-13** (`docs/bitacora/web/decisiones-2026-11-07-logo-design-skill.md`); su lista «Para aplicar en VS Code» se aplica en la sesión 2026-11-13 08:26.
+
+## D-0192 (WEB) · 2026-11-07 · Sesiones sin pérdida: ESTADO corto sin borrar nada, cierre ligero, contexto y herramienta en el diario, Gemini en su rama
+Gregory pidió revisar en el repositorio cómo abre y cierra las sesiones. La revisión (diarios del 30-oct al 5-nov, `ESTADO.md`, los dos comandos y el historial de `main`) dio:
+
+- **Bien:** todas las sesiones de la PC se cerraron; diario con secciones fijas y resultados reales; errores con causa de fondo y lecciones activas; revisores independientes; rama por sesión que solo entra a `main` si pasa (el código devuelto de los pasos 7 a 9 nunca llegó a `main`).
+- **A corregir:** (1) `ESTADO.md` tiene 179 líneas y se contradice («el 6 escrito, en revisión» cuando el paso 6 se cerró el 5-nov; «decisiones D-0001 a D-0175» cuando van por D-0186), y el arranque lo muestra entero en cada sesión; (2) sesiones con muchos temas en un solo diario (el 5-nov: 3 objetivos que terminaron en unos 11); (3) pendientes que se arrastran sin orden; (4) decisiones de la web acumuladas; (5) dos ramas `trabajo/…` abiertas con parte del mismo código; (6) el cambio entre Claude y Gemini es el punto más frágil (D-0178, D-0184, E-0047, E-0048).
+
+Gregory explicó que alarga las sesiones a propósito (trabaja desde la PC del trabajo y aprovecha el tiempo y el cupo que le queda) y que, cuando se acaba el límite, sigue en Gemini y alterna. Eso se respeta: lo que se corrige es que el trabajo no se mezcle ni se pierda. Gregory: «Nítido. Vale, me parece bien».
+
+### 1. ESTADO corto, moviendo sin borrar
+1. **Copiar primero:** el `docs/bitacora/ESTADO.md` actual se copia **completo** a un archivo nuevo, `docs/bitacora/estado-detalle.md` (el inventario «Qué funciona hoy», lo hecho por sesión y lo histórico).
+2. **Reescribir `ESTADO.md` corto** (unas 40 líneas):
+   - las líneas de cabecera **con sus nombres exactos**: Proyecto, Repositorio, Tipo, Agente del proyecto, Fase del ciclo, Fase del plan, Semáforo, **Esperando del cliente** y **Próximo cobro**. Las dos últimas las lee Ego (`central/ego/status_file.py`), y si cambian de nombre Ego dice FALTA;
+   - **Lo próximo** (máximo 3, en orden) y **En espera** (lo demás, con el motivo);
+   - Bloqueos, Decisiones pendientes de Gregory, Errores abiertos y **Ramas abiertas** (cada `trabajo/…` o `gemini/…` sin unir, con qué contiene y qué falta para unirla);
+   - un enlace: «El detalle está en `estado-detalle.md`».
+3. **Comprobar que no se perdió nada** con un programa pequeño (por ejemplo `scripts/comprobar-estado.js`, con su prueba): toda línea con texto del ESTADO viejo (el de `git show HEAD:docs/bitacora/ESTADO.md`) tiene que estar en el ESTADO nuevo, en `estado-detalle.md` o en la lista de correcciones. Si falta una, no se guarda. Mostrarle a Gregory el resultado en una línea: «179 líneas: N en ESTADO, M en el detalle, K corregidas, 0 perdidas».
+4. **Corregir las contradicciones** al mover (el paso 6 de la fase 2 está hecho, rango real de decisiones, Kakashi activo desde el 2026-11-03) y anotarlas una por una en el diario de esa sesión.
+5. **Desde entonces:** `/cerrar-sesion` paso 7 reescribe solo el ESTADO corto; lo que deja de estar vigente pasa a `estado-detalle.md` (o a `historia.md` si se cerró una fase), nunca se borra. Antes de guardar, el agente revisa que el ESTADO no contradiga el diario de la sesión.
+6. **Plantilla del kit** (`estudio/metodo-aloio/plantillas/bitacora/ESTADO.md`): las mismas secciones (Lo próximo, En espera, Ramas abiertas) y el archivo `estado-detalle.md` vacío, para todos los proyectos.
+
+**Qué cambia:** el arranque muestra unas 40 líneas en vez de 179 (menos contexto gastado al empezar) y la sesión nueva no se encuentra con datos viejos mezclados con los actuales. La memoria de fondo no cambia de lugar: sigue en `DECISIONES.md`, `ERRORES.md`, los diarios, `historia.md` y git.
+
+### 2. Cierre ligero al cambiar de tema
+Cuando dentro de una misma sesión se pasa a otro tema grande (otro objetivo, otro paso del plan, otro proyecto), antes de empezarlo:
+- commit de lo hecho en la rama de la sesión;
+- un bloque en el diario, que se va escribiendo durante la sesión: `### Tema N: <nombre>`, con lo hecho, la verificación real y lo pendiente.
+
+No se corre el cierre completo; sigue la misma sesión. Al cerrar de verdad, `/cerrar-sesion` usa esos bloques. Así, una sesión larga y aprovechada deja cada tema separado y fácil de retomar. Se escribe en `/iniciar-sesion` (nuevo paso 8) y en la plantilla del diario.
+
+### 3. Dos líneas nuevas en el diario
+En `docs/bitacora/sesiones/_PLANTILLA.md`, debajo de «Duración aproximada»:
+- `- **Herramienta**: Claude Code / Gemini (Antigravity o CLI) / Codex / claude.ai (web)` (si se alternó, cuál hizo qué).
+- `- **Contexto al cerrar**: N mil tokens (P % de la ventana)` (lo da `/context` o el aviso de `scripts/contexto.js`; si no hay dato, FALTA). Sirve para ver si el tope de 350 mil (D-0169 (WEB)) se cumple de verdad.
+
+### 4. Gemini y otras herramientas
+1. **Rama propia:** el trabajo hecho con Gemini (u otra herramienta que no sea Claude Code) va siempre a una rama `gemini/AAAA-MM-DD-HHMM` y **nunca entra a `main`** sin que Claude lo revise con los ANBU que toquen y Kakashi lo apruebe (lo que se hizo a mano en D-0184 pasa a ser regla).
+2. **Mismo cierre:** la herramienta hace los pasos de `.claude/commands/cerrar-sesion.md` a mano, con su diario en la misma plantilla y la línea «Herramienta». No marca tareas como hechas ni une ramas: eso lo hace Claude después de revisar.
+3. **Al volver a Claude:** `/iniciar-sesion` paso 2 ya revisa lo que cambió la otra herramienta (D-0178); se suma revisar si hay ramas `gemini/…` sin revisar y proponer su revisión como primer objetivo.
+4. Se escribe en `AGENTS.md` (Gemini lo carga desde `GEMINI.md`) y en su plantilla del kit.
+
+### 5. Ramas abiertas a la vista
+`trabajo/2026-11-05-1518` (pasos 7 a 9, tercera vuelta) y `trabajo/2026-11-05-pasos-7-9` (respaldo de reglas, D-0181) siguen abiertas con parte del mismo código. Van en «Ramas abiertas» del ESTADO corto. Al trabajar cualquiera de las dos, primero se decide si el respaldo de reglas pasa a la rama del 05-1518 o a una propia, para que no queden dos copias del código de los pasos 7 a 9.
+
+**¿Sirve a una idea a futuro?** (D-0125 (WEB)): a ALOIO Academy (D-0168 (WEB)), como parte del método que se enseña, y al kit que se entrega a los clientes.
+- **Pasada desde la web el 2026-11-13** (`docs/bitacora/web/decisiones-2026-11-07-sesiones-sin-perdida.md`); su lista «Para aplicar en VS Code» se aplica en la sesión 2026-11-13 08:26.
+
+## D-0193 · 2026-11-13 · El apartado «Próximos pasos» del ESTADO corto conserva su título
+Al pasar al ESTADO corto (D-0192 (WEB), punto 1), el apartado que la decisión llama «Lo próximo» se escribe como «## Próximos pasos (lo próximo, máximo 3, en orden)», en el cerebro y en la plantilla del kit.
+- **Por qué:** `scripts/cerebro.sh` de los cuatro proyectos muestra los próximos pasos de la empresa buscando en el ESTADO del cerebro el título «## Próximos pasos»; con otro título dejarían de verlos sin aviso.
+- **Elegido por la IA** (provisional, D-0157 y D-0158), avisado a Gregory en la sesión.
+- Además: en `/iniciar-sesion`, paso 8, «otro proyecto» ya no es un tema de la misma sesión: se abre en su propia ventana (E-0051).

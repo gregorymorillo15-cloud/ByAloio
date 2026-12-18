@@ -12,6 +12,9 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md`
 - [ ] tarea
 
 **Terminado significa**: (algo que se pueda comprobar)
+**Archivos que toca**: (carpetas y archivos)
+**Comandos que la comprueban**: (los exactos; la prueba que falla antes y pasa después)
+**Cómo se deshace**: (si sale mal, cómo se vuelve atrás)
 
 ## Hito de cobro 2 · segundo 50 % (solo clientes)
 
@@ -19,6 +22,9 @@ Plan detallado: `docs/planes/AAAA-MM-DD-fase-0.md`
 - [ ] tarea
 
 **Terminado significa**:
+**Archivos que toca**:
+**Comandos que la comprueban**:
+**Cómo se deshace**:
 
 ## Ideas para después (no comprometidas)
 -

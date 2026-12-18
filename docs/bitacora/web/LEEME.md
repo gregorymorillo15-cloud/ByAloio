@@ -52,12 +52,12 @@ Gregory también trabaja en el proyecto ALOIO de claude.ai, además de VS Code. 
 | `errores-2026-11-02-medidor.md` (medidor de contexto corregido en `scripts/contexto.js` y en el kit) | E-0041 (WEB) | Sí (2026-11-03) |
 | `decisiones-2026-11-02-umbral-350-mil.md` (aviso a los 350 mil tokens; cambia D-0153 (WEB); scripts, configuración y kit ya puestos) | D-0169 (WEB) | Sí (2026-11-03) |
 | `decisiones-2026-11-02-examenes.md` (reglas nuevas en `estudio/fichas/examenes/REGLAS.md`; cambia el paso 3 de la receta de D-0136 (WEB)) | D-0170 (WEB) | Sí (2026-11-03) |
-| `decisiones-2026-11-06-skills-blender.md` (blender-skills a la reserva; skills propias de Blender después de Ego v1) | D-0187 (WEB) | No |
-| `decisiones-2026-11-06-claude-code-setup.md` (plugin oficial, solo lectura: SkillSpector y una corrida en el cerebro) | D-0188 (WEB) | No |
-| `decisiones-2026-11-06-etapa-cero-aprobada.md` (12 piezas por fase, texto para `estudio/metodologia.md`, cambios del kit y regla de 20 casos de IA; completa D-0183) | D-0189 (WEB) | No |
-| `decisiones-2026-11-07-blender-y-threejs.md` (Blender fabrica, Three.js muestra la oficina en la página; aligerar es requisito antes de ir en vivo) | D-0190 (WEB) | No |
-| `decisiones-2026-11-07-logo-design-skill.md` (logo-design-skill de kaankiziltug: skill de logos con biblioteca de 1.432 logos de referencia; entra por Gedo Mazo y SkillSpector) | D-0191 (WEB) | No |
-| `decisiones-2026-11-07-sesiones-sin-perdida.md` (ESTADO corto moviendo sin borrar, con comprobación; cierre ligero al cambiar de tema; herramienta y contexto en el diario; Gemini en su rama `gemini/…`; kit v6) | D-0192 (WEB) | No |
+| `decisiones-2026-11-06-skills-blender.md` (blender-skills a la reserva; skills propias de Blender después de Ego v1) | D-0187 (WEB) | Sí (2026-11-13, VS Code); listas aplicadas en la sesión 2026-11-13 08:26 |
+| `decisiones-2026-11-06-claude-code-setup.md` (plugin oficial, solo lectura: SkillSpector y una corrida en el cerebro) | D-0188 (WEB) | Sí (2026-11-13, VS Code); listas aplicadas en la sesión 2026-11-13 08:26 |
+| `decisiones-2026-11-06-etapa-cero-aprobada.md` (12 piezas por fase, texto para `estudio/metodologia.md`, cambios del kit y regla de 20 casos de IA; completa D-0183) | D-0189 (WEB) | Sí (2026-11-13, VS Code); listas aplicadas en la sesión 2026-11-13 08:26 |
+| `decisiones-2026-11-07-blender-y-threejs.md` (Blender fabrica, Three.js muestra la oficina en la página; aligerar es requisito antes de ir en vivo) | D-0190 (WEB) | Sí (2026-11-13, VS Code); listas aplicadas en la sesión 2026-11-13 08:26 |
+| `decisiones-2026-11-07-logo-design-skill.md` (logo-design-skill de kaankiziltug: skill de logos con biblioteca de 1.432 logos de referencia; entra por Gedo Mazo y SkillSpector) | D-0191 (WEB) | Sí (2026-11-13, VS Code); listas aplicadas en la sesión 2026-11-13 08:26 |
+| `decisiones-2026-11-07-sesiones-sin-perdida.md` (ESTADO corto moviendo sin borrar, con comprobación; cierre ligero al cambiar de tema; herramienta y contexto en el diario; Gemini en su rama `gemini/…`; kit v6) | D-0192 (WEB) | Sí (2026-11-13, VS Code); listas aplicadas en la sesión 2026-11-13 08:26 |
 
 Cierres de las sesiones web: `docs/bitacora/sesiones/2026-10-31-1050-web.md`, `docs/bitacora/sesiones/2026-10-31-1338-web.md`, `docs/bitacora/sesiones/2026-10-31-1625-web.md`, `docs/bitacora/sesiones/2026-10-31-2118-web.md` `docs/bitacora/sesiones/2026-11-02-web.md` y `docs/bitacora/sesiones/2026-11-07-web.md` (qué aplicar en VS Code y qué cambiar en `ESTADO.md`).
 

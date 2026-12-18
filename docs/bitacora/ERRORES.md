@@ -16,8 +16,23 @@ _Causas que se han repetido 2 o más veces._
 ## Errores abiertos
 
 - La clave de Pixabay se pegó en un chat compartido: regenerarla y no pegar claves en chats (lección heredada de Reels Studio).
+- E-0050: el modo automático de Claude Code rechaza las llamadas a los agentes porque Context Mode las cambia después de su revisión (abierto; Gregory decide si apaga Context Mode o trabaja en Manual).
 
 ## Historial
+
+### E-0051 · 2026-11-13 · resuelto
+- **Síntoma**: Gregory pidió avanzar Reels Studio y la IA, desde la sesión abierta en ByAloio, empezó a preparar el trabajo de la app desde aquí (leyó su estado y su plan y trajo sus novedades de GitHub) y a anotarlo en el diario del cerebro. Gregory lo frenó: «¿acaso estamos trabajando en la app de videos desde byaloio?».
+- **Contexto**: sesión 2026-11-13 08:26, tema 2.
+- **Causa raíz**: la IA tomó el pedido como una tarea más de la sesión y no como un cambio de proyecto; la regla de que cada proyecto se trabaja en su propia ventana (memoria, reglas, agentes y bitácora propios) no está escrita en `/iniciar-sesion` ni en el paso 8 de cierre ligero, que habla de «otro proyecto» sin decir que va en otra ventana.
+- **Arreglo**: no se cambió nada en Reels Studio (solo se leyó); la IA explicó cómo abrirlo en su ventana. Gregory dejó ese trabajo para después.
+- **Lección**: si el pedido es de otro proyecto, decirlo en la primera respuesta y proponer abrirlo en su propia ventana de VS Code con su `/iniciar-sesion`; desde el cerebro solo se lee su estado.
+
+### E-0050 · 2026-11-13 · abierto
+- **Síntoma**: con el modo automático activo, cada llamada a un agente (ANBU 4) se rechazó: «a hook changed this call's input after auto mode reviewed it». Con el modo Manual, ANBU 4 corrió bien; al volver el modo automático, se rechazó otra vez.
+- **Contexto**: sesión 2026-11-13 08:26, pruebas de `comprobar-estado.js` y de `proteger.js`.
+- **Causa raíz**: el complemento Context Mode tiene un gancho que agrega texto a la llamada de cada agente después de que el revisor del modo automático la aprobó; el revisor ve una llamada distinta y la rechaza por precaución. No es un tema de permisos: la autorización de Gregory (sección 7, 2026-11-13) no lo salta. Que antes no pasara se explica, probablemente, por una actualización de Context Mode o del modo automático (sin comprobar).
+- **Arreglo**: pendiente de Gregory: apagar Context Mode con `/plugin` (recomendado para no aprobar nada a mano) o trabajar en Manual cuando haya agentes.
+- **Lección**: si el modo automático rechaza un agente por un gancho, no reintentar más de una vez; explicarle a Gregory la causa y la salida más corta una sola vez, y seguir con lo que no necesita agentes.
 
 ### E-0049 · 2026-11-05 · resuelto
 - **Síntoma**: al arreglar los pasos 7 a 9, la IA eligió que un plan con casillas fechadas y sin fecha, sin saber cuándo cambió el plan, usara la última fecha escrita marcada «aproximada». ANBU 5 y el segundo revisor mostraron que daba un rojo falso («30 días quieto»); ANBU 10 mostró que una casilla vieja sin fecha volvía verde un proyecto parado.

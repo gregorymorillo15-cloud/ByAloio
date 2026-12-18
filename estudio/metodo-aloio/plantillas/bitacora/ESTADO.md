@@ -2,6 +2,8 @@
 
 _Última actualización: AAAA-MM-DD HH:MM · por: (sesión, agente o persona)_
 
+_ESTADO corto (unas 40 líneas, D-0192 del cerebro). Lo que deja de estar vigente se **mueve** a `estado-detalle.md` (o a `historia.md` si se cerró una fase); nunca se borra. Antes de guardar: `node scripts/comprobar-estado.js` debe decir «0 perdidas»._
+
 - **Proyecto:**
 - **Repositorio:**
 - **Tipo:** cliente / producto propio
@@ -12,14 +14,13 @@ _Última actualización: AAAA-MM-DD HH:MM · por: (sesión, agente o persona)_
 - **Esperando del cliente:** nada _(o: qué · desde AAAA-MM-DD HH:MM, en hora de RD; ejemplo: las fotos de los productos · desde 2026-11-01 11:00)_
 - **Próximo cobro (solo clientes):** no aplica _(o: hito · monto USD · AAAA-MM-DD, ejemplo: primer 50 % · 250 USD · 2026-11-10; o FALTA)_
 
-## Qué funciona hoy
--
+_Ego lee «Esperando del cliente» y «Próximo cobro» por su nombre exacto: no cambiarlos._
 
-## Qué se hizo desde la última revisión
--
-
-## Próximos pasos
+## Próximos pasos (lo próximo, máximo 3, en orden)
 1.
+
+## En espera
+- (lo demás, cada cosa con su motivo)
 
 ## Bloqueos
 - Ninguno / ...
@@ -27,16 +28,10 @@ _Última actualización: AAAA-MM-DD HH:MM · por: (sesión, agente o persona)_
 ## Decisiones pendientes de Gregory
 -
 
-## Riesgos y errores abiertos
+## Errores abiertos
 - (ids de `ERRORES.md`)
 
-## Pruebas
-- Cuántas, ¿pasan?, comando para correrlas:
+## Ramas abiertas
+- Ninguna / `trabajo/…` o `gemini/…`: qué contiene · qué falta para unirla
 
-## Gasto en IA del mes
-- FALTA si no se mide
-
-## Dónde está todo
-- Plan: `docs/PLAN.md`
-- Especificación: (archivo)
-- Historia: `docs/bitacora/historia.md`
+El detalle (qué funciona hoy, pruebas, gasto en IA, lo hecho por sesión y lo histórico) está en `estado-detalle.md`.

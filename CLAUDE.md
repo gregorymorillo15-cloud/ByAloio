@@ -99,6 +99,7 @@ La IA aprende a través de esta sección: cada corrección o preferencia nueva s
 - (11-02) En los detalles técnicos que no cambian el negocio puede pedir «elige tú tu recomendación»: se elige según el cerebro, queda como decisión provisional y se le dice qué se eligió (D-0157, D-0158).
 - (11-02) Cuando una orden puede entenderse de dos formas (dijo «Ego v2» y era seguir con Ego v1), preguntarle en una línea con las dos opciones antes de empezar: lo agradece.
 - (11-03) Lo que aprueba como forma de trabajar debe pasar solo en cada sesión, sin que tenga que recordarlo: se escribe en el arranque o en `/iniciar-sesion`, no solo en un documento (otro modelo por omniroute y NVIDIA, y el modelo de cada agente, D-0174).
+- (11-13) Autoriza de forma permanente que la IA lance todos los agentes que haga falta, sin preguntarle; no quiere estar aprobando cada paso. Si una herramienta frena a los agentes por algo técnico, explicarle la causa y la salida más corta, una vez.
 
 ## 8. Dónde está la información
 `INDICE.md` es el mapa completo (se rehace solo). Lo más usado:

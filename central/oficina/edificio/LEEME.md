@@ -32,4 +32,4 @@ Del paquete **Business Illustration** de Envato Elements (misma suscripción de 
 - Más detalle (cocina, baños y almacén algo vacíos; armarios de los despachos aún en madera clara).
 - Las cinco poses de oficina de cada jefe (sentado trabajando, informando, etc.) y mover a Kurapika un poco hacia dentro de su despacho.
 - Ego, con diseño propio, en su escritorio de Dirección.
-- Llevarlo a la página en vivo (aligerar personajes, sección 5 del diseño).
+- Llevarlo a la página en vivo con Three.js (aligerar personajes, sección 5 del diseño): D-0190 (WEB).

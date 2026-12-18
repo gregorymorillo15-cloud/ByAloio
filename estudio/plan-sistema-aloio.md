@@ -21,7 +21,7 @@ Actualizado el 2026-11-02 con todo lo decidido hasta D-0120 y D-0118 (WEB) (las 
 - [ ] Buscar contador y abogado de confianza (capa 0).
 - [ ] Hablar con tres contadores sobre la factura electrónica de sus clientes (capa 6).
 - [x] Revisar las fichas de Construcción, Seguridad y Desmonte (aprobadas por ahora, D-0100).
-- [ ] Fijar en el método las piezas de una etapa cero completa (aprobadas por ahora, D-0183), tras comprobar las fuentes del informe de Gemini (capa 7).
+- [x] Fijar en el método las piezas de una etapa cero completa (aprobadas por ahora, D-0183), tras comprobar las fuentes del informe de Gemini (capa 7). Hecho el 2026-11-13 en `estudio/metodologia.md` y las plantillas del kit (D-0189 (WEB)); faltan los dos ganchos de P11 con sus pruebas y la revisión de ANBU 9.
 - [ ] Preparar una PC nueva con un solo «sí» (D-0181) y respaldo automático de las reglas personales (capa 1).
 
 **Antes del 25 de noviembre**
