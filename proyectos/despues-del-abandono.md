@@ -30,3 +30,10 @@
 4. Se monta la página: marcos y bocadillos en español.
 
 **Regla de Gregory (2026-12-18):** primero la investigación, luego las skills, y una sola página de prueba hasta que salga bien. No se sigue con el resto del manga hasta entonces.
+
+## Cómo quedó al cerrar el 2026-12-18
+- **Decisiones del manga:** lectura occidental (de izquierda a derecha, como un libro en Latinoamérica) y pensado para imprimir (página B4: corte de 220 × 310 mm, zona segura de 180 × 270 mm y sangrado de 5 mm). Están anotadas en `historia-gory/manga/biblia-visual.md` del repositorio.
+- **Investigación:** el resultado de Gemini llegó y sirve como base del oficio (`investigacion/Producción Profesional de Manga Seinen.docx` del repositorio). Hay que traducir sus técnicas a Higgsfield y resolver el montaje sin Clip Studio Paint.
+- **Página de prueba 01:** la espada en el Tercer Pozo (Libro III, cap. 10), con su guion y su boceto en `historia-gory/manga/pruebas/01-la-espada/`.
+- **Siguiente paso:** dibujar las 6 viñetas con Higgsfield. **Bloqueo:** la cuenta de Higgsfield tiene 0 créditos (plan gratuito) y Gregory los cargará más adelante.
+- **Pendiente de Gregory:** su «sí» al plan para conectar este proyecto en vivo con el cerebro (kit del método v5).
