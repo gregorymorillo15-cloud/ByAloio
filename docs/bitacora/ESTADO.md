@@ -47,7 +47,8 @@ _Ego lee «Esperando del cliente» y «Próximo cobro» por su nombre exacto: no
 - Hostinger: la renovación de servidores y correo era para la primera semana de noviembre (confirmar).
 
 ## Ramas abiertas
-- `trabajo/2026-11-05-1518`: su código ya entró a `main` el 2026-12-18 con la tercera vuelta · se puede borrar.
+- `trabajo/2026-11-05-1518`: su código ya entró a `main` el 2026-12-18 con la tercera vuelta · se puede borrar, con el «sí» de Gregory.
+- `trabajo/2026-11-13-0826`: ya está en `main` (`3ca0277`, 2026-12-18) · se puede borrar, con el «sí» de Gregory.
 - `trabajo/2026-11-05-pasos-7-9`: pruebas de la segunda ronda del respaldo de reglas y una copia vieja de los pasos 7 a 9 · falta decidir a qué rama pasa el respaldo.
 - `personajes-oficina`: solo respaldo (D-0154).
 
