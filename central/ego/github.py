@@ -29,6 +29,8 @@ PATH_PART_RE = re.compile(r"[A-Za-z0-9._-]+", re.ASCII)
 NO_CONCLUSION = "sin conclusión"
 # A rejected path, branch or sha is never repeated: it could carry line breaks or orders (ANBU 9 bajo 1).
 INVALID_PATH = "la ruta pedida no es una ruta válida"
+# Fixed too: the path asked is never repeated (ANBU 9 bajo 4).
+NOT_UTF8 = "el archivo pedido no es texto en UTF-8"
 
 
 class GitHubError(Exception):
@@ -230,7 +232,7 @@ class GitHubClient:
         try:
             return response.body.decode("utf-8")
         except UnicodeDecodeError:
-            raise GitHubError(f"el archivo «{path}» de «{repo}» no es texto en UTF-8") from None
+            raise GitHubError(NOT_UTF8) from None
 
     def last_change(self, repo: str, branch: str, path: str) -> datetime | None:
         """Date of the latest commit touching `path` on `branch`, or None if none."""

@@ -66,6 +66,10 @@ RowProblem = Literal["incompleta", "fecha mala", "sin cliente"]
 _DASH_CELL_RE = re.compile(r"[-\u2013\u2014]*")
 # A markdown link «[text](address)»: only its text is the name (D-0194 point 1).
 _LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+# A reference link «[text][id]» is its text too; an image «![alt](address)» is not part of the name
+# (D-0195 point 3).
+_REFERENCE_LINK_RE = re.compile(r"\[([^\]]*)\]\[[^\]]*\]")
+_IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 # The tilde of the «ñ» (U+0303), built with chr(), never written literally (E-0039, E-0042).
 _ENYE_TILDE = chr(0x0303)
 
@@ -229,11 +233,13 @@ def _is_template_row(row: list[str]) -> bool:
 
 
 def _client_key(name: str) -> str:
-    """The client's name as compared (D-0186 (d), D-0194 point 1): only the text of a markdown link, in
-    small letters, keeping letters, figures and single spaces. Accents go, but the «ñ» stays; punctuation,
-    bold marks, symbols and invisible characters are ignored. Empty when the cell has no letter nor figure.
+    """The client's name as compared (D-0186 (d), D-0194 point 1, D-0195 point 3): without images, only
+    the text of a markdown link (inline or by reference), in small letters, keeping only letters and figures.
+    Accents go, but the «ñ» stays; spaces, punctuation, bold marks, symbols and invisible characters are
+    ignored. Empty when the cell has no letter nor figure.
     """
-    plain = _LINK_RE.sub(r"\1", unicodedata.normalize("NFKC", name)).casefold()
+    plain = _IMAGE_RE.sub("", unicodedata.normalize("NFKC", name))
+    plain = _REFERENCE_LINK_RE.sub(r"\1", _LINK_RE.sub(r"\1", plain)).casefold()
     kept: list[str] = []
     for char in unicodedata.normalize("NFD", plain):
         kind = unicodedata.category(char)[0]
@@ -241,9 +247,7 @@ def _client_key(name: str) -> str:
             kept.append(char)
         elif char == _ENYE_TILDE and kept and kept[-1] == "n":
             kept.append(char)
-        elif kind == "Z" or char.isspace():
-            kept.append(" ")
-    return " ".join(unicodedata.normalize("NFC", "".join(kept)).split())
+    return unicodedata.normalize("NFC", "".join(kept))
 
 
 def _rows_or_missing(

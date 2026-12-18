@@ -18,7 +18,7 @@ from datetime import datetime
 
 from ego.config import Config, Kind, Repo
 from ego.db import get_document, save_light
-from ego.github import GitHubClient, GitHubError
+from ego.github import GitHubBlocked, GitHubClient, GitHubError
 from ego.goals import (
     GoalProgress,
     diagnostics_count,
@@ -30,7 +30,7 @@ from ego.goals import (
 )
 from ego.metrics import ProjectMetrics, compute_metrics, has_undated_closes
 from ego.plan import parse_plan
-from ego.projects import DEFAULT_BRANCH, ProjectStatus, read_brain_status
+from ego.projects import ProjectStatus, read_brain_status
 from ego.status_file import Missing
 from ego.traffic import NO_METHOD, Light, traffic_light
 
@@ -70,7 +70,7 @@ def compute_all(
     statuses: list[ProjectStatus],
     now: datetime,
     *,
-    brain_branch: str = DEFAULT_BRANCH,
+    brain_branch: str,
 ) -> tuple[list[ProjectCalc], CompanyCalc]:
     """Numbers and light of the brain and of every project, each light saved once; and the company."""
     brain = _brain_repo(config)
@@ -125,7 +125,7 @@ def _plan_changed_at(
     """The last change of the project's `docs/PLAN.md`, asked only when a closed box has no date.
 
     If GitHub fails, the date is unknown (the days stay FALTA, never the written date alone, D-0186 (a))
-    and a fixed note says so.
+    and a fixed note says so; a rejected key or the limit reached (`GitHubBlocked`) stops the reading.
     """
     if plan is None or not status.github_sha:
         return None, None
@@ -133,6 +133,8 @@ def _plan_changed_at(
         return None, None
     try:
         return client.last_change(status.repo, status.branch, PLAN_PATH), None
+    except GitHubBlocked:
+        raise  # a rejected key or the limit reached stops the reading, never hidden (D-0195 point 1)
     except GitHubError:
         return None, NO_PLAN_CHANGE_NOTE
 

@@ -166,12 +166,15 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
 def read_brain_status(client: GitHubClient, repo: Repo, branch: str, now: datetime) -> ProjectStatus:
     """The brain as one more own project (D-0158 precisión 6). Its plan and state are read from the copy
     of the brain (`cerebro`), synced in this same reading: it always has the method and is never stale.
-    GitHub gives only its changes and its tests; if it cannot be read, those are FALTA, never 0."""
+    GitHub gives only its changes and its tests; if it cannot be read, those are FALTA, never 0. A rejected
+    key or the limit reached (`GitHubBlocked`) is not a note: it stops the reading (D-0195 point 1)."""
     notes: list[str] = []
     try:
         github_sha = client.head(repo.github, branch)
         commits = tuple(client.commits_since(repo.github, branch, now - timedelta(days=WINDOW_DAYS)))
         tests, tests_seen = _latest_run(client, repo, branch, notes)
+    except GitHubBlocked:
+        raise  # a rejected key or the limit reached stops the reading (D-0195 point 1)
     except GitHubError as error:
         notes.append(f"No se pudo leer «{repo.name}» en GitHub: {error}")
         return _unreadable(repo, True, branch, None, (), notes)
@@ -195,7 +198,12 @@ def read_brain_status(client: GitHubClient, repo: Repo, branch: str, now: dateti
 def _latest_run(
     client: GitHubClient, repo: Repo, branch: str, notes: list[str]
 ) -> tuple[RunStatus | None, bool]:
-    """The latest run and whether it was seen; a blocked key is never hidden behind «no se pudo ver»."""
+    """The latest run and whether it was seen.
+
+    `GitHubBlocked` (key rejected, limit reached) is raised again so its own reason is never replaced by
+    «no se pudieron ver». Who catches it outside decides: `_read_one` (phase 1) turns it into the note of a
+    project that could not be read; `read_brain_status` lets it through and the reading stops.
+    """
     try:
         return client.latest_run(repo.github, branch), True
     except GitHubBlocked:
