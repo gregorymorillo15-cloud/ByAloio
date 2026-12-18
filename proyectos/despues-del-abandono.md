@@ -1,6 +1,6 @@
 # Después del Abandono
 
-> **Estado al día:** rama `estado-vivo` del cerebro (`proyectos/despues-del-abandono/ESTADO.md`, D-0079). Esta ficha guarda solo lo que no cambia. Registrado en el cerebro el 2026-12-18, a pedido de Gregory.
+> **Sin conexión en vivo:** este proyecto no tiene el aviso de D-0079 (`scripts/cerebro.sh`), así que no escribe en la rama `estado-vivo`. Esta ficha es su único registro en el cerebro y se actualiza a mano. Conectarlo en vivo significaría instalar el kit en su repositorio: lo decide Gregory. Registrado el 2026-12-18, a pedido de Gregory.
 
 - **Qué es:** obra propia de Gregory, de fantasía oscura (el anime de «Gory», con su sistema de «bendiciones»). Una saga de novelas, de la que sale un **manga** que se dibuja con IA y, más adelante, una animación.
 - **Tipo:** proyecto personal y creativo de Gregory. No es un producto ni un cliente de ALOIO; sirve también de prueba del oficio de **contenido con IA** (`estudio/ideas/canales-de-contenido-con-ia.md`).
