@@ -421,7 +421,7 @@ def _copying_project(tmp_path: Path) -> tuple[Path, Repo, dict[str, Response]]:
     )
     write(
         vivo / "proyectos" / "copia" / "ESTADO.md",
-        # Fixed by ANBU 4 on 2026-12-18 (E-0039): the line must have «· desde» with a bad date, the only
+        # Fixed by ANBU 4 on 2026-12-18 (E-0053): the line must have «· desde» with a bad date, the only
         # case where the reason copies the line (D-0177); a line without «· desde» gives a fixed reason.
         "- **Esperando del cliente:** esperaWk3 sin forma · desde mañana\n"
         "- **Próximo cobro (solo clientes):** cobroJm5 sin forma\n",

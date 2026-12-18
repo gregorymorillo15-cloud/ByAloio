@@ -1,6 +1,6 @@
 # Revisión del paso 10 de la fase 2 de Ego (unir los cálculos)
 
-Sesión 2026-12-18 13:58, rama `trabajo/2026-12-18-1358`. Pruebas de ANBU 4 primero (`e7c0cdb`: 54 en rojo, 899 en verde); código (`1094e6e`); ANBU 4 corrige un dato de prueba mal armado que devolvió el constructor (E-0039) y suma cinco pruebas (`812063b`): 959 pasan; ruff, formato y mypy limpios; cobertura 98 % (módulos de cálculo al 100 %, `github.py` 95 %).
+Sesión 2026-12-18 13:58, rama `trabajo/2026-12-18-1358`. Pruebas de ANBU 4 primero (`e7c0cdb`: 54 en rojo, 899 en verde); código (`1094e6e`); ANBU 4 corrige un dato de prueba mal armado que devolvió el constructor (E-0053) y suma cinco pruebas (`812063b`): 959 pasan; ruff, formato y mypy limpios; cobertura 98 % (módulos de cálculo al 100 %, `github.py` 95 %).
 
 ## Primera ronda de revisiones (sobre `812063b`)
 Criterio de corte: solo un alto o crítico abre vuelta.
