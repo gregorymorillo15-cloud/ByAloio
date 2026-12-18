@@ -365,7 +365,10 @@ def test_brain_plan_shape() -> None:
     # old boxes have no closing date at the end (the `systemd-creds` one has it in the middle): no dates,
     # no notes (the date comes from GitHub, step 7)
     assert all(t.closed_on is None and t.note is None for p in plan.phases for t in p.tasks)
-    assert plan.notes == ()
+    # Changed by ANBU 4 on 2026-12-18 (ANBU 10 medio): the box under «### Con Ego v4» is outside a phase
+    # and now leaves its note; still no note of a strange date (it was `plan.notes == ()`).
+    assert plan.notes, "the box under «### Con Ego v4» is outside a phase"
+    assert all("Fase" in note and not note.startswith("Fecha rara") for note in plan.notes), plan.notes
     assert last_closed(plan) is None
     # D-0162 moved the open `systemd-creds` box to Fase 6: Fase 0 is complete, Fase 1 is current
     assert current_phase(plan) == fase_1
@@ -458,3 +461,41 @@ def test_time_words_and_numbers_after_the_dot_are_date_attempts(raw: str) -> Non
     task = plan.phases[0].tasks[0]
     assert task.closed_on is None and task.note is not None and raw in task.note
     assert len(plan.notes) == 1
+
+
+# --- Third round (ANBU 4, 2026-12-18): ANBU 10 medio, boxes outside a phase leave a note ---
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "- [x] suelta antes de la fase · 2026-11-03\n### Fase 1 · Base\n- [ ] dentro\n",
+        "### Fase 1 · Base\n- [ ] dentro\n## Ideas para después\n- [ ] idea suelta\n",
+        "### Fase 1 · Base\n- [ ] dentro\n###\n- [x] casillaXq7\n",
+    ],
+)
+def test_boxes_outside_a_phase_leave_a_note(text: str) -> None:
+    """ANBU 10 medio: a box outside a `### Fase` section is still not counted, but it is no longer lost in
+    silence: the plan leaves a note that mentions «Fase». The note does not copy the text of the box."""
+    plan = parse_plan(text, TODAY)
+    assert [len(p.tasks) for p in plan.phases] == [1]
+    assert plan.notes, "a box outside a phase must leave a note"
+    assert all("Fase" in note for note in plan.notes), plan.notes
+    joined = " ".join(plan.notes)
+    # «casillaXq7», not the common word «fuera» (ANBU 5 B1, 2026-12-18): a fixed note could say «fuera».
+    for copied in ("suelta", "idea", "casillaXq7"):
+        assert copied not in joined
+
+
+def test_boxes_outside_a_phase_inside_code_leave_no_note() -> None:
+    """A box inside a code block is an example, not a box: no note (as the fences of D-0157)."""
+    plan = parse_plan("```\n- [x] ejemplo\n```\n### Fase 1 · Base\n- [ ] dentro\n", TODAY)
+    assert plan.notes == ()
+
+
+def test_plan_with_every_box_inside_a_phase_has_no_note() -> None:
+    """The normal case stays quiet: every box inside a phase, no note."""
+    plan = parse_plan(
+        "# Plan\n\nTexto.\n\n### Fase 1 · Base\n- [ ] dentro\n- [x] hecha · 2026-11-02\n", TODAY
+    )
+    assert plan.notes == ()

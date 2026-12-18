@@ -331,3 +331,98 @@ def test_key_and_rate_limit_problems_on_test_status_are_not_hidden(
     client, _ = make(routes)
     p = read_projects(client, conn, config, NOW)[0]
     assert p.github_sha == "" and expected in " ".join(p.notes)
+
+
+# --- Third round (ANBU 4, 2026-12-18): ANBU 10 medio, tests that could not be read ---
+
+
+@pytest.mark.parametrize(
+    "response",
+    [Response(500, {}, b"{}"), Response(403, {}, b"{}"), Response(200, {}, b'{"total_count": 0}')],
+)
+def test_tests_that_could_not_be_read_are_not_seen(
+    conn: sqlite3.Connection, config: Config, response: Response
+) -> None:
+    """ANBU 10 medio (D-0185 point 2): when GitHub fails only on the runs, the project is read but its
+    tests are «no se pudo ver», never «no tiene» (projects.py ~125-130); the report says the same."""
+    from ego.metrics import compute_metrics
+    from ego.report import render_report
+
+    routes = vivo_routes({"proyectos/j-rod/vivo.md": VIVO_MD})
+    routes.update(repo_routes(JROD, LONG_SHA, [commit(LONG_SHA, "2026-10-29T19:38:00Z")]))
+    routes[f"{api(JROD)}/actions/runs?branch=main&per_page=1"] = response
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    assert p.github_sha == LONG_SHA
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea · 2026-10-29\n",
+        estado_text=None,
+        status=p,
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=UTC,
+    )
+    assert m.tests == "no se pudo ver"
+    report = render_report([], [p], [])
+    assert "pruebas de GitHub: no se pudo ver" in report
+    assert "pruebas de GitHub: no tiene" not in report
+
+
+def test_project_without_runs_still_has_no_tests(conn: sqlite3.Connection, config: Config) -> None:
+    """The other side: GitHub answered an empty list of runs, so the project «no tiene» tests."""
+    from ego.metrics import compute_metrics
+
+    routes = vivo_routes({"proyectos/j-rod/vivo.md": VIVO_MD})
+    routes.update(repo_routes(JROD, LONG_SHA, []))
+    routes[f"{api(JROD)}/actions/runs?branch=main&per_page=1"] = ok({"total_count": 0, "workflow_runs": []})
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    m = compute_metrics(
+        plan_text=None, estado_text=None, status=p, kind="cliente", plan_changed_at=None, now=NOW, tz=UTC
+    )
+    assert m.tests == "no tiene"
+
+
+# --- Paso 10 (ANBU 4, 2026-12-18): avisos bajos de la tercera ronda ---
+
+
+def test_tests_seen_has_no_default_value() -> None:
+    """ANBU 5 B2: `tests_seen` has no default value, so no caller forgets it and says «tests seen» by
+    mistake. Building a ProjectStatus without it fails."""
+    import dataclasses
+
+    field = next(f for f in dataclasses.fields(ProjectStatus) if f.name == "tests_seen")
+    assert field.default is dataclasses.MISSING
+    with pytest.raises(TypeError):
+        ProjectStatus(  # type: ignore[call-arg]
+            "j-rod", JROD, True, "main", "c9ec82e", LONG_SHA, False, None, (), None, (), ()
+        )
+
+
+def test_unreadable_project_passes_tests_seen_false(conn: sqlite3.Connection) -> None:
+    """ANBU 5 B2: `_unreadable` passes `tests_seen` itself. Reading chosen by ANBU 4: a project GitHub could
+    not read had its tests not seen (False), the same as when only the runs failed."""
+    base = load_config(EXAMPLE)
+    other = next(r for r in base.repos if r.github.endswith("/adjudicado"))
+    config = replace(base, repos=(other,), test_mode=False)
+    routes = vivo_routes({"proyectos/adjudicado/vivo.md": VIVO_MD.replace("j-rod", "adjudicado")})
+    client, _ = make(routes)  # adjudicado has no routes: GitHub cannot read it
+    (bad,) = read_projects(client, conn, config, NOW)
+    assert bad.github_sha == ""
+    assert bad.tests_seen is False
+
+
+def test_stale_without_known_commits_says_it_cannot_tell_since_when(
+    conn: sqlite3.Connection, config: Config
+) -> None:
+    """Line not covered before (`projects.py`, note «no se sabe desde cuándo»): the sha of vivo.md is not
+    among the changes of the last 30 days, and GitHub gives none in that window either, so the project is
+    stale but the date is unknown. Ego says so instead of inventing a date."""
+    routes = vivo_routes({"proyectos/j-rod/vivo.md": VIVO_MD})
+    routes.update(repo_routes(JROD, "f" * 40, []))
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    assert p.stale is True
+    assert p.stale_since is None
+    assert "«J-ROD» tiene cambios que el cerebro no tiene, pero no se sabe desde cuándo." in p.notes

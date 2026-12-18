@@ -20,6 +20,20 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0053 · 2026-12-18 · resuelto
+- **Síntoma**: en el paso 10 de Ego, la prueba `test_notes_never_reach_the_database` de ANBU 4 fallaba con el código ya hecho; el constructor la devolvió sin tocarla. Su dato de entrada («esperaWk3 sin forma ninguna») no llegaba a las notas, porque Ego solo copia la línea de espera cuando trae «· desde» con una fecha mala (D-0177): así la prueba no podía probar lo que decía.
+- **Contexto**: sesión 2026-12-18 13:58, paso 10 de la fase 2.
+- **Causa raíz**: la prueba se escribió antes del código, sin comprobar contra la regla ya vigente (D-0177) qué texto llega de verdad a las notas.
+- **Arreglo**: ANBU 4 cambió el dato a «esperaWk3 sin forma · desde mañana» (`812063b`); las comprobaciones de la prueba siguen iguales. Kakashi comprobó que no rebaja lo que garantiza. Además, la IA citó por error «E-0039» para esta lección (era el número de Reels Studio, no el del cerebro); Kakashi lo encontró y se corrigió en la prueba y en `docs/planes/2026-12-18-revision-paso-10.md`.
+- **Lección**: una prueba escrita antes del código puede estar mal; vuelve a ANBU 4, no se toca en la sesión principal (ya era lección activa). Nueva: los números de error de otro proyecto no se citan como si fueran del cerebro; antes de citar un E-, buscarlo en `docs/bitacora/ERRORES.md`.
+
+### E-0052 · 2026-12-18 · resuelto
+- **Síntoma**: en la tercera vuelta de los pasos 7 a 9 de Ego, la IA pidió solo ANBU 5 y ANBU 9 y llamó a Kakashi; Kakashi devolvió porque faltaba el segundo revisor de otro modelo, que el propio plan pedía (`docs/planes/2026-11-05-revision-pasos-7-9.md`: «revisión de ANBU 5, ANBU 9 y el segundo revisor»).
+- **Contexto**: sesión 2026-12-18 13:58; el paso 9 lee la tabla de clientes pagados (dinero y datos de clientes).
+- **Causa raíz**: la IA tomó la lista corta del final de la segunda ronda («vuelta corta de ANBU 5 y ANBU 9 y Kakashi») y no la regla general de D-0174 y `santa-method`: todo cambio que toca dinero, datos de clientes, llaves o herramientas de agentes lleva revisión doble con otro modelo, en cada vuelta y no solo en la primera.
+- **Arreglo**: se lanzó el segundo revisor con Sonnet, sin ver las otras revisiones; Kakashi aprueba al recibir su resultado.
+- **Lección**: al repartir una revisión, preguntarse primero si el cambio toca dinero, datos de clientes, llaves o herramientas de agentes; si sí, el segundo revisor de otro modelo va en cada vuelta, aunque la lista de la vuelta anterior no lo nombre.
+
 ### E-0051 · 2026-11-13 · resuelto
 - **Síntoma**: Gregory pidió avanzar Reels Studio y la IA, desde la sesión abierta en ByAloio, empezó a preparar el trabajo de la app desde aquí (leyó su estado y su plan y trajo sus novedades de GitHub) y a anotarlo en el diario del cerebro. Gregory lo frenó: «¿acaso estamos trabajando en la app de videos desde byaloio?».
 - **Contexto**: sesión 2026-11-13 08:26, tema 2.

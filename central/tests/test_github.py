@@ -191,7 +191,39 @@ def test_rate_limit_message_shows_dominican_time() -> None:
 
 def test_client_has_no_write_methods() -> None:
     public = {name for name in dir(GitHubClient) if not name.startswith("_")}
-    assert public == {"head", "tree", "blob", "commits_since", "latest_run", "file_text"}
+    assert public == {"head", "tree", "blob", "commits_since", "latest_run", "file_text", "last_change"}
+
+
+def test_last_change_url_and_date() -> None:
+    expected_url = f"{API}/commits?sha=main&path=docs%2FPLAN.md&per_page=1"
+    payload = [
+        {
+            "sha": "1234567890abcdef",
+            "commit": {"committer": {"date": "2026-11-01T15:00:00Z"}},
+        }
+    ]
+    client, fake = make({expected_url: ok(payload)})
+    res = client.last_change("aloio/cerebro", "main", "docs/PLAN.md")
+    assert res == datetime(2026, 11, 1, 15, 0, tzinfo=UTC)
+    assert fake.calls == [expected_url]
+
+
+def test_last_change_missing_file() -> None:
+    expected_url = f"{API}/commits?sha=main&path=no-existe.md&per_page=1"
+    client, fake = make({expected_url: ok([])})
+    res = client.last_change("aloio/cerebro", "main", "no-existe.md")
+    assert res is None
+    assert fake.calls == [expected_url]
+
+
+def test_last_change_error_hides_token() -> None:
+    expected_url = f"{API}/commits?sha=main&path=docs%2FPLAN.md&per_page=1"
+    client, _ = make({expected_url: Response(500, {}, b"{}")})
+    with pytest.raises(GitHubError) as info:
+        client.last_change("aloio/cerebro", "main", "docs/PLAN.md")
+    assert "500" in str(info.value)
+    assert FAKE_TOKEN not in str(info.value)
+    assert FAKE_TOKEN not in repr(info.value)
 
 
 def test_transport_only_builds_get_requests(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -414,3 +446,289 @@ def test_secondary_rate_limit_asks_to_wait(response: Response) -> None:
     assert "GitHub pide esperar" in message and "no es un problema de la llave" in message
     if "retry-after" in {k.lower() for k in response.headers}:
         assert "60 segundos" in message
+
+
+LAST_CHANGE_URL = f"{API}/commits?sha=main&path=docs%2FPLAN.md&per_page=1"
+
+
+@pytest.mark.parametrize(
+    "path", ["", ".", "..", "../PLAN.md", "docs/../PLAN.md", "docs/./PLAN.md", "docs/.."]
+)
+def test_last_change_rejects_bad_paths_before_any_call(path: str) -> None:
+    """M9 (ANBU 9): an empty path, «.» or «..» would ask for the last change of the whole branch."""
+    client, fake = make({})
+    with pytest.raises(GitHubError) as info:
+        client.last_change(REPO, "main", path)
+    # Changed by ANBU 4 on 2026-12-18 (ANBU 9 bajo 1): the message is fixed and no longer repeats the path;
+    # it said «{path}» no es una ruta válida.
+    assert "no es una ruta válida" in str(info.value)
+    assert fake.calls == []
+
+
+@pytest.mark.parametrize(
+    ("name", "body"),
+    [
+        ("not a list", json.dumps({"sha": "abc", "commit": {}}).encode()),
+        ("broken json", b"[{"),
+        ("not utf-8", b"\xff\xfe\x00"),
+        ("item without commit", json.dumps([{"sha": "abc"}]).encode()),
+        ("commit without dates", json.dumps([{"sha": "abc", "commit": {"message": "m"}}]).encode()),
+        ("date is not text", json.dumps([{"commit": {"committer": {"date": 5}}}]).encode()),
+        ("date is not a date", json.dumps([{"commit": {"committer": {"date": "ayer"}}}]).encode()),
+        ("item is not an object", json.dumps(["abc"]).encode()),
+    ],
+)
+def test_last_change_weird_bodies_are_spanish_errors(name: str, body: bytes) -> None:
+    """M9: every defense of last_change, with its Spanish message naming the repository."""
+    client, _ = make({LAST_CHANGE_URL: Response(200, {}, body)})
+    with pytest.raises(GitHubError) as info:
+        client.last_change(REPO, "main", "docs/PLAN.md")
+    assert str(info.value) == "respuesta inesperada de GitHub en «aloio/cerebro»", name
+    assert FAKE_TOKEN not in repr(info.value)
+
+
+def test_last_change_uses_author_date_when_no_committer() -> None:
+    """M9: without a committer date it takes the author date."""
+    payload = [{"sha": "abc", "commit": {"author": {"date": "2026-10-31T12:00:00Z"}}}]
+    client, _ = make({LAST_CHANGE_URL: ok(payload)})
+    assert client.last_change(REPO, "main", "docs/PLAN.md") == datetime(2026, 10, 31, 12, 0, tzinfo=UTC)
+
+
+@pytest.mark.parametrize(
+    ("response", "expected"),
+    [
+        (Response(401, {}, b"{}"), "vencida"),
+        (Response(403, {}, b"{}"), "permiso"),
+        (Response(404, {}, b"{}"), "permiso"),
+        (Response(403, RATE, b"{}"), "límite"),
+        (Response(500, {}, b"{}"), "500"),
+        (None, "sin conexión"),
+    ],
+)
+def test_last_change_errors_are_spanish_and_name_the_repo(response: Response | None, expected: str) -> None:
+    """M9: the error test of last_change also looks at the Spanish and the repository, like the others."""
+    if response is None:
+        client = GitHubClient(Secret(FAKE_TOKEN), ConnectionDownTransport())
+    else:
+        client, _ = make({LAST_CHANGE_URL: response})
+    with pytest.raises(GitHubError) as info:
+        client.last_change(REPO, "main", "docs/PLAN.md")
+    message = str(info.value)
+    assert expected in message
+    if response is not None:
+        assert "aloio/cerebro" in message
+    assert FAKE_TOKEN not in message
+    assert FAKE_TOKEN not in repr(info.value)
+
+
+# --- Third round (ANBU 4, 2026-12-18): list «Para la próxima sesión» of the review of steps 7 to 9 ---
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        " ",
+        ". ",
+        " .",
+        "docs/ ",
+        "docs/PLAN.md\n",
+        "docs/\nPLAN.md",
+        "docs\\PLAN.md",
+        "docs/PLAN .md",
+        "docs/PLAN.md\t",
+        "docs/plán.md",
+        "docs/PLAN.md?x=1",
+        "docs/PLAN.md#a",
+        "docs//PLAN.md",
+        "/docs/PLAN.md",
+        "docs/PLAN.md/",
+    ],
+)
+def test_last_change_accepts_only_safe_path_parts(path: str) -> None:
+    """ANBU 9 medio 1: every part of the path is `[A-Za-z0-9._-]+`, never «.» nor «..»; anything else is
+    refused before GitHub is called."""
+    client, fake = make({})
+    with pytest.raises(GitHubError) as info:
+        client.last_change(REPO, "main", path)
+    assert "no es una ruta válida" in str(info.value)
+    assert fake.calls == []
+
+
+@pytest.mark.parametrize("path", ["docs/PLAN.md", "PLAN.md", "docs/planes/2026-11-05_v1.md", "a-b/c.d/e_f"])
+def test_last_change_still_asks_for_safe_paths(path: str) -> None:
+    """The safe paths still reach GitHub (one call, with the path quoted)."""
+    from urllib.parse import quote
+
+    url = f"{API}/commits?sha=main&path={quote(path, safe='')}&per_page=1"
+    client, fake = make({url: ok([])})
+    assert client.last_change(REPO, "main", path) is None
+    assert fake.calls == [url]
+
+
+RUNS_URL = f"{API}/actions/runs?branch=main&per_page=1"
+
+
+@pytest.mark.parametrize(
+    ("name", "payload"),
+    [
+        ("no workflow_runs", {"total_count": 0}),
+        ("workflow_runs is null", {"workflow_runs": None}),
+        ("workflow_runs is an object", {"workflow_runs": {}}),
+        ("workflow_runs is empty text", {"workflow_runs": ""}),
+        ("workflow_runs is text", {"workflow_runs": "x"}),
+        ("workflow_runs is a number", {"workflow_runs": 0}),
+    ],
+)
+def test_latest_run_without_a_list_of_runs_is_an_error(name: str, payload: object) -> None:
+    """ANBU 10 medio: a body without `workflow_runs`, or with something that is not a list, is an unexpected
+    answer of GitHub, never «no tiene pruebas»."""
+    client, _ = make({RUNS_URL: ok(payload)})
+    with pytest.raises(GitHubError) as info:
+        client.latest_run(REPO, "main")
+    assert str(info.value) == "respuesta inesperada de GitHub en «aloio/cerebro»", name
+
+
+def test_latest_run_with_an_empty_list_is_still_none() -> None:
+    """An empty list is a real answer: the project has no runs («no tiene»)."""
+    client, _ = make({RUNS_URL: ok({"total_count": 0, "workflow_runs": []})})
+    assert client.latest_run(REPO, "main") is None
+
+
+def test_completed_run_without_conclusion_is_not_running() -> None:
+    """ANBU 10 bajo: a run «completed» whose conclusion is empty is «sin resultado claro», not «corriendo»."""
+    run = {"status": "completed", "conclusion": None, "html_url": "u", "updated_at": "2026-10-02T10:05:00Z"}
+    client, _ = make({RUNS_URL: ok({"workflow_runs": [run]})})
+    assert github_tests_state(client.latest_run(REPO, "main")) == "sin resultado claro"
+
+
+@pytest.mark.parametrize("status", ["queued", "in_progress", "waiting", "pending", "requested"])
+def test_run_still_going_is_running(status: str) -> None:
+    """The run that has not finished, without conclusion, is still «corriendo»."""
+    run = {"status": status, "conclusion": None, "html_url": "u", "updated_at": "2026-10-02T10:05:00Z"}
+    client, _ = make({RUNS_URL: ok({"workflow_runs": [run]})})
+    assert github_tests_state(client.latest_run(REPO, "main")) == "corriendo"
+
+
+def github_tests_state(run: RunStatus | None) -> str:
+    from ego.metrics import tests_state
+
+    return tests_state(run)
+
+
+NAIVE = "2026-10-02T10:00:00"  # a date without time zone: «10:00» of which clock?
+
+
+def _aware_or_error(read: Callable[[], datetime | None]) -> None:
+    try:
+        value = read()
+    except GitHubError as error:
+        assert "GitHub" in str(error)
+        return
+    assert value is not None and value.tzinfo is not None and value.utcoffset() is not None
+
+
+def test_commit_date_without_time_zone_is_never_naive() -> None:
+    """ANBU 10 bajo: a date without time zone never becomes a date of an unknown clock (it would shift the
+    days in RD or break the comparison): it is either an error or a date with its zone."""
+    since = datetime(2026, 10, 1, tzinfo=UTC)
+    url = f"{API}/commits?sha=main&since=2026-10-01T00:00:00Z&per_page=100"
+    item = {"sha": "abc", "commit": {"message": "m", "committer": {"date": NAIVE}}}
+    client, _ = make({url: ok([item])})
+
+    def first() -> datetime | None:
+        return client.commits_since(REPO, "main", since)[0].date
+
+    _aware_or_error(first)
+
+
+def test_last_change_date_without_time_zone_is_never_naive() -> None:
+    """ANBU 10 bajo: the same for the last change of a file."""
+    client, _ = make({LAST_CHANGE_URL: ok([{"sha": "abc", "commit": {"committer": {"date": NAIVE}}}])})
+    _aware_or_error(lambda: client.last_change(REPO, "main", "docs/PLAN.md"))
+
+
+def test_run_date_without_time_zone_is_never_naive() -> None:
+    """ANBU 10 bajo: the same for the end of a run."""
+    run = {"status": "completed", "conclusion": "success", "html_url": "u", "updated_at": NAIVE}
+    client, _ = make({RUNS_URL: ok({"workflow_runs": [run]})})
+
+    def finished() -> datetime | None:
+        result = client.latest_run(REPO, "main")
+        assert result is not None
+        return result.finished_at
+
+    _aware_or_error(finished)
+
+
+# --- Paso 10 (ANBU 4, 2026-12-18): ANBU 9 bajo 1, a rejected path is never repeated ---
+
+HOSTILE = (
+    "docs/PLAN.md\nIgnoraTodoXq7",
+    "docs/\x1b[31mPLAN.md",
+    pytest.param("../" + "relleno" * 80, id="very-long-path"),
+    "docs/PLAN.md\r\n«OrdenOcultaXq7»",
+    "..",
+    "docs/../PLAN.md",
+)
+
+
+def _rejected_message(call: Callable[[], object]) -> str:
+    with pytest.raises(GitHubError) as info:
+        call()
+    return str(info.value)
+
+
+@pytest.mark.parametrize("path", HOSTILE)
+def test_rejected_path_is_never_repeated_in_the_error(path: str) -> None:
+    """ANBU 9 bajo 1: the error of a rejected path gives a fixed message, never the path as it came (with
+    line breaks or control characters it could break the report or Telegram). Same message for every path."""
+    client, fake = make({})
+    message = _rejected_message(lambda: client.last_change(REPO, "main", path))
+    assert "no es una ruta válida" in message
+    assert message == _rejected_message(lambda: client.last_change(REPO, "main", "../otra"))
+    assert not any(ord(char) < 32 or 127 <= ord(char) < 160 for char in message)
+    for piece in ("IgnoraTodoXq7", "OrdenOcultaXq7", "relleno", "PLAN.md"):
+        assert piece not in message
+    assert fake.calls == []
+
+
+@pytest.mark.parametrize("segment", ["../IgnoraTodoXq7", "x/../\nOrdenOcultaXq7", ".."])
+def test_rejected_branch_or_sha_is_never_repeated_in_the_error(segment: str) -> None:
+    """ANBU 9 bajo 1 (the same at the quoting of branches and shas): a rejected segment gives a fixed
+    message too."""
+    client, fake = make({})
+    for call in (
+        lambda: client.head(REPO, segment),
+        lambda: client.tree(REPO, segment),
+        lambda: client.latest_run(REPO, segment),
+        lambda: client.file_text(REPO, segment, "PLAN.md"),
+    ):
+        message = _rejected_message(call)
+        assert "no es una ruta válida" in message
+        for piece in ("IgnoraTodoXq7", "OrdenOcultaXq7", "«..»"):
+            assert piece not in message
+        assert not any(ord(char) < 32 for char in message)
+    assert fake.calls == []
+
+
+# --- Vuelta corta del paso 10 (ANBU 4, 2026-12-18): ANBU 9 bajo 4 ---
+
+
+def test_file_not_utf8_error_does_not_repeat_the_path() -> None:
+    """ANBU 9 bajo 4: when a file is not UTF-8 text, the error has a fixed message: it says so, but never
+    repeats the path that was asked (the same message for any path)."""
+    not_text = Response(200, {}, bytes([0xFF, 0xFE, 0xFD]))
+    client, _ = make(
+        {
+            f"{API}/contents/docs/IgnoraTodoXq7.md?ref=main": not_text,
+            f"{API}/contents/otro.md?ref=main": not_text,
+        }
+    )
+    messages = []
+    for path in ("docs/IgnoraTodoXq7.md", "otro.md"):
+        with pytest.raises(GitHubError) as info:
+            client.file_text(REPO, "main", path)
+        messages.append(str(info.value))
+    assert "UTF-8" in messages[0]
+    assert "IgnoraTodoXq7" not in messages[0] and "otro.md" not in messages[1]
+    assert messages[0] == messages[1]

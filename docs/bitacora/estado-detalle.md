@@ -3,6 +3,18 @@
 _Copia completa, tal cual, del `ESTADO.md` del 2026-11-05 (cierre de la sesión 15:18), hecha el 2026-11-13 al pasar al ESTADO corto (D-0192 (WEB), punto 1). Es historia: lo vigente está en `ESTADO.md`. Desde ahora, lo que deja de estar vigente en `ESTADO.md` se agrega aquí arriba, en «Movido desde ESTADO.md», y nunca se borra; si se cerró una fase, su resumen va a `historia.md`._
 
 ## Movido desde ESTADO.md (lo más nuevo arriba)
+### Cierre del 2026-12-18 (sesión 13:58)
+_Última actualización: 2026-11-13 10:05 · por: cierre de la sesión 2026-11-13 08:26 (D-0187 a D-0192 de la web pasadas y aplicadas, salvo los ganchos de P11 y las dos instalaciones; ESTADO corto; D-0193), en la PC (Claude)_
+- **Fase del plan (`docs/PLAN.md`):** pieza 0 (Gedo Mazo) en curso; fase 2 de Ego v1 (cálculos): pasos 1 a 6 de 11 hechos (el 6, el 2026-11-05 con Kakashi APROBADO, D-0177); pasos 7 a 9 en su tercera vuelta, fuera de `main` (D-0184 a D-0186)
+- **Semáforo:** verde (pasos 1 a 6 de la fase 2 hechos; 7 a 9 en arreglo con la lista de la segunda ronda)
+1. **Tercera vuelta de los pasos 7, 8 y 9 de Ego** en la rama `trabajo/2026-11-05-1518`, con D-0186 y la lista de `docs/planes/2026-11-05-revision-pasos-7-9.md`: pruebas de ANBU 4 primero, arreglo, vuelta corta de ANBU 5 y ANBU 9 y Kakashi; recién entonces el código entra a `main`. Después, pasos 10 y 11.
+_(Hecho el 2026-12-18: pasos 7 a 10.)_
+- **Respaldo de reglas personales (D-0181):** segunda ronda de pruebas en la rama `trabajo/2026-11-05-pasos-7-9`; antes, decidir si pasa a la rama del 05-1518 o a una propia (D-0192 (WEB), punto 5). Espera al punto 1.
+- **Context Mode y los agentes (E-0050):** apagarlo con `/plugin` para que el modo automático vuelva a lanzar agentes sin preguntar (recomendado), o trabajar en Manual cuando haya agentes.
+- `trabajo/2026-11-05-1518`: código de los pasos 7 a 9 de Ego (792 pruebas) · falta la tercera vuelta y Kakashi.
+- `trabajo/2026-11-13-0826`: lo de la sesión del 2026-11-13 (D-0187 a D-0193, ESTADO corto, kit v6 en curso) · subida a GitHub sin unir: falta la revisión de Kakashi, que no se pudo lanzar (E-0050). Hasta unirla, `main` tiene el ESTADO largo del 2026-11-05.
+_(Unida a `main` el 2026-12-18, `3ca0277`, Kakashi APROBADO.)_
+
 ### Cierre del 2026-11-13 (sesión 08:26)
 _Última actualización: 2026-11-13 · por: sesión 2026-11-13 08:26 (decisiones de la web D-0187 a D-0192 aplicadas; ESTADO corto, D-0192 (WEB)), en la PC (Claude)_
 2. **Kit del método v6 a los cuatro proyectos** (D-0189 y D-0192 (WEB)): falta, con las pruebas de ANBU 4 y la revisión de ANBU 9, los dos ganchos de protección de P11 (frenar si falla una prueba y proteger archivos).

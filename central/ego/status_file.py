@@ -15,17 +15,19 @@ hostile line never slows the reading (ANBU 9). The template hint cut on both sid
 `AAAA-MM-DD` or `ejemplo:`) gives FALTA, never the template's own example. A milestone that starts
 with the word «falta», in any writing, gives FALTA (D-0171 point 1). The reason of a bad wait date
 copies the whole written line, so Gregory sees the context, even if it carries an amount or a cédula
-(D-0177, risk accepted by Gregory). Every written text that reaches a reason or `ClientWait.what`
-is cleaned first (D-0177 point 4): hidden, control, text-direction and invisible-mark characters
-go away (the bad-date reason says so); at most two marks per letter; its « » “ ” become ‹ › so it never
-closes Ego's own quote. A «qué» with no letter or figure once cleaned gives FALTA.
+(D-0177, risk accepted by Gregory); that reason is marked `copied`, so it only reaches the notes of
+the report of the moment and never the traffic light saved in the database (D-0186 point 2).
+Every written text that reaches a reason or `ClientWait.what` is cleaned first (D-0177 point 4):
+hidden, control, text-direction and invisible-mark characters go away (the bad-date reason says so);
+at most two marks per letter; its « » “ ” become ‹ › so it never closes Ego's own quote.
+A «qué» with no letter or figure once cleaned gives FALTA.
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from types import MappingProxyType
 from typing import Literal
@@ -87,9 +89,20 @@ _FALTA_RE = re.compile(r"^falta(?![^\W\d_])", re.IGNORECASE)
 
 @dataclass(frozen=True)
 class Missing:
-    """The FALTA of a calculation, with its reason in Spanish (shared by every calculation)."""
+    """The FALTA of a calculation, with its reason in Spanish (shared by every calculation).
+
+    `copied` marks a reason that carries text written by the project: it is shown only in the report of
+    the moment and never saved in Ego's database (D-0186 point 2). It does not change equality.
+    """
 
     reason: str
+    copied: bool = field(default=False, compare=False)
+
+
+# The FALTA of a missing «Esperando del cliente» line, compared by value (D-0186 (b), as M2).
+NO_WAIT_LINE = Missing(reason=f"no está la línea «{WAIT_LABEL}» en ESTADO.md")
+# The fixed reason that replaces a copied one in the traffic light and the database (D-0186 point 2).
+WAIT_NOT_UNDERSTOOD = Missing(reason=f"la línea «{WAIT_LABEL}» no se entiende")
 
 
 @dataclass(frozen=True)
@@ -237,12 +250,14 @@ def _wait(value: str, tz: timezone) -> ClientWait | None | Missing:
     if when is None:
         shown, hidden = _cleaned(value)
         reason = f"la fecha de la espera no tiene la forma AAAA-MM-DD HH:MM (la línea dice «{shown}»)"
-        return Missing(reason=reason + (_HIDDEN_NOTE if hidden else ""))
+        return Missing(reason=reason + (_HIDDEN_NOTE if hidden else ""), copied=True)
     year, month, day, hour, minute = (int(part) for part in when.groups())
     try:
         start = datetime(year, month, day, hour, minute, tzinfo=tz)
     except ValueError:
-        return Missing(reason=f"la fecha de la espera no existe (dice «{_cleaned(since)[0]}»)")
+        shown, hidden = _cleaned(value)
+        reason = f"la fecha de la espera no existe (la línea dice «{shown}»)"
+        return Missing(reason=reason + (_HIDDEN_NOTE if hidden else ""), copied=True)
     is_example = _plain(what).casefold() == _TEMPLATE_WAIT_WHAT
     if is_example and (year, month, day, hour, minute) == _TEMPLATE_WAIT_SINCE:
         return Missing(reason="la línea «Esperando del cliente» es el ejemplo de la plantilla")
