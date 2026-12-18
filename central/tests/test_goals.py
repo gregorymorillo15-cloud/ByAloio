@@ -687,3 +687,50 @@ def test_diagnostics_bad_date_leaves_a_fixed_note() -> None:
     assert notes == ("la fila 2 de diagnósticos pagados no tiene una fecha de pago válida (no se cuenta)",)
     for leaked in ("Salón", "Raro", "2026-02-30", "75"):
         assert leaked not in notes[0]
+
+
+# --- Vuelta corta del paso 10 (ANBU 4, 2026-12-18): D-0195 point 3, spaces are ignored too ---
+
+HYPHEN = chr(0x2D)  # built with chr(), as every special character of these tests
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("Juan" + HYPHEN + "Pérez", "Juan Pérez"),
+        ("Juan Pérez", "JuanPérez"),
+        ("Acme,SA", "Acme SA"),
+        ("Acme S. A.", "Acme S.A."),
+        ("Coca" + HYPHEN + "Cola", "Coca Cola"),
+        ("[Acme][1]", "Acme"),
+        ("![logo](a.png) Acme", "Acme"),
+        ("![logo](a.png)Acme", "Acme"),
+    ],
+)
+def test_same_client_without_spaces_counts_once(first: str, second: str) -> None:
+    """D-0195 point 3: besides D-0194, spaces are ignored when names are compared (so a dash, a comma or a
+    period between words never makes two clients); a reference link `[Acme][1]` is its text, and an image
+    `![...](...)` is not part of the name."""
+    table = _two_payments(first, second)
+    assert paid_clients(table, False) == (date(2026, 10, 15),)
+    assert paid_notes(table, False, today=TODAY) == ()
+
+
+@pytest.mark.parametrize(("first", "second"), [("Peña", "Pena"), ("Peña Ejemplo", "PenaEjemplo")])
+def test_enye_still_makes_two_clients_without_spaces(first: str, second: str) -> None:
+    """D-0195 point 3 keeps D-0194: «Peña» and «Pena» are still two clients."""
+    paid = paid_clients(_two_payments(first, second), False)
+    assert not isinstance(paid, Missing)
+    assert sorted(paid) == [date(2026, 10, 15), date(2026, 11, 3)]
+
+
+def test_cell_with_only_an_image_has_no_client() -> None:
+    """D-0195 point 3: an image is not part of the name, so a cell with only an image has no name: not
+    counted, with its fixed note by row number."""
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas | 2026-10-10 | 600 |\n"
+        + "| ![logo](a.png) | Inventario | 2026-10-20 | 900 |\n"
+    )
+    assert paid_clients(table, False) == (date(2026, 10, 10),)
+    assert paid_notes(table, False, today=TODAY) == (NO_CLIENT_NOTE.format(2),)

@@ -709,3 +709,26 @@ def test_rejected_branch_or_sha_is_never_repeated_in_the_error(segment: str) -> 
             assert piece not in message
         assert not any(ord(char) < 32 for char in message)
     assert fake.calls == []
+
+
+# --- Vuelta corta del paso 10 (ANBU 4, 2026-12-18): ANBU 9 bajo 4 ---
+
+
+def test_file_not_utf8_error_does_not_repeat_the_path() -> None:
+    """ANBU 9 bajo 4: when a file is not UTF-8 text, the error has a fixed message: it says so, but never
+    repeats the path that was asked (the same message for any path)."""
+    not_text = Response(200, {}, bytes([0xFF, 0xFE, 0xFD]))
+    client, _ = make(
+        {
+            f"{API}/contents/docs/IgnoraTodoXq7.md?ref=main": not_text,
+            f"{API}/contents/otro.md?ref=main": not_text,
+        }
+    )
+    messages = []
+    for path in ("docs/IgnoraTodoXq7.md", "otro.md"):
+        with pytest.raises(GitHubError) as info:
+            client.file_text(REPO, "main", path)
+        messages.append(str(info.value))
+    assert "UTF-8" in messages[0]
+    assert "IgnoraTodoXq7" not in messages[0] and "otro.md" not in messages[1]
+    assert messages[0] == messages[1]

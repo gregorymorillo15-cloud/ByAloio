@@ -24,7 +24,7 @@ import pytest
 from ego.brain import sync_repo
 from ego.config import Config, Kind, Repo, load_config
 from ego.db import delete_document, get_document, open_db
-from ego.github import API_BASE, GitHubClient, Response
+from ego.github import API_BASE, GitHubBlocked, GitHubClient, Response
 from ego.projects import ProjectStatus, read_projects
 from ego.report import render_report
 from ego.secrets import Secret
@@ -125,12 +125,12 @@ def write(path: Path, text: str) -> None:
     path.write_bytes(text.encode("utf-8"))
 
 
-def brain_folder(tmp_path: Path) -> Path:
+def brain_folder(tmp_path: Path, plan: str = BRAIN_PLAN) -> Path:
     """The fake brain of step 4 plus the brain's own `docs/PLAN.md` and `docs/bitacora/ESTADO.md`, in this
     test's own temporary folder (the shared fixture folder is never touched)."""
     folder = tmp_path / "cerebro"
     shutil.copytree(BRAIN_DIR, folder)
-    write(folder / "docs" / "PLAN.md", BRAIN_PLAN)
+    write(folder / "docs" / "PLAN.md", plan)
     write(folder / "docs" / "bitacora" / "ESTADO.md", BRAIN_ESTADO)
     return folder
 
@@ -151,6 +151,7 @@ class World:
     conn: sqlite3.Connection
     config: Config
     statuses: list[ProjectStatus]
+    brain_branch: str
 
 
 def build_world(
@@ -162,18 +163,21 @@ def build_world(
     drop: tuple[str, ...] = (),
     vivo_dir: Path = VIVO_DIR,
     cases: tuple[str, ...] = tuple(CASES),
+    brain_branch: str = "main",
+    brain_plan: str = BRAIN_PLAN,
 ) -> World:
-    """Everything `--leer` reads, from the fixtures: brain, estado-vivo and every project on GitHub."""
+    """Everything `--leer` reads, from the fixtures: brain (on `brain_branch`), estado-vivo and every project
+    on GitHub."""
     config = make_config(test_mode, extra, cases)
     brain = config.brain.repo
     table: dict[str, Response] = {}
     table.update(routes_from_folder(vivo_dir, brain, config.brain.live_branch))
-    table.update(routes_from_folder(brain_folder(tmp_path), brain, "main", head=BRAIN_HEAD))
-    # The brain as a project (D-0158 precisión 6): its changes and its tests on `main`.
-    table[f"{api(brain)}/commits?sha=main&since={SINCE_30D}&per_page=100"] = ok(
+    table.update(routes_from_folder(brain_folder(tmp_path, brain_plan), brain, brain_branch, head=BRAIN_HEAD))
+    # The brain as a project (D-0158 precisión 6): its changes and its tests on its branch.
+    table[f"{api(brain)}/commits?sha={brain_branch}&since={SINCE_30D}&per_page=100"] = ok(
         [commit(BRAIN_HEAD, NOW - timedelta(hours=2))]
     )
-    table[f"{api(brain)}/actions/runs?branch=main&per_page=1"] = ok(RUN_OK)
+    table[f"{api(brain)}/actions/runs?branch={brain_branch}&per_page=1"] = ok(RUN_OK)
     for case in cases:
         table.update(case_routes(case))
     raras = CASES["fechas-raras"].plan_changed_at
@@ -186,13 +190,16 @@ def build_world(
     client = GitHubClient(Secret(FAKE_TOKEN), fake)
     conn = open_db(tmp_path / "ego.sqlite")
     exclusions = config.test_mode_exclusions if config.test_mode else ()
-    sync_repo(client, conn, "cerebro", brain, "main", exclusions, NOW)
+    sync_repo(client, conn, "cerebro", brain, brain_branch, exclusions, NOW)
     statuses = read_projects(client, conn, config, NOW)
-    return World(client, fake, conn, config, statuses)
+    return World(client, fake, conn, config, statuses, brain_branch)
 
 
 def run(world: World) -> tuple[dict[str, Any], Any]:
-    calcs, company = compute_all(world.client, world.conn, world.config, world.statuses, NOW)
+    # `brain_branch` is always passed (D-0195 point 2): the calls changed on 2026-12-18, not what they expect.
+    calcs, company = compute_all(
+        world.client, world.conn, world.config, world.statuses, NOW, brain_branch=world.brain_branch
+    )
     by_name = {c.status.name: c for c in calcs}
     assert len(by_name) == len(calcs), "one ProjectCalc per project"
     return by_name, company
@@ -433,10 +440,27 @@ def _copying_project(tmp_path: Path) -> tuple[Path, Repo, dict[str, Response]]:
     return vivo, repo, routes
 
 
+# `documents` and the word search keep the copies of the files read, by design (D-0082). Only these exact
+# names are left out (ANBU 9 bajo 3, 2026-12-18): a new table whose name starts with «search_index» is
+# still checked. The six names are the FTS5 table and its internal tables.
+COPIES_OF_DOCUMENTS = frozenset(
+    {
+        "documents",
+        "search_index",
+        "search_index_data",
+        "search_index_idx",
+        "search_index_content",
+        "search_index_docsize",
+        "search_index_config",
+    }
+)
+
+
 def _tables_outside_documents(conn: sqlite3.Connection) -> list[str]:
     names = [row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")]
-    # `documents` and the word search keep the copies of the files read, by design (D-0082).
-    return [n for n in names if n != "documents" and not n.startswith("search_index")]
+    checked = [n for n in names if n not in COPIES_OF_DOCUMENTS]
+    assert "traffic_lights" in checked and "documents" in names
+    return checked
 
 
 def test_notes_never_reach_the_database(tmp_path: Path) -> None:
@@ -577,3 +601,79 @@ def test_goals_without_brain_claude_md_are_falta(tmp_path: Path) -> None:
     assert "CLAUDE.md" in company.goals.reason
     assert not company.goals.reason.upper().startswith("FALTA")
     assert company.paid == len(PAID_DATES)
+
+
+# --- Vuelta corta del paso 10 (ANBU 4, 2026-12-18; D-0195) ---
+
+WORK_BRANCH = "trabajo/2026-12-18-1358"
+KEY_REJECTED = Response(401, {}, b"{}")
+LIMIT_REACHED = Response(403, {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1793000000"}, b"{}")
+
+
+def _blocked_url(world: World, where: str) -> str:
+    brain = api(world.config.brain.repo)
+    return {
+        "brain head": f"{brain}/commits/{world.brain_branch}",
+        "brain changes": f"{brain}/commits?sha={world.brain_branch}&since={SINCE_30D}&per_page=100",
+        "last_change": last_change_url(case_repo("fechas-raras")),
+    }[where]
+
+
+@pytest.mark.parametrize("where", ["brain head", "brain changes", "last_change"])
+@pytest.mark.parametrize("response", [KEY_REJECTED, LIMIT_REACHED], ids=["key-rejected", "limit-reached"])
+def test_blocked_key_stops_the_reading_and_saves_no_light(
+    tmp_path: Path, where: str, response: Response
+) -> None:
+    """D-0195 point 1: a key rejected or the limit of GitHub reached while reading the brain
+    (`read_brain_status`: head or changes) or asking the last change of a plan (`_plan_changed_at`) is never
+    hidden behind a note: `compute_all` lets `GitHubBlocked` through and no light of that reading is saved
+    (the table of the traffic light stays empty). `_read_one` of phase 1 does not change in this round."""
+    world = build_world(tmp_path)
+    world.fake.routes[_blocked_url(world, where)] = response
+    with pytest.raises(GitHubBlocked):
+        run(world)
+    assert world.conn.execute("SELECT COUNT(*) FROM traffic_lights").fetchone()[0] == 0
+
+
+def test_brain_branch_is_required() -> None:
+    """D-0195 point 2: `compute_all` has no default value for `brain_branch`; calling it without the branch
+    fails instead of reading the brain on `main` in silence."""
+    import inspect
+
+    from ego.calc import compute_all as real
+
+    parameter = inspect.signature(real).parameters["brain_branch"]
+    assert parameter.default is inspect.Parameter.empty
+    with pytest.raises(TypeError):
+        untyped: Any = real  # the call is wrong on purpose: no brain_branch
+        untyped(None, None, None, [], NOW)
+
+
+def test_brain_on_a_work_branch_reads_only_that_branch(tmp_path: Path) -> None:
+    """D-0195 point 2: with the brain on a work branch, every request for the brain as a project (head,
+    changes, tests and the last change of its plan) goes to that branch, none to `main`. The brain's plan
+    has a closed box without date here, so its `last_change` is asked too."""
+    plan = "# Plan\n\n### Fase 1 · Base\n- [x] primera tarea sin fecha\n- [ ] segunda tarea\n"
+    brain = api(make_config(False).brain.repo)
+    brain_last_change = f"{brain}/commits?sha={WORK_BRANCH}&path=docs%2FPLAN.md&per_page=1"
+    world = build_world(
+        tmp_path,
+        brain_branch=WORK_BRANCH,
+        brain_plan=plan,
+        routes={brain_last_change: ok([commit("8" * 40, datetime(2026, 11, 3, 10, 0, tzinfo=RD))])},
+    )
+    by_name, _ = run(world)
+    calls = [u for u in world.fake.calls if u.startswith(brain + "/")]
+    for needed in (
+        f"{brain}/commits/{WORK_BRANCH}",
+        f"{brain}/commits?sha={WORK_BRANCH}&since={SINCE_30D}&per_page=100",
+        f"{brain}/actions/runs?branch={WORK_BRANCH}&per_page=1",
+        brain_last_change,
+    ):
+        assert needed in calls, needed
+    for url in calls:
+        assert "commits/main" not in url and "sha=main" not in url and "branch=main" not in url, url
+    calc = by_name[BRAIN_NAME]
+    assert calc.status.branch == WORK_BRANCH
+    assert calc.metrics is not None
+    assert calc.metrics.close_is_approximate is True and calc.metrics.days_since_close == 1
