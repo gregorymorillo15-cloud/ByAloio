@@ -19,9 +19,11 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from ego.brain import sync_repo
 from ego.config import Config, Kind, Repo, load_config
-from ego.db import get_document, open_db
+from ego.db import delete_document, get_document, open_db
 from ego.github import API_BASE, GitHubClient, Response
 from ego.projects import ProjectStatus, read_projects
 from ego.report import render_report
@@ -412,7 +414,9 @@ def _copying_project(tmp_path: Path) -> tuple[Path, Repo, dict[str, Response]]:
     )
     write(
         vivo / "proyectos" / "copia" / "ESTADO.md",
-        "- **Esperando del cliente:** esperaWk3 sin forma ninguna\n"
+        # Fixed by ANBU 4 on 2026-12-18 (E-0039): the line must have «· desde» with a bad date, the only
+        # case where the reason copies the line (D-0177); a line without «· desde» gives a fixed reason.
+        "- **Esperando del cliente:** esperaWk3 sin forma · desde mañana\n"
         "- **Próximo cobro (solo clientes):** cobroJm5 sin forma\n",
     )
     repo = Repo("copia", case_repo("copia"), (), "cliente")
@@ -503,3 +507,73 @@ def test_falta_light_keeps_its_metrics(tmp_path: Path) -> None:
     calc = by_name[case]
     assert calc.light.color is None and calc.light.missing == CASES[case].missing
     assert calc.metrics is not None and calc.metrics.billing_days == CASES[case].billing_days
+
+
+# --- Devolución del constructor (2026-12-18): what `ego/calc.py` added without a test of its own ---
+
+
+@pytest.mark.parametrize("failing", ["head", "commits"])
+def test_brain_unreadable_on_github_still_has_its_light(tmp_path: Path, failing: str) -> None:
+    """`read_brain_status` with GitHub failing (an error 500 on the head or on the list of changes): the
+    brain is not lost and does not stop the others. Its changes are FALTA (never 0), its tests not seen, a
+    note names it, and its light still comes from its plan. The key never shows in the note."""
+    world = build_world(tmp_path)
+    brain = api(world.config.brain.repo)
+    url = (
+        f"{brain}/commits/main"
+        if failing == "head"
+        else f"{brain}/commits?sha=main&since={SINCE_30D}&per_page=100"
+    )
+    world.fake.routes[url] = Response(500, {}, b"{}")
+    by_name, _ = run(world)
+    calc = by_name[BRAIN_NAME]
+    assert calc.status.has_method is True
+    assert calc.status.github_sha == ""
+    assert calc.status.tests_seen is False
+    assert any(note.startswith("No se pudo leer «ByAloio» en GitHub") for note in calc.status.notes)
+    assert all(FAKE_TOKEN not in note for note in calc.status.notes)
+    assert calc.metrics is not None
+    assert calc.metrics.changes_7d == Missing(NOT_READ)
+    assert calc.metrics.phase_percent == 50
+    assert calc.light.color == "amarillo"
+    assert by_name["cliente-al-dia"].light.color == CASES["cliente-al-dia"].color
+
+
+def test_brain_missing_from_config_enters_as_own_product(tmp_path: Path) -> None:
+    """The brain is always calculated (D-0158 precisión 6), even if the configuration has no entry for it:
+    it enters as an own product named after its repository (no billing, the gap of an own product)."""
+    world = build_world(tmp_path)
+    world.config = replace(
+        world.config, repos=tuple(r for r in world.config.repos if r.github != world.config.brain.repo)
+    )
+    by_name, _ = run(world)
+    calc = by_name[BRAIN_NAME]
+    assert calc.status.repo == world.config.brain.repo
+    assert calc.metrics is not None
+    assert calc.metrics.billing == "no aplica"
+    assert calc.light.color not in (None, "sin método")
+
+
+def test_project_missing_from_config_counts_as_own_product(tmp_path: Path) -> None:
+    """A project whose kind is not in the configuration counts as an own product: no billing and no red at
+    6 days (red at 6 days is only for a client)."""
+    world = build_world(tmp_path)
+    world.config = replace(
+        world.config, repos=tuple(r for r in world.config.repos if r.name != "cliente-quieto")
+    )
+    by_name, _ = run(world)
+    calc = by_name["cliente-quieto"]
+    assert calc.metrics is not None and calc.metrics.billing == "no aplica"
+    assert calc.light.color == "amarillo"
+
+
+def test_goals_without_brain_claude_md_are_falta(tmp_path: Path) -> None:
+    """Without the brain's CLAUDE.md the goals are FALTA with a reason that names it (never goals from
+    memory, precisión 7); the paid clients are still counted."""
+    world = build_world(tmp_path)
+    delete_document(world.conn, "cerebro", "CLAUDE.md")
+    _, company = run(world)
+    assert isinstance(company.goals, Missing)
+    assert "CLAUDE.md" in company.goals.reason
+    assert not company.goals.reason.upper().startswith("FALTA")
+    assert company.paid == len(PAID_DATES)

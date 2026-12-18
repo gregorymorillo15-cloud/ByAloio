@@ -671,3 +671,19 @@ def test_diagnostics_table_without_date_column_is_falta() -> None:
     assert diagnostics_count(table, test_mode=False, today=TODAY) == Missing(
         "la tabla de diagnósticos pagados no tiene la columna «Fecha de pago»"
     )
+
+
+def test_diagnostics_bad_date_leaves_a_fixed_note() -> None:
+    """Devolución del constructor (2026-12-18): a row of «Diagnósticos pagados» with a bad date is not
+    counted and leaves the fixed note «no tiene una fecha de pago válida» with its row number, never a copy
+    of a cell."""
+    from ego.goals import diagnostics_notes
+
+    table = (
+        DIAG_HEADER + "| Colmado Ejemplo | 2026-10-20 | 50 |\n" + "| Salón Raro Ejemplo | 2026-02-30 | 75 |\n"
+    )
+    assert diagnostics_count(table, test_mode=False, today=TODAY) == 1
+    notes = diagnostics_notes(table, False, today=TODAY)
+    assert notes == ("la fila 2 de diagnósticos pagados no tiene una fecha de pago válida (no se cuenta)",)
+    for leaked in ("Salón", "Raro", "2026-02-30", "75"):
+        assert leaked not in notes[0]
