@@ -82,3 +82,11 @@ Arreglar todo lo de arriba con las pruebas de ANBU 4 primero (que se vea la fase
 2. Bajo: `ego/db.py:281`: `save_light` todavía solo se llama desde las pruebas. Al conectarlo en el paso 10, guardar solo el semáforo, nunca las notas (`metrics.py:220`, donde está la línea copiada); la prueba `test_traffic.py:527` sigue como guardia.
 3. Informativo: `metrics.py:164`: las notas llevan la línea copiada con la limpieza de D-0177 punto 4 (riesgo aceptado en D-0177). Cuando el paso 10 mande el informe a la IA, esas notas van marcadas como datos externos (regla 2 de `central/CLAUDE.md`).
 4. Informativo: `github.py:118`: la revisión de rutas acepta «...» y «.git/config»; no hace daño (GitHub toma la ruta al pie de la letra, solo lectura).
+
+**Kakashi (primera llamada): DEVUELTO** solo porque faltaba el segundo revisor de otro modelo (E-0052); código comprobado por él (889 pruebas, 78 en rojo en `dc2c092`, `a2a4a51` sin pruebas, dos sabotajes atrapados). Pidió llevar a `DECISIONES.md` al cerrar las tres elecciones provisionales de esta ronda.
+
+**Segundo revisor (Sonnet, sin ver las otras revisiones): APROBADO.** Observaciones:
+1. Media-baja: `goals.py:216-220`, `_client_key` (línea 180): el mismo cliente con una variante no normalizada cuenta dos veces: «Acme S.A.» y «ACME, S.A.» (puntuación), «Acme» y «[Acme](x)» (enlace de markdown), «acme» con un espacio de ancho cero. Puede dar «meta cumplida» de más. Arreglo: en `_client_key` quitar caracteres de categoría `Cf` y `Zs`, la puntuación (`.`, `,`) y los enlaces `[txt](url)`; y que `paid_notes` avise con frase fija, sin copiar el nombre, cuando dos filas se parecen mucho.
+2. Baja: `goals.py:216-220`: un cliente escrito solo con una raya o «n/a», con fecha válida, cuenta como cliente. Arreglo: celda sin ninguna letra ni cifra (o solo guiones) = «sin cliente».
+3. Baja: `goals.py:diagnostics_count` (~258): no quita duplicados ni descarta fechas futuras; una fila corta no cuenta y no deja nota. Arreglo: recibir `today` y dejar nota con el número de fila.
+4. Informativa: notas de `_strange` (`plan.py:~150`) copian el nombre de la tarea y la fecha; solo van al informe del momento (D-0186). `goals.py`, `traffic.py` y `metrics.py` aún no están conectados al programa principal; al conectarlos (paso 10), una prueba que confirme que `notes` nunca llega a la base.
