@@ -20,6 +20,13 @@ _Causas que se han repetido 2 o más veces._
 
 ## Historial
 
+### E-0052 · 2026-12-18 · resuelto
+- **Síntoma**: en la tercera vuelta de los pasos 7 a 9 de Ego, la IA pidió solo ANBU 5 y ANBU 9 y llamó a Kakashi; Kakashi devolvió porque faltaba el segundo revisor de otro modelo, que el propio plan pedía (`docs/planes/2026-11-05-revision-pasos-7-9.md`: «revisión de ANBU 5, ANBU 9 y el segundo revisor»).
+- **Contexto**: sesión 2026-12-18 13:58; el paso 9 lee la tabla de clientes pagados (dinero y datos de clientes).
+- **Causa raíz**: la IA tomó la lista corta del final de la segunda ronda («vuelta corta de ANBU 5 y ANBU 9 y Kakashi») y no la regla general de D-0174 y `santa-method`: todo cambio que toca dinero, datos de clientes, llaves o herramientas de agentes lleva revisión doble con otro modelo, en cada vuelta y no solo en la primera.
+- **Arreglo**: se lanzó el segundo revisor con Sonnet, sin ver las otras revisiones; Kakashi aprueba al recibir su resultado.
+- **Lección**: al repartir una revisión, preguntarse primero si el cambio toca dinero, datos de clientes, llaves o herramientas de agentes; si sí, el segundo revisor de otro modelo va en cada vuelta, aunque la lista de la vuelta anterior no lo nombre.
+
 ### E-0051 · 2026-11-13 · resuelto
 - **Síntoma**: Gregory pidió avanzar Reels Studio y la IA, desde la sesión abierta en ByAloio, empezó a preparar el trabajo de la app desde aquí (leyó su estado y su plan y trajo sus novedades de GitHub) y a anotarlo en el diario del cerebro. Gregory lo frenó: «¿acaso estamos trabajando en la app de videos desde byaloio?».
 - **Contexto**: sesión 2026-11-13 08:26, tema 2.
