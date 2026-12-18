@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    # Only for the type checker: a real import would be circular (db -> traffic -> metrics -> projects -> db).
     from ego.traffic import Light
 
 from ego.injection import Finding

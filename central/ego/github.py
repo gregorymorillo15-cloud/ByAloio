@@ -23,6 +23,10 @@ REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SHA_ACCEPT = "application/vnd.github.sha"
 SHA_RE = re.compile(r"[A-Za-z0-9]{1,64}")
 NEXT_LINK_RE = re.compile(r'<([^>]+)>\s*;\s*rel="next"')
+# Every part of a file path asked to GitHub: plain ASCII letters, figures, «.», «_» and «-» (ANBU 9 medio 1).
+PATH_PART_RE = re.compile(r"[A-Za-z0-9._-]+", re.ASCII)
+# A run «completed» without conclusion: finished, but with no clear result (ANBU 10 bajo).
+NO_CONCLUSION = "sin conclusión"
 
 
 class GitHubError(Exception):
@@ -104,7 +108,16 @@ def _lower(items: Any) -> dict[str, str]:
 
 
 def _parse_date(text: str) -> datetime:
-    return datetime.fromisoformat(text)
+    """A GitHub date with its time zone; a date without zone is an unexpected answer (ANBU 10 bajo)."""
+    value = datetime.fromisoformat(text)
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("date without time zone")
+    return value
+
+
+def _is_safe_path(path: str) -> bool:
+    """Whether every part of `path` is `[A-Za-z0-9._-]+` and none is «.» nor «..» (ANBU 9 medio 1)."""
+    return all(PATH_PART_RE.fullmatch(part) and part not in (".", "..") for part in path.split("/"))
 
 
 class GitHubClient:
@@ -183,11 +196,16 @@ class GitHubClient:
     def latest_run(self, repo: str, branch: str) -> RunStatus | None:
         data = self._json(repo, f"actions/runs?branch={_q(branch)}&per_page=1")
         try:
-            runs = data.get("workflow_runs", [])
+            runs = data.get("workflow_runs")
+            if not isinstance(runs, list):
+                # No list of runs is an unexpected answer, never «no tiene pruebas» (ANBU 10 medio).
+                raise ValueError
             if not runs:
                 return None
             run = runs[0]
             conclusion = run.get("conclusion")
+            if conclusion is None and run.get("status") == "completed":
+                conclusion = NO_CONCLUSION
             finished = (
                 _parse_date(run["updated_at"]) if conclusion is not None and run.get("updated_at") else None
             )
@@ -214,7 +232,7 @@ class GitHubClient:
 
     def last_change(self, repo: str, branch: str, path: str) -> datetime | None:
         """Date of the latest commit touching `path` on `branch`, or None if none."""
-        if any(part in ("", ".", "..") for part in path.split("/")):
+        if not _is_safe_path(path):
             raise GitHubError(f"«{path}» no es una ruta válida")
         url = self._url(repo, f"commits?sha={_q(branch)}&path={quote(path, safe='')}&per_page=1")
         response = self._request(repo, url, raw=False)

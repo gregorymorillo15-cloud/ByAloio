@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from datetime import datetime, timezone
 
 from ego.brain import SyncReport
-from ego.github import DOMINICAN_TIME, RunStatus
+from ego.github import DOMINICAN_TIME
 from ego.injection import Finding
 from ego.metrics import tests_state
 from ego.projects import WINDOW_DAYS, ProjectStatus
@@ -87,8 +87,11 @@ def _source_line(report: SyncReport, branch: str) -> str:
     return text
 
 
-def _tests_text(run: RunStatus | None) -> str:
-    state = tests_state(run)
+def _tests_text(project: ProjectStatus) -> str:
+    """The tests of a project read on GitHub; «no se pudo ver» when only the runs failed (D-0185 point 2)."""
+    if not project.tests_seen:
+        return "no se pudo ver"
+    state = tests_state(project.tests)
     return "están corriendo" if state == "corriendo" else state
 
 
@@ -97,7 +100,7 @@ def _project_lines(project: ProjectStatus, tz: timezone) -> list[str]:
     if not project.github_sha:
         return [f"- {project.name}: no se pudo leer en GitHub.", *notes]
     changes = _count(len(project.commits_30d), "cambio", "cambios") + f" en {WINDOW_DAYS} días"
-    tests = f"pruebas de GitHub: {_tests_text(project.tests)}"
+    tests = f"pruebas de GitHub: {_tests_text(project)}"
     if not project.has_method:
         head = f"- {project.name}: sin método ALOIO, rama {project.branch}"
     elif project.live_sha is None:

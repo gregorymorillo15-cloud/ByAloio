@@ -4,12 +4,15 @@ Reads goals from the Meta line in CLAUDE.md and counts paid clients from the «C
 table of clientes/README.md. A client counts once, from its first payment (D-0184 point 1); a payment
 dated after today does not count (D-0184 point 4). Pure calculation functions under 50 lines (ANBU 5).
 Client names, amounts and cells of the table are never copied into notes or logs (ANBU 9): a note
-says the row number.
+says the row number. A row without the client's name is not counted (D-0186 (c)); names are compared
+without bold marks, double spaces, capitals or accents (D-0186 (d)); a row only of dashes or empty
+cells, as a template leaves it, is ignored (ANBU 10 bajo).
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date
 from typing import Literal
@@ -50,11 +53,15 @@ _NO_DATE_COLUMN = "la tabla de clientes pagados no tiene la columna «Fecha de p
 _NO_CLIENT_COLUMN = "la tabla de clientes pagados no tiene la columna «Cliente»"
 _ROW_NOTES = {
     "incompleta": "la fila {} de clientes pagados está incompleta (no se cuenta)",
+    "sin cliente": "la fila {} de clientes pagados no dice el nombre del cliente (no se cuenta)",
     "fecha mala": "la fila {} de clientes pagados no tiene una fecha de pago válida (no se cuenta)",
     "futura": "la fila {} de clientes pagados tiene una fecha de pago en el futuro (no se cuenta)",
 }
 
-RowProblem = Literal["incompleta", "fecha mala"]
+RowProblem = Literal["incompleta", "fecha mala", "sin cliente"]
+# A cell of a template row: only dashes (-, –, —) or nothing (ANBU 10 bajo).
+_DASH_CELL_RE = re.compile(r"[-\u2013\u2014]*")
+_NAME_MARKS = str.maketrans("", "", "*_")
 
 
 @dataclass(frozen=True)
@@ -123,11 +130,13 @@ def _has_part_not_understood(line: str, matches: list[re.Match[str]]) -> bool:
 
 
 def parse_goals(claude_md: str) -> tuple[Goal, ...] | Missing:
-    """Parses business goals from the Meta line in CLAUDE.md."""
-    match = _META_LINE_RE.search(claude_md)
-    if match is None:
+    """Parses business goals from the Meta line in CLAUDE.md; two Meta lines are FALTA (ANBU 10 bajo)."""
+    found = list(_META_LINE_RE.finditer(claude_md))
+    if not found:
         return Missing(reason="no se encontró la línea de metas en CLAUDE.md")
-    line = match.group(1).strip()
+    if len(found) > 1:
+        return Missing(reason="hay más de una línea de metas en CLAUDE.md")
+    line = found[0].group(1).strip()
     matches = list(_GOAL_ITEM_RE.finditer(line))
     if not matches:
         return Missing(reason="la línea de metas en CLAUDE.md no tiene el formato esperado")
@@ -189,16 +198,34 @@ def _paid_rows(readme: str) -> list[_PaidRow] | Missing:
     date_at, client_at = names.index(_DATE_HEADER), names.index(_CLIENT_HEADER)
     paid: list[_PaidRow] = []
     for number, row in enumerate(rows, start=1):
+        if _is_template_row(row):
+            continue
         if len(row) < len(header):
             paid.append(_PaidRow(number, "", None, "incompleta"))
             continue
+        client = _client_key(row[client_at])
         paid_on = _parse_iso_date(row[date_at])
-        problem: RowProblem | None = None if paid_on is not None else "fecha mala"
-        # A row without a client name is its own client: rows are never merged by an empty cell
-        # (a cell can never hold «|», so this key never matches a real name).
-        client = row[client_at].casefold() or f"|fila {number}"
+        problem: RowProblem | None = None
+        if not client:
+            problem = "sin cliente"
+        elif paid_on is None:
+            problem = "fecha mala"
         paid.append(_PaidRow(number, client, paid_on, problem))
     return paid
+
+
+def _is_template_row(row: list[str]) -> bool:
+    """A row only of dashes or empty cells, as a table template leaves it: not a payment (ANBU 10 bajo)."""
+    return all(_DASH_CELL_RE.fullmatch(cell.strip()) for cell in row)
+
+
+def _client_key(name: str) -> str:
+    """The client's name as compared (D-0186 (d)): NFKC, without «*» nor «_», without accents, in small
+    letters and with single spaces. Empty when the cell holds no name."""
+    plain = unicodedata.normalize("NFKC", name).translate(_NAME_MARKS)
+    apart = unicodedata.normalize("NFD", plain)
+    letters = "".join(char for char in apart if unicodedata.category(char) != "Mn")
+    return " ".join(letters.casefold().split())
 
 
 def paid_clients(readme: str | None, test_mode: bool) -> tuple[date, ...] | Missing:
@@ -216,12 +243,16 @@ def paid_clients(readme: str | None, test_mode: bool) -> tuple[date, ...] | Miss
         return rows
     first: dict[str, date] = {}
     for row in rows:
-        if row.paid_on is not None and (row.client not in first or row.paid_on < first[row.client]):
+        if (
+            row.problem is None
+            and row.paid_on is not None
+            and (row.client not in first or row.paid_on < first[row.client])
+        ):
             first[row.client] = row.paid_on
     return tuple(first.values())
 
 
-def paid_notes(readme: str | None, test_mode: bool = False, *, today: date) -> tuple[str, ...]:
+def paid_notes(readme: str | None, test_mode: bool, *, today: date) -> tuple[str, ...]:
     """Notes for the rows of «Clientes pagados» that do not count, by row number, never copying a cell."""
     if test_mode or readme is None:
         return ()
@@ -238,7 +269,8 @@ def paid_notes(readme: str | None, test_mode: bool = False, *, today: date) -> t
 
 
 def diagnostics_count(readme: str | None, test_mode: bool) -> int | Missing:
-    """Returns the count of paid diagnostics from the separate indicator table."""
+    """The paid diagnostics of the separate indicator table: only rows with a valid payment date count
+    (ANBU 10 medio); an incomplete row, a bad date or a row of dashes do not."""
     if test_mode:
         return Missing(reason=_TEST_MODE_REASON)
     if readme is None:
@@ -246,7 +278,12 @@ def diagnostics_count(readme: str | None, test_mode: bool) -> int | Missing:
     table = _extract_table(readme, "Diagnósticos pagados")
     if isinstance(table, Missing):
         return table
-    return len(table[1])
+    header, rows = table
+    names = [cell.lower() for cell in header]
+    if _DATE_HEADER not in names:
+        return Missing(reason="la tabla de diagnósticos pagados no tiene la columna «Fecha de pago»")
+    date_at = names.index(_DATE_HEADER)
+    return sum(1 for row in rows if len(row) >= len(header) and _parse_iso_date(row[date_at]) is not None)
 
 
 def goal_progress(
@@ -259,6 +296,9 @@ def goal_progress(
     A payment dated after today does not count (D-0184 point 4).
     """
     if isinstance(goals, Missing):
+        if isinstance(paid, Missing):
+            # Both fail: the FALTA says both reasons (ANBU 10 bajo).
+            return Missing(reason=f"{goals.reason}; además, {paid.reason}")
         return goals
     progress: list[GoalProgress] = []
     for goal in goals:

@@ -35,6 +35,12 @@ class TeamResult:
 
 @dataclass(frozen=True)
 class ProjectStatus:
+    """What GitHub and estado-vivo say of one project.
+
+    `tests_seen` is False when GitHub failed only on the runs: its tests are «no se pudo ver», never
+    «no tiene» (D-0185 point 2, ANBU 10 medio).
+    """
+
     name: str
     repo: str
     has_method: bool
@@ -47,6 +53,7 @@ class ProjectStatus:
     tests: RunStatus | None
     team: tuple[TeamResult, ...]
     notes: tuple[str, ...]
+    tests_seen: bool = True
 
 
 def parse_team_line(text: str) -> tuple[TeamResult, ...]:
@@ -109,6 +116,7 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
             notes.append(team_note)
 
     tests: RunStatus | None = None
+    tests_seen = True
     try:
         try:
             github_sha = client.head(repo.github, branch)
@@ -127,6 +135,7 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
         except GitHubBlocked:
             raise
         except GitHubError:
+            tests_seen = False
             notes.append(f"pruebas de GitHub: no se pudieron ver para «{repo.name}».")
         if not has_method:
             notes.append(f"«{repo.name}» todavía no usa el método ALOIO: no se calcula semáforo.")
@@ -158,6 +167,7 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
         tests,
         team,
         tuple(notes),
+        tests_seen,
     )
 
 

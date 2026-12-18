@@ -68,6 +68,7 @@ def parse_plan(text: str, today: date) -> Plan:
     notes: list[str] = []
     name: str | None = None
     tasks: list[Task] = []
+    outside = 0
 
     def close_phase() -> None:
         if name is not None:
@@ -89,7 +90,10 @@ def parse_plan(text: str, today: date) -> Plan:
                 name, tasks = None, []
             continue
         box = _BOX_RE.match(line)
-        if box is None or name is None:
+        if box is None:
+            continue
+        if name is None:
+            outside += 1
             continue
         if box.group(1) == " ":
             tasks.append(Task(done=False, closed_on=None, note=None))
@@ -100,7 +104,16 @@ def parse_plan(text: str, today: date) -> Plan:
             notes.append(note)
 
     close_phase()
+    if outside:
+        notes.append(_outside_note(outside))
     return Plan(phases=tuple(phases), notes=tuple(notes))
+
+
+def _outside_note(count: int) -> str:
+    """One note per plan with the number of boxes outside a phase, never their text (ANBU 10 medio)."""
+    if count == 1:
+        return "1 casilla del plan no está bajo un título «### Fase …» y no se cuenta."
+    return f"{count} casillas del plan no están bajo un título «### Fase …» y no se cuentan."
 
 
 def _closing_date(body: str, today: date) -> tuple[date | None, str | None]:
