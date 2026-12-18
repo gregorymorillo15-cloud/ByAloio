@@ -27,6 +27,8 @@ NEXT_LINK_RE = re.compile(r'<([^>]+)>\s*;\s*rel="next"')
 PATH_PART_RE = re.compile(r"[A-Za-z0-9._-]+", re.ASCII)
 # A run «completed» without conclusion: finished, but with no clear result (ANBU 10 bajo).
 NO_CONCLUSION = "sin conclusión"
+# A rejected path, branch or sha is never repeated: it could carry line breaks or orders (ANBU 9 bajo 1).
+INVALID_PATH = "la ruta pedida no es una ruta válida"
 
 
 class GitHubError(Exception):
@@ -233,7 +235,7 @@ class GitHubClient:
     def last_change(self, repo: str, branch: str, path: str) -> datetime | None:
         """Date of the latest commit touching `path` on `branch`, or None if none."""
         if not _is_safe_path(path):
-            raise GitHubError(f"«{path}» no es una ruta válida")
+            raise GitHubError(INVALID_PATH)
         url = self._url(repo, f"commits?sha={_q(branch)}&path={quote(path, safe='')}&per_page=1")
         response = self._request(repo, url, raw=False)
         try:
@@ -325,7 +327,7 @@ class GitHubNotFound(GitHubError):
 
 def _q(segment: str) -> str:
     if any(part in (".", "..") for part in segment.split("/")):
-        raise GitHubError(f"«{segment}» no es una ruta válida")
+        raise GitHubError(INVALID_PATH)
     return quote(segment, safe="/")
 
 

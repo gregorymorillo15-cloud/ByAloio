@@ -78,6 +78,11 @@ def _in_week(day: date, today_rd: date) -> bool:
     return 0 <= (today_rd - day).days < WEEK_DATES
 
 
+def has_undated_closes(parsed: Plan) -> bool:
+    """Whether some done box has no usable date: only then the last change of the plan is needed."""
+    return any(t.done and t.closed_on is None for p in parsed.phases for t in p.tasks)
+
+
 def _closed_days(
     parsed: Plan,
     plan_changed_at: datetime | None,
@@ -91,8 +96,7 @@ def _closed_days(
     days are FALTA, even if some box has its date: the written date alone could be a false red (D-0186 (a)).
     """
     written = last_closed(parsed)
-    undated = any(t.done and t.closed_on is None for p in parsed.phases for t in p.tasks)
-    if not undated:
+    if not has_undated_closes(parsed):
         return (NO_CLOSED_TASKS, False) if written is None else ((today_rd - written).days, False)
     if plan_changed_at is None:
         return UNDATED_WITHOUT_PLAN_CHANGE, False

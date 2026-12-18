@@ -5,8 +5,9 @@ table of clientes/README.md. A client counts once, from its first payment (D-018
 dated after today does not count (D-0184 point 4). Pure calculation functions under 50 lines (ANBU 5).
 Client names, amounts and cells of the table are never copied into notes or logs (ANBU 9): a note
 says the row number. A row without the client's name is not counted (D-0186 (c)); names are compared
-without bold marks, double spaces, capitals or accents (D-0186 (d)); a row only of dashes or empty
-cells, as a template leaves it, is ignored (ANBU 10 bajo).
+without bold marks, double spaces, capitals or accents (D-0186 (d)), keeping the «ñ» and ignoring
+punctuation, markdown links and invisible characters (D-0194 point 1); a row only of dashes or empty
+cells, as a template leaves it, is ignored (ANBU 10 bajo). Diagnostics dated after today do not count.
 """
 
 from __future__ import annotations
@@ -49,19 +50,24 @@ _TEST_MODE_REASON = "FALTA (modo pruebas: no se leen los clientes)"
 _PAID_SECTION = "Clientes pagados"
 _CLIENT_HEADER = "cliente"
 _DATE_HEADER = "fecha de pago"
-_NO_DATE_COLUMN = "la tabla de clientes pagados no tiene la columna «Fecha de pago»"
-_NO_CLIENT_COLUMN = "la tabla de clientes pagados no tiene la columna «Cliente»"
+_DIAG_SECTION = "Diagnósticos pagados"
+_PAID_TABLE = "clientes pagados"
+_DIAG_TABLE = "diagnósticos pagados"
+# Fixed notes: the row number and the table, never a cell (ANBU 9 medio 1).
 _ROW_NOTES = {
-    "incompleta": "la fila {} de clientes pagados está incompleta (no se cuenta)",
-    "sin cliente": "la fila {} de clientes pagados no dice el nombre del cliente (no se cuenta)",
-    "fecha mala": "la fila {} de clientes pagados no tiene una fecha de pago válida (no se cuenta)",
-    "futura": "la fila {} de clientes pagados tiene una fecha de pago en el futuro (no se cuenta)",
+    "incompleta": "la fila {} de {} está incompleta (no se cuenta)",
+    "sin cliente": "la fila {} de {} no dice el nombre del cliente (no se cuenta)",
+    "fecha mala": "la fila {} de {} no tiene una fecha de pago válida (no se cuenta)",
+    "futura": "la fila {} de {} tiene una fecha de pago en el futuro (no se cuenta)",
 }
 
 RowProblem = Literal["incompleta", "fecha mala", "sin cliente"]
 # A cell of a template row: only dashes (-, –, —) or nothing (ANBU 10 bajo).
 _DASH_CELL_RE = re.compile(r"[-\u2013\u2014]*")
-_NAME_MARKS = str.maketrans("", "", "*_")
+# A markdown link «[text](address)»: only its text is the name (D-0194 point 1).
+_LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+# The tilde of the «ñ» (U+0303), built with chr(), never written literally (E-0039, E-0042).
+_ENYE_TILDE = chr(0x0303)
 
 
 @dataclass(frozen=True)
@@ -184,34 +190,37 @@ def _extract_table(text: str, section_name: str) -> tuple[list[str], list[list[s
     return header, rows
 
 
-def _paid_rows(readme: str) -> list[_PaidRow] | Missing:
-    """Reads «Clientes pagados» once, finding the client and the date by their headers (M7)."""
-    table = _extract_table(readme, _PAID_SECTION)
-    if isinstance(table, Missing):
-        return table
-    header, rows = table
+def _read_rows(readme: str, section: str, table: str, *, with_client: bool) -> list[_PaidRow] | Missing:
+    """Reads the rows of a payments table once, finding the columns by their headers (M7)."""
+    found = _extract_table(readme, section)
+    if isinstance(found, Missing):
+        return found
+    header, rows = found
     names = [cell.lower() for cell in header]
     if _DATE_HEADER not in names:
-        return Missing(reason=_NO_DATE_COLUMN)
-    if _CLIENT_HEADER not in names:
-        return Missing(reason=_NO_CLIENT_COLUMN)
-    date_at, client_at = names.index(_DATE_HEADER), names.index(_CLIENT_HEADER)
-    paid: list[_PaidRow] = []
-    for number, row in enumerate(rows, start=1):
-        if _is_template_row(row):
-            continue
-        if len(row) < len(header):
-            paid.append(_PaidRow(number, "", None, "incompleta"))
-            continue
-        client = _client_key(row[client_at])
-        paid_on = _parse_iso_date(row[date_at])
-        problem: RowProblem | None = None
-        if not client:
-            problem = "sin cliente"
-        elif paid_on is None:
-            problem = "fecha mala"
-        paid.append(_PaidRow(number, client, paid_on, problem))
-    return paid
+        return Missing(reason=f"la tabla de {table} no tiene la columna «Fecha de pago»")
+    if with_client and _CLIENT_HEADER not in names:
+        return Missing(reason=f"la tabla de {table} no tiene la columna «Cliente»")
+    date_at = names.index(_DATE_HEADER)
+    client_at = names.index(_CLIENT_HEADER) if with_client else None
+    return [
+        _read_row(number, row, len(header), date_at, client_at)
+        for number, row in enumerate(rows, start=1)
+        if not _is_template_row(row)
+    ]
+
+
+def _read_row(number: int, row: list[str], width: int, date_at: int, client_at: int | None) -> _PaidRow:
+    """One data row: its client (when the table has that column), its date, or its problem."""
+    if len(row) < width:
+        return _PaidRow(number, "", None, "incompleta")
+    client = "" if client_at is None else _client_key(row[client_at])
+    paid_on = _parse_iso_date(row[date_at])
+    if client_at is not None and not client:
+        return _PaidRow(number, client, paid_on, "sin cliente")
+    if paid_on is None:
+        return _PaidRow(number, client, None, "fecha mala")
+    return _PaidRow(number, client, paid_on, None)
 
 
 def _is_template_row(row: list[str]) -> bool:
@@ -220,12 +229,45 @@ def _is_template_row(row: list[str]) -> bool:
 
 
 def _client_key(name: str) -> str:
-    """The client's name as compared (D-0186 (d)): NFKC, without «*» nor «_», without accents, in small
-    letters and with single spaces. Empty when the cell holds no name."""
-    plain = unicodedata.normalize("NFKC", name).translate(_NAME_MARKS)
-    apart = unicodedata.normalize("NFD", plain)
-    letters = "".join(char for char in apart if unicodedata.category(char) != "Mn")
-    return " ".join(letters.casefold().split())
+    """The client's name as compared (D-0186 (d), D-0194 point 1): only the text of a markdown link, in
+    small letters, keeping letters, figures and single spaces. Accents go, but the «ñ» stays; punctuation,
+    bold marks, symbols and invisible characters are ignored. Empty when the cell has no letter nor figure.
+    """
+    plain = _LINK_RE.sub(r"\1", unicodedata.normalize("NFKC", name)).casefold()
+    kept: list[str] = []
+    for char in unicodedata.normalize("NFD", plain):
+        kind = unicodedata.category(char)[0]
+        if kind in ("L", "N"):
+            kept.append(char)
+        elif char == _ENYE_TILDE and kept and kept[-1] == "n":
+            kept.append(char)
+        elif kind == "Z" or char.isspace():
+            kept.append(" ")
+    return " ".join(unicodedata.normalize("NFC", "".join(kept)).split())
+
+
+def _rows_or_missing(
+    readme: str | None, test_mode: bool, section: str, table: str, *, with_client: bool
+) -> list[_PaidRow] | Missing:
+    """The rows of a payments table, or Missing in test mode (clientes/ is never read) or without file."""
+    if test_mode:
+        return Missing(reason=_TEST_MODE_REASON)
+    if readme is None:
+        return Missing(reason="no hay archivo de clientes")
+    return _read_rows(readme, section, table, with_client=with_client)
+
+
+def _row_notes(rows: list[_PaidRow] | Missing, table: str, today: date) -> tuple[str, ...]:
+    """A fixed note for each row that does not count, by its number, never copying a cell (ANBU 9)."""
+    if isinstance(rows, Missing):
+        return ()
+    notes: list[str] = []
+    for row in rows:
+        if row.problem is not None:
+            notes.append(_ROW_NOTES[row.problem].format(row.number, table))
+        elif row.paid_on is not None and row.paid_on > today:
+            notes.append(_ROW_NOTES["futura"].format(row.number, table))
+    return tuple(notes)
 
 
 def paid_clients(readme: str | None, test_mode: bool) -> tuple[date, ...] | Missing:
@@ -234,11 +276,7 @@ def paid_clients(readme: str | None, test_mode: bool) -> tuple[date, ...] | Miss
     A client that paid the advance and the balance counts once (D-0184 point 1). Future dates are
     kept here and left out by `goal_progress`, which knows today.
     """
-    if test_mode:
-        return Missing(reason=_TEST_MODE_REASON)
-    if readme is None:
-        return Missing(reason="no hay archivo de clientes")
-    rows = _paid_rows(readme)
+    rows = _rows_or_missing(readme, test_mode, _PAID_SECTION, _PAID_TABLE, with_client=True)
     if isinstance(rows, Missing):
         return rows
     first: dict[str, date] = {}
@@ -254,36 +292,25 @@ def paid_clients(readme: str | None, test_mode: bool) -> tuple[date, ...] | Miss
 
 def paid_notes(readme: str | None, test_mode: bool, *, today: date) -> tuple[str, ...]:
     """Notes for the rows of «Clientes pagados» that do not count, by row number, never copying a cell."""
-    if test_mode or readme is None:
-        return ()
-    rows = _paid_rows(readme)
+    rows = _rows_or_missing(readme, test_mode, _PAID_SECTION, _PAID_TABLE, with_client=True)
+    return _row_notes(rows, _PAID_TABLE, today)
+
+
+def diagnostics_count(readme: str | None, test_mode: bool, *, today: date) -> int | Missing:
+    """The paid diagnostics of the separate indicator table: only rows with a valid payment date up to
+    today count (ANBU 10 medio, second reviewer 3); an incomplete row, a bad or future date or a row of
+    dashes do not."""
+    rows = _rows_or_missing(readme, test_mode, _DIAG_SECTION, _DIAG_TABLE, with_client=False)
     if isinstance(rows, Missing):
-        return ()
-    notes: list[str] = []
-    for row in rows:
-        if row.problem is not None:
-            notes.append(_ROW_NOTES[row.problem].format(row.number))
-        elif row.paid_on is not None and row.paid_on > today:
-            notes.append(_ROW_NOTES["futura"].format(row.number))
-    return tuple(notes)
+        return rows
+    return sum(1 for row in rows if row.problem is None and row.paid_on is not None and row.paid_on <= today)
 
 
-def diagnostics_count(readme: str | None, test_mode: bool) -> int | Missing:
-    """The paid diagnostics of the separate indicator table: only rows with a valid payment date count
-    (ANBU 10 medio); an incomplete row, a bad date or a row of dashes do not."""
-    if test_mode:
-        return Missing(reason=_TEST_MODE_REASON)
-    if readme is None:
-        return Missing(reason="no hay archivo de clientes")
-    table = _extract_table(readme, "Diagnósticos pagados")
-    if isinstance(table, Missing):
-        return table
-    header, rows = table
-    names = [cell.lower() for cell in header]
-    if _DATE_HEADER not in names:
-        return Missing(reason="la tabla de diagnósticos pagados no tiene la columna «Fecha de pago»")
-    date_at = names.index(_DATE_HEADER)
-    return sum(1 for row in rows if len(row) >= len(header) and _parse_iso_date(row[date_at]) is not None)
+def diagnostics_notes(readme: str | None, test_mode: bool, *, today: date) -> tuple[str, ...]:
+    """Notes for the rows of «Diagnósticos pagados» that do not count, by row number (twin of
+    `paid_notes`)."""
+    rows = _rows_or_missing(readme, test_mode, _DIAG_SECTION, _DIAG_TABLE, with_client=False)
+    return _row_notes(rows, _DIAG_TABLE, today)
 
 
 def goal_progress(

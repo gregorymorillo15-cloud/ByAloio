@@ -37,8 +37,8 @@ class TeamResult:
 class ProjectStatus:
     """What GitHub and estado-vivo say of one project.
 
-    `tests_seen` is False when GitHub failed only on the runs: its tests are «no se pudo ver», never
-    «no tiene» (D-0185 point 2, ANBU 10 medio).
+    `tests_seen` is False when GitHub failed on the runs or on the whole project: its tests are «no se
+    pudo ver», never «no tiene» (D-0185 point 2, ANBU 10 medio). It has no default value (ANBU 5 B2).
     """
 
     name: str
@@ -53,7 +53,7 @@ class ProjectStatus:
     tests: RunStatus | None
     team: tuple[TeamResult, ...]
     notes: tuple[str, ...]
-    tests_seen: bool = True
+    tests_seen: bool
 
 
 def parse_team_line(text: str) -> tuple[TeamResult, ...]:
@@ -115,8 +115,6 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
         if team_note:
             notes.append(team_note)
 
-    tests: RunStatus | None = None
-    tests_seen = True
     try:
         try:
             github_sha = client.head(repo.github, branch)
@@ -130,13 +128,7 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
             )
             return _unreadable(repo, has_method, branch, live_sha, team, notes)
         commits = tuple(client.commits_since(repo.github, branch, now - timedelta(days=WINDOW_DAYS)))
-        try:
-            tests = client.latest_run(repo.github, branch)
-        except GitHubBlocked:
-            raise
-        except GitHubError:
-            tests_seen = False
-            notes.append(f"pruebas de GitHub: no se pudieron ver para «{repo.name}».")
+        tests, tests_seen = _latest_run(client, repo, branch, notes)
         if not has_method:
             notes.append(f"«{repo.name}» todavía no usa el método ALOIO: no se calcula semáforo.")
             notes.extend(_read_fallback(client, conn, repo, now))
@@ -171,6 +163,48 @@ def _read_one(client: GitHubClient, conn: sqlite3.Connection, repo: Repo, now: d
     )
 
 
+def read_brain_status(client: GitHubClient, repo: Repo, branch: str, now: datetime) -> ProjectStatus:
+    """The brain as one more own project (D-0158 precisión 6). Its plan and state are read from the copy
+    of the brain (`cerebro`), synced in this same reading: it always has the method and is never stale.
+    GitHub gives only its changes and its tests; if it cannot be read, those are FALTA, never 0."""
+    notes: list[str] = []
+    try:
+        github_sha = client.head(repo.github, branch)
+        commits = tuple(client.commits_since(repo.github, branch, now - timedelta(days=WINDOW_DAYS)))
+        tests, tests_seen = _latest_run(client, repo, branch, notes)
+    except GitHubError as error:
+        notes.append(f"No se pudo leer «{repo.name}» en GitHub: {error}")
+        return _unreadable(repo, True, branch, None, (), notes)
+    return ProjectStatus(
+        repo.name,
+        repo.github,
+        True,
+        branch,
+        None,
+        github_sha,
+        False,
+        None,
+        commits,
+        tests,
+        (),
+        tuple(notes),
+        tests_seen,
+    )
+
+
+def _latest_run(
+    client: GitHubClient, repo: Repo, branch: str, notes: list[str]
+) -> tuple[RunStatus | None, bool]:
+    """The latest run and whether it was seen; a blocked key is never hidden behind «no se pudo ver»."""
+    try:
+        return client.latest_run(repo.github, branch), True
+    except GitHubBlocked:
+        raise
+    except GitHubError:
+        notes.append(f"pruebas de GitHub: no se pudieron ver para «{repo.name}».")
+        return None, False
+
+
 def _unreadable(
     repo: Repo,
     has_method: bool,
@@ -180,7 +214,19 @@ def _unreadable(
     notes: list[str],
 ) -> ProjectStatus:
     return ProjectStatus(
-        repo.name, repo.github, has_method, branch, live_sha, "", False, None, (), None, team, tuple(notes)
+        repo.name,
+        repo.github,
+        has_method,
+        branch,
+        live_sha,
+        "",
+        False,
+        None,
+        (),
+        None,
+        team,
+        tuple(notes),
+        False,
     )
 
 

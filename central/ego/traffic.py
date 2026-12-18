@@ -34,6 +34,10 @@ class Light:
     missing: str | None = None
 
 
+# The light of a project that does not use the ALOIO method yet: no numbers are computed for it.
+NO_METHOD = Light(color="sin método", reasons=("sin método ALOIO",), missing=None)
+
+
 def _changes_reasons(metrics: ProjectMetrics, thresholds: Thresholds) -> list[str]:
     changes = metrics.changes_7d
     if isinstance(changes, Missing):
@@ -80,7 +84,7 @@ def traffic_light(
 ) -> Light:
     """Computes the traffic light for a project based on its metrics and thresholds."""
     if not has_method:
-        return Light(color="sin método", reasons=("sin método ALOIO",), missing=None)
+        return NO_METHOD
     changes = _changes_reasons(metrics, thresholds)
     wait = _wait_reasons(metrics, kind, thresholds)
     days = metrics.days_since_close
