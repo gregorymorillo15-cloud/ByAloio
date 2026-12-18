@@ -3,7 +3,7 @@
 Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a mano; D-0083).
 **Cómo se usa (agentes y personas):** lee este índice, elige los documentos que tu pregunta necesita, ábrelos y sigue sus enlaces solo si hace falta. No leas el cerebro entero. El estado de cada proyecto, al momento, está en la rama `estado-vivo` (`proyectos/<proyecto>/ESTADO.md`, D-0079).
 
-504 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
+514 documentos. Entre paréntesis: cuántos documentos lo citan; «FALTA» cuenta los datos por completar.
 
 ## (raíz)
 - `AGENTS.md` (19) · **Instrucciones para agentes de IA (Codex, Cursor, Gemini CLI y otros)** · Este repositorio es de ALOIO STUDIOS. Las instrucciones completas están en CLAUDE.md, en esta misma carpeta: léelo entero antes de hacer nada y síguelo como si…
@@ -328,7 +328,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `estudio/costos-fijos.md` (15) · **Costos fijos de ALOIO (2026-10-26)** · Según lo dicho por Gregory y una captura de Hostinger. Por confirmar: el período de cada renovación (la captura no lo muestra). No se anotan direcciones de ser…
 
 ## estudio/cumplimiento-iso.md
-- `estudio/cumplimiento-iso.md` (15) · FALTA 1 · **Mapa de cumplimiento ISO de ALOIO (D-0145 (WEB))** · Creado el 2026-11-01. Lo cuidan Kurapika (políticas y privacidad), Gojo (riesgos y continuidad) y Netero (auditoría interna y mejora). Se revisa en la revisión…
+- `estudio/cumplimiento-iso.md` (16) · FALTA 1 · **Mapa de cumplimiento ISO de ALOIO (D-0145 (WEB))** · Creado el 2026-11-01. Lo cuidan Kurapika (políticas y privacidad), Gojo (riesgos y continuidad) y Netero (auditoría interna y mejora). Se revisa en la revisión…
   → `estudio/organigrama-empresa.md`, `estudio/resumenes-del-vigia.md`, `estudio/formalizacion.md`, `estudio/servicios-y-precios.md`, `estudio/metodo-aloio/plantillas/cumplimiento-iso.md`, `estudio/ideas/preparacion-iso-para-clientes.md`
 
 ## estudio/diagramas
@@ -350,7 +350,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `estudio/organigrama-empresa.md`, `central/oficina/personajes/LEEME.md`, `estudio/ego.md`
 - `estudio/fichas/estado-de-construccion.md` (18) · **Estado de construcción de los agentes (D-0136 (WEB))** · Qué agentes ya existen de verdad y cuáles siguen solo en su ficha. Lo cuida Komugi. Antes de planear cualquier tarea, se mira aquí (regla de /iniciar-sesion, p…
   → `estudio/fichas/examenes/REGLAS.md`, `.claude/agents/kakashi.md`, `.claude/agents/anbu-1-planificador.md`, `.claude/agents/anbu-2-arquitecto.md`, `.claude/agents/anbu-7-revisor-web.md`, `.claude/agents/anbu-8-revisor-de-base-de-datos.md`, `.claude/agents/anbu-10-cazador-de-fallas-silenciosas.md`, `.claude/agents/anbu-12-resolvedor-de-errores.md`, `.claude/agents/anbu-13-probador-web.md`, `.claude/agents/ging.md`, `.claude/agents/dwun-desmontador.md`, `proyectos/reels-studio.md`
-- `estudio/fichas/examenes/REGLAS.md` (20) · FALTA 1 · **Reglas de los exámenes de los agentes (D-0170 (WEB))** · Desde el 2026-11-02, a pedido de Gregory: «que sean más rigurosas las preguntas» y que no se califique el mismo que construye. Cambian el paso 3 de la receta d…
+- `estudio/fichas/examenes/REGLAS.md` (22) · FALTA 1 · **Reglas de los exámenes de los agentes (D-0170 (WEB))** · Desde el 2026-11-02, a pedido de Gregory: «que sean más rigurosas las preguntas» y que no se califique el mismo que construye. Cambian el paso 3 de la receta d…
   → `estudio/costos-fijos.md`, `estudio/formalizacion.md`, `estudio/fichas/estado-de-construccion.md`
 - `estudio/fichas/examenes/anbu-1.md` (0) · FALTA 3 · **Examen de ANBU 1 (Planificador)** · Receta de D-0136 (WEB), punto 4, paso 3: de 3 a 5 preguntas sacadas de su tabla de tareas, con su respuesta correcta. Mide lo mismo que el examen de Ego (D-013…
   → `docs/PLAN.md`, `central/CLAUDE.md`, `docs/especificacion/ego-v1.md`, `CLAUDE.md`
@@ -389,15 +389,15 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 
 ## estudio/ideas
 - `estudio/ideas/LEEME.md` (7) · **Ideas a futuro (D-0125 (WEB))** · Ideas de Gregory que todavía no son proyecto: no tienen fecha ni plan, pero el cerebro las tiene presentes. Cada vez que llega algo nuevo (un repositorio, un v…
-- `estudio/ideas/aloio-academy.md` (9) · FALTA 2 · **Idea a futuro: ALOIO Academy** · Guardada el 2026-10-31 (D-0125 (WEB)). Nombre confirmado por Gregory el 2026-11-02: ALOIO Academy («ByAloio» es la firma, no el nombre del producto).
+- `estudio/ideas/aloio-academy.md` (10) · FALTA 2 · **Idea a futuro: ALOIO Academy** · Guardada el 2026-10-31 (D-0125 (WEB)). Nombre confirmado por Gregory el 2026-11-02: ALOIO Academy («ByAloio» es la firma, no el nombre del producto).
   → `CLAUDE.md`, `estudio/empresa.md`, `estudio/organigrama-empresa.md`, `estudio/metodologia.md`, `estudio/cumplimiento-iso.md`
-- `estudio/ideas/auditoria-de-agentes-de-ia.md` (5) · FALTA 2 · **Idea a futuro: servicio de auditoría de agentes de IA para empresas** · Guardada el 2026-11-01 (D-0144 (WEB)). Nombre de trabajo; Gregory no lo ha elegido (suele nombrar las piezas con personajes de anime).
+- `estudio/ideas/auditoria-de-agentes-de-ia.md` (6) · FALTA 2 · **Idea a futuro: servicio de auditoría de agentes de IA para empresas** · Guardada el 2026-11-01 (D-0144 (WEB)). Nombre de trabajo; Gregory no lo ha elegido (suele nombrar las piezas con personajes de anime).
 - `estudio/ideas/canal-de-noticias-que-paso.md` (1) · FALTA 1 · **Idea a futuro: «¿Qué pasó?», canal de noticias automatizado** · Guardada el 2026-11-02 (D-0167 (WEB)) a partir de sus conversaciones con Gemini. El nombre «¿Qué pasó?» es de Gregory.
-- `estudio/ideas/canales-de-contenido-con-ia.md` (0) · FALTA 1 · **Idea a futuro: canales de contenido hechos con IA** · Guardada el 2026-11-02 (D-0167 (WEB)) a partir de sus Gems de Gemini y sus proyectos de Flow. Nombre de trabajo; Gregory no lo ha elegido.
+- `estudio/ideas/canales-de-contenido-con-ia.md` (1) · FALTA 1 · **Idea a futuro: canales de contenido hechos con IA** · Guardada el 2026-11-02 (D-0167 (WEB)) a partir de sus Gems de Gemini y sus proyectos de Flow. Nombre de trabajo; Gregory no lo ha elegido.
 - `estudio/ideas/domvicio.md` (4) · FALTA 1 · **Idea a futuro: Domvicio** · Guardada el 2026-10-31 (D-0132 (WEB)). Nombre dado por Gregory.
 - `estudio/ideas/kage-bunshin.md` (2) · **Idea a futuro: Kage Bunshin** · Pasada aquí el 2026-10-31 (D-0125 (WEB)) desde «Decisiones pendientes de Gregory» de docs/bitacora/ESTADO.md, donde estaba desde el 2026-10-30. Nombre propuest…
   → `docs/bitacora/ESTADO.md`, `estudio/cumplimiento-iso.md`, `estudio/metodo-aloio/plantillas/cumplimiento-iso.md`
-- `estudio/ideas/modelos-propios.md` (6) · FALTA 1 · **Idea a futuro: modelos de IA propios (entrenados por ALOIO)** · Guardada el 2026-11-02 (D-0148 (WEB)). Nombre de trabajo; Gregory no lo ha elegido (suele nombrar las piezas con personajes de anime).
+- `estudio/ideas/modelos-propios.md` (7) · FALTA 1 · **Idea a futuro: modelos de IA propios (entrenados por ALOIO)** · Guardada el 2026-11-02 (D-0148 (WEB)). Nombre de trabajo; Gregory no lo ha elegido (suele nombrar las piezas con personajes de anime).
   → `estudio/cumplimiento-iso.md`
 - `estudio/ideas/preparacion-iso-para-clientes.md` (4) · FALTA 1 · **Idea a futuro: preparación ISO para clientes (servicio)** · Guardada el 2026-11-01 (D-0145 (WEB)). Nombre de trabajo; lo elige Gregory.
   → `estudio/cumplimiento-iso.md`, `estudio/metodo-aloio/plantillas/cumplimiento-iso.md`
@@ -437,10 +437,13 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `estudio/servicios-y-precios.md`
 - `estudio/investigaciones/2026-11-06-precios-diagnostico-gemini.md` (0) · **Informe de Gemini Deep Research: mercado de consultoría para pymes en RD (2026-…** · Resultado del prompt 2026-11-06-prompt-precios-diagnostico.md, corrido por Gregory el 2026-11-06. Pasado a texto desde el Word que entregó Gemini (MercadoConsu…
 - `estudio/investigaciones/2026-11-06-prompt-precios-diagnostico.md` (0) · **Prompt para Gemini Deep Research: precio del diagnóstico y del mapa de procesos…** · Propuesto en claude.ai (WEB) según D-0182, al comparar el diagnóstico de 50 USD con los kits regalados (2026-11-06-kits-diagnostico.md). Se pega completo en un…
+- `estudio/investigaciones/2026-12-18-prompt-como-hacer-manga.md` (1) · **Prompt para Gemini Deep Research: cómo se hace un manga, del guion a la página…** · Propuesto en Claude Code (PC), según D-0182, para el proyecto proyectos/despues-del-abandono.md. Se pega completo en una investigación nueva de Gemini. El resu…
+  → `proyectos/despues-del-abandono.md`
 - `estudio/investigaciones/README.md` (0) · **Investigaciones** · Aquí se guarda el resultado de cada investigación (Gemini) antes de diseñar los agentes del área. Un archivo por área.
 
 ## estudio/kits-de-herramientas.md
 - `estudio/kits-de-herramientas.md` (0) · FALTA 1 · **Kits de herramientas** · Inventario sacado de la configuración de los cuatro repositorios (2026-10-26).
+  → `proyectos/despues-del-abandono.md`
 
 ## estudio/metodo-aloio
 - `estudio/metodo-aloio/README.md` (4) · **Kit del método ALOIO** · Versión del kit: v5 (2026-11-05, lecciones de Reels Studio e instalador de agentes en el kit, D-0178; v4 del 2026-11-02; v3 del 2026-11-02; v2 del 2026-10-30;…
@@ -489,7 +492,7 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
   → `.claude/commands/iniciar-sesion.md`, `estudio/metodo-aloio/plantillas/claude/commands/iniciar-sesion.md`, `docs/bitacora/DECISIONES.md`
 
 ## estudio/metodologia.md
-- `estudio/metodologia.md` (18) · **Método ALOIO** · Versión de trabajo diario (v1, 2026-10-27, D-0038; v2, 2026-10-30, D-0120: línea de agentes en el diario; v3, 2026-11-02, D-0152: qué agentes hacen falta al in…
+- `estudio/metodologia.md` (19) · **Método ALOIO** · Versión de trabajo diario (v1, 2026-10-27, D-0038; v2, 2026-10-30, D-0120: línea de agentes en el diario; v3, 2026-11-02, D-0152: qué agentes hacen falta al in…
   → `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `docs/PLAN.md`, `estudio/capacidades.md`, `docs/bitacora/DECISIONES.md`, `estudio/fichas/estado-de-construccion.md`, `estudio/metodo-aloio/README.md`, `docs/bitacora/historia.md`
 
 ## estudio/modelos-gratis.md
@@ -524,8 +527,18 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `estudio/vigilancia/anthropic-blog/2026-11-02.md` (1) · **Blog de ingeniería de Anthropic · revisión del 2026-11-02** · Primera vuelta de la tarea semanal (D-0140 (WEB)): cubre lo publicado en los últimos 60 días (del 3 de septiembre al 2 de noviembre de 2026). En la página del…
 - `estudio/vigilancia/anthropic-blog/2026-11-09.md` (0) · **Blog de ingeniería de Anthropic · revisión del 2026-11-09** · Revisión semanal (D-0140 (WEB)) de lo publicado después del 13 de octubre de 2026 («Redesigning source control at Anthropic»). En la página del blog apareció u…
   → `CLAUDE.md`, `estudio/ideas/aloio-academy.md`, `estudio/ideas/auditoria-de-agentes-de-ia.md`
+- `estudio/vigilancia/anthropic-blog/2026-11-16.md` (0) · FALTA 1 · **Blog de ingeniería de Anthropic · revisión del 2026-11-16** · Revisión semanal (D-0140 (WEB)) de lo publicado después del 6 de noviembre de 2026 («The components of agent memory»). En la página del blog apareció una publi…
+  → `estudio/fichas/examenes/REGLAS.md`, `estudio/ideas/auditoria-de-agentes-de-ia.md`, `estudio/ideas/aloio-academy.md`, `estudio/ideas/modelos-propios.md`
+- `estudio/vigilancia/anthropic-blog/2026-11-23.md` (0) · **Blog de ingeniería de Anthropic · revisión del 2026-11-23** · Revisión semanal (D-0140 (WEB)) de lo publicado después del 13 de noviembre de 2026 («Building strong safety evaluations»).
+- `estudio/vigilancia/anthropic-blog/2026-11-30.md` (0) · **Blog de ingeniería de Anthropic · revisión del 2026-11-30** · Revisión semanal (D-0140 (WEB)) de lo publicado después del 13 de noviembre de 2026 («Building strong safety evaluations»). En la página del blog (https://www.…
+  → `estudio/metodologia.md`, `estudio/fichas/examenes/REGLAS.md`, `estudio/cumplimiento-iso.md`
+- `estudio/vigilancia/anthropic-blog/2026-12-07.md` (0) · **Blog de ingeniería de Anthropic · revisión del 2026-12-07** · Revisión semanal (D-0140 (WEB)) de lo publicado después del 25 de noviembre de 2026 («Migrating our Messages API to Rust»).
+- `estudio/vigilancia/anthropic-blog/2026-12-14.md` (0) · **Blog de ingeniería de Anthropic · revisión del 2026-12-14** · Revisión semanal (D-0140 (WEB)) de lo publicado después del 25 de noviembre de 2026 («Migrating our Messages API to Rust»).
 - `estudio/vigilancia/anthropic-blog/LEEME.md` (0) · **Vigilancia del blog de ingeniería de Anthropic (D-0140 (WEB))** · Cada lunes una tarea programada revisa anthropic.com/engineering («Engineering at Anthropic») desde la publicación anotada en ULTIMA-REVISION, y deja aquí una…
 - `estudio/vigilancia/hermes/2026-11-03.md` (0) · **Hermes Agent · revisión del 2026-11-03** · Revisado desde 088f657e (29-oct) hasta 6112c2ad (2-nov): 890 cambios. Se clonó solo para leer; no se instaló ni se ejecutó nada.
+- `estudio/vigilancia/hermes/2026-11-16.md` (0) · **Hermes Agent · revisión del 2026-11-16** · Revisado desde 6112c2ad (2-nov) hasta 4162ecf1 (15-nov): unos 11 300 cambios en dos semanas. Se clonó solo para leer; no se instaló ni se ejecutó nada.
+- `estudio/vigilancia/hermes/2026-12-01.md` (0) · **Hermes Agent · revisión del 2026-12-01** · Revisado desde 4162ecf1 (15-nov) hasta 187388bd (1-dic): unos 6 700 cambios en dos semanas. Se clonó solo para leer; no se instaló ni se ejecutó nada.
+- `estudio/vigilancia/hermes/2026-12-15.md` (0) · **Hermes Agent · revisión del 2026-12-15** · Revisado desde 187388bd (1-dic) hasta f40cda17 (15-dic): 9 855 cambios en dos semanas, unos 5 070 de ellos arreglos. Se clonó solo para leer; no se instaló ni…
 - `estudio/vigilancia/hermes/LEEME.md` (0) · **Vigilancia de Hermes Agent (D-0081)** · Cada quince días (los días 1 y 15 de cada mes; antes era cada lunes, cambio pedido por Gregory el 2026-11-03) una tarea programada revisa github.com/NousResear…
   → `estudio/investigaciones/2026-10-29-hermes-agent.md`
 
@@ -811,6 +824,8 @@ Mapa de todo el cerebro, rehecho por `scripts/indice-cerebro.js` (no se edita a 
 - `proyectos/adjudicado.md` (4) · FALTA 1 · **ADJUDICADO** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
   → `docs/PLAN.md`
 - `proyectos/casbi.md` (5) · FALTA 4 · **CASBI** · Estado (Gregory, 2026-10-31): por ahora es un proyecto fallido que hay que reencauzar. Es importante tenerlo pendiente (D-0128 (WEB)).
+- `proyectos/despues-del-abandono.md` (2) · **Después del Abandono** · Estado al día: rama estado-vivo del cerebro (proyectos/despues-del-abandono/ESTADO.md, D-0079). Esta ficha guarda solo lo que no cambia. Registrado en el cereb…
+  → `estudio/ideas/canales-de-contenido-con-ia.md`, `estudio/investigaciones/2026-12-18-prompt-como-hacer-manga.md`
 - `proyectos/egos.md` (4) · **Egos Pixel Fund** · Estado al día: rama estado-vivo del cerebro (proyectos/<proyecto/), escrita sola por el proyecto en cada subida (D-0079). Esta ficha guarda solo lo que no camb…
 - `proyectos/j-rod-kit/CLAUDE.md` (0) · **J-ROD · reglas del proyecto** · App de estadísticas de baloncesto en vivo con overlays para transmisión (OBS). Hecha por ALOIO.
   → `docs/bitacora/ESTADO.md`
