@@ -2126,3 +2126,12 @@ Al pasar al ESTADO corto (D-0192 (WEB), punto 1), el apartado que la decisión l
 2. **Elegido por la IA (provisional, D-0157), en la tercera vuelta:** (a) casillas fuera de una sección `### Fase` dejan una sola nota por plan con su número, sin copiar su texto; (b) la falta «no está la línea Esperando del cliente» es la constante `NO_WAIT_LINE` de `status_file.py`; (c) cuando la línea de espera no se entiende, el semáforo lleva la frase fija `WAIT_NOT_UNDERSTOOD` y la línea copiada va solo a las notas del informe del momento, nunca a la base (D-0186 punto 2).
 3. **Pasos 7, 8 y 9 hechos** (Kakashi APROBADO, 2026-12-18) tras ANBU 5, ANBU 9 y el segundo revisor con Sonnet (E-0052). Los avisos para el paso 10 están en `docs/planes/2026-11-05-revision-pasos-7-9.md`, «Tercera ronda».
 - **Provisional:** el punto 2, como todo lo elegido por la IA.
+
+## D-0195 · 2026-12-18 · Vuelta corta del paso 10 de Ego: llave bloqueada, rama del cerebro y nombres de clientes sin espacios
+Elegido por la IA (provisional, D-0157), tras la primera ronda de revisión del paso 10 (`docs/planes/2026-12-18-revision-paso-10.md`; segundo revisor Sonnet DEVUELTO por un alto, ANBU 5 y ANBU 9 APROBADO con avisos):
+1. **Llave rechazada o límite agotado de GitHub a mitad de la lectura** (al leer el cerebro o al pedir la fecha del último cambio del plan): la lectura se detiene con su aviso y no se guarda ningún semáforo de esa lectura. Es la regla escrita de Ego («una llave bloqueada nunca se esconde») y lo pidieron dos de los tres revisores. La lectura de cada proyecto de la fase 1 no cambia en esta vuelta.
+2. **La rama del cerebro se pasa siempre** a los cálculos (sin valor por omisión), para que el plan, los cambios y las pruebas de ByAloio salgan de la misma rama.
+3. **Nombres de clientes:** además de D-0194, se ignoran también los espacios: «Juan-Pérez» y «Juan Pérez», «Acme S. A.» y «Acme S.A.», «Coca-Cola» y «Coca Cola» son el mismo cliente; «Peña» y «Pena» siguen siendo dos. Un enlace de referencia vale su texto y una imagen no cuenta como parte del nombre.
+4. **No se agrega un «atrapar cualquier error» por proyecto** (lo propusieron ANBU 5 como duda y Sonnet como bajo): escondería errores reales; los lectores de fechas ya atrapan las fechas malas.
+5. **Condición para el paso 11 (ANBU 9):** todo lo leído de los proyectos (notas, nombre de la fase, lo que se espera del cliente) va a la IA siempre dentro del bloque de datos externos, con su prueba.
+- **Provisional:** sí.
