@@ -16,7 +16,7 @@ Inventario sacado de la configuración de los cuatro repositorios (2026-10-26).
 | Skills de video (hyperframes, 21) | Producir y animar videos | ADJUDICADO (no parecen necesarias allí) |
 | hypit, desmontar-referencia, producir-video-prueba | Referencias de video, plantillas y videos de prueba | Reels Studio |
 | Voicebox (MCP local) | Voz | ADJUDICADO |
-| Higgsfield (MCP) | Imágenes y video con IA | Reels Studio (apagado) |
+| Higgsfield (MCP) | Imágenes y video con IA | Reels Studio (apagado); Después del Abandono, para el manga (activo desde 2026-12, `proyectos/despues-del-abandono.md`) |
 | GitHub Actions | Revisiones automáticas en cada cambio | ADJUDICADO |
 
 **Hallazgos:** J-ROD no tiene skills ni comandos configurados. Hypit no puede ir dentro de un producto entregado a terceros sin licencia comercial.
