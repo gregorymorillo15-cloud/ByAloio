@@ -331,3 +331,54 @@ def test_key_and_rate_limit_problems_on_test_status_are_not_hidden(
     client, _ = make(routes)
     p = read_projects(client, conn, config, NOW)[0]
     assert p.github_sha == "" and expected in " ".join(p.notes)
+
+
+# --- Third round (ANBU 4, 2026-12-18): ANBU 10 medio, tests that could not be read ---
+
+
+@pytest.mark.parametrize(
+    "response",
+    [Response(500, {}, b"{}"), Response(403, {}, b"{}"), Response(200, {}, b'{"total_count": 0}')],
+)
+def test_tests_that_could_not_be_read_are_not_seen(
+    conn: sqlite3.Connection, config: Config, response: Response
+) -> None:
+    """ANBU 10 medio (D-0185 point 2): when GitHub fails only on the runs, the project is read but its
+    tests are «no se pudo ver», never «no tiene» (projects.py ~125-130); the report says the same."""
+    from ego.metrics import compute_metrics
+    from ego.report import render_report
+
+    routes = vivo_routes({"proyectos/j-rod/vivo.md": VIVO_MD})
+    routes.update(repo_routes(JROD, LONG_SHA, [commit(LONG_SHA, "2026-10-29T19:38:00Z")]))
+    routes[f"{api(JROD)}/actions/runs?branch=main&per_page=1"] = response
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    assert p.github_sha == LONG_SHA
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea · 2026-10-29\n",
+        estado_text=None,
+        status=p,
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=UTC,
+    )
+    assert m.tests == "no se pudo ver"
+    report = render_report([], [p], [])
+    assert "pruebas de GitHub: no se pudo ver" in report
+    assert "pruebas de GitHub: no tiene" not in report
+
+
+def test_project_without_runs_still_has_no_tests(conn: sqlite3.Connection, config: Config) -> None:
+    """The other side: GitHub answered an empty list of runs, so the project «no tiene» tests."""
+    from ego.metrics import compute_metrics
+
+    routes = vivo_routes({"proyectos/j-rod/vivo.md": VIVO_MD})
+    routes.update(repo_routes(JROD, LONG_SHA, []))
+    routes[f"{api(JROD)}/actions/runs?branch=main&per_page=1"] = ok({"total_count": 0, "workflow_runs": []})
+    client, _ = make(routes)
+    p = read_projects(client, conn, config, NOW)[0]
+    m = compute_metrics(
+        plan_text=None, estado_text=None, status=p, kind="cliente", plan_changed_at=None, now=NOW, tz=UTC
+    )
+    assert m.tests == "no tiene"

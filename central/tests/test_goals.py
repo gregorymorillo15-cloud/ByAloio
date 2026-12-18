@@ -7,7 +7,6 @@ no client names or money figures leaked in notes/logs).
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
@@ -44,16 +43,11 @@ INCOMPLETE_NOTE = "la fila {} de clientes pagados está incompleta (no se cuenta
 FUTURE_NOTE = "la fila {} de clientes pagados tiene una fecha de pago en el futuro (no se cuenta)"
 NO_DATE_COLUMN = "la tabla de clientes pagados no tiene la columna «Fecha de pago»"
 GOAL_PART_NOT_UNDERSTOOD = "la línea de metas en CLAUDE.md tiene una parte que no se entiende"
+REAL_GOALS_LINE = (
+    "- **Meta:** 1 cliente pagado antes del 25-nov-2026, 3 antes del 24-ene-2027"
+    + " y 5 antes del 26-abr-2027.\n"
+)
 HEADER = "## Clientes pagados\n\n| Cliente | Proyecto | Fecha de pago | Monto (USD) |\n|---|---|---|---|\n"
-
-
-def notes_on(readme: str | None, test_mode: bool = False) -> tuple[str, ...]:
-    """paid_notes with today's date: a payment dated after today leaves a note (D-0184 point 4).
-
-    The keyword `today` is new in the fix; it is called through a loose type until it exists.
-    """
-    call: Callable[..., tuple[str, ...]] = paid_notes
-    return call(readme, test_mode=test_mode, today=TODAY)
 
 
 def test_goals_from_claude_md() -> None:
@@ -190,7 +184,7 @@ def test_bad_payment_date_not_counted() -> None:
 
     # Changed by ANBU 4 on 2026-11-05: the note no longer copies the cell «2026-02-30»; it says the row
     # (ANBU 9 medio 1, D-0184 point 4). The bad date is the third row of the fixture table.
-    notes = notes_on(text)
+    notes = paid_notes(text, False, today=TODAY)
     assert notes == (BAD_DATE_NOTE.format(3),)
 
     # ANBU 9 security/privacy check: no client names or money figures in notes
@@ -199,15 +193,15 @@ def test_bad_payment_date_not_counted() -> None:
     assert "450" not in notes[0]
 
     # In test mode or None, paid_notes returns empty tuple
-    assert notes_on(text, test_mode=True) == ()
-    assert notes_on(None) == ()
-    assert notes_on("Sin tabla") == ()
+    assert paid_notes(text, True, today=TODAY) == ()
+    assert paid_notes(None, False, today=TODAY) == ()
+    assert paid_notes("Sin tabla", False, today=TODAY) == ()
 
     # Incomplete row: fewer cells than the header. Changed by ANBU 4 on 2026-11-05: the table keeps
     # its «Fecha de pago» header (M7: a table without it is FALTA, see test_table_without_date_column).
     incomplete_table = HEADER + "| Solo dos | columnas |\n"
     assert paid_clients(incomplete_table, test_mode=False) == ()
-    assert notes_on(incomplete_table) == (INCOMPLETE_NOTE.format(1),)
+    assert paid_notes(incomplete_table, False, today=TODAY) == (INCOMPLETE_NOTE.format(1),)
 
     # Table without separator is Missing
     no_sep = "## Clientes pagados\n\n| Cliente | Proyecto | Fecha | Monto |\n| A | B | 2026-11-01 | 100 |\n"
@@ -301,7 +295,7 @@ def test_future_payment_not_counted_and_noted() -> None:
     progress = goal_progress(goals, paid, TODAY)
     assert not isinstance(progress, Missing)
     assert [p.achieved for p in progress] == [True, False]
-    assert notes_on(table) == (FUTURE_NOTE.format(1),)
+    assert paid_notes(table, False, today=TODAY) == (FUTURE_NOTE.format(1),)
 
 
 def test_future_payment_alone_does_not_reach_the_goal() -> None:
@@ -323,7 +317,7 @@ def test_shifted_rows_leave_notes_without_copying_cells() -> None:
         + f"| Colmado Ejemplo | Ventas | {cedula} | 300 |\n"
     )
     assert paid_clients(table, test_mode=False) == (date(2026, 10, 15),)
-    notes = notes_on(table)
+    notes = paid_notes(table, False, today=TODAY)
     assert notes == (INCOMPLETE_NOTE.format(2), BAD_DATE_NOTE.format(3), BAD_DATE_NOTE.format(4))
     joined = " ".join(notes)
     for leaked in ("450", "1,200", cedula, "2026-11-01", "Mueblería", "Ferretería", "Colmado", "«"):
@@ -341,7 +335,7 @@ def test_payment_date_found_by_header() -> None:
     paid = paid_clients(table, test_mode=False)
     assert not isinstance(paid, Missing)
     assert sorted(paid) == [date(2026, 10, 15), date(2026, 11, 3)]
-    assert notes_on(table) == ()
+    assert paid_notes(table, False, today=TODAY) == ()
 
 
 def test_table_without_date_column_is_falta() -> None:
@@ -352,7 +346,7 @@ def test_table_without_date_column_is_falta() -> None:
         "| Repostería Dulce Ejemplo | Reservas en línea | 600 |\n"
     )
     assert paid_clients(table, test_mode=False) == Missing(NO_DATE_COLUMN)
-    assert notes_on(table) == ()
+    assert paid_notes(table, False, today=TODAY) == ()
 
 
 def test_table_without_client_column_is_falta() -> None:
@@ -365,12 +359,144 @@ def test_table_without_client_column_is_falta() -> None:
     assert paid_clients(table, test_mode=False) == Missing(
         "la tabla de clientes pagados no tiene la columna «Cliente»"
     )
-    assert notes_on(table) == ()
+    assert paid_notes(table, False, today=TODAY) == ()
 
 
-def test_rows_without_client_name_are_not_merged() -> None:
-    """Two rows with an empty «Cliente» cell are two payments, never merged into one client."""
-    table = HEADER + "|  | Reservas | 2026-10-15 | 600 |\n" + "|  | Inventario | 2026-10-20 | 900 |\n"
-    paid = paid_clients(table, test_mode=False)
+@pytest.mark.parametrize("empty", ["", " ", "**", "__", "** **", "_ _"])
+def test_rows_without_client_name_are_not_counted(empty: str) -> None:
+    """D-0186 (c): a payment row without the client's name is not counted and leaves a note with its row
+    number, never a copy of the row.
+
+    Changed by ANBU 4 on 2026-12-18: it was `test_rows_without_client_name_are_not_merged`, which counted
+    each row without a name as its own client (two clients out of nowhere).
+    """
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas | 2026-10-10 | 600 |\n"
+        + f"| {empty} | Reservas | 2026-10-15 | 600 |\n"
+        + f"| {empty} | Inventario | 2026-10-20 | 900 |\n"
+    )
+    paid = paid_clients(table, False)
+    assert paid == (date(2026, 10, 10),)
+    notes = paid_notes(table, False, today=TODAY)
+    assert len(notes) == 2
+    for number, note in zip((2, 3), notes, strict=True):
+        assert f"la fila {number} " in note and "(no se cuenta)" in note and "cliente" in note
+    joined = " ".join(notes)
+    for leaked in ("Reservas", "Inventario", "600", "900", "2026-10-15", "2026-10-20"):
+        assert leaked not in joined
+
+
+@pytest.mark.parametrize(
+    "other_writing",
+    [
+        "**Repostería Dulce Ejemplo**",
+        "_Repostería Dulce Ejemplo_",
+        "repostería dulce ejemplo",
+        "REPOSTERÍA DULCE EJEMPLO",
+        "Reposteria Dulce Ejemplo",
+        "Repostería  Dulce   Ejemplo",
+        "Repostería\u00a0Dulce Ejemplo",
+        "Reposteri\u0301a Dulce Ejemplo",  # the accent written apart
+        "\uff32epostería Dulce Ejemplo",  # a full-width R (NFKC)
+        "*Repostería* __Dulce__ Ejemplo",
+    ],
+)
+def test_same_client_written_differently_counts_once(other_writing: str) -> None:
+    """D-0186 (d): the client's name is compared with NFKC, without «*» nor «_», with spaces joined,
+    without accents and in small letters, so one client is never counted twice."""
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas | 2026-10-15 | 300 |\n"
+        + f"| {other_writing} | Reservas | 2026-11-03 | 300 |\n"
+    )
+    paid = paid_clients(table, False)
+    assert paid == (date(2026, 10, 15),)
+    assert paid_notes(table, False, today=TODAY) == ()
+
+
+def test_different_clients_still_count_apart() -> None:
+    """The other side of D-0186 (d): two different names are two clients."""
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas | 2026-10-15 | 300 |\n"
+        + "| Repostería Salada Ejemplo | Reservas | 2026-11-03 | 300 |\n"
+    )
+    paid = paid_clients(table, False)
     assert not isinstance(paid, Missing)
-    assert sorted(paid) == [date(2026, 10, 15), date(2026, 10, 20)]
+    assert sorted(paid) == [date(2026, 10, 15), date(2026, 11, 3)]
+
+
+def test_paid_clients_and_paid_notes_have_the_same_signature() -> None:
+    """Point 5 of the list: `paid_clients` and `paid_notes` take `readme` and `test_mode` the same way (no
+    default in one and default in the other), so a caller never mixes them up. Reading chosen by ANBU 4:
+    the shared parameters are equal in name, kind, default and type; `paid_notes` keeps `today` apart."""
+    import inspect
+
+    clients = list(inspect.signature(paid_clients).parameters.values())
+    notes = list(inspect.signature(paid_notes).parameters.values())
+    shared = [(p.name, p.kind, p.default, p.annotation) for p in clients[:2]]
+    assert shared == [(p.name, p.kind, p.default, p.annotation) for p in notes[:2]]
+    assert [p.name for p in clients[:2]] == ["readme", "test_mode"]
+
+
+def test_second_goals_line_is_falta() -> None:
+    """ANBU 10 bajo: two «Meta:» lines are FALTA; Ego never chooses one of them in silence."""
+    text = REAL_GOALS_LINE + "\n- **Meta:** 2 clientes antes del 31-dic-2026.\n"
+    assert isinstance(parse_goals(text), Missing)
+
+
+def test_one_goals_line_still_reads() -> None:
+    """The real line, alone, still gives its three goals (guard against a fix that refuses everything)."""
+    text = REAL_GOALS_LINE
+    goals = parse_goals(text)
+    assert not isinstance(goals, Missing)
+    assert len(goals) == 3
+
+
+@pytest.mark.parametrize(
+    "dash_row",
+    [
+        "| — | — | — | — |",
+        "| – | – | – | – |",
+        "| - | | - | - |",
+        "| --- |  |  | --- |",
+        "|  |  |  |  |",
+    ],
+)
+def test_row_of_dashes_in_the_payments_table_is_ignored(dash_row: str) -> None:
+    """ANBU 10 bajo: a row only of dashes (or empty), as a table template leaves it, is not a payment and
+    leaves no note: it is ignored. Reading chosen by ANBU 4: any dash (-, –, —) or empty cell."""
+    table = HEADER + "| Repostería Dulce Ejemplo | Reservas | 2026-10-15 | 600 |\n" + dash_row + "\n"
+    assert paid_clients(table, False) == (date(2026, 10, 15),)
+    assert paid_notes(table, False, today=TODAY) == ()
+
+
+DIAG_HEADER = "## Diagnósticos pagados\n\n| Cliente | Fecha de pago | Monto (USD) |\n|---|---|---|\n"
+
+
+def test_diagnostics_count_only_rows_with_a_valid_date() -> None:
+    """ANBU 10 medio: only rows of «Diagnósticos pagados» with a valid payment date count; a bad date, an
+    empty date, a date in another form, an incomplete row or a row of dashes do not."""
+    table = (
+        DIAG_HEADER
+        + "| Colmado Ejemplo | 2026-10-20 | 50 |\n"
+        + "| Salón Ejemplo | 2026-02-30 | 50 |\n"
+        + "| Taller Ejemplo |  | 50 |\n"
+        + "| Farmacia Ejemplo | 20-10-2026 | 50 |\n"
+        + "| Solo una celda |\n"
+        + "| — | — | — |\n"
+        + "| Panadería Ejemplo | 2026-11-02 | 50 |\n"
+    )
+    assert diagnostics_count(table, test_mode=False) == 2
+
+
+def test_goals_and_table_failing_together_give_both_reasons() -> None:
+    """ANBU 10 bajo: when the goals line and the payments table both fail, the FALTA says both reasons."""
+    goals_reason = "no se encontró la línea de metas en CLAUDE.md"
+    table_reason = "no hay tabla de clientes pagados"
+    result = goal_progress(Missing(goals_reason), Missing(table_reason), TODAY)
+    assert isinstance(result, Missing)
+    assert goals_reason in result.reason
+    assert table_reason in result.reason
+    assert not result.reason.upper().startswith("FALTA")

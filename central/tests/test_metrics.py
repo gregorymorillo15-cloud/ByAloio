@@ -533,3 +533,113 @@ def test_plan_change_in_future_gives_no_negative_days() -> None:
         tz=RD,
     )
     assert m.days_since_close == Missing(PLAN_CHANGE_IN_FUTURE)
+
+
+# --- Third round (ANBU 4, 2026-12-18): D-0186 and the list «Para la próxima sesión» of the review ---
+
+
+def test_approximate_close_does_not_add_a_closed_task_to_the_week() -> None:
+    """D-0186 (e): an approximate close yesterday (the plan changed on GitHub) is not a closed task of the
+    week; only boxes with their written date count. It used to add one (M4)."""
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea vieja sin fecha\n- [ ] abierta\n",
+        estado_text=None,
+        status=make_status(),
+        kind="cliente",
+        plan_changed_at=datetime(2026, 11, 3, 16, 0, tzinfo=RD),
+        now=NOW,
+        tz=RD,
+    )
+    assert m.days_since_close == 1
+    assert m.close_is_approximate is True
+    assert m.closed_7d == 0
+
+
+def test_approximate_close_keeps_the_dated_boxes_of_the_week() -> None:
+    """D-0186 (e): the boxes with a written date inside the week still count, approximate or not."""
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] con fecha · 2026-11-02\n- [x] sin fecha\n- [ ] abierta\n",
+        estado_text=None,
+        status=make_status(),
+        kind="cliente",
+        plan_changed_at=datetime(2026, 11, 3, 16, 0, tzinfo=RD),
+        now=NOW,
+        tz=RD,
+    )
+    assert m.close_is_approximate is True
+    assert m.closed_7d == 1
+
+
+@pytest.mark.parametrize(
+    "plan_text",
+    [
+        "### Fase 1\n- [x] con fecha · 2026-10-05\n- [x] sin fecha\n- [ ] abierta\n",
+        "### Fase 1\n- [x] con fecha · 2026-11-03\n- [x] sin fecha\n- [ ] abierta\n",
+    ],
+)
+def test_mixed_boxes_without_plan_change_are_their_own_falta(plan_text: str) -> None:
+    """D-0186 (a) (alto A4 of ANBU 5): with dated and undated boxes and no date of the plan change, the
+    days are FALTA `UNDATED_WITHOUT_PLAN_CHANGE`, never the written date (old or recent)."""
+    m = compute_metrics(
+        plan_text=plan_text,
+        estado_text=None,
+        status=make_status(),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.days_since_close == Missing(UNDATED_WITHOUT_PLAN_CHANGE)
+    assert m.close_is_approximate is False
+
+
+def test_commit_dated_in_the_future_leaves_a_note() -> None:
+    """ANBU 10 medio: a change dated after now (a clock gone wrong) is not counted in the week and leaves
+    a note; the note never copies the message of the change."""
+    commits = (
+        Commit("sha1", NOW - timedelta(hours=3), "cambio de hoy"),
+        Commit("sha2", NOW + timedelta(days=2), "Mensaje privado del proyecto"),
+    )
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea · 2026-11-03\n",
+        estado_text=None,
+        status=make_status(commits_30d=commits),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.changes_7d == 1
+    assert any("futuro" in note for note in m.notes), m.notes
+    assert all("Mensaje privado" not in note for note in m.notes)
+
+
+def test_commits_of_today_leave_no_future_note() -> None:
+    """The edge: a change one minute before now is not in the future and leaves no note."""
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea · 2026-11-03\n",
+        estado_text=None,
+        status=make_status(commits_30d=(Commit("sha1", NOW - timedelta(minutes=1), "m"),)),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.changes_7d == 1
+    assert m.notes == ()
+
+
+def test_boxes_outside_a_phase_reach_the_notes_of_the_metrics() -> None:
+    """ANBU 10 medio: boxes outside a `### Fase` section are not counted, and the metrics say so."""
+    m = compute_metrics(
+        plan_text="- [x] suelta · 2026-11-03\n\n### Fase 1\n- [x] tarea · 2026-11-02\n- [ ] abierta\n",
+        estado_text=None,
+        status=make_status(),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.days_since_close == 2  # the loose box of 2026-11-03 does not count
+    assert m.phase_percent == 50
+    assert any("Fase" in note for note in m.notes), m.notes

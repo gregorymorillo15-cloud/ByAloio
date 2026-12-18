@@ -148,7 +148,9 @@ CASES: dict[str, Expected] = {
         live_sha="f6c6f06",
         changes_7d=2,
         plan_changed_at=datetime(2026, 11, 1, 11, 0, tzinfo=RD),
-        color="verde",
+        # Changed by ANBU 4 on 2026-12-18 (D-0186 point 1): an approximate date is never green; the best
+        # color is yellow with «fecha aproximada». It was «verde» in the table of step 4.
+        color="amarillo",
         reasons=("fecha aproximada",),
         days_since_close=3,
         close_is_approximate=True,

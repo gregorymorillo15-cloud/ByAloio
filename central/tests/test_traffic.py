@@ -276,11 +276,35 @@ def test_every_threshold_comes_from_config(
 
 
 def test_approximate_date_says_so() -> None:
-    """When close date is approximate, the reason notes it."""
+    """When close date is approximate, the reason notes it.
+
+    Changed by ANBU 4 on 2026-12-18 (D-0186 point 1): an approximate date is never green; the best color
+    is yellow with «fecha aproximada» (it was green).
+    """
     m = make_metrics(days_since_close=3, close_is_approximate=True)
     light = traffic_light(m, "cliente", has_method=True, thresholds=DEFAULT_THRESHOLDS)
-    assert light.color == "verde"
+    assert light.color == "amarillo"
     assert light.reasons == ("fecha aproximada",)
+    assert light.missing is None
+
+
+@pytest.mark.parametrize("kind", ["cliente", "propio"])
+@pytest.mark.parametrize("days", [0, 1, 5])
+def test_approximate_date_is_never_green(kind: Kind, days: int) -> None:
+    """D-0186 point 1 (crítico of ANBU 10): with an approximate close, even today or on the fifth day, the
+    color is yellow with «fecha aproximada», for clients and own products."""
+    m = make_metrics(days_since_close=days, close_is_approximate=True)
+    light = traffic_light(m, kind, has_method=True, thresholds=DEFAULT_THRESHOLDS)
+    assert light.color == "amarillo"
+    assert light.reasons == ("fecha aproximada",)
+
+
+def test_exact_date_on_the_fifth_day_is_still_green() -> None:
+    """D-0186 point 1 only touches approximate dates: a written date 5 days ago stays green."""
+    m = make_metrics(days_since_close=5, close_is_approximate=False)
+    light = traffic_light(m, "cliente", has_method=True, thresholds=DEFAULT_THRESHOLDS)
+    assert light.color == "verde"
+    assert light.reasons == ()
 
 
 def test_approximate_red_says_so() -> None:
@@ -367,16 +391,22 @@ def test_no_closed_tasks_yet_still_says_missing_data() -> None:
     assert light.reasons == (NO_CLOSED_TASKS, changes_missing(NOT_READ))
 
 
-def test_approximate_close_in_week_is_not_spinning() -> None:
-    """Semáforo falso 3 (M4): an approximate close yesterday with 6 changes does not say «ninguna tarea
-    cerrada en la semana»; it is green with its approximate date."""
+def test_approximate_close_in_week_is_not_a_closed_task() -> None:
+    """D-0186 point 1 and (e): an approximate close yesterday is not a closed task of the week. With 6
+    changes it says «ninguna tarea cerrada en la semana» and «fecha aproximada»; never green.
+
+    Changed by ANBU 4 on 2026-12-18: it was `test_approximate_close_in_week_is_not_spinning` (M4), which
+    expected green because the approximate close counted as one closed task; D-0186 (e) takes that out.
+    """
     light = light_from_text(
         "### Fase 1\n- [x] tarea vieja sin fecha\n- [ ] abierta\n",
         plan_changed_at=datetime(2026, 11, 3, 16, 0, tzinfo=RD),
         commits=6,
     )
-    assert light.color == "verde"
-    assert light.reasons == ("fecha aproximada",)
+    assert light.color == "amarillo"
+    assert "6 cambios y ninguna tarea cerrada en la semana" in light.reasons
+    assert "fecha aproximada" in light.reasons
+    assert light.missing is None
 
 
 def test_end_to_end_undated_plan_with_change_and_many_commits() -> None:
@@ -397,13 +427,112 @@ def test_end_to_end_undated_plan_with_change_and_many_commits() -> None:
 
 def test_end_to_end_dated_and_undated_boxes_no_false_red() -> None:
     """D-0184 point 2 (semáforo falso 2): an old written date (30 days) and a recent plan change do not
-    give a false red of 30 days: the latest wins, marked «aproximada»."""
+    give a false red of 30 days: the latest wins, marked «aproximada».
+
+    Changed by ANBU 4 on 2026-12-18 (D-0186 point 1): yellow with «fecha aproximada», never green.
+    """
     light = light_from_text(
         "### Fase 1\n- [x] con fecha · 2026-10-05\n- [x] sin fecha\n- [ ] abierta\n",
         plan_changed_at=datetime(2026, 11, 2, 15, 0, tzinfo=RD),
     )
-    assert light.color == "verde"
+    assert light.color == "amarillo"
     assert light.reasons == ("fecha aproximada",)
+
+
+def test_mixed_boxes_without_plan_change_are_falta_without_color() -> None:
+    """D-0186 (a) (alto A4 of ANBU 5): boxes with and without date and no date of the plan change give
+    FALTA without color, never the written date (it was a false red of 30 days)."""
+    light = light_from_text("### Fase 1\n- [x] con fecha · 2026-10-05\n- [x] sin fecha\n- [ ] abierta\n")
+    assert light.color is None
+    assert light.reasons == ()
+    assert light.missing == UNDATED_WITHOUT_PLAN_CHANGE
+
+
+def _estado(wait_value: str) -> str:
+    return f"- **Esperando del cliente:** {wait_value}\n- **Próximo cobro (solo clientes):** no aplica\n"
+
+
+DONE_YESTERDAY = "### Fase 1\n- [x] tarea · 2026-11-03\n- [ ] abierta\n"
+
+
+@pytest.mark.parametrize(
+    ("label", "estado_text"),
+    [
+        ("mal escrita", _estado("las fotos del menú desde el lunes")),
+        ("fecha mala", _estado("las fotos · desde ayer en la tarde")),
+        ("fecha que no existe", _estado("las fotos · desde 2026-02-30 10:00")),
+        ("en el futuro", _estado("las fotos · desde 2026-11-05 10:00")),
+        ("vacía", _estado("")),
+        ("sin ESTADO.md", None),
+    ],
+)
+def test_own_product_wait_problems_are_yellow(label: str, estado_text: str | None) -> None:
+    """D-0186 (b): in an own product only a missing «Esperando del cliente» line is ignored; a line badly
+    written, dated in the future, or no ESTADO.md at all give yellow with what is missing."""
+    light = light_from_text(DONE_YESTERDAY, kind="propio", estado_text=estado_text)
+    assert light.color == "amarillo", label
+    assert any(reason.startswith("sin dato de la espera del cliente") for reason in light.reasons), label
+
+
+def test_own_product_without_wait_line_is_still_green() -> None:
+    """D-0186 (b): an own product whose ESTADO.md has no «Esperando del cliente» line is not missing a
+    datum (the «vacio» case of the table of step 4): with a task closed yesterday it stays green."""
+    estado = "# Estado\n\n- **Próximo cobro (solo clientes):** no aplica\n"
+    light = light_from_text(DONE_YESTERDAY, kind="propio", estado_text=estado)
+    assert light.color == "verde"
+    assert light.reasons == ()
+
+
+def test_no_wait_line_is_a_named_constant() -> None:
+    """D-0186 (b): «no está la línea» is a constant of status_file.py, compared by value, never by
+    searching words in the reason (as NO_CLOSED_TASKS, M2). Name chosen by ANBU 4: `NO_WAIT_LINE`."""
+    from ego import status_file
+
+    constant = getattr(status_file, "NO_WAIT_LINE", None)
+    assert isinstance(constant, Missing)
+    assert status_file.parse_wait("# Estado sin la línea\n", RD) == constant
+
+
+# A text only the project wrote: it must never reach the database of Ego (D-0186 point 2, ISO 27701).
+PROJECT_TEXT = "Cédula de Doña Ejemplo 000-1111111-2"
+FIXED_WAIT_PHRASE = "la línea «Esperando del cliente» no se entiende"
+
+
+@pytest.mark.parametrize(
+    "wait_value",
+    [
+        f"{PROJECT_TEXT} · desde el lunes temprano",  # bad date form: the reason used to copy the line
+        f"{PROJECT_TEXT} · desde 2026-02-30 10:00",  # date that does not exist: it used to copy the date
+    ],
+)
+@pytest.mark.parametrize("kind", ["cliente", "propio"])
+def test_saved_light_keeps_only_fixed_wait_phrases(wait_value: str, kind: Kind, tmp_path: Path) -> None:
+    """D-0186 point 2 (ANBU 9 medio 2, ANBU 5 M14): the reason of the light, and what is saved in the
+    database, carries the fixed phrase of the wait, never a copy of the project's line. The detail goes to
+    the notes of the project, shown only in the report of the moment."""
+    plan = DONE_YESTERDAY
+    estado = _estado(wait_value)
+    status = make_status()
+    m = compute_metrics(
+        plan_text=plan, estado_text=estado, status=status, kind=kind, plan_changed_at=None, now=NOW, tz=RD
+    )
+    light = traffic_light(m, kind, has_method=True, thresholds=DEFAULT_THRESHOLDS)
+    assert light.color == "amarillo"
+    assert light.reasons == (wait_missing(FIXED_WAIT_PHRASE),)
+    for copied in (PROJECT_TEXT, "2026-02-30", "lunes"):
+        assert all(copied not in reason for reason in light.reasons)
+    assert any(PROJECT_TEXT in note for note in m.notes), "the detail goes to the notes of the project"
+
+    conn: sqlite3.Connection = open_db(tmp_path / "ego.sqlite")
+    save_light(conn, "demo", light, "2026-11-04T19:00:00-04:00")
+    conn.commit()
+    conn.close()
+    stored = (tmp_path / "ego.sqlite").read_bytes()
+    for copied in (PROJECT_TEXT, "000-1111111-2", "2026-02-30", "lunes temprano"):
+        assert copied.encode("utf-8") not in stored, copied
+    conn = open_db(tmp_path / "ego.sqlite")
+    (reason,) = conn.execute("SELECT reason FROM traffic_lights").fetchone()
+    assert FIXED_WAIT_PHRASE in reason
 
 
 def test_plan_change_in_future_is_not_green() -> None:
