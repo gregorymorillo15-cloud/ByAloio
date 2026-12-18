@@ -47,7 +47,9 @@ def make_status(
     tests: RunStatus | None = None,
     team: tuple[TeamResult, ...] = (),
     notes: tuple[str, ...] = (),
+    tests_seen: bool = True,
 ) -> ProjectStatus:
+    # `tests_seen` is passed always: it has no default value in ProjectStatus (ANBU 5 B2, 2026-12-18).
     return ProjectStatus(
         name=name,
         repo=repo,
@@ -61,6 +63,7 @@ def make_status(
         tests=tests,
         team=team,
         notes=notes,
+        tests_seen=tests_seen,
     )
 
 
@@ -643,3 +646,29 @@ def test_boxes_outside_a_phase_reach_the_notes_of_the_metrics() -> None:
     assert m.days_since_close == 2  # the loose box of 2026-11-03 does not count
     assert m.phase_percent == 50
     assert any("Fase" in note for note in m.notes), m.notes
+
+
+# --- Paso 10 (ANBU 4, 2026-12-18): avisos bajos de la tercera ronda ---
+
+
+@pytest.mark.parametrize("future", [2, 3])
+def test_several_commits_dated_in_the_future_say_it_in_plural(future: int) -> None:
+    """ANBU 5 B3: with two or more changes dated after now, the note is in plural, gives how many and never
+    copies a message."""
+    commits = (
+        Commit("sha0", NOW - timedelta(hours=3), "cambio de hoy"),
+        *(Commit(f"shaf{i}", NOW + timedelta(days=i + 1), f"Mensaje privado {i}") for i in range(future)),
+    )
+    m = compute_metrics(
+        plan_text="### Fase 1\n- [x] tarea · 2026-11-03\n",
+        estado_text=None,
+        status=make_status(commits_30d=commits),
+        kind="cliente",
+        plan_changed_at=None,
+        now=NOW,
+        tz=RD,
+    )
+    assert m.changes_7d == 1
+    expected = f"{future} cambios en GitHub tienen fecha en el futuro y no se cuentan en la semana."
+    assert expected in m.notes, m.notes
+    assert all("Mensaje privado" not in note for note in m.notes)

@@ -26,6 +26,7 @@ def project(**changes: object) -> ProjectStatus:
         "tests": None,
         "team": (),
         "notes": (),
+        "tests_seen": True,  # no default value in ProjectStatus (ANBU 5 B2, 2026-12-18)
     }
     values.update(changes)
     return ProjectStatus(**values)  # type: ignore[arg-type]

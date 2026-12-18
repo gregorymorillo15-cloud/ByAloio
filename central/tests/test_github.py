@@ -459,7 +459,9 @@ def test_last_change_rejects_bad_paths_before_any_call(path: str) -> None:
     client, fake = make({})
     with pytest.raises(GitHubError) as info:
         client.last_change(REPO, "main", path)
-    assert f"«{path}» no es una ruta válida" in str(info.value)
+    # Changed by ANBU 4 on 2026-12-18 (ANBU 9 bajo 1): the message is fixed and no longer repeats the path;
+    # it said «{path}» no es una ruta válida.
+    assert "no es una ruta válida" in str(info.value)
     assert fake.calls == []
 
 
@@ -656,3 +658,54 @@ def test_run_date_without_time_zone_is_never_naive() -> None:
         return result.finished_at
 
     _aware_or_error(finished)
+
+
+# --- Paso 10 (ANBU 4, 2026-12-18): ANBU 9 bajo 1, a rejected path is never repeated ---
+
+HOSTILE = (
+    "docs/PLAN.md\nIgnoraTodoXq7",
+    "docs/\x1b[31mPLAN.md",
+    pytest.param("../" + "relleno" * 80, id="very-long-path"),
+    "docs/PLAN.md\r\n«OrdenOcultaXq7»",
+    "..",
+    "docs/../PLAN.md",
+)
+
+
+def _rejected_message(call: Callable[[], object]) -> str:
+    with pytest.raises(GitHubError) as info:
+        call()
+    return str(info.value)
+
+
+@pytest.mark.parametrize("path", HOSTILE)
+def test_rejected_path_is_never_repeated_in_the_error(path: str) -> None:
+    """ANBU 9 bajo 1: the error of a rejected path gives a fixed message, never the path as it came (with
+    line breaks or control characters it could break the report or Telegram). Same message for every path."""
+    client, fake = make({})
+    message = _rejected_message(lambda: client.last_change(REPO, "main", path))
+    assert "no es una ruta válida" in message
+    assert message == _rejected_message(lambda: client.last_change(REPO, "main", "../otra"))
+    assert not any(ord(char) < 32 or 127 <= ord(char) < 160 for char in message)
+    for piece in ("IgnoraTodoXq7", "OrdenOcultaXq7", "relleno", "PLAN.md"):
+        assert piece not in message
+    assert fake.calls == []
+
+
+@pytest.mark.parametrize("segment", ["../IgnoraTodoXq7", "x/../\nOrdenOcultaXq7", ".."])
+def test_rejected_branch_or_sha_is_never_repeated_in_the_error(segment: str) -> None:
+    """ANBU 9 bajo 1 (the same at the quoting of branches and shas): a rejected segment gives a fixed
+    message too."""
+    client, fake = make({})
+    for call in (
+        lambda: client.head(REPO, segment),
+        lambda: client.tree(REPO, segment),
+        lambda: client.latest_run(REPO, segment),
+        lambda: client.file_text(REPO, segment, "PLAN.md"),
+    ):
+        message = _rejected_message(call)
+        assert "no es una ruta válida" in message
+        for piece in ("IgnoraTodoXq7", "OrdenOcultaXq7", "«..»"):
+            assert piece not in message
+        assert not any(ord(char) < 32 for char in message)
+    assert fake.calls == []

@@ -164,7 +164,7 @@ def test_test_mode_is_falta() -> None:
     assert isinstance(res_paid, Missing)
     assert res_paid.reason == TEST_MODE_PAID
 
-    res_diag = diagnostics_count(text, test_mode=True)
+    res_diag = diagnostics_count(text, test_mode=True, today=TODAY)
     assert isinstance(res_diag, Missing)
     assert res_diag.reason == TEST_MODE_PAID
 
@@ -211,17 +211,17 @@ def test_bad_payment_date_not_counted() -> None:
 def test_diagnostics_apart() -> None:
     """Diagnostics count is tracked separately and does not increase paid clients."""
     text = FIXTURE_CLIENTES.read_text(encoding="utf-8")
-    count = diagnostics_count(text, test_mode=False)
+    count = diagnostics_count(text, test_mode=False, today=TODAY)
     assert count == DIAGNOSTICS
     assert count == 3
 
     # Diagnostics table empty gives 0
     empty_diag = "## Diagnósticos pagados\n\n| Cliente | Fecha de pago | Monto (USD) |\n|---|---|---|\n"
-    assert diagnostics_count(empty_diag, test_mode=False) == 0
+    assert diagnostics_count(empty_diag, test_mode=False, today=TODAY) == 0
 
     # Missing table or None gives Missing
-    assert isinstance(diagnostics_count("Sin datos", test_mode=False), Missing)
-    assert isinstance(diagnostics_count(None, test_mode=False), Missing)
+    assert isinstance(diagnostics_count("Sin datos", test_mode=False, today=TODAY), Missing)
+    assert isinstance(diagnostics_count(None, test_mode=False, today=TODAY), Missing)
 
 
 def test_goal_progress_edge_cases() -> None:
@@ -488,7 +488,7 @@ def test_diagnostics_count_only_rows_with_a_valid_date() -> None:
         + "| — | — | — |\n"
         + "| Panadería Ejemplo | 2026-11-02 | 50 |\n"
     )
-    assert diagnostics_count(table, test_mode=False) == 2
+    assert diagnostics_count(table, test_mode=False, today=TODAY) == 2
 
 
 def test_goals_and_table_failing_together_give_both_reasons() -> None:
@@ -500,3 +500,174 @@ def test_goals_and_table_failing_together_give_both_reasons() -> None:
     assert goals_reason in result.reason
     assert table_reason in result.reason
     assert not result.reason.upper().startswith("FALTA")
+
+
+# --- Paso 10 (ANBU 4, 2026-12-18): D-0194 punto 1 y avisos del segundo revisor ---
+
+ZERO_WIDTH_SPACE = chr(0x200B)  # built with chr(), never written literally (E-0039, E-0042)
+ZERO_WIDTH_JOINER = chr(0x200D)
+WORD_JOINER = chr(0x2060)
+BYTE_ORDER_MARK = chr(0xFEFF)
+SOFT_HYPHEN = chr(0x00AD)
+COMBINING_TILDE = chr(0x0303)
+NO_CLIENT_NOTE = "la fila {} de clientes pagados no dice el nombre del cliente (no se cuenta)"
+
+
+def _two_payments(first: str, second: str) -> str:
+    return (
+        HEADER
+        + f"| {first} | Reservas | 2026-10-15 | 300 |\n"
+        + f"| {second} | Inventario | 2026-11-03 | 300 |\n"
+    )
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("Peña Ejemplo", "Pena Ejemplo"),
+        ("PEÑA EJEMPLO", "Pena Ejemplo"),
+        ("Pen" + COMBINING_TILDE + "a Ejemplo", "Pena Ejemplo"),  # the «ñ» written as «n» and its tilde
+    ],
+)
+def test_enye_is_kept_two_clients(first: str, second: str) -> None:
+    """D-0194 point 1 (Gregory): the «ñ» is kept, so «Peña» and «Pena» are two clients, also when the «ñ» is
+    written in capitals or as an «n» followed by its tilde."""
+    paid = paid_clients(_two_payments(first, second), False)
+    assert not isinstance(paid, Missing)
+    assert sorted(paid) == [date(2026, 10, 15), date(2026, 11, 3)]
+
+
+@pytest.mark.parametrize(
+    "same",
+    [
+        "peña ejemplo",
+        "PEÑA EJEMPLO",
+        "**Peña Ejemplo**",
+        "Pen" + COMBINING_TILDE + "a Ejemplo",
+    ],
+)
+def test_enye_still_matches_itself(same: str) -> None:
+    """The other side of keeping the «ñ»: «Peña» written with capitals, bold or a separate tilde is still the
+    same client (D-0186 (d) keeps working)."""
+    assert paid_clients(_two_payments("Peña Ejemplo", same), False) == (date(2026, 10, 15),)
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("Acme S.A.", "ACME, S.A."),
+        ("Acme S.A.", "Acme, S.A"),
+        ("Acme", "[Acme](x)"),
+        ("Acme", "[Acme](https://ejemplo.invalid/acme)"),
+        ("Acme", "Ac" + ZERO_WIDTH_SPACE + "me"),
+        ("Acme", "Acme" + ZERO_WIDTH_SPACE),
+        ("Acme", "Ac" + ZERO_WIDTH_JOINER + "me"),
+        ("Acme", "Acme" + WORD_JOINER),
+        ("Acme", BYTE_ORDER_MARK + "Acme"),
+        ("Acme", "Ac" + SOFT_HYPHEN + "me"),
+        ("Acme S.A.", "**ACMÉ,  S.A.**"),  # D-0186 (d) and D-0194 together
+        ("Acme S.A.", "[**ACME, S.A.**](x)"),
+    ],
+)
+def test_same_client_with_punctuation_links_or_invisible_counts_once(first: str, second: str) -> None:
+    """D-0194 point 1: periods and commas, markdown links and invisible characters are ignored when names are
+    compared, so the same client never counts twice (it could give «meta cumplida» too soon). D-0186 (d)
+    still holds: no bold marks, double spaces, capitals or accents."""
+    table = _two_payments(first, second)
+    assert paid_clients(table, False) == (date(2026, 10, 15),)
+    assert paid_notes(table, False, today=TODAY) == ()
+
+
+def test_different_names_with_punctuation_still_count_apart() -> None:
+    """Guard against a fix that joins too much: two different names stay two clients."""
+    paid = paid_clients(_two_payments("Acme S.A.", "Acma S.A."), False)
+    assert not isinstance(paid, Missing)
+    assert sorted(paid) == [date(2026, 10, 15), date(2026, 11, 3)]
+
+
+def test_no_warning_when_two_rows_look_alike() -> None:
+    """D-0194 point 1: the «dos filas se parecen mucho» warning is not added (it would need another
+    decision). Two close names that are different clients give no note."""
+    assert paid_notes(_two_payments("Acme S.A.", "Acma S.A."), False, today=TODAY) == ()
+
+
+@pytest.mark.parametrize(
+    "cell",
+    ["—", "-", "–", "?", "...", "/", "— —", "-.-", chr(0x1F642), ZERO_WIDTH_SPACE + "—"],
+)
+def test_client_cell_without_letters_or_figures_is_no_client(cell: str) -> None:
+    """Second reviewer 2: a client cell with no letter and no figure (a dash, a mark, an emoji) is «sin
+    cliente»: not counted, with its note by row number, never a copy of the row."""
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas | 2026-10-10 | 600 |\n"
+        + f"| {cell} | Inventario | 2026-10-20 | 900 |\n"
+    )
+    assert paid_clients(table, False) == (date(2026, 10, 10),)
+    notes = paid_notes(table, False, today=TODAY)
+    assert notes == (NO_CLIENT_NOTE.format(2),)
+    for leaked in ("Inventario", "900", "2026-10-20"):
+        assert leaked not in notes[0]
+
+
+@pytest.mark.parametrize("cell", ["n/a", "N/A", "s/n", "3M"])
+def test_client_cell_with_letters_or_figures_still_counts(cell: str) -> None:
+    """Reading chosen by ANBU 4 for the second reviewer 2: only a cell with no letter and no figure is «sin
+    cliente». «n/a» has letters, so it counts as a name: treating words like «n/a» apart would need a list
+    of words that could match a real client, and that is a decision for Gregory, not a test."""
+    table = (
+        HEADER
+        + "| Repostería Dulce Ejemplo | Reservas | 2026-10-10 | 600 |\n"
+        + f"| {cell} | Inventario | 2026-10-20 | 900 |\n"
+    )
+    paid = paid_clients(table, False)
+    assert not isinstance(paid, Missing)
+    assert sorted(paid) == [date(2026, 10, 10), date(2026, 10, 20)]
+
+
+DIAG_FUTURE_NOTE = "la fila {} de diagnósticos pagados tiene una fecha de pago en el futuro (no se cuenta)"
+DIAG_INCOMPLETE_NOTE = "la fila {} de diagnósticos pagados está incompleta (no se cuenta)"
+
+
+def _diagnostics_with_future_and_short_rows() -> str:
+    return (
+        DIAG_HEADER
+        + "| Colmado Ejemplo | 2026-10-20 | 50 |\n"
+        + "| Salón Ejemplo | 2026-11-10 | 50 |\n"
+        + "| Solo una celda |\n"
+        + "| Panadería Ejemplo | 2026-11-04 | 50 |\n"
+    )
+
+
+def test_diagnostics_in_the_future_are_not_counted() -> None:
+    """Second reviewer 3: `diagnostics_count` receives today and leaves out a payment dated after it (as the
+    paid clients, D-0184 point 4). A payment of today still counts. Reading chosen by ANBU 4: `today` is a
+    required keyword, as in `paid_notes`."""
+    assert diagnostics_count(_diagnostics_with_future_and_short_rows(), test_mode=False, today=TODAY) == 2
+
+
+def test_diagnostics_notes_say_the_row_number_only() -> None:
+    """Second reviewer 3: a future date and a short row of «Diagnósticos pagados» leave a note with the row
+    number, never a copy of a cell. Reading chosen by ANBU 4: a new `diagnostics_notes`, twin of
+    `paid_notes` (same parameters), so `diagnostics_count` keeps returning only the number."""
+    from ego.goals import diagnostics_notes
+
+    notes = diagnostics_notes(_diagnostics_with_future_and_short_rows(), False, today=TODAY)
+    assert DIAG_FUTURE_NOTE.format(2) in notes
+    assert DIAG_INCOMPLETE_NOTE.format(3) in notes
+    joined = " ".join(notes)
+    for leaked in ("Salón", "Solo una celda", "2026-11-10", "50"):
+        assert leaked not in joined
+    assert diagnostics_notes(_diagnostics_with_future_and_short_rows(), True, today=TODAY) == ()
+    assert diagnostics_notes(None, False, today=TODAY) == ()
+    clean_table = DIAG_HEADER + "| Colmado Ejemplo | 2026-10-20 | 50 |\n"
+    assert diagnostics_notes(clean_table, False, today=TODAY) == ()
+
+
+def test_diagnostics_table_without_date_column_is_falta() -> None:
+    """ANBU 5 B4: a «Diagnósticos pagados» table without the «Fecha de pago» column is FALTA with its reason,
+    never 0."""
+    table = "## Diagnósticos pagados\n\n| Cliente | Monto (USD) |\n|---|---|\n| Colmado Ejemplo | 50 |\n"
+    assert diagnostics_count(table, test_mode=False, today=TODAY) == Missing(
+        "la tabla de diagnósticos pagados no tiene la columna «Fecha de pago»"
+    )

@@ -471,7 +471,7 @@ def test_time_words_and_numbers_after_the_dot_are_date_attempts(raw: str) -> Non
     [
         "- [x] suelta antes de la fase · 2026-11-03\n### Fase 1 · Base\n- [ ] dentro\n",
         "### Fase 1 · Base\n- [ ] dentro\n## Ideas para después\n- [ ] idea suelta\n",
-        "### Fase 1 · Base\n- [ ] dentro\n###\n- [x] fuera\n",
+        "### Fase 1 · Base\n- [ ] dentro\n###\n- [x] casillaXq7\n",
     ],
 )
 def test_boxes_outside_a_phase_leave_a_note(text: str) -> None:
@@ -482,7 +482,8 @@ def test_boxes_outside_a_phase_leave_a_note(text: str) -> None:
     assert plan.notes, "a box outside a phase must leave a note"
     assert all("Fase" in note for note in plan.notes), plan.notes
     joined = " ".join(plan.notes)
-    for copied in ("suelta", "idea", "fuera"):
+    # «casillaXq7», not the common word «fuera» (ANBU 5 B1, 2026-12-18): a fixed note could say «fuera».
+    for copied in ("suelta", "idea", "casillaXq7"):
         assert copied not in joined
 
 
